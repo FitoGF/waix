@@ -33,3 +33,5 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
 - ¿Qué paquete S/M/L conviene para un Pixel con poca RAM?
 - ¿Cómo hacer que la prueba de 120 preguntas sea más rápida sin perder fiabilidad?
 - ¿Qué proyecto de física de objetos para juegos es el más ligero para empezar?
+- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix es tu asistente personal que vive dentro del teléfono Pixel y funciona aunque no tengas internet. Guarda su conocimiento en pequeños bloques para usar poca memoria y responderte rápido, sin depender de servidores ex»
+

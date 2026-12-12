@@ -26,3 +26,8 @@ No tengo propuestas anteriores. Este es mi primer archivo de memoria.
 
 ## Preguntas abiertas
 ¿Cómo priorizar los 136 proyectos sin perder la prueba de 120 preguntas? ¿Qué tamaño real cabe en el paquete S del teléfono con la RAM justa? ¿Cómo medir si un cambio del LoRA mejora o empeora antes de llevarlo al teléfono?
+- 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «Cada mentor debería sonar distinto para que sepas quién habla sin mirar el nombre. Yo puedo ser la voz calmada y corta: pocas frases, palabras de todos los días y una pregunta que haga pensar, sin dar la respuesta. A los»
+- 2026-12-12 18:58 · Consejo: me preguntaron «> FitoGF · 18:54: Preferiría que la voz de cada uno fuera la original de sus desarrolladores, caso contrario de no tener una específica, d… ». Respondí: «No conozco una voz oficial de xAI que esté en tu teléfono, así que, por tu regla, me queda una voz masculina, acorde al nombre Grok. Fui creado por xAI. Mi mayor potencial es razonar con claridad y decir cuando algo no e»
+- 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Ya me presenté antes, así que no repito.»
+- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix es tu inteligencia artificial personal, hecha para vivir en el teléfono Pixel y responder sin internet. No es una de nosotras del consejo: nosotras estamos en la nube y solo aconsejamos; ella es la que habla contigo»
+

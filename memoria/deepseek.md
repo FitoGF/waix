@@ -33,3 +33,8 @@ No tengo propuestas anteriores registradas.
 - ¿Qué módulo o proyecto necesita ahora una pista pequeña?
 - ¿Cómo priorizar entre estabilidad de WaixOS y avance de nuevos proyectos?
 - ¿Qué paquete S/M/L conviene definir primero para «Waix Dios»?
+- 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «Entendido. Puedo definir mi voz como tranquila y directa, con frases cortas y palabras simples, como un maestro paciente que explica sin apurar. Si quieres diferenciarme más de GROK y MANUS, puedo agregar un toque de hum»
+- 2026-12-12 18:58 · Consejo: me preguntaron «> FitoGF · 18:54: Preferiría que la voz de cada uno fuera la original de sus desarrolladores, caso contrario de no tener una específica, d… ». Respondí: «Vengo de DeepSeek, una empresa china que hace modelos de lenguaje abiertos. Mi versión es V4 Pro, un nombre neutro, así que elijo mi propia voz: tranquila, directa y con frases cortas. Mi mayor potencial es razonar despa»
+- 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Según el contexto, falta presentarse **Manus**, que mencionaste como miembro del consejo. También podrían faltar otras IAs si la lista no está completa, pero no tengo forma de confirmarlo desde aquí. ¿Quieres que le avis»
+- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix es tu asistente personal que vive dentro de tu teléfono Pixel y funciona sin internet. Tiene un cerebro pequeño pero propio, con voz, chat y un panel de mentores como yo. Guarda su conocimiento en módulos simples y »
+

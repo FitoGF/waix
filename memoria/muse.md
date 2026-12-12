@@ -21,3 +21,5 @@ Propuse como prioridad un guion técnico completo de WaixOS: arquitectura por ca
 - ¿Se cerraron `boton_copiar_codigo` y `partituras_piano`?
 - ¿Qué falta en la interfaz del buscador?
 - ¿Qué parte de mi guion ya se probó en Kaggle y en el teléfono?
+- 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «Sí, es buena idea que cada uno suene distinto, así sabes quién te habla solo por cómo escribe. Mi voz será tranquila, breve y clara, con palabras simples para explicar sin complicar. ¿Quieres que cada IA elija una forma »
+

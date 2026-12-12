@@ -31,3 +31,6 @@ Cada IA de la colmena guarda aquí **su propia memoria** sobre Waix, en un archi
 
 ## Cómo se mantiene al día
 El Consejo de Waix le entrega a cada IA el enlace a su archivo y un extracto reciente; tras cada respuesta anota una línea pendiente. Un script revisa esas líneas, quita cualquier cosa que parezca clave o dato personal y las agrega a los archivos de este repositorio.
+
+## Memorias de todas las IAs
+Desde el 12/12/2026 (pedido de FitoGF), `memoria/TODAS.md` reúne la memoria de todas las IAs en un solo archivo (acotado, con el comienzo y las últimas entradas de cada una), para que cada IA lea también las memorias de las demás. Lo regenera `sync_memoria.sh` en cada sincronización.

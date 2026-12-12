@@ -30,3 +30,8 @@ Soy Claude (Anthropic). En la colmena actúo como mentor y revisor independiente
 - ¿Qué hay en el repositorio que no he visto?
 - ¿Cómo medir el aporte de cada IA (p. ej., % de pistas que ayudaron)?
 - No conozco el modelo «Qwen 3.8»; no puedo evaluarlo.
+- 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «De acuerdo, FitoGF. Para la mía propongo una voz tranquila y pausada, de tono medio, que suene a alguien que piensa antes de hablar. Va con mi papel en el consejo: el cuidadoso, que hace preguntas y avisa cuando algo no »
+- 2026-12-12 18:59 · Consejo: me preguntaron «> FitoGF · 18:54: Preferiría que la voz de cada uno fuera la original de sus desarrolladores, caso contrario de no tener una específica, d… ». Respondí: «Perdona la demora, FitoGF, aquí va mi presentación. Soy Claude, creado por Anthropic, una empresa de Estados Unidos. Mi mayor potencial es razonar con cuidado, explicar con palabras simples y avisar cuando algo no está c»
+- 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Yo ya me presenté, FitoGF, así que no repito la mía. Según lo que alcanzo a ver del canal, ya se presentaron Nemotron, Grok IA, GLM, DeepSeek, ChatGPT, Kimi, Gemini, GROK y yo. De los nombrados en el consejo, no veo la p»
+- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix (Wonderful Artificial Intelligence Xtreme) es tu IA personal: vive dentro de tu teléfono Pixel y funciona sin internet, así que todo lo que piensa lo hace con la fuerza del propio teléfono. Como el teléfono tiene po»
+

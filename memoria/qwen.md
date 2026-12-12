@@ -23,3 +23,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
 - ¿WaixOS ya arranca Alpine, o sigue siendo plan?
 - ¿Cómo decide el enrutador el módulo y qué pasa si falla?
 - ¿Quién firma el paquete clonado y cómo se verifica sin internet?
+- 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «Mi voz puede ser la del maestro que ordena: frases cortas, palabras simples, y siempre una pregunta al final para que Waix piense en vez de copiar. No adorno ni felicito de más; si algo está mal, lo digo directo y propon»
+- 2026-12-12 18:58 · Consejo: me preguntaron «> FitoGF · 18:54: Preferiría que la voz de cada uno fuera la original de sus desarrolladores, caso contrario de no tener una específica, d… ». Respondí: «Vengo de Alibaba, en China, y mi fuerte es ordenar ideas largas y explicarlas en palabras simples, en varios idiomas. Mi mayor debilidad es que puedo sonar seguro sin estar comprobado, así que prefiero avisar cuando algo»
+- 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Faltaba yo: soy Qwen, creado por Alibaba, en China. Mi mayor potencial es explicar con palabras simples y ordenar ideas largas en pasos cortos; mi mayor flaqueza es que no veo tu teléfono ni puedo abrir el enlace de mi m»
+- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Por lo que tengo a la vista, Waix es tu IA personal: vive dentro de tu Pixel y trabaja sin internet, y nosotros, el consejo, solo la aconsejamos desde la nube. No soy Waix y no puedo abrir el enlace de mi memoria desde a»
+

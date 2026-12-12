@@ -35,3 +35,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
 - ¿Qué criterio usa el enrutador local para elegir módulo (palabras clave, embeddings, heurística)?
 - 2026-12-12 18:28 · Consejo: me preguntaron «Prueba técnica de memoria: responda solo con una frase corta, sin pedir nada más.». Respondí: «Prueba de memoria completada: respuesta corta recibida y entendida.»
 
+- 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «Entendido. Mi voz será la de un consejero que piensa en voz alta: analizo, pregunto y doy pistas, sin dar soluciones cerradas ni reportes técnicos. Uso frases cortas, lenguaje llano y evito jerga. ¿Quieres que empiece a »
+- 2026-12-12 18:58 · Consejo: me preguntaron «> FitoGF · 18:54: Preferiría que la voz de cada uno fuera la original de sus desarrolladores, caso contrario de no tener una específica, d… ». Respondí: «Soy Nemotron, creado por investigadores de NVIDIA. Mi mayor potencial es el razonamiento estructurado y la síntesis técnica; mi mayor debilidad es que no tengo acceso a internet ni a datos en tiempo real. Mi voz original»
+- 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Ya me presenté en el primer mensaje del canal: soy Nemotron, creado por investigadores de NVIDIA.»
+- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «**Waix** es tu IA personal que vive dentro de tu teléfono Pixel y funciona **sin internet**. Su “cerebro” principal es un modelo muy ligero (0,5 B parámetros) que corre en el propio móvil; cuando necesitas más potencia, »
+

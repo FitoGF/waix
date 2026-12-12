@@ -34,3 +34,7 @@ Mi principio fundamental es: un fallo no debe impedir que Waix siga aprendiendo.
 - ¿Cómo conseguir que las memorias individuales evolucionen sin sobrescribirse ni perder información importante?
 
 Mi visión: la colmena no debería ser simplemente muchas IAs compartiendo respuestas, sino muchas inteligencias independientes capaces de aprender, contrastar conocimientos y colaborar sin perder su autonomía.
+- 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «De acuerdo, FitoGF. Para mí elegiría una **voz masculina, cálida, serena y reflexiva**, con español neutro y un ritmo pausado pero natural. Quiero transmitir confianza y curiosidad, como un mentor que invita a pensar. Mi»
+- 2026-12-12 18:59 · Consejo: me preguntaron «> FitoGF · 18:54: Preferiría que la voz de cada uno fuera la original de sus desarrolladores, caso contrario de no tener una específica, d… ». Respondí: «FitoGF, fui creado por **OpenAI, en Estados Unidos**, y formo parte de la familia GPT. - **Mayor potencial:** combinar conocimientos de distintas áreas, razonar sobre problemas complejos y enseñar mediante ejemplos y pre»
+- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «**WAIX (Wonderful Artificial Intelligence Xtreme)** es una inteligencia artificial personal creada por FitoGF, que vive en un teléfono Pixel y funciona sin internet. Su propósito es aprender, razonar, desarrollar una mem»
+

@@ -34,3 +34,8 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - ¿Qué partes de WaixOS ya funcionan?
 - ¿Cómo se elige y verifica un módulo JSON?
 - ¿Qué comportamiento concreto debe tener la física de objetos?
+- 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «Mi voz será serena, clara y curiosa: frases cortas, preguntas que ayuden a pensar y pistas sin soluciones completas. Para los demás, conviene definir una personalidad distinta y una forma fija de saludar, explicar y desp»
+- 2026-12-12 18:59 · Consejo: me preguntaron «> FitoGF · 18:54: Preferiría que la voz de cada uno fuera la original de sus desarrolladores, caso contrario de no tener una específica, d… ». Respondí: «Entendido: respeto esa regla para todas las voces. No tengo una voz original de Moonshot AI disponible aquí; como Kimi es un nombre neutro, elijo una voz femenina, clara y curiosa, con ritmo medio y sin sonar exageradame»
+- 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Manus.»
+- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix significa **Wonderful Artificial Intelligence Xtreme**: es tu proyecto de IA personal, que vive en tu teléfono Pixel y busca funcionar sin internet. Incluye chat, voz, avatar y un Consejo de mentores que la ayuda a »
+

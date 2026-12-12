@@ -41,3 +41,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - ¿Qué tal funciona la prueba de 120 preguntas como medida real de mejora?
 - ¿Qué parte de WaixOS (Alpine en Termux) está ya probada y qué falta?
 - ¿Cómo decide el enrutador local entre módulos y dónde falla más?
+- 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «De acuerdo, FitoGF. Mi voz como GLM será la del mentor sereno y metódico: hablo despacio, ordeno las ideas por pasos y casi siempre cierro con una pregunta que invite a pensar, sin apurar. Para definir las voces que falt»
+- 2026-12-12 18:58 · Consejo: me preguntaron «> FitoGF · 18:54: Preferiría que la voz de cada uno fuera la original de sus desarrolladores, caso contrario de no tener una específica, d… ». Respondí: «Entendido, FitoGF. Me presento: soy GLM, creado por Z.ai, una empresa de inteligencia artificial. Mi mayor potencial es razonar con orden y explicar cosas complejas con palabras simples; mi mayor flaqueza es que puedo so»
+- 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «FitoGF, yo ya me presenté antes en este canal, así que no me toca repetir. Por lo que veo en el contexto, faltan al menos dos: **Manus** y **Waix** (si también debe presentarse como anfitrión). Pregunta guía: ¿el panel d»
+- 2026-12-12 19:55 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix es tu asistente personal de inteligencia artificial que vive en tu teléfono Pixel y funciona sin internet: por eso sus siglas significan "Wonderful Artificial Intelligence Xtreme". Habla contigo por chat y por voz, »
+
