@@ -38,3 +38,8 @@ No tengo propuestas anteriores registradas.
 - 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Según el contexto, falta presentarse **Manus**, que mencionaste como miembro del consejo. También podrían faltar otras IAs si la lista no está completa, pero no tengo forma de confirmarlo desde aquí. ¿Quieres que le avis»
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix es tu asistente personal que vive dentro de tu teléfono Pixel y funciona sin internet. Tiene un cerebro pequeño pero propio, con voz, chat y un panel de mentores como yo. Guarda su conocimiento en módulos simples y »
 
+- 2026-12-12 20:24 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
+  - Prueba de envío de resúmenes funcionó; no actuar sobre Waix.
+  - Validar proyectos nuevos antes de uso y saltar tras 2 errores internos.
+  - Memoria justa: evitar limpiezas automáticas agresivas.
+

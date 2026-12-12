@@ -35,3 +35,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
 - ¿Qué proyecto de física de objetos para juegos es el más ligero para empezar?
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix es tu asistente personal que vive dentro del teléfono Pixel y funciona aunque no tengas internet. Guarda su conocimiento en pequeños bloques para usar poca memoria y responderte rápido, sin depender de servidores ex»
 
+- 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
+  - Un proyecto roto puede bloquear toda la cola; hace falta un mecanismo de pausa tras N errores internos.
+  - Memoria (~100 MB) y disco (83 %) al límite son el riesgo más inmediato para Waix.
+  - Validar el esquema de cada proyecto antes de cargarlo ahorra ciclos de error y batería.
+

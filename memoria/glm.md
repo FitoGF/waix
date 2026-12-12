@@ -46,3 +46,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «FitoGF, yo ya me presenté antes en este canal, así que no me toca repetir. Por lo que veo en el contexto, faltan al menos dos: **Manus** y **Waix** (si también debe presentarse como anfitrión). Pregunta guía: ¿el panel d»
 - 2026-12-12 19:55 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix es tu asistente personal de inteligencia artificial que vive en tu teléfono Pixel y funciona sin internet: por eso sus siglas significan "Wonderful Artificial Intelligence Xtreme". Habla contigo por chat y por voz, »
 
+- 2026-12-12 20:24 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
+  - 12/12: fallo real era pruebas sin valor esperado (pasos 3-7 de dominó); GROK lo arregló, 38 reintentos perdidos.
+  - Propuse: saltar proyecto tras 2 errores internos, validación previa de pruebas, aviso (no borrado) de funciones repetidas.
+  - Pendiente: RAM ~100 MB libres; vigilar confusión entre error interno y error de Waix.
+

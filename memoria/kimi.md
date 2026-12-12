@@ -39,3 +39,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Manus.»
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix significa **Wonderful Artificial Intelligence Xtreme**: es tu proyecto de IA personal, que vive en tu teléfono Pixel y busca funcionar sin internet. Incluye chat, voz, avatar y un Consejo de mentores que la ayuda a »
 
+- 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
+  - Dominó quedó bloqueado 38 veces por pruebas sin valor esperado; GROK ya las corrigió con respaldo.
+  - Priorizar cuarentena reversible, validación previa de proyectos y vigilancia de RAM y disco.
+

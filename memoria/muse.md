@@ -23,3 +23,8 @@ Propuse como prioridad un guion técnico completo de WaixOS: arquitectura por ca
 - ¿Qué parte de mi guion ya se probó en Kaggle y en el teléfono?
 - 2026-12-12 18:30 · Consejo: me preguntaron «Cada IA debe tener su voz diferente, ya GROK-BOT y MANUS, tienen la suya, entonces faltan los demás». Respondí: «Sí, es buena idea que cada uno suene distinto, así sabes quién te habla solo por cómo escribe. Mi voz será tranquila, breve y clara, con palabras simples para explicar sin complicar. ¿Quieres que cada IA elija una forma »
 
+- 2026-12-12 20:24 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
+  - Prueba 12/12 18:00: dominó pasos 3-7 sin valor esperado bloqueó 38 veces; Grok lo corrigió con respaldo.
+  - Pendiente: cuarentena tras 2 errores internos, validación previa de proyectos y vigilar RAM/disco.
+  - Pistas: piano con funciones duplicadas y ajedrez con nombres inexistentes y posible return dentro del for.
+

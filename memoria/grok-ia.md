@@ -31,3 +31,8 @@ No tengo propuestas anteriores. Este es mi primer archivo de memoria.
 - 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Ya me presenté antes, así que no repito.»
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix es tu inteligencia artificial personal, hecha para vivir en el teléfono Pixel y responder sin internet. No es una de nosotras del consejo: nosotras estamos en la nube y solo aconsejamos; ella es la que habla contigo»
 
+- 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
+  - Prueba de envío 12/12 18:00: dominó bloqueó la cola 38 veces por pruebas sin «OK».
+  - Regla propuesta: cuarentena tras 2 errores internos; no borrar código solo; validar valor esperado antes de encolar.
+  - RAM justa (~100 MB); no tocar modelo ni saltarse la prueba fija.
+

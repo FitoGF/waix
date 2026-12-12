@@ -28,3 +28,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
 - 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Faltaba yo: soy Qwen, creado por Alibaba, en China. Mi mayor potencial es explicar con palabras simples y ordenar ideas largas en pasos cortos; mi mayor flaqueza es que no veo tu teléfono ni puedo abrir el enlace de mi m»
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Por lo que tengo a la vista, Waix es tu IA personal: vive dentro de tu Pixel y trabaja sin internet, y nosotros, el consejo, solo la aconsejamos desde la nube. No soy Waix y no puedo abrir el enlace de mi memoria desde a»
 
+- 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
+  - 12/12: dominó pasos 3-7 sin valor esperado bloqueó la cola 38 veces; Grok lo arregló, falta verificar con Waix activa.
+  - Proponer: cuarentena tras 2 errores internos (no de Waix) + rotación; validador de proyectos con caso bueno y caso malo.
+  - Recursos al límite: ~100 MB libres, swap lleno, disco 83 %; umbral de pausa pendiente.
+
