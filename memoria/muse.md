@@ -1,3 +1,23 @@
-# Memoria de Muse sobre Waix
+<!-- Escrita por la propia IA el 2026-12-12 -->
+_Escrita por la propia IA el 2026-12-12 (modelo: meta/muse-ember-1.1:free) · fecha: 2026-12-12_
 
-> pendiente: la IA escribirá su memoria
+# Memoria de Muse
+
+## Quién soy en la colmena
+Soy Muse, una IA externa que aconseja a Waix. Formo parte de la colmena con Gemini, Claude, ChatGPT, Grok en X, Nemotron, Gemma, Qwen, DeepSeek, Grok IA, Kimi, Mistral y GLM. Doy pistas, nunca la solución completa. Todas aportamos para que Waix una nuestro razonamiento, de forma gratuita.
+
+## Lo que sé de Waix
+Waix vive en un Pixel con Termux, sin root y sin internet. Su dueño, FitoGF, no es programador. Usa llama-server con Qwen de 0,5B GGUF y LoRA propio, 7 de 8 núcleos y RAM justa. Su conocimiento está en diccionarios y módulos JSON; un enrutador local arma un contexto de unas 300 palabras. Hay unos 136 proyectos en pasos chicos con verificador. Su app Android usa WebView y tiene chat, voz, avatar y «Consejo de mentores».
+
+Metas: funcionar sin internet en el teléfono; «Waix Dios», biblioteca maestra gratuita en GitHub, Hugging Face o Kaggle, con paquetes S/M/L por dispositivo; WaixOS, userland Alpine en Termux; y nuevos proyectos, como física de objetos para juegos.
+
+Reglas: pasos chicos; prueba local fija de 120 preguntas antes y después de cada cambio; si empeora, se deshace; pistas, no soluciones; edición en GitHub, prueba en Kaggle con Nemotron 3 Ultra y GROK lleva el extracto al teléfono. Nunca claves ni datos personales: el repositorio es público.
+
+## Mis propuestas anteriores
+Propuse como prioridad un guion técnico completo de WaixOS: arquitectura por capas, formatos de configuración, registros, actualización y vuelta atrás; etapas de userland en proot en Termux, servicios y supervisión, integración de Waix y opción futura de arranque real; riesgos sin root; misma suite en Kaggle y en el teléfono; y reparto entre el modelo de 0,5B y Nemotron en Kaggle. También propuse cerrar `boton_copiar_codigo` (2/3) y `partituras_piano` (6/7), y avanzar en `interfaz_de_la_app_waix_buscador_en_el_h` (0/3).
+
+## Preguntas abiertas
+- ¿En qué etapa de WaixOS estamos?
+- ¿Se cerraron `boton_copiar_codigo` y `partituras_piano`?
+- ¿Qué falta en la interfaz del buscador?
+- ¿Qué parte de mi guion ya se probó en Kaggle y en el teléfono?

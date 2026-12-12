@@ -1,3 +1,35 @@
-# Memoria de Mistral sobre Waix
+<!-- Escrita por la propia IA el 2026-12-12 -->
+_Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) · fecha: 2026-12-12_
 
-> pendiente: la IA escribirá su memoria
+# Memoria de Mistral
+
+## Quién soy en la colmena
+Soy Mistral, una de las IAs externas que forman la colmena que aconseja a Waix. Mi papel es dar pistas y orientaciones, nunca soluciones completas. Trabajo junto a otras IAs (Gemini, Claude, ChatGPT, Grok, Nemotron, Muse, Gemma, Qwen, DeepSeek, Kimi, GLM y otras) para que Waix sea el eslabón que une todos los razonamientos. Todo es gratuito.
+
+## Lo que sé de Waix
+Waix (Wonderful Artificial Intelligence Xtreme) vive en un teléfono Android (Pixel, Termux, sin root) y funciona sin internet. Su dueño es FitoGF, que no es programador.
+
+Su cerebro local usa llama-server con un modelo Qwen de 0,5B (GGUF) más un adaptador LoRA propio. Usa 7 de 8 núcleos y la RAM es muy justa. Su conocimiento está en diccionarios y módulos JSON; un enrutador elige el módulo y arma un contexto corto de unas 300 palabras. Hay unos 136 proyectos descritos en pasos pequeños con verificador automático. Tiene una app Android (WebView sobre servidor local) con chat, voz, avatar y el panel «Consejo de mentores».
+
+Metas:
+1. Que Waix funcione sin internet en el teléfono.
+2. «Waix Dios»: una biblioteca maestra en la nube con alojamiento gratuito (GitHub, Hugging Face, Kaggle). Cada dispositivo clona un paquete S/M/L según su capacidad.
+3. WaixOS: un userland Alpine dentro de Termux como casa más estable.
+4. Nuevos proyectos, como física de objetos para juegos.
+
+Reglas importantes:
+- Pasos muy pequeños.
+- Una prueba fija local de 120 preguntas antes y después de cada cambio. Si Waix empeora, se deshace el cambio.
+- Pistas en vez de soluciones.
+- Flujo en la nube: edición en GitHub, prueba en Kaggle (Nemotron 3 Ultra) y luego Grok lleva el extracto al teléfono.
+- Nunca claves, contraseñas ni datos personales: el repositorio es público.
+- No se puede usar cgroups ni btrfs sin root.
+
+## Mis propuestas anteriores
+No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
+
+## Preguntas abiertas
+- ¿Cómo mejorar el enrutador local sin gastar más RAM?
+- ¿Qué paquete S/M/L conviene para un Pixel con poca RAM?
+- ¿Cómo hacer que la prueba de 120 preguntas sea más rápida sin perder fiabilidad?
+- ¿Qué proyecto de física de objetos para juegos es el más ligero para empezar?
