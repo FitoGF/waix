@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uso de recursos de Waix</title><style>
+body{font-family:sans-serif;background:#111;color:#eee;margin:0;padding:10px}h1{font-size:18px;margin:4px 0}
+.top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}button,select,input{background:#222;color:#eee;border:1px solid #444;border-radius:8px;padding:6px 10px}
+.res{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.card{background:#1c1c1c;border-radius:8px;padding:6px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px;border-bottom:1px solid #2a2a2a;text-align:left}
+.v{color:#6c6}.a{color:#dc4}.r{color:#e66}.n{color:#888}small{color:#999}</style></head><body>
+<div class="top"><button onclick="location.href='/'">⬅ Volver</button><h1>📊 Uso de recursos de Waix</h1></div>
+<div class="top"><select id="tipo" onchange="pinta()"><option value="">Todos</option><option value="herramienta">Herramientas</option><option value="diccionario">Diccionarios</option><option value="manual">Manuales</option><option value="programa">Programas / habilidades</option></select>
+<select id="estado" onchange="pinta()"><option value="">Cualquier fecha</option><option value="nunca">Nunca usados</option><option value="viejo">Más de 7 días</option><option value="hoy">Usados hoy</option></select>
+<input id="q" placeholder="Buscar…" oninput="pinta()"></div>
+<div class="res" id="res"></div><small id="gen"></small>
+<table><thead><tr><th>Recurso</th><th>Última vez</th><th>Veces</th></tr></thead><tbody id="tb"></tbody></table>
+<script>
+let D={recursos:[],resumen:{}};const NOM={herramienta:"Herramientas",diccionario:"Diccionarios",manual:"Manuales",programa:"Programas"};
+function hace(h){if(h==null)return"nunca";if(h<1)return Math.round(h*60)+" min";if(h<48)return Math.round(h)+" h";return Math.round(h/24)+" días"}
+function cls(h){return h==null?"n":h<=24?"v":h<=168?"a":"r"}
+function pinta(){const t=tipo.value,e=estado.value,q=document.getElementById("q").value.toLowerCase();
+res.innerHTML=Object.entries(D.resumen).map(([k,v])=>'<div class="card"><b>'+(NOM[k]||k)+'</b>: '+v.total+' · hoy '+v.hoy+' · semana '+v.semana+' · <span class="n">nunca '+v.nunca+'</span></div>').join("");
+gen.textContent="Actualizado: "+(D.generado||"?")+" (se renueva cada 10 min)";
+tb.innerHTML=D.recursos.filter(x=>(!t||x.tipo==t)&&(!q||x.nombre.toLowerCase().includes(q))&&(!e||(e=="nunca"&&x.hace_h==null)||(e=="viejo"&&x.hace_h!=null&&x.hace_h>168)||(e=="hoy"&&x.hace_h!=null&&x.hace_h<=24)))
+.map(x=>'<tr><td>'+x.nombre+'<br><small>'+(NOM[x.tipo]||x.tipo)+'</small></td><td class="'+cls(x.hace_h)+'">'+(x.ultimo||"nunca")+'<br><small>'+hace(x.hace_h)+'</small></td><td>'+x.veces+'</td></tr>').join("")}
+function carga(){fetch("/uso_recursos.json?t="+Date.now()).then(r=>r.json()).then(j=>{D=j;pinta()}).catch(()=>{gen.textContent="No pude leer el registro todavía."})}
+carga();setInterval(carga,60000);
+</script></body></html>

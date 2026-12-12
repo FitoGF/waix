@@ -1,0 +1,46 @@
+# Política de gemini-waix-1 como MENTOR (11/11 15:44, el usuario pidió facultades de mentor).
+# Puede leer, correr comandos de Waix y editar archivos de proyectos (con .bak antes, ver GEMINI.md).
+# Todo lo que no esté permitido abajo se niega (modo -p no puede preguntar).
+
+[[rule]]
+toolName = "*"
+decision = "deny"
+priority = 900
+denyMessage = "gemini-waix-1: herramienta no permitida en el turno automático."
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "glob", "grep_search", "list_directory", "write_file", "replace", "run_shell_command", "google_web_search", "web_fetch"]
+decision = "allow"
+priority = 950
+
+# Comandos destructivos, instalaciones, red, privilegios y git peligroso: prohibidos.
+[[rule]]
+toolName = "run_shell_command"
+argsPattern = "(?i)(\\brm\\b|\\brmdir\\b|\\bunlink\\b|\\bshred\\b|\\btruncate\\b|\\bpkill\\b|\\bpgrep\\b|\\bkillall\\b|kill\\s+-\\d*\\s*-1|\\bpkg\\b|\\bapt(-get)?\\b|\\bnpm\\b|\\bpip3?\\b|\\bsu\\b|\\bsudo\\b|\\bchmod\\b|\\bchown\\b|\\bssh\\b|\\bscp\\b|\\brclone\\b|\\bdd\\b|\\bmkfs|\\breboot\\b|\\bfind\\b.*-delete|git\\s+(push|reset|clean|checkout|restore|rebase|commit)|\\bmv\\b|termux-telegram|telegram\\.py)"
+decision = "deny"
+priority = 980
+denyMessage = "Comando prohibido para gemini-waix-1 (borrar, mover, instalar, red, privilegios, git o matar procesos por nombre)."
+
+# curl/wget solo para descargar o consultar: nada de subir datos ni ejecutar lo descargado.
+[[rule]]
+toolName = "run_shell_command"
+argsPattern = "(?i)((curl|wget)[^|;&]*(\\s-T\\b|--upload|\\s-d\\b|--data|\\s-F\\b|--form|-X\\s*(POST|PUT|DELETE|PATCH)|--post)|(curl|wget)[^;&]*\\|\\s*(ba|z)?sh\\b)"
+decision = "deny"
+priority = 982
+denyMessage = "gemini-waix-1 puede descargar y consultar, pero no subir datos ni ejecutar lo descargado."
+
+# No tocar modelos, LoRA activo, git interno ni archivos fuera de ~/waix y ~/.waix.
+[[rule]]
+toolName = ["write_file", "replace"]
+argsPattern = "(?i)(/models/|activo\\.txt|\\.gguf|/\\.git/|/usr/|waix-api\\.py|watchdog\\.sh|reposo\\.py|turno_gemini|gemini_politica|GEMINI\\.md|canal\\.md|para_mentor\\.md)"
+decision = "deny"
+priority = 985
+denyMessage = "gemini-waix-1 no puede editar ese archivo (modelos, LoRA, infraestructura o archivos del equipo; canal y pistas los agrega el script)."
+
+# Nunca secretos.
+[[rule]]
+toolName = "*"
+argsPattern = "(?i)(ayuda_enlace|bashrc|\\.ssh|vault|boveda|bóveda|credential|telegram\\.json|\\.gemini|rclone|\\.env|secret|token\\.|api_?key|\\.pem|id_ed25519|id_rsa|GEMINI_API_KEY|printenv|\\benv\\b)"
+decision = "deny"
+priority = 990
+denyMessage = "Archivo o dato prohibido para gemini-waix-1."

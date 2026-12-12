@@ -1,0 +1,35 @@
+{
+ "slug": "practica_emergencia_bash_lineas",
+ "nombre": "Práctica (bash): contar líneas de un archivo",
+ "prioridad": 8.5,
+ "urgente": false,
+ "pedido": "Respaldo local si no hay proyectos reales despausables.",
+ "creado": 1795307818.0320218,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-21T21:36-03:00 cursor-waix-1: práctica respaldo — sin reales despausables.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe contar.sh que imprima el número de líneas de datos.txt. Creá datos.txt con 3 líneas si hace falta. Salida exacta: 3",
+   "archivo": "contar.sh",
+   "fmt": "bash",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess, pathlib\npathlib.Path('datos.txt').write_text('a'+chr(10)+'b'+chr(10)+'c'+chr(10))\nr=subprocess.run(['bash','contar.sh'],capture_output=True,text=True,timeout=10)\nok=r.stdout.strip()=='3'\nprint('OK' if ok else 'FALLA '+repr(r.stdout.strip()))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1795349857.0758233,
+ "completado_t": 1795349885.6387227,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

@@ -1,0 +1,22 @@
+<div id="ventanaEntreno" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; z-index:1000;">
+  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:90%; max-width:600px; max-height:80vh; background:var(--card); border:1px solid var(--border); border-radius:8px; display:flex; flex-direction:column; overflow:hidden;">
+    <div style="padding:12px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0; font-size:16px;">Tareas</h3>
+      <button onclick="cerrarVentanaEntreno()" style="background:none; border:none; cursor:pointer; font-size:18px; color:var(--text);">✕</button>
+    </div>
+    <div style="flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:12px;">
+      <div id="vHechos">
+        <h4 style="margin:0 0 6px 0; font-size:14px; color:var(--text);">Hechos</h4>
+        <div style="font-size:13px; color:var(--text-muted);">Sin tareas hechas</div>
+      </div>
+      <div id="vEnCurso">
+        <h4 style="margin:0 0 6px 0; font-size:14px; color:var(--text);">En curso</h4>
+        <div style="font-size:13px; color:var(--text-muted);">Sin tareas en curso</div>
+      </div>
+      <div id="vProximos">
+        <h4 style="margin:0 0 6px 0; font-size:14px; color:var(--text);">Próximos</h4>
+        <div style="font-size:13px; color:var(--text-muted);">Sin tareas próximas</div>
+      </div>
+    </div>
+  </div>
+</div>

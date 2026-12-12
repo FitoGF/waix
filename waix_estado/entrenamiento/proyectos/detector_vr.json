@@ -1,0 +1,238 @@
+{
+ "slug": "detector_vr",
+ "urgente": false,
+ "creado": "2026-11-24T12:02:53-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nombre": "Detector VR: reconocer, explicar y traducir",
+ "prioridad": 3.0,
+ "dir": "~/waix/work/proyecto_detector_vr",
+ "chat_claves": [
+  "detector vr",
+  "detector"
+ ],
+ "leccion": "Primero reconocer y recordar objetos; luego explicar el objeto tocado o nombrado; luego traducir texto de la cámara. Sin internet cuando se pueda.",
+ "pedido": "FitoGF 24/11 07:14-07:19: entrenamiento Detector VR: reconocer y recordar objetos (paño, aguacate, espejuelos), explicar un objeto al tocarlo o nombrarlo, traducir en vivo.",
+ "pasos": [
+  {
+   "id": 1,
+   "titulo": "Recordar objetos",
+   "tarea": "Escribe memoria_objetos.py con guardar(nombre, rasgos, archivo) que agrega {nombre: rasgos} a un JSON, y reconocer(rasgos, archivo, umbral=0.9)->nombre o None usando similitud coseno (el más parecido si pasa el umbral).",
+   "archivo": "memoria_objetos.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,tempfile\nfrom memoria_objetos import guardar,reconocer\nf=os.path.join(tempfile.mkdtemp(),'m.json')\nguardar('aguacate',[1,0,0],f); guardar('pano',[0,1,0],f)\nok=reconocer([0.9,0.1,0],f)=='aguacate' and reconocer([0,1,0.05],f)=='pano' and reconocer([0,0,1],f) is None\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Error: ImportError circular. memoria_objetos.py se importaba a sí mismo (from memoria_objetos import ...). No importe el propio archivo: guardar y reconocer se escriben dentro de él. Entregue SOLO código Python con def guardar(nombre, rasgos, archivo) y def reconocer(rasgos, archivo, umbral=0.9) arriba del todo, sin clase ni self. Ver EJEMPLO_MENTOR_memoria_objetos.py y su diccionario de errores (",
+    "Biblioteca física: «similitud coseno»",
+    "json.load / json.dump",
+    "Entrega SOLO código Python (no plan JSON, no markdown). Define exactamente: `guardar(nombre, rasgos, archivo)` y `reconocer(rasgos, archivo, umbral=0.9)`. guardar: lee JSON dict ({} si no existe), pone nombre→rasgos, escribe. reconocer: coseno entre rasgos y cada vector; si el mejor >= umbral devuelve su nombre, si no None. No te importes a ti mismo; no uses `self`."
+   ],
+   "contexto": "Coseno entre listas.",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "firma_n": 1,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "resultado = reconocer('rango.txt')\n\nimport os, sys\nfrom memoria_objetos import guardar, reconocer\n\ndef rastro(rasgos):\n    if not rasgos:\n        return None\n    \n    # Guardar el resultado en un archivo local si no existe y se puede abrirlo\n    try: \n        os.makedirs(os.path.dirname('resultado.json'), exist_ok=True)\n        with open('resultado.json', 'w') as f:\n            json.dump(rasgos, f)\n        \n        return rasa.decode(open('resultado.json').read())\n    \n    except Exception as e:\n        print(e)\n\ndef guardar(rasgos, archivo):\n    try:\n        with open(archivo, \"w\") as f:\n            json.dump(rasgos, f)\n            \n            return True\n\n    except Exception as e:\n        print(e)\n\n# Guardar una lista de rasgos en un archivo JSON local y verificar si se pudo abrirlo\nrasgos = ['paño', 'aguacate']\nprint(guardar(rasgos, \"resultado.json\"))\n\ndef reconocer(file):\n    try: \n        with open(file, \"r\") as f:\n            return f.read()\n    \n    except Exception as e:\n        print(e)\n\n# Recoger el resultado del guardo y verificar si se pudo abrirlo\nresult = reconocer(\"resultado.json\")\nprint(result)\n",
+     "firma": "NameError: name 'reconocer' is not defined"
+    },
+    {
+     "codigo": "import os, sys\nfrom memoria_objetos import guardar, reconocer\n\nresultado = reconocer('rango.txt')\n\ndef rastro(rasgos):\n    if not rasgos:\n        return None\n    \n    # Guardar el resultado en un archivo local si no existe y se puede abrirlo\n    try: \n        os.makedirs(os.path.dirname('resultado.json'), exist_ok=True)\n        with open('resultado.json', 'w') as f:\n            json.dump(rasgos, f)\n        \n        return rasa.decode(open('resultado.json').read())\n    \n    except Exception as e:\n        print(e)\n\n\ndef guardar(rasgos, archivo):\n    try:\n        with open(archivo, \"w\") as f:\n            json.dump(rasgos, f)\n        return True\n\n    except Exception as e:\n        print(e)\n\n# Guardar una lista de rasgos en un archivo JSON local y verificar si se pudo abrirlo\nrasgos = ['paño', 'aguacate']\nprint(guardar(rasgos, \"resultado.json\"))\n\ndef reconocer(file):\n    try: \n        with open(file, \"r\") as f:\n            return f.read()\n    \n    except Exception as e:\n        print(e)\n\n# Recoger el resultado del guardo y verificar si se pudo abrirlo\nresult = reconocer(\"resultado.json\")\nprint(result)\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "import os, sys\nfrom memoria_objetos import guardar, reconocer\n\nresultado = reconocer('rango.txt')\n\ndef rastro(rasgos):\n    if not rasgos:\n        return None\n    \n    # Guardar el resultado en un archivo local si no existe y se puede abrirlo\n    try: \n        os.makedirs(os.path.dirname('resultado.json'), exist_ok=True)\n        with open('resultado.json', 'w') as f:\n            json.dump(rasgos, f)\n        \n        return rasa.decode(open('resultado.json').read())\n    \n    except Exception as e:\n        print(e)\n\n\ndef guardar(rasgos, archivo):\n    try:\n        with open(archivo, \"w\") as f:\n            json.dump(rasgos, f)\n        return True\n\n    except Exception as e:\n        print(e)\n\n# Guardar una lista de rasgos en un archivo JSON local y verificar si se pudo abrirlo\nrasgos = ['paño', 'aguacate']\nprint(guardar(rasgos, \"resultado.json\"))\n\ndef reconocer(file):\n    try: \n        with open(file, \"r\") as f:\n            return f.read()\n    \n    except Exception as e:\n        print(e)\n\n# Recoger el resultado del guardo y verificar si se pudo abrirlo\nresult = reconocer(\"resultado.json\")\nprint(result)\n",
+     "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "resultado = reconocer('rango.txt')\n\ndef reconocer(file):\n    try: \n        with open(file, \"r\") as f:\n            return f.read()\n    \n    except Exception as e:\n        print(e)\n\ndef rastro(rasgos):\n    if not rasgos:\n        return None\n    \n    # Guardar el resultado en un archivo local si no existe y se puede abrirlo\n    try: \n        os.makedirs(os.path.dirname('resultado.json'), exist_ok=True)\n        with open('resultado.json', 'w') as f:\n            json.dump(rasgos, f)\n        \n        return rasa.decode(open('resultado.json').read())\n    \n    except Exception as e:\n        print(e)\n\n\nimport os, sys\n\ndef guardar_archivo(rasgos):\n    with open('salida.txt', 'w', encoding='utf-8') as f:\n        f.write(str(rasgos))\n\ndef leer_json():\n    try: \n        with open('datos.json', \"r\") as _f:\n            return json.load(_f)\n    \n    except Exception as e:\n        print(e)\n\nrasgos = ['paño', 'aguacate']\nprint(guardar_archivo(rasgos))\n",
+     "firma": "NameError: name 'reconocer' is not defined"
+    },
+    {
+     "codigo": "import os, sys\n\nresultado = reconocer('rango.txt')\n\ndef rastro(rasgos):\n    if not rasgos:\n        return None\n    \n    # Guardar el resultado en un archivo local si no existe y se puede abrirlo\n    try: \n        os.makedirs(os.path.dirname('resultado.json'), exist_ok=True)\n        with open('resultado.json', 'w') as f:\n            json.dump(rasgos, f)\n        \n        return rasa.decode(open('resultado.json').read())\n    \n    except Exception as e:\n        print(e)\n\n\ndef guardar(rasgos, archivo):\n    try:\n        with open(archivo, \"w\") as f:\n            json.dump(rasgos, f)\n        return True\n\n    except Exception as e:\n        print(e)\n\n# Guardar una lista de rasgos en un archivo JSON local y verificar si se pudo abrirlo\nrasgos = ['paño', 'aguacate']\nprint(guardar(rasgos, \"resultado.json\"))\n\ndef reconocer(file):\n    try: \n        with open(file, \"r\") as f:\n            return f.read()\n    \n    except Exception as e:\n        print(e)\n\n# Recoger el resultado del guardo y verificar si se pudo abrirlo\nresult = reconocer(\"resultado.json\")\nprint(result)\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "pausa_hasta": 0,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Guardar rango.txt",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Reconocer 'rango.txt'",
+     "estado": "ok"
+    }
+   ],
+   "reactivado": true,
+   "nube_pistas": 1,
+   "autopista_pista": "El error es de tu editor/IA (límite de tokens al escribir), no de Python.",
+   "autopista_ultima": "El error es de tu editor/IA (límite de tokens al escribir), no de Python.",
+   "autopista_activa": false,
+   "autopista_fuente": "autopista nube (nvidia/nemotron-3-ultra-550b-a55b:free)",
+   "tope_n": 0,
+   "tope_clave": "TypeError",
+   "mochila_hecha": "2026-11-29 00:48",
+   "mochila_palabras": "json, save, similarity cosine",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nregistro.registrar(bloques, codigo, ok, ruta='pares.jsonl'): Append one JSON line with blocks, code and result. e.g. registrar(b,c,True)\njson.load(file): Read JSON from an open file. e.g. json.load(open('a.json'))",
+   "micro_on": false,
+   "micro_sig": "reconocer",
+   "micro_hechas": [
+    "guardar",
+    "reconocer"
+   ]
+  },
+  {
+   "id": 2,
+   "titulo": "Objeto tocado",
+   "tarea": "Escribe tocar.py con objeto_en_toque(objetos, tx, ty)->nombre o None; objetos es una lista de dict con nombre,x,y,w,h. Si el toque cae en varias cajas, devuelve la de menor área.",
+   "archivo": "tocar.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from tocar import objeto_en_toque as o\nobs=[dict(nombre='mesa',x=0,y=0,w=300,h=300),dict(nombre='aguacate',x=40,y=40,w=20,h=20)]\nok=o(obs,50,50)=='aguacate' and o(obs,200,200)=='mesa' and o(obs,400,10) is None\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca tecnología: «tocar un objeto en la imagen»"
+   ],
+   "contexto": "Punto dentro de rectángulo.",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "mochila_hecha": "2026-11-29 00:55",
+   "mochila_palabras": "objeto_en_toque, tocar.py, area del tope",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\npiano_apk.instalar_fuentes(): Copia PianoActivity.java y AndroidManifest.xml al árbol piano-apk-src (dirs java/com/waix/piano); verifica build.gradle com.waix.piano; print OK. No tocar apk-src. e.g. python instalar_fuentes.py",
+   "firma_n": 1,
+   "firma": "SyntaxError: expected '(')",
+   "hist_apr": [
+    {
+     "codigo": "import os\n\n# Lista de diccionarios con nombres x,y,w,h del tope.\nobjetos = [\n    {\"nombre\": \"x\", \"x\": 0},\n    {\"nombre\": \"y\", \"x\": 1, \"y\": 0},\n    {\"nombre\": \"w\", \"x\": 2, \"y\": 1, \"w\": 3}\n]\n\ndef area_del_tope(objetos):\n    if len(objetos) == 0:\n        return None\n    ordenar_lista = sorted(objetos)\n    funcion = lambda x: x[\"nombre\"]\n    repetir_for = lambda x: print(x[\"x\"], end=\"\")\n    \n    for x in range(3):\n        print(repetir_for(next(funcion)), end=\"\")\n\n# Ejemplo de uso:\narea_del_tope(objetos)\n",
+     "firma": "TypeError: '<' not supported between instances of 'dict' and 'dict"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:falta objeto_en_toque en tocar.py; tu ar",
+   "micro_on": false
+  },
+  {
+   "id": 3,
+   "titulo": "Explicar el objeto",
+   "tarea": "Escribe explicar.py con explicar_objeto(nombre, fichas)->str. fichas es un dict nombre -> {que, uso}. Devuelve «<Nombre>: <que>. Sirve para <uso>.» (nombre con mayúscula inicial) o «No conozco ese objeto todavía.» si no está.",
+   "archivo": "explicar.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from explicar import explicar_objeto as e\nf={'aguacate':{'que':'una fruta verde','uso':'comer'}}\nok=e('aguacate',f)=='Aguacate: una fruta verde. Sirve para comer.' and e('mesa',f)=='No conozco ese objeto todavía.'\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "f-string",
+    "nombre.capitalize()"
+   ],
+   "contexto": "Respuesta corta, también para voz.",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 5,
+   "mochila_hecha": "2026-11-29 01:05",
+   "mochila_palabras": "python, dict, str",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "falta explicar_objeto en explicar.py; tu archivo define: ['f']; escribe def explicar_objeto( arriba del todo, sin clase ",
+   "hist_apr": [
+    {
+     "codigo": "def traducir(lista):\n    return [{'b':'leer','ruta':'a.txt'}]\n\nbloques.traducir([{'b':'leer','ruta':'a.txt'}])\n",
+     "firma": "NameError: name 'bloques' is not defined"
+    },
+    {
+     "codigo": "def f():\n    return \"f\"\n\nprint(f)\n",
+     "firma": "falta explicar_objeto en explicar.py; tu archivo define: ['f']; escribe def explicar_objeto( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "micro_on": false,
+   "micro_sig": "explicar_objeto",
+   "micro_hechas": [
+    "explicar_objeto"
+   ]
+  },
+  {
+   "id": 4,
+   "titulo": "Traducir texto",
+   "tarea": "Escribe traducir.py con traducir_texto(texto, glosario)->str: traduce palabra por palabra (busca en minúsculas), deja igual las que no están y respeta la mayúscula inicial de cada palabra.",
+   "archivo": "traducir.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from traducir import traducir_texto as t\ng={'hello':'hola','exit':'salida'}\nok=t('Hello world',g)=='Hola world' and t('exit',g)=='salida' and t('',g)==''\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca tecnología: «traducir con glosario»",
+    "texto.split()"
+   ],
+   "contexto": "Traducir sin internet.",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 01:31",
+   "mochila_palabras": "glosario   punto ,  mayuscula ,  minusculas  .coma.glosario   punto ,  mayuscul",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nb2_luz.lambert(n, L): fondo 255; esfera 255*(0.1 + 0.9*lambert); piso iluminado 200; piso en SOMBRA 90 (el rayo del punto del piso hacia L ch e.g. lambert(n, L)",
+   "firma_n": 1,
+   "firma": "NameError: name 'texto' is not defined. Did you mean: 'next'?",
+   "hist_apr": [
+    {
+     "codigo": "def guardar_archivo(texto):\n    with open('salida.txt', 'w', encoding='utf-8') as _f:\n        _f.write(texto)\n\npalabra_mas_larga = max(texto.split(), key=len)\n",
+     "firma": "NameError: name 'texto' is not defined. Did you mean: 'next'?"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  }
+ ],
+ "nota_mentor": "2026-11-24T12:02:53-03:00 creado por grok-bot (mentoría 12 h, pedidos de FitoGF).",
+ "ult_t": 1795926690.2471542,
+ "pausa": false,
+ "detenido_manual": false,
+ "rescate_intentos_dia": "2026-11-26",
+ "nota_rescate_intentos": "2026-11-26T11:56-03:00 cursor-waix-1: FitoGF 20:19: proyectos > prácticas; RAM≈1156MB; cupo +10 hoy",
+ "tipo": "tarea",
+ "completado_t": 1795926752.4111283,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795926872.8430712,
+  "nota": "4 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1795926872.854052,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ }
+}

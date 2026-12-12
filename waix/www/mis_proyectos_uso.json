@@ -1,0 +1,213 @@
+{
+ "piano_apk": {
+  "tipo": "apk",
+  "url": "/creaciones/WaixPiano.apk",
+  "texto": "Bajar e instalar"
+ },
+ "bioguilds": {
+  "tipo": "web",
+  "url": "/proyecto/bioguilds/jugar.html",
+  "texto": "Abrir"
+ },
+ "avatar_2": {
+  "tipo": "app",
+  "url": "",
+  "texto": "Está en el avatar (botón Avatar): mira su dedo, saluda con la mano, cambia de cara y se pega al borde",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "voz_garganta": {
+  "tipo": "app",
+  "url": "",
+  "texto": "Está en la voz 🔊: lee bien los nombres y guía la boca del avatar",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "voz_garganta_2": {
+  "tipo": "app",
+  "url": "",
+  "texto": "Está en la boca del avatar: abre, cierra y redondea los labios con cada letra que dice",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "auto_obd": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar sin auto",
+  "ayuda": "Escriba comandos del auto (010C 010D 0105) o un código de falla de dos bytes (01 33). Vacío = lectura de prueba. Solo lee, nunca borra.",
+  "ejemplo": "",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "android_auto": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar",
+  "ayuda": "Escriba una respuesta larga para acortarla al manejar, o una acción (musica, video) para saber si es segura.",
+  "ejemplo": "Claro, ya busqué la ruta. Son 12 km y tardará unos 20 minutos por el tráfico.",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "titiritero": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar",
+  "ayuda": "Escriba una palabra para verla como la ven los chips (bytes) y ver la memoria del teléfono.",
+  "ejemplo": "Waix",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "lenguaje_pedido": {
+  "tipo": "demo",
+  "cmd": [
+   "node",
+   "usar.js"
+  ],
+  "texto": "Probar",
+  "ayuda": "Pegue un código y Waix dice en qué lenguaje está.",
+  "ejemplo": "console.log('hola')",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "generador_medios": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar",
+  "ayuda": "Escriba una frase: Waix la dice con su voz propia sin internet y hace una viñeta.",
+  "ejemplo": "Hola, soy Waix",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "dibujo_por_etapas": {
+  "tipo": "web",
+  "url": "/galeria_proyecto.html?slug=dibujo_por_etapas",
+  "texto": "Ver dibujos",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "bases_3d": {
+  "tipo": "web",
+  "url": "/galeria_proyecto.html?slug=bases_3d",
+  "texto": "Ver imágenes 3D",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "audiolibro_wow_lore": {
+  "tipo": "web",
+  "url": "/galeria_proyecto.html?slug=audiolibro_wow_lore",
+  "texto": "Escuchar y leer",
+  "t": 1795616223.5597334,
+  "por": "GROK"
+ },
+ "verificar_acciones": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar",
+  "ayuda": "Pegue un código Python o un JSON: Waix lo revisa antes de darlo por hecho.",
+  "ejemplo": "def saludar(nombre):\n    return 'Hola ' + nombre",
+  "t": 1795618653.809727,
+  "por": "GROK"
+ },
+ "validar_local": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar",
+  "ayuda": "Pegue código Swift o C++: Waix lo revisa en el teléfono antes de gastar la nube.",
+  "ejemplo": "print(\"Hola desde Swift\")",
+  "timeout": 60,
+  "t": 1795618653.809727,
+  "por": "GROK"
+ },
+ "errores_limpios": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar",
+  "ayuda": "Deje vacío para ver cómo Waix limpia errores sobrantes de pruebas (trabaja con una copia, no toca sus diccionarios).",
+  "ejemplo": "",
+  "t": 1795618653.809727,
+  "por": "GROK"
+ },
+ "auto_implementar": {
+  "tipo": "app",
+  "url": "",
+  "texto": "Está dentro de Waix: es lo que conecta solo sus proyectos terminados a la app, con copia y vuelta atrás si algo falla",
+  "t": 1795618653.809727,
+  "por": "GROK"
+ },
+ "github_waix": {
+  "tipo": "app",
+  "url": "",
+  "texto": "Ya está hecho: Waix firma sus cambios con su propio nombre y no sube llaves ni la bóveda",
+  "t": 1795618653.809727,
+  "por": "GROK"
+ },
+ "cola_cerca_terminar": {
+  "tipo": "app",
+  "url": "",
+  "texto": "Ya está dentro de Waix: ordena sola su cola de proyectos (primero los casi terminados)",
+  "t": 1797065871.6441288
+ },
+ "aprender_de_errores": {
+  "tipo": "app",
+  "url": "",
+  "texto": "Ya está dentro de Waix: si un error sale 3 veces seguidas, cambia de enfoque",
+  "t": 1797065871.6441312
+ },
+ "juego_domino": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar pieza (a medias)",
+  "ayuda": "A medias: todavía no está terminado, esto es solo una pieza. Escriba un número del 0 al 6 (el extremo de la mesa) para ver qué fichas se pueden jugar. Vacío = cuántas fichas tiene.",
+  "ejemplo": "3",
+  "t": 1797077745.3862734,
+  "por": "GROK"
+ },
+ "verificador_checklist": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar pieza (a medias)",
+  "ayuda": "A medias: todavía no está terminado, esto es solo una pieza. Escriba la lista y lo marcado así: lista | marcados (separados por coma). Dice si se puede entregar y cuál es el siguiente paso.",
+  "ejemplo": "probar, medir, avisar | probar, medir",
+  "t": 1797077745.386283,
+  "por": "GROK"
+ },
+ "traductor_codigo_humano": {
+  "tipo": "demo",
+  "cmd": [
+   "python3",
+   "usar.py"
+  ],
+  "texto": "Probar pieza (a medias)",
+  "ayuda": "A medias: todavía no está terminado, esto es solo una pieza. Escriba una línea de código (por ejemplo: def sumar(a, b): o return x) y se la explico en palabras simples.",
+  "ejemplo": "return resultado",
+  "t": 1797077745.3862886,
+  "por": "GROK"
+ }
+}

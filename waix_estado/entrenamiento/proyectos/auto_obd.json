@@ -1,0 +1,186 @@
+{
+ "slug": "auto_obd",
+ "urgente": false,
+ "creado": "2026-11-24T12:02:53-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nombre": "Titiritero: app propia del auto (OBD)",
+ "prioridad": 2.5,
+ "dir": "~/waix/work/proyecto_auto_obd",
+ "chat_claves": [
+  "obd",
+  "app del auto",
+  "ymobd"
+ ],
+ "leccion": "Primera práctica de Titiritero: hablar con el adaptador del auto. Solo lectura, nunca órdenes al motor. Se prueba con un simulador, sin auto.",
+ "pedido": "FitoGF 24/11 08:37-08:54: clonar y modificar apps; primera app YMOBD; la app propia de diagnóstico del auto es la primera práctica de Titiritero (español, sin envío de datos).",
+ "nota_mentor": "24/11 12 h grok-bot: YMOBD 306 analizada en el box: es una app uni-app (lógica en JS dentro de assets/apps/__UNI__1ECA91C/www). Ya trae español en su selector de idioma. Envíos de datos hallados: estadística de DCloud (tongji), registro a Aliyun (ymobd-log ... /track), Firebase y nube uniCloud (bspapp). Instalar una copia re-firmada encima de la original no se puede sin desinstalarla (necesita OK de FitoGF). 2026-11-24T12:02:53-03:00 creado por grok-bot (mentoría 12 h, pedidos de FitoGF).",
+ "pasos": [
+  {
+   "id": 1,
+   "titulo": "Leer datos en vivo",
+   "tarea": "Escribe obd.py con pid_rpm(resp), pid_velocidad(resp), pid_temp(resp) que leen respuestas tipo «41 0C 1A F8». rpm=(A*256+B)/4, velocidad=A, temp=A-40. Devuelven números.",
+   "archivo": "obd.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from obd import pid_rpm,pid_velocidad,pid_temp\nok=pid_rpm('41 0C 1A F8')==1726 and pid_velocidad('41 0D 3C')==60 and pid_temp('41 05 7B')==83\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca tecnología: «fórmulas OBD comunes»",
+    "int(x, 16)"
+   ],
+   "contexto": "Bytes en hexadecimal.",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 96,
+   "firma_n": 0,
+   "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o ",
+   "hist_apr": [
+    {
+     "codigo": "import os.path as path\n\ndef pid_rpm(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    rpm = (resp[0] * 256 + resp[1]) // 4\n    velocidad = max(0, min(int(resp[3]), 70)) - 40\n    \n    return rpm, velocidad\n\ndef pid_velocidad(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    velocidades = (resp[1] * 256 + resp[2]) // 4\n    return max(0, min(int(resp[3]), int(max(velocidades))))\n\ndef pid_temp(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    temp = resp[2] - 40\n    \n    return max(0, min(int(temp), int(max(velocidades))))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os.path as path\n\ndef pid_rpm(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    rpm = (resp[0] * 256 + resp[1]) // 4\n    velocidad = max(0, min(int(resp[3]), 70)) - 40\n    \n    return rpm, velocidad\n\ndef pid_velocidad(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    velocidades = (resp[1] * 256 + resp[2]) // 4\n    return max(0, min(int(resp[3]), int(max(velocidades))))\n\ndef pid_temp(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    temp = resp[2] - 40\n    \n    return max(0, min(int(temp), int(max(velocidades))))\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "import os.path as path\n\ndef pid_rpm(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    rpm = (resp[0] * 256 + resp[1]) // 4\n    velocidad = max(0, min(int(resp[3]), 70)) - 40\n    \n    return rpm, velocidad\n\ndef pid_velocidad(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    velocidades = (resp[1] * 256 + resp[2]) // 4\n    return max(0, min(int(resp[3]), int(max(velocidades))))\n\ndef pid_temp(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    temp = resp[2] - 40\n    \n    return max(0, min(int(temp), int(max(velocidades))))\n",
+     "firma": "SyntaxError: invalid character '¿' (U+00BF))"
+    },
+    {
+     "codigo": "import os.path as path\n\ndef pid_rpm(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    rpm = (resp[0] * 256 + resp[1]) // 4\n    velocidad = max(0, min(int(resp[3]), 70)) - 40\n    \n    return rpm, velocidad\n\ndef pid_velocidad(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    velocidades = (resp[1] * 256 + resp[2]) // 4\n    return max(0, min(int(resp[3]), int(max(velocidades))))\n\ndef pid_temp(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    temp = resp[2] - 40\n    \n    return max(0, min(int(temp), int(max(velocidades))))\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "import os.path as path\n\ndef pid_rpm(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    rpm = (resp[0] * 256 + resp[1]) // 4\n    velocidad = max(0, min(int(resp[3]), 70)) - 40\n    \n    return rpm, velocidad\n\ndef pid_velocidad(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    velocidades = (resp[1] * 256 + resp[2]) // 4\n    return max(0, min(int(resp[3]), int(max(velocidades))))\n\ndef pid_temp(resp):\n    if not isinstance(resp, tuple) or len(resp) != 4:\n        raise ValueError(\"Respuesta debe ser un triplet de cuatro enteros.\")\n    \n    temp = resp[2] - 40\n    \n    return max(0, min(int(temp), int(max(velocidades))))\n",
+     "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "pausa_hasta": 0,
+   "pausa_intentos_dia": "2026-11-24",
+   "autopista_bloqueada_por_tope_dia": true,
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "reactivado": true
+  },
+  {
+   "id": 2,
+   "titulo": "Códigos de falla",
+   "tarea": "Escribe dtc.py con decodificar_dtc(dos_bytes)->str: recibe «01 33» y devuelve «P0133». Letra por los 2 bits altos (P,C,B,U), dígito por los 2 siguientes, y los 3 caracteres hex restantes en mayúscula.",
+   "archivo": "dtc.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from dtc import decodificar_dtc as d\nok=d('01 33')=='P0133' and d('41 23')=='C0123' and d('C1 23')=='U0123' and d('9A BC')=='B1ABC'\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca tecnología: «códigos de falla (DTC)»",
+    "b >> 6"
+   ],
+   "contexto": "Bits del primer byte.",
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "def decodificar_dtc(dos_bytes):\n    # Recibe «01 33» y devuelve «P0133».\n    return \"P0133\"\n\n# Ejemplo de uso:\nprint(decodificar_dtc(\"01 33\"))\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  },
+  {
+   "id": 3,
+   "titulo": "Solo lectura",
+   "tarea": "Escribe seguro.py con comando_seguro(cmd)->bool: True solo para modos 01, 03 y 09 (ej. 010C, 03, 0902) y para ATZ, ATE0, ATSP0, ATRV; False para todo lo demás (04 borra fallas). Ignora espacios y mayúsculas.",
+   "archivo": "seguro.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from seguro import comando_seguro as s\nok=s('010C') and s('03') and s('09 02') and s('atz') and not s('04') and not s('2E F1 90') and not s('')\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca tecnología: «seguridad OBD: solo lectura»"
+   ],
+   "contexto": "Nunca órdenes al motor.",
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 4,
+   "firma_n": 1,
+   "firma": "EOFError: EOF when reading a line",
+   "hist_apr": [
+    {
+     "codigo": "import os.path\n\ndef archivos_seguros():\n    ruta = input(\"Ruta a archivo: \")\n    return ruta if os.path.isfile(ruta) else \"NO_EXISTE\"\n\ndef contar_lineas(ruta):\n    with open(ruta, 'r') as file:\n        return len(file.readlines())\n\nprint(contar_lineas(archivos_seguros()))\n",
+     "firma": "EOFError: EOF when reading a line"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  },
+  {
+   "id": 4,
+   "titulo": "Simulador del adaptador",
+   "tarea": "Escribe simulador.py con responder(cmd)->str que imita un adaptador ELM327 sin auto: 010C -> «41 0C 1A F8», 010D -> «41 0D 3C», 0105 -> «41 05 7B», ATZ -> «ELM327 v1.5», y «NO DATA» para lo demás.",
+   "archivo": "simulador.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from simulador import responder as r\nok=r('010C')=='41 0C 1A F8' and r('010D')=='41 0D 3C' and r('ATZ')=='ELM327 v1.5' and r('0199')=='NO DATA'\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "dict con respuestas"
+   ],
+   "contexto": "Probar sin auto.",
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 2,
+   "firma": "ImportError: cannot import name 'responder' from 'simulador' (~/waix/work/proyecto_auto_obd/simulador.py)",
+   "hist_apr": [
+    {
+     "codigo": "import os\n\ndef lora_local_candidatos():\n    if not os.path.exists(\"lora_local_candidatos.jsonl\"):\n        return []\n    with open(\"lora_local_candidatos.jsonl\", \"r\") as file:\n        return [line.strip() for line in file]\n\nprint(lora_local_candidatos())\n",
+     "firma": "ImportError: cannot import name 'responder' from 'simulador' (~/waix/work/proyecto_auto_obd/simulador.py)"
+    },
+    {
+     "codigo": "import os\n\ndef clonar_y_modificar_apps():\n    # Clona la app YMOBD (Yazmin)\n    os.system(\"git clone git@github.com:adygalo/YAZMIN.git\")\n    \n    # Modifica la app YMOBD (Yazmin)\n    with open('YAZMIN/config.py', 'a') as file:\n        file.write(\"# Este archivo ha sido creado por FitoGF.\\n\\n\")\n\n# Real context:\nprint(\"Probar sin auto.\")\n",
+     "firma": "ImportError: cannot import name 'responder' from 'simulador' (~/waix/work/proyecto_auto_obd/simulador.py)"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1795578947.0597577,
+ "aviso_tope_intentos_dia": "2026-11-24",
+ "rescate_intentos_dia": "2026-11-24",
+ "nota_rescate_intentos": "2026-11-24T15:20-03:00 cursor-waix-1: FitoGF 20:19: proyectos > prácticas; RAM≈927MB; cupo +10 hoy",
+ "pausa_intentos_dia": "2026-11-24",
+ "nota_pausa_intentos": "2026-11-24: 83 intentos; reanuda tras medianoche local.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "completado_t": 1795579094.8439345,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795608183.2891746,
+  "nota": "4 pasos vueltos a probar: todos OK"
+ }
+}

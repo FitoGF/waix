@@ -1,0 +1,273 @@
+{
+ "slug": "verificar_acciones",
+ "nombre": "Verificar mis propias acciones",
+ "prioridad": 1.3,
+ "urgente": false,
+ "pedido": "Pedido de FitoGF (Consejo de mentores, 15/11/2026 10:30): que Waix aprenda a verificar sus propias acciones antes de darlas por hechas.",
+ "creado": 1794749576.371416,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-15T10:35-03:00 grok-bot: módulo verificar.py (archivo, compila, comando, confirmar). Al terminar, los mentores revisan y conectan confirmar() a proyectos/colmena para que Waix no diga 'listo' sin prueba (con OK del dueño).\n2026-11-17T21:35-03:00 cursor-waix-1: comando() con subprocess; errores sin lanzar",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe verificar.py con archivo(ruta, contiene=None) que devuelva una tupla (ok, motivo): ok=True solo si el archivo existe, no está vacío y, si se pasa contiene, ese texto aparece dentro. motivo es una frase corta (p. ej. 'no existe', 'vacío', 'falta el texto'). Nunca lanza excepción.",
+   "archivo": "verificar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "open('a.txt','w').write('hola mundo');open('v.txt','w').close();import verificar as v;print(v.archivo('a.txt')[0],v.archivo('a.txt','mundo')[0],v.archivo('a.txt','xyz')[0],v.archivo('v.txt')[0],v.archivo('no.txt')[0])",
+    "esperado": "True True False False False"
+   },
+   "contexto": "Pedido de FitoGF (Consejo, 15/11 10:30): que Waix aprenda a verificar sus propias acciones. Regla: nunca decir 'listo/hecho' sin comprobar el efecto real (archivo, compilación, salida del comando). Trabaja solo en el directorio de este proyecto.",
+   "pistas": [
+    "¿Revisas os.path.exists antes de abrir?",
+    "Lee el texto con open(ruta, errors='ignore').read() y compara con .strip() para saber si está vacío.",
+    "Envuelve todo en try/except y devuelve (False, motivo) si algo falla."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 4,
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "hist_apr": [
+    {
+     "codigo": "",
+     "firma": "SyntaxError: invalid character '—' (U+N))"
+    },
+    {
+     "codigo": "",
+     "firma": "SyntaxError: invalid character '—' (U+N))"
+    },
+    {
+     "codigo": "",
+     "firma": "SyntaxError: invalid character '—' (U+N))"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True True False False False' error=''",
+   "firma_pedida": "SyntaxError: invalid character '—' (U+N))"
+  },
+  {
+   "id": 2,
+   "tarea": "Agrega a verificar.py compila(ruta) -> (ok, motivo): si termina en .py, compílalo con py_compile.compile(ruta, doraise=True); si termina en .json, cárgalo con json.load; en otro caso usa archivo(ruta). Si falla, ok=False y motivo con el error resumido. Conserva archivo().",
+   "archivo": "verificar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "open('ok.py','w').write('x=1\\n');open('mal.py','w').write('def(\\n');open('d.json','w').write('{\"a\":1}');open('m.json','w').write('{a');import verificar as v;print(v.compila('ok.py')[0],v.compila('mal.py')[0],v.compila('d.json')[0],v.compila('m.json')[0])",
+    "esperado": "True False True False"
+   },
+   "contexto": "Pedido de FitoGF (Consejo, 15/11 10:30): que Waix aprenda a verificar sus propias acciones. Regla: nunca decir 'listo/hecho' sin comprobar el efecto real (archivo, compilación, salida del comando). Trabaja solo en el directorio de este proyecto.",
+   "pistas": [
+    "py_compile.compile lanza py_compile.PyCompileError si hay error de sintaxis; necesita doraise=True.",
+    "json.load(open(ruta)) lanza ValueError si el JSON está roto.",
+    "Atrapa la excepción y devuelve (False, str(e)[:200])."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 8,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'verificar' has no attribute 'compila",
+   "hist_apr": [
+    {
+     "codigo": "import os\n\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacío'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\n\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacío'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\n\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacío'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\n\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacío'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    \n    if not contiene:\n        return False, 'vacío'\n    \n    if contiene is None and contains != '':\n        return False, 'falta el texto'\n    \n    return True, 'ok'\n\n# Dictionary (real functions you can use):\ndef verificar():\n    ruta = os.path.join('.', '.py')\n    archivo(ruta)\n",
+     "firma": "AttributeError: module 'verificar' has no attribute 'compila"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True False True False' error=''",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Verificar acciones propias",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Cárgo archivo()",
+     "estado": "pendiente"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "tarea": "Agrega a verificar.py comando(args, esperado='', timeout=20) -> (ok, motivo): ejecuta la lista args con subprocess.run(capture_output=True, text=True, timeout=timeout); ok=True solo si el código de salida es 0 y esperado aparece en la salida estándar. Si el programa no existe o se pasa del tiempo, devuelve (False, motivo) sin lanzar excepción. Conserva archivo() y compila().",
+   "archivo": "verificar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,verificar as v;e=sys.executable;print(v.comando([e,'-c','print(42)'],'42')[0],v.comando([e,'-c','print(1)'],'42')[0],v.comando([e,'-c','import sys;sys.exit(3)'])[0],v.comando(['no_existe_cmd_xyz'])[0])",
+    "esperado": "True False False False"
+   },
+   "contexto": "Pedido de FitoGF (Consejo, 15/11 10:30): que Waix aprenda a verificar sus propias acciones. Regla: nunca decir 'listo/hecho' sin comprobar el efecto real (archivo, compilación, salida del comando). Trabaja solo en el directorio de este proyecto.",
+   "pistas": [
+    "Mira r.returncode y r.stdout del resultado de subprocess.run.",
+    "Un programa inexistente lanza FileNotFoundError; el tiempo excedido lanza subprocess.TimeoutExpired.",
+    "Usa except Exception as e: return False, str(e)[:200].",
+    "Primera línea del archivo = código real (no { ni plan JSON). Si el archivo ya es grande, mandá solo parche <<<<<<< VIEJO / ======= / >>>>>>> NUEVO."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 10,
+   "intentos": 155,
+   "firma_n": 0,
+   "firma": null,
+   "hist_apr": [
+    {
+     "codigo": "import os\nimport py_compile\nimport json\n\nresult = py(args=['verify.py'], esperado='listo/hecho', timeout=360)\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacío'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True)\n            return True, 'ok'\n        elif ruta.endswith('.json'):\n            with open(ruta, 'r', encoding='utf-8') as f:\n                json.load(f)\n            return True, 'ok'\n        else:\n            return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n\ndef py(com_args, esperado='', timeout=20):\n    try:\n        subprocess.run(capture_output=True, text=True, timeout=timeout)\n        return True, 'ok'\n    except Exception as e:\n        return False, str(e)[:200]\n\n\ndef verificar_python_rutas():\n    ruta = 'ruta.rutas'\n    \n    if not os.path.isfile(ruta):\n        return False, \"Ruta no encontrada: {}\".format(ruta)\n    \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n            \n            # Verificar que la ruta exista y es un archivo de texto\n            if not os.path.isfile(ruta) or not isinstance(contenido, str):\n                return False, \"Rutina no válida: {}\".format(ruta)\n                \n    except Exception as e:\n        return False, str(e)[:200]\n    \n    return True, 'ok'\n\nprint(verificar_python_rutas())\n",
+     "firma": "NameError: name 'py' is not defined"
+    },
+    {
+     "codigo": "result = py(args=['verify.py'], esperado='listo/hecho', timeout=360)\n\ndef py(com_args, esperado='', timeout=20):\n    try:\n        subprocess.run(capture_output=True, text=True, timeout=timeout)\n        return True, 'ok'\n    except Exception as e:\n        return False, str(e)[:200]\n\n\nimport os\nimport py_compile\nimport json\n\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacío'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True)\n            return True, 'ok'\n        elif ruta.endswith('.json'):\n            with open(ruta, 'r', encoding='utf-8') as f:\n                json.load(f)\n            return True, 'ok'\n        else:\n            return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "result = py(args=['verify.py'], esperado='listo/hecho', timeout=360)\n\ndef py(com_args, esperado='', timeout=20):\n    try:\n        subprocess.run(capture_output=True, text=True, timeout=timeout)\n        return True, 'ok'\n    except Exception as e:\n        return False, str(e)[:200]\n\n\nimport os\nimport py_compile\nimport json\n\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacío'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True)\n            return True, 'ok'\n        elif ruta.endswith('.json'):\n            with open(ruta, 'r', encoding='utf-8') as f:\n                json.load(f)\n            return True, 'ok'\n        else:\n            return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "result = py(args=['verify.py'], esperado='listo/hecho', timeout=360)\n\ndef py(com_args, esperado='', timeout=20):\n    try:\n        subprocess.run(capture_output=True, text=True, timeout=timeout)\n        return True, 'ok'\n    except Exception as e:\n        return False, str(e)[:200]\n\n\nimport os\nimport py_compile\nimport json\n\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacío'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True)\n            return True, 'ok'\n        elif ruta.endswith('.json'):\n            with open(ruta, 'r', encoding='utf-8') as f:\n                json.load(f)\n            return True, 'ok'\n        else:\n            return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "result = py(args=['verify.py'], esperado='listo/hecho', timeout=360)\n\ndef py(com_args, esperado='', timeout=20):\n    try:\n        subprocess.run(capture_output=True, text=True, timeout=timeout)\n        return True, 'ok'\n    except Exception as e:\n        return False, str(e)[:200]\n\n\nimport os\nimport py_compile\nimport json\n\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacío'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True)\n            return True, 'ok'\n        elif ruta.endswith('.json'):\n            with open(ruta, 'r', encoding='utf-8') as f:\n                json.load(f)\n            return True, 'ok'\n        else:\n            return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n",
+     "firma": "SyntaxError: expected '(')"
+    }
+   ],
+   "ult": "mentor cursor-waix-1 20261117214221",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Añade a verificar.py comando(args, esperado='', timeout=20) -> (ok, motivo): ejecuta la lista args con subprocess.run(capture_output=True, text=True, timeout=timeout); ok=True solo si el código de salida es 0 y esperado aparece en la salida estándar.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "run(capture_output=True, text=True, timeout=20) -> (ok, motivo): ok=True solo si el código de salida es 0;",
+     "estado": "ok"
+    }
+   ],
+   "nube_pistas": 6,
+   "nube_mentor_dia": "2026-11-17",
+   "autopista_pista": "NameError: global name 'WTI' is not defined: >As part of my log in GUI, once the correct details are entered, the user goes through to the homescreen page.",
+   "autopista_ultima": "NameError: global name 'WTI' is not defined: >As part of my log in GUI, once the correct details are entered, the user goes through to the homescreen page.",
+   "autopista_activa": false,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "pausa_hasta": 0,
+   "autopista_bloqueada_por_tope_dia": false,
+   "pausa_intentos_dia": false
+  },
+  {
+   "id": 4,
+   "tarea": "Agrega a verificar.py confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'): resultado es la tupla (ok, motivo) de archivo/compila/comando. Agrega UNA línea JSON {\"t\": time.time(), \"accion\": accion, \"ok\": ok, \"motivo\": motivo} al registro (con os.path.expanduser) y devuelve el texto para el dueño: 'hecho: <accion>' si ok, o 'NO verificado: <accion> (<motivo>)' si no. Así nunca dices 'hecho' sin prueba. Conserva las funciones anteriores.",
+   "archivo": "verificar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json,verificar as v;a=v.confirmar('guardar a.txt',(True,'existe'),'r.jsonl');b=v.confirmar('subir api',(False,'puerto cerrado'),'r.jsonl');L=[json.loads(x) for x in open('r.jsonl')];print(a.startswith('hecho'),b.startswith('NO verificado'),'puerto cerrado' in b,[x['ok'] for x in L])",
+    "esperado": "True True True [True, False]"
+   },
+   "contexto": "Pedido de FitoGF (Consejo, 15/11 10:30): que Waix aprenda a verificar sus propias acciones. Regla: nunca decir 'listo/hecho' sin comprobar el efecto real (archivo, compilación, salida del comando). Trabaja solo en el directorio de este proyecto.",
+   "pistas": [
+    "Abre el registro en modo 'a' y escribe json.dumps(dic) + '\\n'.",
+    "ok, motivo = resultado; arma el texto según ok.",
+    "os.path.expanduser(registro) antes de abrir; una prueba usa una ruta relativa."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 11,
+   "intentos": 94,
+   "firma_n": 0,
+   "firma": "True True True [True, False, True, False, True, False, True, Fals […]  True, False, True, False, True, False, True, Fals",
+   "hist_apr": [
+    {
+     "codigo": "import os\nimport py_compile\nimport json\nimport subprocess\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacio'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True); return True, 'ok'\n        if ruta.endswith('.json'):\n            json.load(open(ruta, encoding='utf-8')); return True, 'ok'\n        return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n\ndef comando(args, esperado='', timeout=20):\n    try:\n        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)\n        if r.returncode == 0 and (esperado == '' or esperado in (r.stdout or '')):\n            return True, 'ok'\n        return False, (r.stderr or r.stdout or 'fail')[:200]\n    except Exception as e:\n        return False, str(e)[:200]\n\n\ndef confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'):\n    import time as _t\n    ok, motivo = resultado\n    ruta = os.path.expanduser(registro)\n    base = os.path.dirname(ruta)\n    if base:\n        os.makedirs(base, exist_ok=True)\n    with open(ruta, 'a', encoding='utf-8') as f:\n        f.write(json.dumps({\"t\": _t.time(), \"accion\": accion, \"ok\": bool(ok), \"motivo\": motivo}, ensure_ascii=False) + \"\\n\")\n    if ok:\n        return \"hecho: \" + str(accion)\n    return \"NO verificado: \" + str(accion) + \" (\" + str(motivo) + \")\"\n",
+     "firma": "True True True [True, False, True, False, True, False, True, False, True, False, True, False, True, False, True, False]"
+    },
+    {
+     "codigo": "import os\nimport py_compile\nimport json\nimport subprocess\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacio'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True); return True, 'ok'\n        if ruta.endswith('.json'):\n            json.load(open(ruta, encoding='utf-8')); return True, 'ok'\n        return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n\ndef comando(args, esperado='', timeout=20):\n    try:\n        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)\n        if r.returncode == 0 and (esperado == '' or esperado in (r.stdout or '')):\n            return True, 'ok'\n        return False, (r.stderr or r.stdout or 'fail')[:200]\n    except Exception as e:\n        return False, str(e)[:200]\n\n\ndef confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'):\n    import time as _t\n    ok, motivo = resultado\n    ruta = os.path.expanduser(registro)\n    base = os.path.dirname(ruta)\n    if base:\n        os.makedirs(base, exist_ok=True)\n    with open(ruta, 'a', encoding='utf-8') as f:\n        f.write(json.dumps({\"t\": _t.time(), \"accion\": accion, \"ok\": bool(ok), \"motivo\": motivo}, ensure_ascii=False) + \"\\n\")\n    if ok:\n        return \"hecho: \" + str(accion)\n    return \"NO verificado: \" + str(accion) + \" (\" + str(motivo) + \")\"\n",
+     "firma": "True True True [True, False, True, False, True, False, True, False, True, False, True, False, True, False, True, False, True, False, True, False, True, False]"
+    },
+    {
+     "codigo": "import os\nimport py_compile\nimport json\nimport subprocess\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacio'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True); return True, 'ok'\n        if ruta.endswith('.json'):\n            json.load(open(ruta, encoding='utf-8')); return True, 'ok'\n        return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n\ndef comando(args, esperado='', timeout=20):\n    try:\n        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)\n        if r.returncode == 0 and (esperado == '' or esperado in (r.stdout or '')):\n            return True, 'ok'\n        return False, (r.stderr or r.stdout or 'fail')[:200]\n    except Exception as e:\n        return False, str(e)[:200]\n\n\ndef confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'):\n    import time as _t\n    ok, motivo = resultado\n    ruta = os.path.expanduser(registro)\n    base = os.path.dirname(ruta)\n    if base:\n        os.makedirs(base, exist_ok=True)\n    with open(ruta, 'a', encoding='utf-8') as f:\n        f.write(json.dumps({\"t\": _t.time(), \"accion\": accion, \"ok\": bool(ok), \"motivo\": motivo}, ensure_ascii=False) + \"\\n\")\n    if ok:\n        return \"hecho: \" + str(accion)\n    return \"NO verificado: \" + str(accion) + \" (\" + str(motivo) + \")\"\n",
+     "firma": "True True True [True, False, True, False, True, False, True, False, True, False, True, False, True, False, True, False, True, False, True, False, True, False, T"
+    },
+    {
+     "codigo": "import os\nimport py_compile\nimport json\nimport subprocess\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacio'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True); return True, 'ok'\n        if ruta.endswith('.json'):\n            json.load(open(ruta, encoding='utf-8')); return True, 'ok'\n        return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n\ndef comando(args, esperado='', timeout=20):\n    try:\n        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)\n        if r.returncode == 0 and (esperado == '' or esperado in (r.stdout or '')):\n            return True, 'ok'\n        return False, (r.stderr or r.stdout or 'fail')[:200]\n    except Exception as e:\n        return False, str(e)[:200]\n\n\ndef confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'):\n    import time as _t\n    ok, motivo = resultado\n    ruta = os.path.expanduser(registro)\n    base = os.path.dirname(ruta)\n    if base:\n        os.makedirs(base, exist_ok=True)\n    with open(ruta, 'a', encoding='utf-8') as f:\n        f.write(json.dumps({\"t\": _t.time(), \"accion\": accion, \"ok\": bool(ok), \"motivo\": motivo}, ensure_ascii=False) + \"\\n\")\n    if ok:\n        return \"hecho: \" + str(accion)\n    return \"NO verificado: \" + str(accion) + \" (\" + str(motivo) + \")\"\n",
+     "firma": "True True True [True, False, True, False, True, False, True, Fals […] True, False, True, False, True, False, True, False, True, False, True, False, True, False"
+    },
+    {
+     "codigo": "import os\nimport py_compile\nimport json\nimport subprocess\n\ndef archivo(ruta, contiene=None):\n    if not os.path.exists(ruta):\n        return False, 'no existe'\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            contenido = f.read()\n    except Exception:\n        return False, 'error al leer'\n    if not contenido:\n        return False, 'vacio'\n    if contiene is not None and contiene not in contenido:\n        return False, 'falta el texto'\n    return True, 'ok'\n\ndef compila(ruta):\n    try:\n        if ruta.endswith('.py'):\n            py_compile.compile(ruta, doraise=True); return True, 'ok'\n        if ruta.endswith('.json'):\n            json.load(open(ruta, encoding='utf-8')); return True, 'ok'\n        return archivo(ruta)\n    except Exception as e:\n        return False, str(e)[:200]\n\ndef comando(args, esperado='', timeout=20):\n    try:\n        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)\n        if r.returncode == 0 and (esperado == '' or esperado in (r.stdout or '')):\n            return True, 'ok'\n        return False, (r.stderr or r.stdout or 'fail')[:200]\n    except Exception as e:\n        return False, str(e)[:200]\n\n\ndef confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'):\n    import time as _t\n    ok, motivo = resultado\n    ruta = os.path.expanduser(registro)\n    base = os.path.dirname(ruta)\n    if base:\n        os.makedirs(base, exist_ok=True)\n    with open(ruta, 'a', encoding='utf-8') as f:\n        f.write(json.dumps({\"t\": _t.time(), \"accion\": accion, \"ok\": bool(ok), \"motivo\": motivo}, ensure_ascii=False) + \"\\n\")\n    if ok:\n        return \"hecho: \" + str(accion)\n    return \"NO verificado: \" + str(accion) + \" (\" + str(motivo) + \")\"\n",
+     "firma": "True True True [True, False, True, False, True, False, True, Fals […] True, False, True, False, True, False, True, False, True, False, True, False, True, False"
+    }
+   ],
+   "ult": "archivo actual ya cumple (plan/rechazo ignorado)",
+   "pausa_hasta": 0,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Verifico la salida de la API y el error de la solicitud.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Revisa el archivo compuesto por ruta, contenido=None y retorno=False en lugar de r.stdout.",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "SyntaxError: invalid syntax)",
+   "reactivado": true,
+   "nube_pistas": 5,
+   "nube_mentor_dia": "2026-11-20",
+   "autopista_pista": "Invalid token and Invalid syntax: >I have a question in python's error case.",
+   "autopista_ultima": "Invalid token and Invalid syntax: >I have a question in python's error case.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "aviso_tope_intentos_dia": false,
+   "pausa_intentos_dia": "2026-11-20",
+   "autopista_bloqueada_por_tope_dia": true,
+   "ult_pista": "Esc.6 verificar_acciones paso4: confirmar ya está bien. El FAIL es r.jsonl sucio: el check espera exactamente [True, False] (2 líneas). Borre r.jsonl del directorio del proyecto antes de probar; no lo deje versionado. No reescriba confirmar."
+  }
+ ],
+ "ult_t": 1795231012.6993668,
+ "estado_prev_opt": "activo",
+ "nota_pausa": "",
+ "nota_reactivar": "2026-11-17T11:20-03:00 OK FitoGF (Consejo 11:18): reactivar todos los pausados y pendientes; mentores revisan y aprueban",
+ "nota_empujon": "2026-11-18T23:38-03:00 cursor-waix-1 Consejo: rescate empujón Consejo (tope día); priorizar pistas locales",
+ "nota_rescate_intentos": "2026-11-20T04:39-03:00 cursor-waix-1: FitoGF 20:19: proyectos > prácticas; RAM≈1077MB; cupo +10 hoy",
+ "aviso_tope_intentos_dia": "2026-11-20",
+ "rescate_intentos_dia": "2026-11-20",
+ "pausa": false,
+ "nota_pausa_intentos": "2026-11-20: 23 intentos; reanuda tras medianoche local.",
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "pausa_intentos_dia": "2026-11-20",
+ "completado_t": 1795231045.1741014,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "sin_uso": {
+  "t": 1795616223.5791492,
+  "nota": "Terminado pero su código no se usa en Waix ni tiene botón: el mentor debe integrarlo o pasarlo a práctica."
+ }
+}

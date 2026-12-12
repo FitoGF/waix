@@ -1,0 +1,348 @@
+{
+ "slug": "bloques_primero",
+ "nombre": "Bloques primero: armar el código con bloques antes de escribir a mano",
+ "urgente": false,
+ "creado": "2026-11-27T00:30-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2,
+ "dir": "~/waix/work/proyecto_bloques_primero",
+ "chat_claves": [
+  "bloques primero",
+  "programar con bloques",
+  "caja de bloques"
+ ],
+ "leccion": "Antes de programar miro mi caja de bloques: armo el plano con piezas probadas, escribo a mano solo lo que falta y, si una pieza falta, la creo con su prueba y la guardo en la caja.",
+ "pedido": "FitoGF 26/11 (Consejo): que «Programar con bloques» sea mi forma predeterminada de programar y que aprenda a construir mis bloques antes de programar.",
+ "nota_mentor": "27/11 GROK: 5 pasos sin internet. La caja (16 bloques Python/Bash) está en ~/waix/bin/caja_bloques.json; la práctica diaria practica_bloques.py la hace crecer. El paso 4 guarda el bloque palabra_mas_larga en la caja real.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe plano.json: el plano (lista JSON de bloques de la caja, en Python) de un programa que lee datos.txt y muestra cuántas palabras tiene. Usa al menos los bloques leer_archivo y mostrar; nada escrito a mano.",
+   "archivo": "plano.json",
+   "fmt": "json",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os,json,subprocess\nsys.path.insert(0,os.path.expanduser('~/waix/bin'))\nimport bloques as B\nopen('datos.txt','w').write('hola waix programa con bloques\\nla hormiga piensa\\n')\nplano=json.load(open('plano.json'))\nnom=[p.get('bloque') for p in plano if isinstance(p,dict)]\nfalta=[n for n in nom if not B.obtener(n,'python')]\nif len(nom)<2 or 'leer_archivo' not in nom or 'mostrar' not in nom or falta: print('FALLA bloques', nom, 'no existen:', falta)\nelse:\n    rc,out,err=B.correr(B.armar(plano,'python'),'python',os.getcwd())\n    print('OK' if rc==0 and out.strip()=='8' else 'FALLA salida=%r error=%s' % (out.strip(), err.strip()[-200:]))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Bloques primero (pedido de FitoGF 26/11): antes de escribir código a mano, armo el programa con bloques probados de mi caja (~/waix/bin/caja_bloques.json; herramienta ~/waix/bin/bloques.py). Ver la caja: python3 ~/waix/bin/bloques.py --lista. Un plano es una lista JSON de piezas: {\"bloque\": nombre, parámetros...}; ejemplo: [{\"bloque\": \"leer_archivo\", \"ruta\": \"datos.txt\", \"var\": \"texto\"}, {\"bloque\": \"mostrar\", \"valor\": \"len(texto)\"}]. bloques.armar(plano, 'python') lo convierte en código. Escribo a mano solo lo que ningún bloque hace; si una pieza falta, creo un bloque nuevo con su prueba y lo guardo en la caja. datos.txt de la prueba: 'hola waix programa con bloques' y 'la hormiga piensa' (8 palabras; la más larga: programa).",
+   "pistas": [
+    "Cada pieza es un dict con la clave \"bloque\" y sus parámetros: leer_archivo usa ruta y var.",
+    "mostrar usa valor: una expresión de Python, por ejemplo len(texto.split()).",
+    "Mira la caja con: python3 ~/waix/bin/bloques.py --lista"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "pausa_hasta": 0,
+   "firma_n": 1,
+   "firma": "json.decoder.JSONDecodeError: Expecting ',' delimiter: line N column N (char N)",
+   "hist_apr": [
+    {
+     "codigo": "{\n  \"bloque\": \"dividir\",\n  \"parámetros\": {\n    \"n_iteraciones\": 5,\n    \"max_línea\": 40,\n    \"paso_largo\": true // Si la pasada es grande, divido en subpasos\n  }\n}\n",
+     "firma": "json.decoder.JSONDecodeError: Expecting ',' delimiter: line N column N (char N)"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe armar.py: agrega ~/waix/bin a sys.path, importa bloques, lee plano.json y guarda en programa.py el código que devuelve bloques.armar(plano, 'python'). No escribas el programa a mano: lo arma la herramienta.",
+   "archivo": "armar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os,json,subprocess\nsys.path.insert(0,os.path.expanduser('~/waix/bin'))\nimport bloques as B\nopen('datos.txt','w').write('hola waix programa con bloques\\nla hormiga piensa\\n')\nos.path.exists('programa.py') and os.remove('programa.py')\nr=subprocess.run([sys.executable,'armar.py'],capture_output=True,text=True,timeout=20)\nif not os.path.exists('programa.py'): print('FALLA armar.py no creó programa.py', r.stderr[-200:])\nelse:\n    s=subprocess.run([sys.executable,'programa.py'],capture_output=True,text=True,timeout=20)\n    print('OK' if s.stdout.strip()=='8' and '_f.read()' in open('programa.py').read() else 'FALLA salida=%r error=%s' % (s.stdout.strip(), s.stderr[-200:]))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Bloques primero (pedido de FitoGF 26/11): antes de escribir código a mano, armo el programa con bloques probados de mi caja (~/waix/bin/caja_bloques.json; herramienta ~/waix/bin/bloques.py). Ver la caja: python3 ~/waix/bin/bloques.py --lista. Un plano es una lista JSON de piezas: {\"bloque\": nombre, parámetros...}; ejemplo: [{\"bloque\": \"leer_archivo\", \"ruta\": \"datos.txt\", \"var\": \"texto\"}, {\"bloque\": \"mostrar\", \"valor\": \"len(texto)\"}]. bloques.armar(plano, 'python') lo convierte en código. Escribo a mano solo lo que ningún bloque hace; si una pieza falta, creo un bloque nuevo con su prueba y lo guardo en la caja. datos.txt de la prueba: 'hola waix programa con bloques' y 'la hormiga piensa' (8 palabras; la más larga: programa).",
+   "pistas": [
+    "Error: usaba la caja de bloques (y sys) antes de importarla, y rutas fijas equivocadas. Orden: import sys, os, json; sys.path.insert(0, os.path.expanduser('~/waix/bin')); import bloques; plano = json.load(open('plano.json')); open('programa.py', 'w').write(bloques.armar(plano, 'python')). Rutas relativas, nada a mano. Vea su diccionario de errores (NameError bloques).",
+    "sys.path.insert(0, os.path.expanduser('~/waix/bin')) y después import bloques.",
+    "plano = json.load(open('plano.json'))",
+    "open('programa.py', 'w').write(bloques.armar(plano, 'python'))"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "pausa_hasta": 0,
+   "firma_n": 1,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "hist_apr": [
+    {
+     "codigo": "from pathlib import Path\n\nhome = Path.home()\ncodigo = bloques.armar(plano, \"python\")\n\n# Armar.py: Agrega ~/waix/bin a sys.path, imports bloques, reads plano.json and saves program.py the code that returns blocks.armar(plano, 'python').\nfrom bloques import plano_bloque_json\n\nplano_json = open(\"/data/data/com.termux/files/home/waix/plano.json\").read().strip()\ncodigo_plano_json = plano_bloque_json(plano_json)\n\nimport sys\nsys.path.insert(0, \"/home/waix/bin\")\n\nimport bloques\n\nplano = (\"/home/waix\" / \"plano.json\").read_text()\n\nwith open(\"/data/data/com.termux/files/home/waix/bin/bloques.py\", 'w') as f:\n    f.write(codigo_plano_json)\n",
+     "firma": "NameError: name 'bloques' is not defined"
+    },
+    {
+     "codigo": "from pathlib import Path\n\nhome = Path.home()\ncodigo = bloques.armar(plano, \"python\")\n\nfrom bloques import plano_bloque_json\n\nplano_json = open(\"/data/data/com.termux/files/home/waix/plano.json\").read().strip()\ncodigo_plano_json = plano_bloque_json(plano_json)\n\nimport sys\nsys.path.insert(0, str(home / \"waix\" / \"bin\"))\n\nimport bloques\n\nplano = (home / \"waix\" / \"plano.json\").read_text()\n\nprint(bloques.armar(plano, 'python'))\n",
+     "firma": "NameError: name 'bloques' is not defined"
+    },
+    {
+     "codigo": "from bloques import plano_bloque_json\n\nplano_json = open(\"/data/data/com.termux/files/home/waix/plano.json\").read().strip()\ncodigo_plano_json = plano_bloque_json(plano_json)\n\nimport sys\nfrom pathlib import Path\n\nhome = Path.home()\nsys.path.insert(0, str(home / \"waix\" / \"bin\"))\n\nimport bloques\n\nplano = (home / \"waix\" / \"plano.json\").read_text()\ncodigo = bloques.armar(plano, \"python\")\n\n(home / \"waix\" / \"programa.py\").write_text(codigo)\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "from bloques import plano_bloque_json\n\nplano_json = open(\"/data/data/com.termux/files/home/waix/plano.json\").read().strip()\ncodigo_plano_json = plano_bloque_json(plano_json)\n\nimport sys\nfrom pathlib import Path\n\nhome = Path.home()\nsys.path.insert(0, str(home / \"waix\" / \"bin\"))\n\nimport bloques\n\nplano = (home / \"waix\" / \"plano.json\").read_text()\ncodigo = bloques.armar(plano, \"python\")\n\n(home / \"waix\" / \"programa.py\").write_text(codigo)\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "# Paso 2: armar.py arma programa.py con la caja de bloques.\n# Orden: 1) import sys, os, json  2) sys.path.insert(0, os.path.expanduser('~/waix/bin'))  3) import bloques\n# 4) plano = json.load(open('plano.json'))  5) open('programa.py', 'w').write(bloques.armar(plano, 'python'))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Armar programa.py con bloques probados de la caja.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Dividir pasos grandes: armar.py -> programa.py",
+     "estado": "ok"
+    }
+   ],
+   "autopista_pista": "Verifica que el archivo `bloques.py` esté físicamente en el mismo directorio donde ejecutas el script principal.",
+   "autopista_ultima": "Verifica que el archivo `bloques.py` esté físicamente en el mismo directorio donde ejecutas el script principal.",
+   "autopista_activa": false,
+   "autopista_fuente": "autopista nube (qwen/qwen3.8-27b)",
+   "reactivado": true,
+   "tope_n": 0
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe programa_final.py: copia el código de programa.py (armado con bloques) y agrega A MANO solo lo que falta: después del total, muestra en otra línea la palabra más larga de datos.txt (si empatan, la primera).",
+   "archivo": "programa_final.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os,json,subprocess\nsys.path.insert(0,os.path.expanduser('~/waix/bin'))\nimport bloques as B\nopen('datos.txt','w').write('hola waix programa con bloques\\nla hormiga piensa\\n')\ns=subprocess.run([sys.executable,'programa_final.py'],capture_output=True,text=True,timeout=20)\nsrc=open('programa_final.py').read()\nprint('OK' if s.stdout.strip()=='8\\nprograma' and '_f.read()' in src else 'FALLA salida=%r error=%s (¿partiste de programa.py?)' % (s.stdout.strip(), s.stderr[-200:]))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Bloques primero (pedido de FitoGF 26/11): antes de escribir código a mano, armo el programa con bloques probados de mi caja (~/waix/bin/caja_bloques.json; herramienta ~/waix/bin/bloques.py). Ver la caja: python3 ~/waix/bin/bloques.py --lista. Un plano es una lista JSON de piezas: {\"bloque\": nombre, parámetros...}; ejemplo: [{\"bloque\": \"leer_archivo\", \"ruta\": \"datos.txt\", \"var\": \"texto\"}, {\"bloque\": \"mostrar\", \"valor\": \"len(texto)\"}]. bloques.armar(plano, 'python') lo convierte en código. Escribo a mano solo lo que ningún bloque hace; si una pieza falta, creo un bloque nuevo con su prueba y lo guardo en la caja. datos.txt de la prueba: 'hola waix programa con bloques' y 'la hormiga piensa' (8 palabras; la más larga: programa).",
+   "pistas": [
+    "Empieza copiando lo que armó la herramienta en programa.py.",
+    "max(texto.split(), key=len) da la primera palabra más larga.",
+    "Solo agrega una línea nueva al final con print."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 17,
+   "pausa_hasta": 0,
+   "firma_n": 0,
+   "firma": "programa",
+   "hist_apr": [
+    {
+     "codigo": "with open('datos.txt', 'r') as f:\n    texto = f.read()\npalabras = texto.split()\nprint(len(palabras))\nmas_larga = max(palabras, key=len)\nprint(mas_larga)\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "with open('datos.txt', 'r') as f:\n    texto = f.read()\npalabras = texto.split()\nprint(len(palabras))\nmas_larga = max(palabras, key=len)\nprint(mas_larga)\n",
+     "firma": "programa"
+    },
+    {
+     "codigo": "with open('datos.txt', 'r') as f:\n    texto = f.read()\npalabras = texto.split()\n\nprint(len(palabras))\nmas_larga = max(palabras, key=len)\nprint(mas_larga)\n\n# Dictionary (real functions you can use):\ndef guardar_archivo(ruta):\n    with open(ruta, 'w', encoding='utf-8') as f:\n        f.write(texto)\n\ndef mostrar():\n    print(resultado)\n\nplano.json = {\n    \"guardar_archivo\": guardar_archivo,\n    \"mostrar\": mostrar\n}\n",
+     "firma": "programa\\"
+    },
+    {
+     "codigo": "with open('datos.txt', 'r') as f:\n    texto = f.read()\npalabras = texto.split()\n\nprint(len(palabras))\n\nmas_larga = max(palabras, key=len)\n\nprint(mas_larga)\n",
+     "firma": "programa"
+    },
+    {
+     "codigo": "with open('datos.txt', 'r') as f:\n    texto = f.read()\npalabras = texto.split()\n\nprint(len(palabras))\n\nmas_larga = max(palabras, key=len)\n\nprint(mas_larga)\n",
+     "firma": "programa"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:programa",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "micro_on": false,
+   "micro_sig": "líneas nuevas al final",
+   "reactivado": true
+  },
+  {
+   "id": 4,
+   "tarea": "Escribe bloque_nuevo.json: convierte lo que hiciste a mano en un bloque nuevo para la caja. Campos: nombre \"palabra_mas_larga\", lenguaje \"python\", descripcion, plantilla (usa {{var}} y {{texto}}), parametros (var y texto, cada uno con tipo \"codigo\" y defecto), palabras, y prueba {antes, params, despues, esperado}; en \"despues\" va el print del resultado, por ejemplo \"print(r)\" si var es \"r\". La prueba lo guarda en la caja si pasa.",
+   "archivo": "bloque_nuevo.json",
+   "fmt": "json",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os,json,subprocess\nsys.path.insert(0,os.path.expanduser('~/waix/bin'))\nimport bloques as B\nopen('datos.txt','w').write('hola waix programa con bloques\\nla hormiga piensa\\n')\nb=json.load(open('bloque_nuevo.json'))\nm=B.validar(b)\nif m or b.get('nombre')!='palabra_mas_larga': print('FALLA formato:', m or 'el nombre debe ser palabra_mas_larga')\nelse:\n    rc,out,err=B.correr(\"t='uno tres cuatro dos'\\n\"+B.generar(b,{'var':'r','texto':'t'})+'\\nprint(r)','python')\n    ok,det=B.probar(b)\n    if out.strip()!='cuatro' or not ok: print('FALLA bloque: salida=%r prueba=%s' % (out.strip(), det))\n    else:\n        g,mo=B.agregar(b)\n        print('OK' if g else 'FALLA al guardar: '+mo)\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Bloques primero (pedido de FitoGF 26/11): antes de escribir código a mano, armo el programa con bloques probados de mi caja (~/waix/bin/caja_bloques.json; herramienta ~/waix/bin/bloques.py). Ver la caja: python3 ~/waix/bin/bloques.py --lista. Un plano es una lista JSON de piezas: {\"bloque\": nombre, parámetros...}; ejemplo: [{\"bloque\": \"leer_archivo\", \"ruta\": \"datos.txt\", \"var\": \"texto\"}, {\"bloque\": \"mostrar\", \"valor\": \"len(texto)\"}]. bloques.armar(plano, 'python') lo convierte en código. Escribo a mano solo lo que ningún bloque hace; si una pieza falta, creo un bloque nuevo con su prueba y lo guardo en la caja. datos.txt de la prueba: 'hola waix programa con bloques' y 'la hormiga piensa' (8 palabras; la más larga: programa).",
+   "pistas": [
+    "Mira cómo está escrito el bloque mostrar en ~/waix/bin/caja_bloques.json y copia su forma.",
+    "plantilla: \"{{var}} = max({{texto}}.split(), key=len)\"",
+    "prueba: {\"antes\": \"t = 'a bbb cc'\", \"params\": {\"var\": \"r\", \"texto\": \"t\"}, \"despues\": \"print(r)\", \"esperado\": \"bbb\"}"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 7,
+   "pausa_hasta": 0,
+   "firma_n": 1,
+   "firma": "json.decoder.JSONDecodeError: Expecting value: line N column N (char N)",
+   "hist_apr": [
+    {
+     "codigo": "Step 4/5: Escribe bloque_nuevo.json: convierte lo que hiciste a mano en un bloque nuevo para la caja. Campos: nombre \"palabra_mas_larga\", lenguaje \"python\", descripcion, plantilla (usa {{var}} y {{texto}}), parametros (var y texto, cada uno con tipo \"codigo\" y defecto). La prueba {antes, params, esperado}. La instancia de esta función será la misma que el archivo bloque_nuevo.json; si la clave no existe, una nueva will ser creada.\n",
+     "firma": "json.decoder.JSONDecodeError: Expecting value: line N column N (char N)"
+    },
+    {
+     "codigo": "{\n  \"subpasos\": [\n    {\n      \"tarea\": \"Escribo a mano solo lo que ningún bloque hace; if not len(resultado): return 'Error: palabra_mas_larga necesita un valor.'\",\n      \"tareas_aprobadas\": [\"Aprovecho la flexibilidad de lenguajes y funciones para escribir sin importar\"],\n      \"prueba_guardada\": true\n    },\n    {\n      \"tarea\": \"Con el resultado anterior, creo un bloque nuevo con las pruebadas.\",\n      \"prueba_guardada\": false\n    }\n  ]\n}\n",
+     "firma": "FALLA formato: faltan campos: nombre, lenguaje, descripcion, plantilla, parametros, prueba"
+    },
+    {
+     "codigo": "{\n  \"subpasos\": [\n    {\n      \"tarea\": \"Escribo a mano solo lo que ningún bloque hace; if una pieza falta, creo un bloque nuevo con su prueba y lo loago en la caja.\",\n      \"prueba\": true,\n      \"antes\": \"\",\n      \"params\": {},\n      \"esperado\": \"\"\n    },\n    {\n      \"tarea\": \"{antes}, params:\", \n      \"prueba\": false,\n      \"antes\": \"\",\n      \"params\": {}\n    }\n  ]\n}\n",
+     "firma": "FALLA formato: faltan campos: nombre, lenguaje, descripcion, plantilla, parametros, prueba"
+    },
+    {
+     "codigo": "{\n  \"subpasos\": [\n    {\n      \"tarea\": \"Escribo a mano solo lo que ningún bloque hace; si una pieza falta, creo un bloque nuevo con su prueba y lo loago en la caja.\",\n      \"prueba\": true,\n      \"antes\": \"\",\n      \"params\": {}\n    },\n    {\n      \"tarea\": \"La prueba lo guarda en la caja si pasa.\"\n    }\n  ]\n}\n",
+     "firma": "FALLA formato: faltan campos: nombre, lenguaje, descripcion, plantilla, parametros, prueba"
+    },
+    {
+     "codigo": "{\n  \"subpasos\": [\n    {\n      \"tarea\": \"armar\",\n      \"plan\": [\"python\", \"-m\", \"bloques.armar\"],\n      \"params\": {},\n      \"despues\": lambda: print(\"print(r)\")\n    },\n    {\n      \"tarea\": \"conversor\",\n      \"plan\": [\"python\", \"-c\", 'import sys; sys.path.insert(0, os.path.expanduser(\"~waix/bin\")); import bloques; plano = json.load(open('plano.json')); open(\"programa.py\", 'w').write(bloques.armar(plano, \"python\").splitlines()[1]);'],\n      \"params\": {},\n      \"despues\": lambda: print(\"print(r)\")\n    }\n  ]\n}\n",
+     "firma": "json.decoder.JSONDecodeError: Expecting value: line N column N (char N)"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "JSONDecodeError",
+   "mochila_hecha": "2026-11-27 11:53",
+   "mochila_palabras": "python,lenguaje,palabras",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_pedida": "FALLA formato: faltan campos: nombre, lenguaje, descripcion, plantilla, parametros, prueba",
+   "micro_on": false
+  },
+  {
+   "id": 5,
+   "tarea": "Escribe plano_final.json: el programa completo armado SOLO con bloques (sin a_mano): lee datos.txt, muestra el total de palabras y en otra línea la palabra más larga, usando tu bloque nuevo palabra_mas_larga.",
+   "archivo": "plano_final.json",
+   "fmt": "json",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os,json,subprocess\nsys.path.insert(0,os.path.expanduser('~/waix/bin'))\nimport bloques as B\nopen('datos.txt','w').write('hola waix programa con bloques\\nla hormiga piensa\\n')\nplano=json.load(open('plano_final.json'))\nnom=[p.get('bloque') for p in plano if isinstance(p,dict)]\nfalta=[n for n in nom if not B.obtener(n,'python')]\nif 'palabra_mas_larga' not in nom or 'a_mano' in nom or falta: print('FALLA bloques', nom, 'no existen:', falta)\nelse:\n    rc,out,err=B.correr(B.armar(plano,'python'),'python',os.getcwd())\n    print('OK' if rc==0 and out.strip()=='8\\nprograma' else 'FALLA salida=%r error=%s' % (out.strip(), err.strip()[-200:]))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Bloques primero (pedido de FitoGF 26/11): antes de escribir código a mano, armo el programa con bloques probados de mi caja (~/waix/bin/caja_bloques.json; herramienta ~/waix/bin/bloques.py). Ver la caja: python3 ~/waix/bin/bloques.py --lista. Un plano es una lista JSON de piezas: {\"bloque\": nombre, parámetros...}; ejemplo: [{\"bloque\": \"leer_archivo\", \"ruta\": \"datos.txt\", \"var\": \"texto\"}, {\"bloque\": \"mostrar\", \"valor\": \"len(texto)\"}]. bloques.armar(plano, 'python') lo convierte en código. Escribo a mano solo lo que ningún bloque hace; si una pieza falta, creo un bloque nuevo con su prueba y lo guardo en la caja. datos.txt de la prueba: 'hola waix programa con bloques' y 'la hormiga piensa' (8 palabras; la más larga: programa).",
+   "pistas": [
+    "Parte de tu plano.json y agrega la pieza palabra_mas_larga después de leer_archivo.",
+    "Necesitas dos piezas mostrar: una para el total y otra para la palabra.",
+    "Si dice que palabra_mas_larga no existe, primero termina el paso 4."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 171,
+   "pausa_hasta": 0,
+   "mochila_hecha": "2026-11-27 12:07",
+   "mochila_palabras": "python_palabras.json  python,Python,Palabra",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA pedido del usuario: Si el usuario pide un juego gráfico HTML5/JavaScript (canvas o Phaser), no propongas pygame ni un juego solo textual. Cumple el formato pedido; un proyecto no e\nregistro.registrar(bloques, codigo, ok, ruta='pares.jsonl'): Append one JSON line with blocks, code and result. e.g. registrar(b,c,True)\njson.load(file): Read JSON from an open file. e.g. json.load(open('a.json'))",
+   "firma_n": 1,
+   "firma": "FALLA bloques [] no existen: []",
+   "hist_apr": [
+    {
+     "codigo": "{\n    \"error\": \"FALAR\",\n    \"message\": \"La función cursor.execute() no se puede ejecutar porque el sistema está en modo bloque.\"\n}\n",
+     "firma": "FALLA bloques [] no existen: []"
+    },
+    {
+     "codigo": "[\n    {\"bloque\": \"leer_archivo\", \"ruta\": \"datos.txt\", \"var\": \"texto\"},\n    {\"bloque\": \"dividir_palabras\", \"texto\": \"texto\", \"var\": \"palabras\"},\n    {\"bloque\": \"contar\", \"lista\": \"palabras\", \"var\": \"total\"},\n    {\"bloque\": \"mostrar\", \"valor\": \"total\"},\n    {\"bloque\": \"mostrar\", \"valor\": \"mas_larga\"}\n]\n",
+     "firma": "salida=\"FALLA bloques ['leer_archivo', 'dividir_palabras', 'contar', 'mostrar', 'mostrar'] no existen: ['dividir_palabras', 'contar']\" error="
+    },
+    {
+     "codigo": "[\n    {\"bloque\": \"leer_archivo\", \"ruta\": \"datos.txt\", \"var\": \"texto\"},\n    {\"bloque\": \"dividir_palabras\", \"texto\": \"hola waix programa con bloques\", \"var\": \"\"},\n    {\"bloque\": \"contar\", \"lista\": \"\", \"var\": \"\"},\n    {\"bloque\": \"palabra_mas_larga\", \"palabras\": \"\", \"var\": \"\"}\n]\n",
+     "firma": "salida=\"FALLA bloques ['leer_archivo', 'dividir_palabras', 'contar', 'palabra_mas_larga'] no existen: ['dividir_palabras', 'contar']\" error="
+    },
+    {
+     "codigo": "{\n  \"error\": {\n    \"message\": \"SQL syntax error\",\n    \"code\": 42P,\n    \"traceback\": \"<string>\",\n    \"details\": [\n      {\n        \"name\": \"\",\n        \"type\": \"\",\n        \"value\": \"\"\n      }\n    ]\n  },\n  \"status_code\": 500\n}\n",
+     "firma": "json.decoder.JSONDecodeError: Expecting ',' delimiter: line N column N (char N)"
+    },
+    {
+     "codigo": "{\n    \"message\": \"JSON parsing error\",\n    \"code\": -2,\n    \"traceback\": \"<string>\",\n    \"details\": [\n        {\n            \"name\": \"\",\n            \"type\": \"\",\n            \"value\": \"\"\n        }\n    ]\n}\n",
+     "firma": "FALLA bloques [] no existen: []"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:FALLA bloques [] no existen: []",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "ver_archivo",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "mostrar_palabra_mas_larga",
+     "estado": "pendiente"
+    }
+   ],
+   "firma_pedida": "FALLA bloques [] no existen: []",
+   "subpasos_previos": [
+    [
+     {
+      "id": 1,
+      "tarea": "ver_archivo",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "mostrar_palabra_mas_larga",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "ver_archivo",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "mostrar_palabra_mas_larga",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "ver_archivo",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "mostrar_palabra_mas_larga",
+      "estado": "ok"
+     }
+    ]
+   ],
+   "redivisiones": 23,
+   "micro_on": false
+  }
+ ],
+ "ult_t": 1795834820.5290954,
+ "rescate_intentos_dia": "2026-11-27",
+ "nota_rescate_intentos": "2026-11-27T02:17-03:00 cursor-waix-1: FitoGF 20:19: proyectos > prácticas; RAM≈671MB; cupo +10 hoy",
+ "tipo": "entrenamiento",
+ "pausa_hasta": 0,
+ "aviso_tope_intentos_dia": "2026-11-27",
+ "completado_t": 1795834903.965428,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795835024.8858747,
+  "nota": "5 pasos vueltos a probar: todos OK"
+ }
+}

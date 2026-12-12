@@ -1,0 +1,172 @@
+{
+ "slug": "apps_contactos_calendario",
+ "nombre": "Apps del teléfono: Contactos y Calendario",
+ "urgente": false,
+ "creado": "2026-11-29T08:43:07-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.6,
+ "dir": "~/waix/work/proyecto_apps_contactos_calendario",
+ "chat_claves": [
+  "contactos",
+  "calendario",
+  "agenda teléfono",
+  "termux-contact",
+  "APP_CONTACTS",
+  "APP_CALENDAR"
+ ],
+ "leccion": "El teléfono ya tiene Contactos y Calendario: los leo con Termux:API y los abro con intents (am), sin reinventar apps.",
+ "pedido": "FitoGF 29/11 08:38 (Para COMPOSER): Enséñale a usar las aplicaciones de contactos y calendario, propias del teléfono",
+ "nota_mentor": "2026-11-29T08:43:07-03:00 COMPOSER (profesor): 4 pasos (buscar→abrir contactos→abrir calendario→armar evento). Sin UI (grok-bot). Usa termux-contact-list + am MAIN APP_CONTACTS/APP_CALENDAR.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe contactos.py con buscar_contactos(contactos, q)->list: filtra dicts con keys name/number; q vacío → todos; match case-insensitive en name o number; sin mutar la lista original.",
+   "archivo": "contactos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from contactos import buscar_contactos as b\ncs=[{'name':'Ana','number':'111'},{'name':'Bob','number':'222'},{'name':'Carla','number':'111'}]\nok=(b(cs,'')==cs and b(cs,'ana')==[{'name':'Ana','number':'111'}] and b(cs,'111')==[{'name':'Ana','number':'111'},{'name':'Carla','number':'111'}] and b(cs,'zzz')==[])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Salida típica de termux-contact-list: lista de {name, number}.",
+   "pistas": [
+    "q = (q or '').lower()",
+    "c.get('name','')",
+    "no uses .remove sobre la lista original"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 08:47",
+   "mochila_palabras": "python, os, filter",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o ",
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe abrir_contactos.py con cmd_abrir_contactos()->list[str]: comando am para abrir la app Contactos del teléfono (MAIN + APP_CONTACTS). Sin ejecutar am; solo devolver el argv.",
+   "archivo": "abrir_contactos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from abrir_contactos import cmd_abrir_contactos as c\ncmd=c()\nok=(isinstance(cmd,list) and cmd[0]=='am' and 'start' in cmd and 'android.intent.action.MAIN' in cmd and 'android.intent.category.APP_CONTACTS' in cmd)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Intent estándar Android: am start -a android.intent.action.MAIN -c android.intent.category.APP_CONTACTS",
+   "pistas": [
+    "return ['am','start','-a','android.intent.action.MAIN','-c','android.intent.category.APP_CONTACTS']"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 08:49",
+   "mochila_palabras": "diccionario, algoritmo, comando.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cuerpo: Mi cuerpo es el Pixel 4 XL: batería, temperatura, RAM y disco. Lo cuido: entreno solo en reposo, con batería y RAM suficientes, y paro si se calienta.",
+   "firma_n": 1,
+   "firma": "IndexError: list index out of range",
+   "hist_apr": [
+    {
+     "codigo": "import os\n\ndef cmd_abrir_contactos():\n    # Test imports the app Contactos del teléfono (MAIN + APP_CONTACTS)\n    try:\n        import android.intent.action.MAIN as main_action_import\n        import android.content.Intent as intent_content_import\n    \n        return [main_action_import(), intent_content_import()]\n    except ImportError:\n        print(\"android.intent.action.MAIN or android.content.Intent content not imported.\")\n        return []\n\ndef filtrar_vacios(datos):\n    limpia = []\n    \n    for x in datos:\n        if str(x).strip():\n            limpia.append(x)\n            \n    return limpia\n\n# Build the code from these tested blocks (caja de bloques);\nprint(filtrar_vacios([\"Hola\", \"Waix\", \"\", \"Python\"]))\n",
+     "firma": "IndexError: list index out of range"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe abrir_calendario.py con cmd_abrir_calendario()->list[str]: igual que contactos pero category APP_CALENDAR.",
+   "archivo": "abrir_calendario.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from abrir_calendario import cmd_abrir_calendario as c\ncmd=c()\nok=(isinstance(cmd,list) and cmd[0]=='am' and 'start' in cmd and 'android.intent.action.MAIN' in cmd and 'android.intent.category.APP_CALENDAR' in cmd)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "am start -a android.intent.action.MAIN -c android.intent.category.APP_CALENDAR",
+   "pistas": [
+    "APP_CALENDAR"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 08:51",
+   "mochila_palabras": "calendar, contacts, categories",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\ncalendar.Calendar(firstweekday=0): Base calendar class. This class doesn't do any formatting. It simply e.g. import calendar; calendar.Calendar()",
+   "firma_n": 1,
+   "firma": "falta cmd_abrir_calendario en abrir_calendario.py; tu archivo define: ['listar_archivos']; escribe def cmd_abrir_calenda",
+   "hist_apr": [
+    {
+     "codigo": "# abrir_calendario.py con cmd_abrir_calendario()->list[str]: igual que contactos pero category APP_CALENDAR.\n\nimport os, sys\n\ndef listar_archivos():\n    if not os.path.isdir('salida.txt'):\n        open('salida.txt', 'w').close()\n    \n    with open('salida.txt', 'r', encoding='utf-8') as f:\n        return [line.strip() for line in f.readlines()]\n\nif __name__ == '__main__':\n    print(listar_archivos())\n",
+     "firma": "falta cmd_abrir_calendario en abrir_calendario.py; tu archivo define: ['listar_archivos']; escribe def cmd_abrir_calendario( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 4,
+   "tarea": "Escribe evento.py con armar_evento(titulo, inicio, fin)->dict con keys titulo, inicio, fin (strings). titulo vacío → ValueError. fin <= inicio → ValueError.",
+   "archivo": "evento.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from evento import armar_evento as a\nok=False\ntry:\n e=a('Dentista','2026-12-01T10:00:00-03:00','2026-12-01T11:00:00-03:00')\n ok=(e=={'titulo':'Dentista','inicio':'2026-12-01T10:00:00-03:00','fin':'2026-12-01T11:00:00-03:00'})\n try:\n  a('','2026-12-01T10:00:00-03:00','2026-12-01T11:00:00-03:00'); ok=False\n except ValueError:\n  pass\n try:\n  a('X','2026-12-01T11:00:00-03:00','2026-12-01T10:00:00-03:00'); ok=False\n except ValueError:\n  pass\nexcept Exception:\n ok=False\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Armar el dict del evento antes de pedirle al Calendario/API que lo cree. Compará strings ISO como texto (orden lexicográfico funciona con ISO-8601).",
+   "pistas": [
+    "if not titulo.strip(): raise ValueError",
+    "if fin <= inicio: raise ValueError"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 08:53",
+   "mochila_palabras": "python, armar_evento, validate_events",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "# evento.py con armar_evento(titulo, inicio, fin)->dict con keys titulo, inicio, fin (strings). titulo vacío → ValueError. fin <= inicio → ValueError.\n\ndef validar_events(events):\n    for event in events:\n        if not isinstance(event['titulo'], str) or len(event['titulo']) < 3:\n            raise ValueError(\"Titulo debe ser una cadena de al menos tres letras.\")\n        if not isinstance(event['inicio'], int) or not isinstance(event['fin'], int):\n            raise ValueError(\"Início y fin deben ser valores numéricos.\")\n\ndef armar_evento(titulo, inicio, fin):\n    eventos = [\n        {'titulo': titulo, 'inicio': inicio, 'fin': fin}\n    ]\n    validar_events(eventos)\n    return eventos[0]\n\n# Required names: evento.py must define, at top level and with these EXACT names (the test imports them): armar_evento. Do not rename them\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  }
+ ],
+ "ult_t": 1795953212.3699226,
+ "completado_t": 1795953372.4471488,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795953467.3116395,
+  "nota": "4 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1795953467.318563,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ }
+}

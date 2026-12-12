@@ -1,0 +1,2061 @@
+[
+ {
+  "name": "echo",
+  "module": "bash",
+  "args": "texto",
+  "does": "Print text with newline.",
+  "example": "echo hola",
+  "keywords": [
+   "print",
+   "imprimir",
+   "salida"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "printf",
+  "module": "bash",
+  "args": "formato args",
+  "does": "Formatted print, no automatic newline.",
+  "example": "printf \"%s-%d\\n\" a 5",
+  "keywords": [
+   "format",
+   "print"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "variable",
+  "module": "bash",
+  "args": "NOMBRE=valor",
+  "does": "Assign without spaces around =; read with $NOMBRE.",
+  "example": "x=3; echo \"$x\"",
+  "keywords": [
+   "var",
+   "asignar",
+   "assign"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "if",
+  "module": "bash",
+  "args": "[ cond ]; then ...; fi",
+  "does": "Conditional; spaces inside [ ] are required.",
+  "example": "if [ 2 -gt 1 ]; then echo si; fi",
+  "keywords": [
+   "condicion",
+   "test"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "for",
+  "module": "bash",
+  "args": "x in lista; do ...; done",
+  "does": "Loop over words or a range.",
+  "example": "for i in 1 2 3; do printf \"%s\" $i; done; echo",
+  "keywords": [
+   "loop",
+   "bucle"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "while",
+  "module": "bash",
+  "args": "cond; do ...; done",
+  "does": "Loop while command succeeds.",
+  "example": "i=0; while [ $i -lt 3 ]; do i=$((i+1)); done; echo $i",
+  "keywords": [
+   "loop",
+   "bucle"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "aritmetica",
+  "module": "bash",
+  "args": "$(( expr ))",
+  "does": "Integer arithmetic.",
+  "example": "echo $((7*6))",
+  "keywords": [
+   "math",
+   "suma",
+   "calc"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "funcion",
+  "module": "bash",
+  "args": "nombre() { ...; }",
+  "does": "Define a function; args are $1 $2; return code with return.",
+  "example": "f() { echo \"a$1\"; }; f 9",
+  "keywords": [
+   "function",
+   "def"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "sustitucion",
+  "module": "bash",
+  "args": "$(cmd)",
+  "does": "Capture command output.",
+  "example": "n=$(echo abc | wc -c); echo $n",
+  "keywords": [
+   "capture",
+   "output"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "read",
+  "module": "bash",
+  "args": "-r var",
+  "does": "Read a line from stdin.",
+  "example": "echo hola | { read -r l; echo \"$l!\"; }",
+  "keywords": [
+   "input",
+   "leer",
+   "stdin"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "array",
+  "module": "bash",
+  "args": "a=(x y z)",
+  "does": "Indexed array; ${a[1]}, ${#a[@]}.",
+  "example": "a=(x y z); echo ${a[1]} ${#a[@]}",
+  "keywords": [
+   "lista",
+   "list"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "grep",
+  "module": "bash",
+  "args": "patron archivo",
+  "does": "Print lines matching a pattern; -c counts, -q quiet.",
+  "example": "printf \"a\\nb\\na\\n\" | grep -c a",
+  "keywords": [
+   "buscar",
+   "search",
+   "filter"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "sed",
+  "module": "bash",
+  "args": "s/a/b/g",
+  "does": "Stream edit: replace text.",
+  "example": "echo gato | sed s/g/p/",
+  "keywords": [
+   "replace",
+   "reemplazar"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "awk",
+  "module": "bash",
+  "args": "'{print $1}'",
+  "does": "Split columns; $1 first field.",
+  "example": "echo \"a b c\" | awk \"{print \\$2}\"",
+  "keywords": [
+   "columna",
+   "field"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "cut",
+  "module": "bash",
+  "args": "-d, -f2",
+  "does": "Take fields by delimiter.",
+  "example": "echo \"a,b,c\" | cut -d, -f2",
+  "keywords": [
+   "columna",
+   "split"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "sort",
+  "module": "bash",
+  "args": "-n | uniq -c",
+  "does": "Sort lines (-n numeric); uniq removes adjacent repeats.",
+  "example": "printf \"3\\n1\\n2\\n\" | sort -n | tr \"\\n\" \" \"; echo",
+  "keywords": [
+   "ordenar",
+   "order"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "wc",
+  "module": "bash",
+  "args": "-l",
+  "does": "Count lines (-l), words (-w), bytes (-c).",
+  "example": "printf \"a\\nb\\n\" | wc -l",
+  "keywords": [
+   "contar",
+   "count"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "test_archivo",
+  "module": "bash",
+  "args": "[ -f ruta ]",
+  "does": "True if regular file exists (-d dir, -e any).",
+  "example": "[ -d / ] && echo dir",
+  "keywords": [
+   "exists",
+   "existe",
+   "file"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "redireccion",
+  "module": "bash",
+  "args": "> >> 2>&1",
+  "does": "Write/append stdout to file; 2>&1 joins stderr.",
+  "example": "echo x > _d1 2>&1; cat _d1",
+  "keywords": [
+   "file",
+   "archivo",
+   "stderr"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "case",
+  "module": "bash",
+  "args": "$x in a) ...;; esac",
+  "does": "Multi-branch match on patterns.",
+  "example": "x=b; case $x in a) echo A;; b) echo B;; esac",
+  "keywords": [
+   "switch",
+   "match"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "exit_code",
+  "module": "bash",
+  "args": "$?",
+  "does": "Exit status of last command (0 = ok).",
+  "example": "false; echo $?",
+  "keywords": [
+   "status",
+   "error"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "comillas",
+  "module": "bash",
+  "args": "\"$var\"",
+  "does": "Double quotes expand vars, single quotes do not.",
+  "example": "v=1; echo \"$v\" '$v'",
+  "keywords": [
+   "quote",
+   "string"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "set_e",
+  "module": "bash",
+  "args": "set -euo pipefail",
+  "does": "Stop on first error / unset var.",
+  "example": "bash -c \"set -e; false; echo no\"; echo $?",
+  "keywords": [
+   "strict",
+   "error"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "tr",
+  "module": "bash",
+  "args": "",
+  "does": "Imprime la palabra HOLA en minúsculas.",
+  "example": "echo HOLA | tr 'A-Z' 'a-z'",
+  "keywords": [
+   "tr"
+  ],
+  "probado": "pixel: ej40 08/11"
+ },
+ {
+  "name": "seq",
+  "module": "bash",
+  "args": "",
+  "does": "Imprime los números del 1 al 5 separados por un espacio.",
+  "example": "echo $(seq 1 5)",
+  "keywords": [
+   "seq"
+  ],
+  "probado": "pixel: ej40 08/11"
+ },
+ {
+  "name": "longitud",
+  "module": "bash",
+  "args": "",
+  "does": "Imprime la cantidad de letras de la palabra termux.",
+  "example": "p=termux; echo ${#p}",
+  "keywords": [
+   "longitud"
+  ],
+  "probado": "pixel: ej40 08/11"
+ },
+ {
+  "name": "rev",
+  "module": "bash",
+  "args": "",
+  "does": "Imprime la palabra pixel al revés.",
+  "example": "echo pixel | rev",
+  "keywords": [
+   "rev"
+  ],
+  "probado": "pixel: ej40 08/11"
+ },
+ {
+  "name": "mayusculas",
+  "module": "tr",
+  "args": "conjunto1 conjunto2",
+  "does": "Pasar texto a MAYÚSCULAS: tr cambia cada letra del primer rango por la del segundo (minúsculas → mayúsculas). En bash también existe ${var^^}. No hace falta un bucle por palabra: se le pasa toda la frase por la tubería.",
+  "example": "echo 'texto' | tr '<rango chico>' '<rango grande>'",
+  "keywords": [
+   "mayusculas",
+   "mayúsculas",
+   "uppercase",
+   "tr",
+   "^^"
+  ]
+ },
+ {
+  "name": "archivo_lineas_contar",
+  "module": "bash",
+  "args": "printf '%s\\n' ... > f.txt; wc -l < f.txt",
+  "does": "Crear un archivo con varias líneas (una palabra por línea) y contar cuántas tiene. printf '%s\\n' escribe cada palabra en su propia línea; > guarda en el archivo; wc -l < f.txt imprime solo el número. No use echo con comas ni tr: eso no crea líneas.",
+  "example": "printf '%s\\n' tren luna mar > f.txt\nwc -l < f.txt   # 3",
+  "keywords": [
+   "crear archivo",
+   "líneas",
+   "una por línea",
+   "cuántas líneas",
+   "contar",
+   "wc",
+   "f.txt"
+  ],
+  "probado": "pixel 17/11"
+ },
+ {
+  "name": "palabras_mayusculas",
+  "module": "bash",
+  "args": "echo palabras | tr 'a-z' 'A-Z'",
+  "does": "Pasar a MAYÚSCULAS unas palabras separadas por un espacio: escríbalas una sola vez y páselas por tr. No las escriba a mano ni las repita dos veces. Si piden corchetes, envuelva el resultado: echo \"[$(...)]\".",
+  "example": "echo 'nube gato sol' | tr 'a-z' 'A-Z'   # NUBE GATO SOL\necho \"[$(echo 'nube sol' | tr 'a-z' 'A-Z')]\"   # [NUBE SOL]",
+  "keywords": [
+   "mayúsculas",
+   "separadas por un espacio",
+   "tr",
+   "corchetes",
+   "upper"
+  ],
+  "probado": "pixel 17/11"
+ },
+ {
+  "name": "test",
+  "module": "bash",
+  "args": "test [expr]",
+  "does": "Evaluate conditional expression.",
+  "example": "test 3 -gt 2 && echo si   # -> si",
+  "keywords": [
+   "test",
+   "evaluate",
+   "conditional",
+   "expression"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "declare",
+  "module": "bash",
+  "args": "declare [-aAfFgiIlnrtux] [name[=value] ...] or declare -p [-aAfFilnrtux] [name .",
+  "does": "Set variable values and attributes.",
+  "example": "declare -i n=5+2; echo $n   # -> 7",
+  "keywords": [
+   "declare",
+   "variable",
+   "values",
+   "attributes"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "export",
+  "module": "bash",
+  "args": "export [-fn] [name[=value] ...] or export -p [-f]",
+  "does": "Set export attribute for shell variables.",
+  "example": "export WAIX_X=1; env | grep -c WAIX_X   # -> 1",
+  "keywords": [
+   "export",
+   "attribute",
+   "shell"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "unset",
+  "module": "bash",
+  "args": "unset [-f] [-v] [-n] [name ...]",
+  "does": "Unset values and attributes of shell variables and functions.",
+  "example": "x=1; unset x; echo ${x:-vacio}   # -> vacio",
+  "keywords": [
+   "unset",
+   "values",
+   "attributes"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "shift",
+  "module": "bash",
+  "args": "shift [n]",
+  "does": "Shift positional parameters.",
+  "example": "set -- a b c; shift; echo $1   # -> b",
+  "keywords": [
+   "shift",
+   "positional",
+   "parameters"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "set",
+  "module": "bash",
+  "args": "set [-abefhkmnptuvxBCEHPT] [-o option-name] [--] [-] [arg ...]",
+  "does": "Set or unset values of shell options and positional parameters.",
+  "example": "set -- a b; echo $#   # -> 2",
+  "keywords": [
+   "set",
+   "unset",
+   "values",
+   "shell"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "local",
+  "module": "bash",
+  "args": "local [option] name[=value] ...",
+  "does": "Define local variables.",
+  "example": "f() { local v=hola; echo $v; }; f   # -> hola",
+  "keywords": [
+   "local",
+   "define",
+   "variables"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "let",
+  "module": "bash",
+  "args": "let arg [arg ...]",
+  "does": "Evaluate arithmetic expressions.",
+  "example": "let 'n = 3 * 4'; echo $n   # -> 12",
+  "keywords": [
+   "let",
+   "evaluate",
+   "arithmetic",
+   "expressions"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "mapfile",
+  "module": "bash",
+  "args": "mapfile [-d delim] [-n count] [-O origin] [-s count] [-t] [-u fd] [-C callback] ",
+  "does": "Read lines from the standard input into an indexed array variable.",
+  "example": "mapfile -t L < <(printf 'a\\nb\\n'); echo ${#L[@]}   # -> 2",
+  "keywords": [
+   "mapfile",
+   "read",
+   "lines",
+   "indexed"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "readarray",
+  "module": "bash",
+  "args": "readarray [-d delim] [-n count] [-O origin] [-s count] [-t] [-u fd] [-C callback",
+  "does": "Read lines from a file into an array variable.",
+  "example": "readarray -t L < <(printf 'a\\nb\\n'); echo ${L[1]}   # -> b",
+  "keywords": [
+   "readarray",
+   "read",
+   "lines",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "getopts",
+  "module": "bash",
+  "args": "getopts optstring name [arg ...]",
+  "does": "Parse option arguments.",
+  "example": "set -- -v; getopts v o && echo $o   # -> v",
+  "keywords": [
+   "getopts",
+   "parse",
+   "option",
+   "arguments"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "type",
+  "module": "bash",
+  "args": "type [-afptP] name [name ...]",
+  "does": "Display information about command type.",
+  "example": "type -t echo   # -> builtin",
+  "keywords": [
+   "type",
+   "display",
+   "information",
+   "about"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "command",
+  "module": "bash",
+  "args": "command [-pVv] command [arg ...]",
+  "does": "Execute a simple command or display information about commands.",
+  "example": "command -v bash   # -> /data/data/com.termux/files/usr/bin/bash",
+  "keywords": [
+   "command",
+   "execute",
+   "simple"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "trap",
+  "module": "bash",
+  "args": "trap [-Plp] [[action] signal_spec ...]",
+  "does": "Trap signals and other events.",
+  "example": "trap 'echo fin' EXIT; true   # -> fin",
+  "keywords": [
+   "trap",
+   "signals",
+   "other"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "eval",
+  "module": "bash",
+  "args": "eval [arg ...]",
+  "does": "Execute arguments as a shell command.",
+  "example": "c='echo hola'; eval \"$c\"   # -> hola",
+  "keywords": [
+   "eval",
+   "execute",
+   "arguments",
+   "shell"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "source",
+  "module": "bash",
+  "args": "source [-p path] filename [arguments]",
+  "does": "Execute commands from a file in the current shell.",
+  "example": "echo 'V=3' > v.sh; source v.sh; echo $V   # -> 3",
+  "keywords": [
+   "source",
+   "execute",
+   "commands",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "pushd",
+  "module": "bash",
+  "args": "pushd [-n] [+N | -N | dir]",
+  "does": "Add directories to stack.",
+  "example": "mkdir -p d; pushd d > /dev/null; basename \"$PWD\"   # -> d",
+  "keywords": [
+   "pushd",
+   "directories",
+   "stack"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "popd",
+  "module": "bash",
+  "args": "popd [-n] [+N | -N]",
+  "does": "Remove directories from stack.",
+  "example": "mkdir -p d; pushd d > /dev/null; popd > /dev/null; echo ok   # -> ok",
+  "keywords": [
+   "popd",
+   "remove",
+   "directories",
+   "stack"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "dirs",
+  "module": "bash",
+  "args": "dirs [-clpv] [+N] [-N]",
+  "does": "Display directory stack.",
+  "example": "dirs | wc -w   # -> 1",
+  "keywords": [
+   "dirs",
+   "display",
+   "directory",
+   "stack"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "umask",
+  "module": "bash",
+  "args": "umask [-p] [-S] [mode]",
+  "does": "Display or set file mode mask.",
+  "example": "umask   # -> 0077",
+  "keywords": [
+   "umask",
+   "display",
+   "file",
+   "mode"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "ulimit",
+  "module": "bash",
+  "args": "ulimit [-SHabcdefiklmnpqrstuvxPRT] [limit]",
+  "does": "Modify shell resource limits.",
+  "example": "ulimit -n   # -> 32768",
+  "keywords": [
+   "ulimit",
+   "modify",
+   "shell",
+   "resource"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "times",
+  "module": "bash",
+  "args": "times",
+  "does": "Display process times.",
+  "example": "times | head -1   # -> 0m0.000s 0m0.000s",
+  "keywords": [
+   "times",
+   "display",
+   "process"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "wait",
+  "module": "bash",
+  "args": "wait [-fn] [-p var] [id ...]",
+  "does": "Wait for job completion and return exit status.",
+  "example": "sleep 0 & wait; echo listo   # -> listo",
+  "keywords": [
+   "wait",
+   "completion",
+   "return"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "jobs",
+  "module": "bash",
+  "args": "jobs [-lnprs] [jobspec ...] or jobs -x command [args]",
+  "does": "Display status of jobs.",
+  "example": "jobs; echo ok   # -> ok",
+  "keywords": [
+   "jobs",
+   "display",
+   "status"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "kill",
+  "module": "bash",
+  "args": "kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]",
+  "does": "Send a signal to a job.",
+  "example": "kill -l 9   # -> KILL",
+  "keywords": [
+   "kill",
+   "send",
+   "signal"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "hash",
+  "module": "bash",
+  "args": "hash [-lr] [-p pathname] [-dt] [name ...]",
+  "does": "Remember or display program locations.",
+  "example": "hash -r; echo ok   # -> ok",
+  "keywords": [
+   "hash",
+   "remember",
+   "display",
+   "program"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "alias",
+  "module": "bash",
+  "args": "alias [-p] [name[=value] ... ]",
+  "does": "Define or display aliases.",
+  "example": "shopt -s expand_aliases; alias l='ls -l'; alias l   # -> alias l='ls -l'",
+  "keywords": [
+   "alias",
+   "define",
+   "display",
+   "aliases"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "shopt",
+  "module": "bash",
+  "args": "shopt [-pqsu] [-o] [optname ...]",
+  "does": "Set and unset shell options.",
+  "example": "shopt -q extglob; echo $?   # -> 1",
+  "keywords": [
+   "shopt",
+   "unset",
+   "shell",
+   "options"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "compgen",
+  "module": "bash",
+  "args": "compgen [-V varname] [-abcdefgjksuv] [-o option] [-A action] [-G globpat] [-W wo",
+  "does": "Display possible completions depending on the options.",
+  "example": "compgen -b | head -3   # -> .",
+  "keywords": [
+   "compgen",
+   "display",
+   "possible",
+   "completions"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "builtin",
+  "module": "bash",
+  "args": "builtin [shell-builtin [arg ...]]",
+  "does": "Execute shell builtins.",
+  "example": "builtin echo hola   # -> hola",
+  "keywords": [
+   "builtin",
+   "execute",
+   "shell",
+   "builtins"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "enable",
+  "module": "bash",
+  "args": "enable [-a] [-dnps] [-f filename] [name ...]",
+  "does": "Enable and disable shell builtins.",
+  "example": "enable -a | head -2   # -> enable .",
+  "keywords": [
+   "enable",
+   "disable",
+   "shell"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "help",
+  "module": "bash",
+  "args": "help [-dms] [pattern ...]",
+  "does": "Display information about builtin commands.",
+  "example": "help -d cd   # -> cd - Change the shell working directory.",
+  "keywords": [
+   "help",
+   "display",
+   "information",
+   "about"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "exit",
+  "module": "bash",
+  "args": "exit [n]",
+  "does": "Exit the shell.",
+  "example": "(exit 3); echo $?   # -> 3",
+  "keywords": [
+   "exit",
+   "shell"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "return",
+  "module": "bash",
+  "args": "return [n]",
+  "does": "Return from a shell function.",
+  "example": "f() { return 4; }; f; echo $?   # -> 4",
+  "keywords": [
+   "return",
+   "shell",
+   "function"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "break",
+  "module": "bash",
+  "args": "break [n]",
+  "does": "Exit for, while, or until loops.",
+  "example": "for i in 1 2 3; do [ $i = 2 ] && break; echo $i; done   # -> 1",
+  "keywords": [
+   "break",
+   "exit",
+   "while",
+   "until"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "continue",
+  "module": "bash",
+  "args": "continue [n]",
+  "does": "Resume for, while, or until loops.",
+  "example": "for i in 1 2 3; do [ $i = 2 ] && continue; echo $i; done   # -> 1",
+  "keywords": [
+   "continue",
+   "resume",
+   "while",
+   "until"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "true",
+  "module": "bash",
+  "args": "true",
+  "does": "Return a successful result.",
+  "example": "true && echo si   # -> si",
+  "keywords": [
+   "true",
+   "return",
+   "successful",
+   "result"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "false",
+  "module": "bash",
+  "args": "false",
+  "does": "Return an unsuccessful result.",
+  "example": "false || echo no   # -> no",
+  "keywords": [
+   "false",
+   "return",
+   "unsuccessful",
+   "result"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "uniq",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/uniq [OPTION]... [INPUT [OUTPUT]]",
+  "does": "Filter adjacent matching lines from INPUT (or standard input),",
+  "example": "printf 'a\\na\\nb\\n' | uniq -c   # -> 2 a",
+  "keywords": [
+   "uniq",
+   "filter",
+   "adjacent",
+   "matching"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "head",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/head [OPTION]... [FILE]...",
+  "does": "Print the first 10 lines of each FILE to standard output.",
+  "example": "seq 10 | head -n 3   # -> 1",
+  "keywords": [
+   "head",
+   "print",
+   "first",
+   "lines"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "tail",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/tail [OPTION]... [FILE]...",
+  "does": "Print the last 10 lines of each FILE to standard output.",
+  "example": "seq 10 | tail -n 2   # -> 9",
+  "keywords": [
+   "tail",
+   "print",
+   "last",
+   "lines"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "date",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/date [OPTION]... [+FORMAT]",
+  "does": "Display date and time in the given FORMAT.",
+  "example": "date +%Y-%m-%d   # -> 2026-11-27",
+  "keywords": [
+   "date",
+   "display",
+   "time"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "basename",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/basename NAME [SUFFIX]",
+  "does": "Print NAME with any leading directory components removed.",
+  "example": "basename /a/b/c.txt .txt   # -> c",
+  "keywords": [
+   "basename",
+   "print",
+   "name",
+   "leading"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "dirname",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/dirname [OPTION] NAME...",
+  "does": "Output each NAME with its last non-slash component and trailing slashes",
+  "example": "dirname /a/b/c.txt   # -> /a/b",
+  "keywords": [
+   "dirname",
+   "name",
+   "last",
+   "slash"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "realpath",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/realpath [OPTION]... FILE...",
+  "does": "Print the resolved absolute file name.",
+  "example": "realpath .   # -> /data/data/com.termux/files/usr/tmp/pe_d",
+  "keywords": [
+   "realpath",
+   "print",
+   "resolved",
+   "absolute"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "tee",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/tee [OPTION]... [FILE]...",
+  "does": "Copy standard input to each FILE, and also to standard output.",
+  "example": "echo hola | tee copia.txt   # -> hola",
+  "keywords": [
+   "tee",
+   "copy",
+   "file",
+   "also"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "xargs",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/xargs [OPTION]... COMMAND [INITIAL-ARGS]...",
+  "does": "Run COMMAND with arguments INITIAL-ARGS and more arguments read from input.",
+  "example": "printf 'a b c' | xargs -n1 echo   # -> a",
+  "keywords": [
+   "xargs",
+   "command",
+   "arguments",
+   "initial"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "find",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/find [-H] [-L] [-P] [-Olevel] [-D debugopts]",
+  "does": "Default path is the current directory; default expression is -print.",
+  "example": "touch a.txt; find . -maxdepth 1 -name '*.txt'   # -> ./a.txt",
+  "keywords": [
+   "find",
+   "default",
+   "path",
+   "current"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "stat",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/stat [OPTION]... FILE...",
+  "does": "Display file or file system status.",
+  "example": "echo hola > a.txt; stat -c %s a.txt   # -> 5",
+  "keywords": [
+   "stat",
+   "display",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "expr",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/expr EXPRESSION",
+  "does": "display this help and exit",
+  "example": "expr 7 % 3   # -> 1",
+  "keywords": [
+   "expr",
+   "display",
+   "help",
+   "exit"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "base64",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/base64 [OPTION]... [FILE]",
+  "does": "Base64 encode or decode FILE, or standard input, to standard output.",
+  "example": "echo hola | base64   # -> aG9sYQo=",
+  "keywords": [
+   "base64",
+   "base",
+   "encode",
+   "decode"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "sha256sum",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/sha256sum [OPTION]... [FILE]...",
+  "does": "Print or check SHA256 checksums.",
+  "example": "echo hola | sha256sum | cut -c1-16   # -> 133ee989293f9273",
+  "keywords": [
+   "sha256sum",
+   "print",
+   "check",
+   "checksums"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "md5sum",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/md5sum [OPTION]... [FILE]...",
+  "does": "Print or check MD5 checksums.",
+  "example": "echo hola | md5sum | cut -c1-8   # -> 916f4c31",
+  "keywords": [
+   "md5sum",
+   "print",
+   "check",
+   "checksums"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "od",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/od [OPTION]... [FILE]...",
+  "does": "Write an unambiguous representation, octal bytes by default,",
+  "example": "printf 'A' | od -An -tx1   # -> 41",
+  "keywords": [
+   "od",
+   "write",
+   "unambiguous",
+   "representation"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "nl",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/nl [OPTION]... [FILE]...",
+  "does": "Write each FILE to standard output, with line numbers added.",
+  "example": "printf 'a\\nb\\n' | nl   # -> 1\ta",
+  "keywords": [
+   "nl",
+   "write",
+   "file",
+   "line"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "paste",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/paste [OPTION]... [FILE]...",
+  "does": "Write lines consisting of the sequentially corresponding lines from",
+  "example": "printf 'a\\nb\\n' | paste -sd,   # -> a,b",
+  "keywords": [
+   "paste",
+   "write",
+   "lines",
+   "consisting"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "comm",
+  "module": "bash",
+  "args": "command [-pVv] command [arg ...]",
+  "does": "Execute a simple command or display information about commands.",
+  "example": "comm -12 <(printf 'a\\nb\\n') <(printf 'b\\nc\\n')   # -> b",
+  "keywords": [
+   "comm",
+   "execute",
+   "simple",
+   "command"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "fold",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/fold [OPTION]... [FILE]...",
+  "does": "Wrap input lines in each FILE, writing to standard output.",
+  "example": "echo abcdef | fold -w 2   # -> ab",
+  "keywords": [
+   "fold",
+   "wrap",
+   "lines",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "diff",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/diff [OPTION]... FILES",
+  "does": "Compare FILES line by line.",
+  "example": "diff <(echo a) <(echo a) && echo iguales   # -> iguales",
+  "keywords": [
+   "diff",
+   "compare",
+   "files",
+   "line"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "cmp",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/cmp [OPTION]... FILE1 [FILE2 [SKIP1 [SKIP2]]",
+  "does": "Compare two files byte by byte.",
+  "example": "cmp <(echo a) <(echo a) && echo iguales   # -> iguales",
+  "keywords": [
+   "cmp",
+   "compare",
+   "files",
+   "byte"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "sleep",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/sleep NUMBER[SUFFIX]...",
+  "does": "Pause for NUMBER seconds, where NUMBER is an integer or floating-point.",
+  "example": "sleep 0.1; echo ok   # -> ok",
+  "keywords": [
+   "sleep",
+   "pause",
+   "number",
+   "seconds"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "timeout",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/timeout [OPTION]... DURATION COMMAND [ARG]..",
+  "does": "Start COMMAND, and kill it if still running after DURATION.",
+  "example": "timeout 2 sleep 0.1; echo $?   # -> 0",
+  "keywords": [
+   "timeout",
+   "start",
+   "command",
+   "kill"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "env",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/env [OPTION]... [-] [NAME=VALUE]... [COMMAND",
+  "does": "Set each NAME to VALUE in the environment and run COMMAND.",
+  "example": "env -i A=1 sh -c 'echo $A'   # -> 1",
+  "keywords": [
+   "env",
+   "name",
+   "value",
+   "environment"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "printenv",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/printenv [OPTION] [VARIABLE]...",
+  "does": "Print the values of the specified environment VARIABLE(s).",
+  "example": "printenv HOME   # -> /data/data/com.termux/files/home",
+  "keywords": [
+   "printenv",
+   "print",
+   "values",
+   "specified"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "factor",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/factor [OPTION] [NUMBER]...",
+  "does": "Print the prime factors of each specified integer NUMBER.  If none",
+  "example": "factor 12   # -> 12: 2 2 3",
+  "keywords": [
+   "factor",
+   "print",
+   "prime",
+   "factors"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "numfmt",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/numfmt [OPTION]... [NUMBER]...",
+  "does": "Reformat NUMBER(s), or the numbers from standard input if none are specified.",
+  "example": "numfmt --to=iec 2048   # -> 2.0K",
+  "keywords": [
+   "numfmt",
+   "reformat",
+   "number",
+   "numbers"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "shuf",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/shuf [OPTION]... [FILE]",
+  "does": "Write a random permutation of the input lines to standard output.",
+  "example": "seq 3 | shuf | wc -l   # -> 3",
+  "keywords": [
+   "shuf",
+   "write",
+   "random",
+   "permutation"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "tac",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/tac [OPTION]... [FILE]...",
+  "does": "Write each FILE to standard output, last line first.",
+  "example": "printf 'a\\nb\\n' | tac   # -> b",
+  "keywords": [
+   "tac",
+   "write",
+   "file",
+   "last"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "expand",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/expand [OPTION]... [FILE]...",
+  "does": "Convert tabs in each FILE to spaces, writing to standard output.",
+  "example": "printf 'a\\tb\\n' | expand -t 2   # -> a b",
+  "keywords": [
+   "expand",
+   "convert",
+   "tabs",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "split",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/split [OPTION]... [FILE [PREFIX]]",
+  "does": "Output pieces of FILE to PREFIXaa, PREFIXab, ...;",
+  "example": "seq 4 | split -l 2 - parte_; ls parte_* | wc -l   # -> 2",
+  "keywords": [
+   "split",
+   "pieces",
+   "file",
+   "prefixaa"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "join",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/join [OPTION]... FILE1 FILE2",
+  "does": "For each pair of input lines with identical join fields, write a line to",
+  "example": "join <(printf '1 a\\n') <(printf '1 b\\n')   # -> 1 a b",
+  "keywords": [
+   "join",
+   "pair",
+   "lines",
+   "identical"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "column",
+  "module": "bash",
+  "args": "column",
+  "does": "column [options] [<file>...]",
+  "example": "printf 'a b\\nccc d\\n' | column -t   # -> a    b",
+  "keywords": [
+   "column",
+   "options",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "mktemp",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/mktemp [OPTION]... [TEMPLATE]",
+  "does": "Create a temporary file or directory, safely, and print its name.",
+  "example": "f=$(mktemp -p .); [ -f \"$f\" ] && echo creado   # -> creado",
+  "keywords": [
+   "mktemp",
+   "create",
+   "temporary",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "touch",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/touch [OPTION]... FILE...",
+  "does": "Update the access and modification times of each FILE to the current time.",
+  "example": "touch nuevo.txt; ls nuevo.txt   # -> nuevo.txt",
+  "keywords": [
+   "touch",
+   "update",
+   "access",
+   "modification"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "mkdir",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/mkdir [OPTION]... DIRECTORY...",
+  "does": "Create the DIRECTORY(ies), if they do not already exist.",
+  "example": "mkdir -p a/b; ls -d a/b   # -> a/b",
+  "keywords": [
+   "mkdir",
+   "create",
+   "directory",
+   "they"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "cp",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/cp [OPTION]... [-T] SOURCE DEST",
+  "does": "Copy SOURCE to DEST, or multiple SOURCE(s) to DIRECTORY.",
+  "example": "echo x > o.txt; cp o.txt c.txt; cat c.txt   # -> x",
+  "keywords": [
+   "cp",
+   "copy",
+   "source",
+   "dest"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "mv",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/mv [OPTION]... [-T] SOURCE DEST",
+  "does": "Rename SOURCE to DEST, or move SOURCE(s) to DIRECTORY.",
+  "example": "echo x > o.txt; mv o.txt n.txt; cat n.txt   # -> x",
+  "keywords": [
+   "mv",
+   "rename",
+   "source",
+   "dest"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "ln",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/ln [OPTION]... [-T] TARGET LINK_NAME",
+  "does": "In the 1st form, create a link to TARGET with the name LINK_NAME.",
+  "example": "echo x > o.txt; ln -s o.txt l.txt; cat l.txt   # -> x",
+  "keywords": [
+   "ln",
+   "form",
+   "create",
+   "link"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "chmod",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/chmod [OPTION]... MODE[,MODE]... FILE...",
+  "does": "Change the mode of each FILE to MODE.",
+  "example": "echo x > s.sh; chmod u+x s.sh; [ -x s.sh ] && echo ejecutable   # -> ejecutable",
+  "keywords": [
+   "chmod",
+   "change",
+   "mode",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "ls",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/ls [OPTION]... [FILE]...",
+  "does": "List information about the FILEs (the current directory by default).",
+  "example": "touch a b; ls   # -> a",
+  "keywords": [
+   "ls",
+   "list",
+   "information",
+   "about"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "cat",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/cat [OPTION]... [FILE]...",
+  "does": "Concatenate FILE(s) to standard output.",
+  "example": "echo hola > a.txt; cat a.txt   # -> hola",
+  "keywords": [
+   "cat",
+   "concatenate",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "id",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/id [OPTION]... [USER]...",
+  "does": "Print user and group information for each specified USER,",
+  "example": "id -u   # -> 10295",
+  "keywords": [
+   "id",
+   "print",
+   "user",
+   "group"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "uname",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/uname [OPTION]...",
+  "does": "Print certain system information.  With no OPTION, same as -s.",
+  "example": "uname -m   # -> aarch64",
+  "keywords": [
+   "uname",
+   "print",
+   "certain",
+   "system"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "du",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/du [OPTION]... [FILE]...",
+  "does": "Summarize device usage of the set of FILEs, recursively for directories.",
+  "example": "du -s . | cut -f2   # -> .",
+  "keywords": [
+   "du",
+   "summarize",
+   "device",
+   "usage"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "df",
+  "module": "bash",
+  "args": "df [-HPkhi] [-t type] [FILE...]",
+  "does": "The \"disk free\" command shows total/used/available disk space for",
+  "example": "df -h . | tail -1 | wc -l   # -> 1",
+  "keywords": [
+   "df",
+   "disk",
+   "free",
+   "command"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "readlink",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/readlink [OPTION]... FILE...",
+  "does": "Print value of a symbolic link or canonical file name",
+  "example": "touch o; ln -s o l; readlink l   # -> o",
+  "keywords": [
+   "readlink",
+   "print",
+   "value",
+   "symbolic"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "gzip",
+  "module": "bash",
+  "args": "gzip [-19cdfk] [FILE...]",
+  "does": "Compress files. With no files, compresses stdin to stdout.",
+  "example": "echo hola | gzip | gzip -d   # -> hola",
+  "keywords": [
+   "gzip",
+   "compress",
+   "files"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "tar",
+  "module": "bash",
+  "args": "tar [OPTION...] [FILE]...",
+  "does": "GNU 'tar' saves many files together into a single tape or disk archive, and can",
+  "example": "echo x > f.txt; tar -cf t.tar f.txt; tar -tf t.tar   # -> f.txt",
+  "keywords": [
+   "tar",
+   "saves",
+   "many",
+   "files"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "nice",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/nice [OPTION] [COMMAND [ARG]...]",
+  "does": "Run COMMAND with an adjusted niceness, which affects process scheduling.",
+  "example": "nice -n 10 echo baja   # -> baja",
+  "keywords": [
+   "nice",
+   "command",
+   "adjusted",
+   "niceness"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "bc",
+  "module": "bash",
+  "args": "bc [options] [file...]",
+  "does": "Copyright (c) 2018-2021 Gavin D. Howard and contributors",
+  "example": "echo '2^10' | bc   # -> 1024",
+  "keywords": [
+   "bc",
+   "copyright",
+   "gavin",
+   "howard"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "iconv",
+  "module": "bash",
+  "args": "iconv [-f FROM] [-t TO] [FILE...]",
+  "does": "Convert character encoding of files.",
+  "example": "echo hola | iconv -f utf-8 -t ascii   # -> hola",
+  "keywords": [
+   "iconv",
+   "convert",
+   "character",
+   "encoding"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "cksum",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/cksum [OPTION]... [FILE]...",
+  "does": "Print or verify checksums.",
+  "example": "echo hola | cksum   # -> 4003563917 5",
+  "keywords": [
+   "cksum",
+   "print",
+   "verify",
+   "checksums"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "sum",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/sum [OPTION]... [FILE]...",
+  "does": "Print or check BSD (16-bit) checksums.",
+  "example": "echo hola | sum   # -> 57449     1",
+  "keywords": [
+   "sum",
+   "print",
+   "check",
+   "checksums"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "yes",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/yes [STRING]...",
+  "does": "Repeatedly output a line with all specified STRING(s), or 'y'.",
+  "example": "yes | head -n 2   # -> y",
+  "keywords": [
+   "yes",
+   "repeatedly",
+   "line",
+   "specified"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "unexpand",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/unexpand [OPTION]... [FILE]...",
+  "does": "Convert blanks in each FILE to tabs, writing to standard output.",
+  "example": "echo '        a' | unexpand -a | od -c | head -1   # -> 0000000  \\t   a  \\n",
+  "keywords": [
+   "unexpand",
+   "convert",
+   "blanks",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "truncate",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/truncate OPTION... FILE...",
+  "does": "Shrink or extend the size of each FILE to the specified size",
+  "example": "echo hola > t.txt; truncate -s 2 t.txt; cat t.txt   # -> ho",
+  "keywords": [
+   "truncate",
+   "shrink",
+   "extend",
+   "size"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "csplit",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/csplit [OPTION]... FILE PATTERN...",
+  "does": "Output pieces of FILE separated by PATTERN(s) to files 'xx00', 'xx01', ...,",
+  "example": "printf 'a\\n--\\nb\\n' | csplit -s - '/--/'; ls xx* | wc -l   # -> 2",
+  "keywords": [
+   "csplit",
+   "pieces",
+   "file",
+   "separated"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "pr",
+  "module": "bash",
+  "args": "printf [-v var] format [arguments]",
+  "does": "Formats and prints ARGUMENTS under control of the FORMAT.",
+  "example": "printf 'a\\nb\\n' | pr -2 -t   # -> a\t\t\t\t    b",
+  "keywords": [
+   "pr",
+   "formats",
+   "prints",
+   "arguments"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "fmt",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/fmt [-WIDTH] [OPTION]... [FILE]...",
+  "does": "Reformat each paragraph in the FILE(s), writing to standard output.",
+  "example": "echo 'uno dos tres' | fmt -w 8   # -> uno",
+  "keywords": [
+   "fmt",
+   "reformat",
+   "paragraph",
+   "file"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "tsort",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/tsort [OPTION] [FILE]",
+  "does": "Write totally ordered list consistent with the partial ordering in FILE.",
+  "example": "echo 'a b' | tsort   # -> a",
+  "keywords": [
+   "tsort",
+   "write",
+   "totally",
+   "ordered"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "whoami",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/whoami [OPTION]...",
+  "does": "Print the user name associated with the current effective user ID.",
+  "example": "whoami   # -> u0_aXXX",
+  "keywords": [
+   "whoami",
+   "print",
+   "user",
+   "name"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "getprop",
+  "module": "bash",
+  "args": "getprop [-TZ] [NAME [DEFAULT]]",
+  "does": "Gets an Android system property, or lists them all.",
+  "example": "getprop ro.product.model | wc -l   # -> 1",
+  "keywords": [
+   "getprop",
+   "gets",
+   "android",
+   "system"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "sha1sum",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/sha1sum [OPTION]... [FILE]...",
+  "does": "Print or check SHA1 checksums.",
+  "example": "echo hola | sha1sum | cut -c1-8   # -> 63bbfea8",
+  "keywords": [
+   "sha1sum",
+   "print",
+   "check",
+   "checksums"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "b2sum",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/b2sum [OPTION]... [FILE]...",
+  "does": "Print or check BLAKE2b (512-bit) checksums.",
+  "example": "echo hola | b2sum | cut -c1-8   # -> 4f8834d4",
+  "keywords": [
+   "b2sum",
+   "print",
+   "check",
+   "blake"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "base32",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/base32 [OPTION]... [FILE]",
+  "does": "Base32 encode or decode FILE, or standard input, to standard output.",
+  "example": "echo hola | base32   # -> NBXWYYIK",
+  "keywords": [
+   "base32",
+   "base",
+   "encode",
+   "decode"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "basenc",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/basenc [OPTION]... [FILE]",
+  "does": "basenc encode or decode FILE, or standard input, to standard output.",
+  "example": "echo hola | basenc --base16   # -> 686F6C610A",
+  "keywords": [
+   "basenc",
+   "encode",
+   "decode"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "nproc",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/nproc [OPTION]...",
+  "does": "Print the number of processing units available to the current process,",
+  "example": "nproc   # -> 8",
+  "keywords": [
+   "nproc",
+   "print",
+   "number",
+   "processing"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "tty",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/tty [OPTION]...",
+  "does": "Print the file name of the terminal connected to standard input.",
+  "example": "tty -s || echo sin_terminal   # -> sin_terminal",
+  "keywords": [
+   "tty",
+   "print",
+   "file",
+   "name"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "pwd",
+  "module": "bash",
+  "args": "pwd [-LP]",
+  "does": "Print the name of the current working directory.",
+  "example": "pwd | wc -l   # -> 1",
+  "keywords": [
+   "pwd",
+   "print",
+   "name",
+   "current"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "dd",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/dd [OPERAND]...",
+  "does": "Copy a file, converting and formatting according to the operands.",
+  "example": "echo hola | dd bs=1 count=2 status=none   # -> ho",
+  "keywords": [
+   "dd",
+   "copy",
+   "file",
+   "converting"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "install",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/install [OPTION]... [-T] SOURCE DEST",
+  "does": "This install program copies files (often just compiled) into destination",
+  "example": "echo x > o; install -m 644 o p; ls p   # -> p",
+  "keywords": [
+   "install",
+   "program",
+   "copies"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "mkfifo",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/mkfifo [OPTION]... NAME...",
+  "does": "Create named pipes (FIFOs) with the given NAMEs.",
+  "example": "mkfifo tubo; [ -p tubo ] && echo fifo   # -> fifo",
+  "keywords": [
+   "mkfifo",
+   "create",
+   "named",
+   "pipes"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "sync",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/sync [OPTION] [FILE]...",
+  "does": "Synchronize cached writes to persistent storage",
+  "example": "sync; echo ok   # -> ok",
+  "keywords": [
+   "sync",
+   "synchronize",
+   "cached",
+   "writes"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "stdbuf",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/stdbuf OPTION... COMMAND",
+  "does": "Run COMMAND, with modified buffering operations for its standard streams.",
+  "example": "stdbuf -oL echo hola   # -> hola",
+  "keywords": [
+   "stdbuf",
+   "command",
+   "modified",
+   "buffering"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "groups",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/groups [OPTION]... [USERNAME]...",
+  "does": "Print group memberships for each USERNAME or, if no USERNAME is specified, for",
+  "example": "groups | wc -l   # -> 1",
+  "keywords": [
+   "groups",
+   "print",
+   "group",
+   "memberships"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "dircolors",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/dircolors [OPTION]... [FILE]",
+  "does": "Output commands to set the LS_COLORS environment variable.",
+  "example": "dircolors -b | head -c 10   # -> LS_COLORS=",
+  "keywords": [
+   "dircolors",
+   "commands",
+   "colors",
+   "environment"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "pathchk",
+  "module": "bash",
+  "args": "/data/data/com.termux/files/usr/bin/pathchk [OPTION]... NAME...",
+  "does": "Diagnose invalid or non-portable file names.",
+  "example": "pathchk -p 'nombre_valido' && echo valido   # -> valido",
+  "keywords": [
+   "pathchk",
+   "diagnose",
+   "invalid",
+   "portable"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "zcat",
+  "module": "bash",
+  "args": "zcat [FILE...]",
+  "does": "Decompress files to stdout. Like `gzip -dc`.",
+  "example": "echo hola | gzip > a.gz; zcat a.gz   # -> hola",
+  "keywords": [
+   "zcat",
+   "decompress",
+   "files",
+   "stdout"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "xxd",
+  "module": "bash",
+  "args": "xxd [-c n] [-g n] [-i] [-l n] [-o n] [-p] [-r] [-s n] [file]",
+  "does": "Hexdump a file to stdout. If no file is listed, copy from stdin.",
+  "example": "printf 'A' | xxd -p   # -> 41",
+  "keywords": [
+   "xxd",
+   "hexdump",
+   "file",
+   "stdout"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "file",
+  "module": "bash",
+  "args": "file [-bhLs] [FILE...]",
+  "does": "Examine the given files and describe their content types.",
+  "example": "echo hola > a.txt; file a.txt   # -> a.txt: ASCII text",
+  "keywords": [
+   "file",
+   "examine",
+   "given",
+   "files"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "which",
+  "module": "bash",
+  "args": "which [-a] filename ...",
+  "does": "Search $PATH for executable files matching filename(s).",
+  "example": "which bash | wc -l   # -> 1",
+  "keywords": [
+   "which",
+   "search",
+   "path",
+   "executable"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ },
+ {
+  "name": "ps",
+  "module": "bash",
+  "args": "ps",
+  "does": "Try 'ps --help <simple|list|output|threads|misc|all>'",
+  "example": "ps -o pid= -p $$ | wc -l   # -> 1",
+  "keywords": [
+   "ps",
+   "help",
+   "simple",
+   "list"
+  ],
+  "probado": "pixel: ejemplo ejecutado 27/11 (descripción real de help/--help)"
+ }
+]

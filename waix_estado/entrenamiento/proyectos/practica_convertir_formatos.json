@@ -1,0 +1,88 @@
+{
+ "slug": "practica_convertir_formatos",
+ "nombre": "Práctica: convertir formatos de archivos",
+ "prioridad": 1.33,
+ "urgente": false,
+ "pedido": "Aprender a convertir archivos de un formato a otro (CSV↔JSON, PNG→JPG, JPG→WEBP) sin perder datos.",
+ "creado": 1794918525.4680421,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T09:35-03:00 grok-bot: práctica nueva (pedido de FitoGF, Consejo 17/11 09:26).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe convertir.py con convertir(origen, destino) que mire la extensión de los dos archivos y convierta: .csv→.json (lista de diccionarios con los textos tal cual), .json→.csv (con encabezado), e imágenes entre .png, .jpg y .webp usando PIL (al pasar a .jpg, convertir a RGB porque JPG no tiene transparencia). No borre el original.",
+   "archivo": "convertir.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,json,csv,tempfile\nfrom PIL import Image\nimport convertir as c\nd=tempfile.mkdtemp()\nok=True\ntry:\n    a=os.path.join(d,\"datos.csv\")\n    open(a,\"w\",encoding=\"utf-8\").write(\"nombre,edad\\nAna,30\\nLuis,41\\n\")\n    j=os.path.join(d,\"datos.json\")\n    c.convertir(a,j)\n    v=json.load(open(j,encoding=\"utf-8\"))\n    ok=ok and v==[{\"nombre\":\"Ana\",\"edad\":\"30\"},{\"nombre\":\"Luis\",\"edad\":\"41\"}]\n    b=os.path.join(d,\"vuelta.csv\")\n    c.convertir(j,b)\n    filas=list(csv.DictReader(open(b,encoding=\"utf-8\")))\n    ok=ok and [dict(f) for f in filas]==v\n    p=os.path.join(d,\"foto.png\")\n    Image.new(\"RGBA\",(40,30),(200,10,10,128)).save(p)\n    q=os.path.join(d,\"foto.jpg\")\n    c.convertir(p,q)\n    im=Image.open(q)\n    ok=ok and im.format==\"JPEG\" and im.size==(40,30) and os.path.exists(p)\n    w=os.path.join(d,\"foto.webp\")\n    c.convertir(q,w)\n    ok=ok and Image.open(w).format==\"WEBP\"\nexcept Exception as e:\n    ok=False\nprint(\"OK\" if ok else \"FALLA\")\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): trabaje solo en el directorio de este proyecto. Todo funciona sin internet. Nunca borre ni sobrescriba el archivo original.",
+   "pistas": [
+    "Separe la extensión con os.path.splitext(ruta)[1].lower().",
+    "Para CSV use csv.DictReader y para JSON json.dump(..., ensure_ascii=False).",
+    "Para imágenes: Image.open(origen); si el destino es .jpg haga .convert('RGB') y luego .save(destino)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 13,
+   "firma_n": 1,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "def convertir(origen, destino):\n    if not isinstance(destino, str):\n        raise ValueError(\"Destino debe ser una cadena\")\n    \n    if not origen.endswith('.json'):\n        return f\"{origen}.csv\"\n    \n    with open(f'{origen}.json', 'r') as json_file:\n        data = json.load(json_file)\n        \n    with open(f'{destino}', 'w') as outfile:\n        json.dump(data, outfile, indent=4)\n\n# Prueba con archivos separados\nconvertir('origen1.csv', 'prueba.json')\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "def convertir(origen, destino):\n    if not isinstance(destino, str):\n        raise ValueError(\"Destino debe ser una cadena\")\n    \n    if not origen.endswith('.json'):\n        return f\"{origen}.csv\"\n    \n    with open(f'{origen}.json', 'r') as json_file:\n        data = json.load(json_file)\n        \n    with open(f'{destino}', 'w') as outfile:\n        json.dump(data, outfile, indent=4)\n\n# Prueba con archivos separados\nconvertir('origen1.csv', 'prueba.json')\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def convertir(origen, destino):\n    if not isinstance(destino, str):\n        raise ValueError(\"Destino debe ser una cadena\")\n    \n    if not origen.endswith('.json'):\n        return f\"{origen}.csv\"\n    \n    with open(f'{origen}.json', 'r') as json_file:\n        data = json.load(json_file)\n        \n    with open(f'{destino}', 'w') as outfile:\n        json.dump(data, outfile, indent=4)\n\n# Prueba con archivos separados\nconvertir('origen1.csv', 'prueba.json')\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def convertir(origen, destino):\n    if not isinstance(destino, str):\n        raise ValueError(\"Destino debe ser una cadena\")\n    \n    if not origen.endswith('.json'):\n        return f\"{origen}.csv\"\n    \n    with open(f'{origen}.json', 'r') as json_file:\n        data = json.load(json_file)\n        \n    with open(f'{destino}', 'w') as outfile:\n        json.dump(data, outfile, indent=4)\n\n# Prueba con archivos separados\nconvertir('origen1.csv', 'prueba.json')\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def convertir(origen, destino):\n    if not isinstance(destino, str):\n        raise ValueError(\"Destino debe ser una cadena\")\n    \n    if not origen.endswith('.json'):\n        return f\"{origen}.csv\"\n    \n    with open(f'{origen}.json', 'r') as json_file:\n        data = json.load(json_file)\n        \n    with open(f'{destino}', 'w') as outfile:\n        json.dump(data, outfile, indent=4)\n\n# Prueba con archivos separados\nconvertir('origen1.csv', 'prueba.json')\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Prueba con archivos separados",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Copia .bak, py_compile y prueba aparte.",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "Reinicio la API solo con restart-api.sh.",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_hasta": 0,
+   "reactivado": true
+  }
+ ],
+ "leccion": "Si convierto, saco audio o edito una imagen, el resultado va a un archivo nuevo: nunca borro ni piso el original.",
+ "ult_t": 1794993150.8515925,
+ "completado_t": 1794993221.3188248,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

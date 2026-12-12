@@ -1,0 +1,154 @@
+{
+ "slug": "mejora_traductor_codigo_humano_2",
+ "nombre": "Mejora: Traductor código-humano 2",
+ "urgente": false,
+ "creado": "2026-11-29T08:51:39-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.7,
+ "dir": "~/waix/work/proyecto_mejora_traductor_codigo_humano_2",
+ "chat_claves": [
+  "traductor_codigo_humano",
+  "mejora",
+  "actualizar",
+  "nuevo proyecto"
+ ],
+ "leccion": "Traducir mejor es detectar intención: explicar, resumir y volver a código simple.",
+ "pedido": "Segunda ronda de mejoras de «Traductor código-humano»: programar funciones chicas (detectar_intencion, plantilla_explicacion, es_traduccion_consistente), cada una con su prueba automática.",
+ "nota_mentor": "2026-11-29T08:51:39-03:00 COMPOSER: nuevo proyecto derivado de traductor_codigo_humano para mejora autónoma. Sin UI (grok-bot).\n2026-11-29T09:26:25-03:00 COMPOSER: pausado en serie; espera turno tras mejora_voz_garganta_2.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "proyecto_base": "traductor_codigo_humano",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "detectar_intencion(texto)->str entre 'explicar','resumir','codigo'.",
+   "archivo": "intencion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from intencion import detectar_intencion as f\nok=(f('explica este codigo')=='explicar' and f('resume esto')=='resumir' and f('haz codigo python')=='codigo')\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base traductor_codigo_humano sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "mochila_hecha": "2026-11-29 09:06",
+   "mochila_palabras": "intentos, diccionarios y texto.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str\npropuesta_resultado.cerrar(d, t0, fuentes): return a COPY of d (do not change d) with 's' = seconds since t0 rounded to 1 decimal (time.time() - t0) and 'intentos' e.g. cerrar(d, t0, fuentes)",
+   "firma_n": 1,
+   "firma": "SyntaxError: invalid syntax)",
+   "hist_apr": [],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "micro_on": false,
+   "micro_sig": "detectar_intencion",
+   "micro_hechas": [
+    "detectar_intencion"
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "plantilla_explicacion(nombre, pasos)->str con formato corto.",
+   "archivo": "plantilla.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from plantilla import plantilla_explicacion as f\ns=f('sumar',['leer','sumar'])\nok=('sumar' in s and 'leer' in s and 'sumar' in s)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base traductor_codigo_humano sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 11,
+   "mochila_hecha": "2026-11-29 09:35",
+   "mochila_palabras": "diccionario, búsqueda, explicación.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s",
+   "firma_n": 2,
+   "firma": "falta plantilla_explicacion en plantilla.py; tu archivo define: ['f']; escribe def plantilla_explicacion( arriba del tod",
+   "hist_apr": [
+    {
+     "codigo": "def f():\n    pass\n\n# Paso 2/3: plantilla_explicacion(nombre, pasos)->str con formato corto.\n",
+     "firma": "falta plantilla_explicacion en plantilla.py; tu archivo define: ['f']; escribe def plantilla_explicacion( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "def f():\n    return \"Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux.\"\n",
+     "firma": "falta plantilla_explicacion en plantilla.py; tu archivo define: ['f']; escribe def plantilla_explicacion( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:motivo: checker FALLA sin detalle",
+   "micro_on": false,
+   "micro_sig": "plantilla_explicacion",
+   "micro_hechas": [
+    "plantilla_explicacion"
+   ],
+   "pistas": [],
+   "micro_vuelta": 6,
+   "pausa_hasta": 0
+  },
+  {
+   "id": 3,
+   "tarea": "es_traduccion_consistente(a,b)->bool: False si alguno vacío.",
+   "archivo": "ida_vuelta.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from ida_vuelta import es_traduccion_consistente as f\nok=(f('hola','print(1)') is True and f('','x') is False and f('x','') is False)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base traductor_codigo_humano sin tocar UI.",
+   "estado": "ok",
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 9,
+   "mochila_hecha": "2026-12-05 00:38",
+   "mochila_palabras": "diccionario, búsqueda, traducir.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA verificar sintaxis: Antes de decir que el código está listo, comprobarlo: python3 -m py_compile archivo.py. Si da SyntaxError, lee",
+   "firma_n": 1,
+   "firma": "NameError: name 'SOLO' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "SOLO\n",
+     "firma": "NameError: name 'SOLO' is not defined"
+    }
+   ],
+   "ult": "salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "micro_on": false,
+   "micro_sig": "es_traduccion_consistente",
+   "micro_hechas": [
+    "es_traduccion_consistente"
+   ],
+   "micro_vuelta": 6,
+   "pistas": []
+  }
+ ],
+ "ult_t": 1796461131.7413845,
+ "pausa_motivo": "serializado: una mejora_2 a la vez (debate grok 09:24; RAM/-np1)",
+ "completado_t": 1796461148.4232163,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1796461268.9765427,
+  "nota": "3 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1796461269.015637,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ },
+ "origen_pedido": "FitoGF 29/11 08:46 (Para COMPOSER): Actualiza todos los proyectos autónomamente como nuevos proyectos para Waix"
+}

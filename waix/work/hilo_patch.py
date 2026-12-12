@@ -1,0 +1,10 @@
+import re,shutil,os
+p=os.path.expanduser("~/waix/bin/explorador.py")
+shutil.copy2(p,p+".bak-grok-hilo1207-18")
+s=open(p).read()
+a=s.count("def _info_carpeta(f, limite, tope=20000):"); b=s.count("time.time() + 0.25)"); c=s.count("[time.time() + 120], tope=300000)")
+assert a==b==c==1,(a,b,c)
+s=s.replace("def _info_carpeta(f, limite, tope=20000):","def _info_carpeta(f, limite, tope=20000, paso=0.25):")
+s=s.replace("time.time() + 0.25)","time.time() + paso)")
+s=s.replace("[time.time() + 120], tope=300000)","[time.time() + 120], tope=300000, paso=110)")
+open(p,"w").write(s); print("parcheado")

@@ -1,0 +1,1 @@
+sshd -p 8022; termux-wake-lock; pgrep -f radar-wa-loop.sh || nohup ~/waix/bin/radar-wa-loop.sh >/dev/null 2>&1 & pgrep -f rates-watch.sh || nohup ~/waix/bin/rates-watch.sh >/dev/null 2>&1 & pgrep -af "sshd|radar-wa|rates-watch"

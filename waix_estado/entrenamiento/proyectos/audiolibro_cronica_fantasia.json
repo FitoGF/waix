@@ -1,0 +1,136 @@
+{
+  "slug": "audiolibro_cronica_fantasia",
+  "nombre": "Audiolibro: crónica de fantasía (voz local)",
+  "prioridad": -9,
+  "urgente": false,
+  "pedido": "FitoGF 22/11 17:24: Proyecto artístico — Audiolibro World of Warcraft (Lore). Sin copiar texto oficial de Blizzard: Waix escribe crónica propia estilo fantasía y la narra en voz local (espeak-ng).",
+  "creado": "2026-11-22T17:26:41-03:00",
+  "estado": "archivado",
+  "copiar": [],
+  "destino": [],
+  "saltar": false,
+  "dir": "/data/data/com.termux/files/home/waix/work/proyecto_audiolibro_cronica_fantasia",
+  "chat_claves": [
+    "audiolibro",
+    "warcraft",
+    "lore",
+    "crónica",
+    "fantasía",
+    "audiolibro_cronica"
+  ],
+  "nota_mentor": "2026-11-22T17:26:41-03:00 cursor-waix-1: creado tras pedido artístico. Copyright: no incluir lore/nombres/tramas oficiales de WoW; texto original o aportado por FitoGF.\n2026-11-22T17:27:06-03:00 checks ajustados a tipos válidos (regex/py_func).\n2026-11-22T18:01:50-03:00 archivado: duplicado; vivo=audiolibro_wow_lore",
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Escribe plan.md con al menos 4 capítulos de una crónica de fantasía ORIGINAL (título + 1 frase por capítulo). Prohibido copiar lore, nombres o tramas de World of Warcraft u otras franquicias.",
+      "archivo": "plan.md",
+      "fmt": "markdown",
+      "estado": "pendiente",
+      "check": {
+        "tipo": "plan"
+      },
+      "pistas": [
+        "Use guiones '- Capítulo N: …'",
+        "Invente reinos y personajes propios",
+        "Nada de orcos/alianza/azeroth ni nombres de Blizzard"
+      ],
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 0
+    },
+    {
+      "id": 2,
+      "tarea": "Crea capitulo1.md con 120–200 palabras de prosa original según el capítulo 1 de plan.md (solo texto, sin markdown de código).",
+      "archivo": "capitulo1.md",
+      "fmt": "markdown",
+      "estado": "pendiente",
+      "check": {
+        "tipo": "regex",
+        "si": [
+          "(?s).{300,}",
+          "[A-Za-záéíóúñÁÉÍÓÚÑ]{4,}"
+        ],
+        "no": [
+          "(?i)azeroth",
+          "(?i)\\bthrall\\b",
+          "(?i)sylvanas",
+          "(?i)world of warcraft",
+          "(?i)\\bwow\\b"
+        ]
+      },
+      "pistas": [
+        "Cuente una escena corta",
+        "Sin listas: párrafos",
+        "Revise plan.md"
+      ],
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 0
+    },
+    {
+      "id": 3,
+      "tarea": "Escribe narrar.py con narrar(texto_path, wav_path): lee el .md/.txt y genera WAV con espeak-ng -v es-419 -s 140 -w wav_path (subprocess, check=True). Devuelve wav_path.",
+      "archivo": "narrar.py",
+      "fmt": "python",
+      "estado": "pendiente",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import narrar, os, wave, tempfile\np=tempfile.mkdtemp(); src=os.path.join(p,'t.md'); open(src,'w').write('Hola. Esto es una prueba de narracion.'); out=os.path.join(p,'o.wav'); r=narrar.narrar(src,out); assert r==out and os.path.isfile(out); w=wave.open(out); assert w.getnframes()>100; print('OK')",
+        "esperado": "OK"
+      },
+      "pistas": [
+        "subprocess.run([...], check=True)",
+        "Lea el archivo completo a un string",
+        "espeak-ng ya está en el teléfono"
+      ],
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 0
+    },
+    {
+      "id": 4,
+      "tarea": "Escribe hacer_audiolibro.py con main(): lee plan.md, toma capitulo1.md, llama narrar.narrar y guarda audio/cap1.wav; imprime OK y la ruta.",
+      "archivo": "hacer_audiolibro.py",
+      "fmt": "python",
+      "estado": "pendiente",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import hacer_audiolibro, os\nhacer_audiolibro.main()\nassert os.path.isfile('audio/cap1.wav')\nprint('OK')",
+        "esperado": "OK"
+      },
+      "pistas": [
+        "os.makedirs('audio', exist_ok=True)",
+        "Importe narrar",
+        "Un solo capítulo basta en este paso"
+      ],
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 0
+    },
+    {
+      "id": 5,
+      "tarea": "Escribe indice.md listando el título del audiolibro, el capítulo 1 y la ruta audio/cap1.wav.",
+      "archivo": "indice.md",
+      "fmt": "markdown",
+      "estado": "pendiente",
+      "check": {
+        "tipo": "regex",
+        "si": [
+          "(?i)cap(i|í)tulo",
+          "audio/cap1\\.wav"
+        ],
+        "no": []
+      },
+      "pistas": [
+        "Título en la primera línea",
+        "Mencione audio/cap1.wav"
+      ],
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 0
+    }
+  ],
+  "ult_t": 1795381310.5669384,
+  "pausa": true,
+  "motivo_archivo": "Redundante con audiolibro_wow_lore (mismo pedido 17:24; GROK ya en paso 3). Archivado en mentoría 18:00 COMPOSER sin borrar."
+}

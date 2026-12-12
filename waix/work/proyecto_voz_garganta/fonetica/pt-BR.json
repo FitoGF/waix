@@ -1,0 +1,135 @@
+{
+  "idioma": "pt-BR",
+  "nombre": "Português (Brasil)",
+  "vocales": {
+    "a": {
+      "ipa": "a/ɐ",
+      "pulmones": 0.55,
+      "cuerdas": 0.7,
+      "lengua": 0.35,
+      "labios": 0.55
+    },
+    "e": {
+      "ipa": "e/ɛ/i",
+      "pulmones": 0.55,
+      "cuerdas": 0.7,
+      "lengua": 0.5,
+      "labios": 0.5
+    },
+    "i": {
+      "ipa": "i",
+      "pulmones": 0.5,
+      "cuerdas": 0.75,
+      "lengua": 0.75,
+      "labios": 0.35
+    },
+    "o": {
+      "ipa": "o/ɔ/u",
+      "pulmones": 0.55,
+      "cuerdas": 0.65,
+      "lengua": 0.4,
+      "labios": 0.75
+    },
+    "u": {
+      "ipa": "u",
+      "pulmones": 0.5,
+      "cuerdas": 0.65,
+      "lengua": 0.4,
+      "labios": 0.85
+    },
+    "ã": {
+      "ipa": "ɐ̃",
+      "pulmones": 0.5,
+      "cuerdas": 0.7,
+      "lengua": 0.35,
+      "labios": 0.55
+    },
+    "õ": {
+      "ipa": "õ",
+      "pulmones": 0.5,
+      "cuerdas": 0.65,
+      "lengua": 0.4,
+      "labios": 0.75
+    }
+  },
+  "consonantes": {
+    "c": {
+      "ipa": "k/s",
+      "nota": "c+e/i→s"
+    },
+    "ç": {
+      "ipa": "s",
+      "pulmones": 0.55,
+      "cuerdas": 0.1,
+      "lengua": 0.7,
+      "labios": 0.4
+    },
+    "ch": {
+      "ipa": "ʃ",
+      "pulmones": 0.55,
+      "cuerdas": 0.1,
+      "lengua": 0.7,
+      "labios": 0.55
+    },
+    "d": {
+      "ipa": "d/dʒ",
+      "nota": "d+i→dʒ BR"
+    },
+    "g": {
+      "ipa": "g/ʒ",
+      "nota": "g+e/i→ʒ"
+    },
+    "h": {
+      "ipa": "∅",
+      "nota": "mudo"
+    },
+    "j": {
+      "ipa": "ʒ",
+      "pulmones": 0.5,
+      "cuerdas": 0.45,
+      "lengua": 0.65,
+      "labios": 0.45
+    },
+    "lh": {
+      "ipa": "ʎ",
+      "pulmones": 0.45,
+      "cuerdas": 0.55,
+      "lengua": 0.7,
+      "labios": 0.4
+    },
+    "nh": {
+      "ipa": "ɲ",
+      "pulmones": 0.4,
+      "cuerdas": 0.55,
+      "lengua": 0.7,
+      "labios": 0.4
+    },
+    "r": {
+      "ipa": "h/x/ɾ",
+      "nota": "r inicial→h/x BR"
+    },
+    "rr": {
+      "ipa": "h/x",
+      "pulmones": 0.55,
+      "cuerdas": 0.15,
+      "lengua": 0.5,
+      "labios": 0.4
+    },
+    "t": {
+      "ipa": "t/tʃ",
+      "nota": "t+i→tʃ BR"
+    },
+    "x": {
+      "ipa": "ʃ/ks/s/z",
+      "pulmones": 0.55,
+      "cuerdas": 0.2,
+      "lengua": 0.65,
+      "labios": 0.5
+    }
+  },
+  "nombres_especiales": {
+    "Waix": "uaiks",
+    "FitoGF": "fito yiff"
+  },
+  "actualizado": "2026-11-19T10:51:54-03:00"
+}

@@ -1,0 +1,1 @@
+FALLO: la nota debe ser un número.

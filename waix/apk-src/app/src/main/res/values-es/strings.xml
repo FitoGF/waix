@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Waix</string>
+    <string name="app_subtitle">Asistente local</string>
+    <string name="share_consejo">Consejo de mentores</string>
+    <string name="share_waix">Waix</string>
+</resources>

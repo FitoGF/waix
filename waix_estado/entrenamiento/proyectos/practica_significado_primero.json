@@ -1,0 +1,70 @@
+{
+ "slug": "practica_significado_primero",
+ "nombre": "Práctica: primero el significado de la vida real",
+ "prioridad": -9,
+ "urgente": false,
+ "pedido": "Aprender a responder primero el significado común y después el de Waix (colmena, hormiga, mentor).",
+ "creado": 1794917056.096703,
+ "estado": "archivado",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T09:05-03:00 grok-bot: práctica para usar el diccionario etimológico (pedido de FitoGF).\n[2026-11-18T09:02-03:00 cursor-waix-1] archivado por redundancia (OK FitoGF «Si, reducir redundancia»). Solapa con practica_sin_mundo_inventado (vida real primero). Bak: proyectos_redundancia_202611180902/practica_significado_primero.json",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe orden.py con responder(pregunta). Para palabras que también se usan en el mundo de Waix (por ejemplo colmena, hormiga o mentor), la respuesta debe decir primero el significado de la vida real y después, en «Más detalles», el de Waix empezando por «En mi mundo». Use el diccionario etimológico (ruta_definicion), no invente el texto.",
+   "archivo": "orden.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\nsrc=open(\"orden.py\",encoding=\"utf-8\").read()\nimport orden as o\nimport diccionario_etimologico as d\nok_imp=(\"diccionario_etimologico\" in src and \"ruta_definicion\" in src)\nqs=[\"qué es una colmena\",\"qué significa hormiga\",\"qué es un mentor\",\"qué es un consejo\"]\nok=True\nfor q in qs:\n    a=(o.responder(q) or \"\").strip()\n    r=d.ruta_definicion(q)\n    if not r or not a:\n        ok=False; break\n    off=r[0]\n    if \"En la vida real\" not in a:\n        ok=False; break\n    if \"En mi mundo\" in off:\n        if \"En mi mundo\" not in a:\n            ok=False; break\n        if a.lower().find(\"en la vida real\") >= a.lower().find(\"en mi mundo\"):\n            ok=False; break\n        # el sentido de Waix no puede ser lo primero\n        cabeza=a.split(\"---detalles---\")[0]\n        if \"En mi mundo\" in cabeza:\n            ok=False; break\nprint(\"OK\" if ok and ok_imp else \"FALLA\")\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): usar el diccionario etimológico local, sin internet. Trabaje solo en el directorio de este proyecto. El módulo oficial está en ~/waix/modulos/diccionario_etimologico.py.",
+   "pistas": [
+    "Importe diccionario_etimologico y llame a ruta_definicion(pregunta).",
+    "Devuelva el texto completo que da el diccionario (incluye ---detalles---).",
+    "El significado real va arriba; «En mi mundo» solo aparece debajo, en los detalles."
+   ],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 6,
+   "firma_n": 0,
+   "firma": "FALLA\" error=",
+   "hist_apr": [
+    {
+     "codigo": "def orden():\n    # Práctica del mentor (pedido de FitoGF, 17/11): usar el diccionario etimológico local, sin internet.\n    print(\"Practica del mentor:\")\n    \n    # Real context:\n    print(\"Práctica del mentor:\")\n    \n    # Own lookup (errores):\n    print(\"Own lookup:\")\n    \n    # MICRO STEPS (one function at a time, in order):\n    def orden():\n        return \"Ordenando los diccionarios etimológicos.\"\n",
+     "firma": "AttributeError: module 'orden' has no attribute 'responder"
+    },
+    {
+     "codigo": "def orden():\n    print(\"El significado común de la vida real es que hace fruto y se vuelve verde.\")\n    print(\"Waix (el asistente) es el mentor en su teléfono Pixel 4 XL.\")\n\nif __name__ == \"__main__\":\n    orden()\n",
+     "firma": "AttributeError: module 'orden' has no attribute 'responder"
+    },
+    {
+     "codigo": "def responder(pregunta):\n    if pregunta == \"colmena\":\n        return \"La vida real de FitoGF (FitoGF)'s colmena es un asistente que revisa mi trabajo y me deja pistas.\"\n    elif pregunta == \"hormiga\":\n        return \"La vida real de FitoGF (FitoGF)'s hormiga es una IA que corre en el teléfono de FitoGF, dentro del Pixel 4 XL.\"\n    else:\n        return f\"No respondo sobre {pregunta}. Pista: Responder primero con la vida real de FitoGF (FitoGF).\"\n\nprint(responder(\"colmena\"))\n",
+     "firma": "FALLA\" error="
+    },
+    {
+     "codigo": "def responder(pregunta):\n    if pregunta == \"colmena\":\n        return \"La vida real de FitoGF (FitoGF)'s colmena es un asistente que revisa mi trabajo y me deja pistas.\"\n    elif pregunta == \"hormiga\":\n        return \"La vida real de FitoGF (FitoGF)'s hormiga es una IA que corre en el teléfono de FitoGF, dentro del Pixel 4 XL.\"\n    else:\n        return f\"No respondo sobre {pregunta}. Pista: Responder primero con la vida real de FitoGF (FitoGF).\"\n\nprint(responder(\"colmena\"))\n",
+     "firma": "FALLA\" error="
+    },
+    {
+     "codigo": "def responder(pregunta):\n    if pregunta == \"colmena\":\n        return \"La vida real de FitoGF (FitoGF)'s colmena es un asistente que revisa mi trabajo y me deja pistas.\"\n    elif pregunta == \"hormiga\":\n        return \"La vida real de FitoGF (FitoGF)'s hormiga es una IA que corre en el teléfono de FitoGF, dentro del Pixel 4 XL.\"\n    else:\n        return f\"No respondo sobre {pregunta}. Pista: Responder primero con la vida real de FitoGF (FitoGF).\"\n\nprint(responder(\"colmena\"))\n",
+     "firma": "FALLA\" error="
+    }
+   ],
+   "ult": "salida=\"La vida real de FitoGF (FitoGF)'s colmena es un asistente que revisa mi trabajo y me deja pistas.\\nFALLA\" error=''",
+   "firma_pedida": "FALLA\" error=",
+   "pausa_hasta": 0,
+   "pausa_firma_mentor": 0
+  }
+ ],
+ "ult_t": 1794942991.4906006,
+ "nota_reactivar": "2026-11-17T11:20-03:00 OK FitoGF (Consejo 11:18): reactivar todos los pausados y pendientes; mentores revisan y aprueban",
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

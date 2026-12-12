@@ -1,0 +1,33 @@
+{
+ "slug": "practica_err_modulenotfounderror",
+ "nombre": "Práctica del error ModuleNotFoundError",
+ "tipo": "entrenamiento",
+ "prioridad": 6,
+ "urgente": false,
+ "pedido": "Práctica corta tras 8 intentos con el mismo error en mejora_voz_garganta_2 paso 3: ModuleNotFoundError: No module named 'existe_archivo",
+ "creado": 1796500672.513092,
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "27/11 autonomia GROK: práctica por tope de intentos.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe usa_ruta.py con def ruta_bin() que hace import os y devuelve os.path.expanduser('~/waix/bin'). Importa os ANTES de usarlo.",
+   "archivo": "usa_ruta.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from usa_ruta import ruta_bin\nprint(ruta_bin().endswith('waix/bin'))",
+    "esperado": "True"
+   },
+   "contexto": "Práctica corta del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  }
+ ]
+}

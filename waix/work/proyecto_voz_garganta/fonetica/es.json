@@ -1,0 +1,208 @@
+{
+  "idioma": "es",
+  "nombre": "Español",
+  "vocales": {
+    "a": {
+      "ipa": "a",
+      "pulmones": 0.55,
+      "cuerdas": 0.7,
+      "lengua": 0.3,
+      "labios": 0.55
+    },
+    "e": {
+      "ipa": "e",
+      "pulmones": 0.55,
+      "cuerdas": 0.7,
+      "lengua": 0.45,
+      "labios": 0.5
+    },
+    "i": {
+      "ipa": "i",
+      "pulmones": 0.5,
+      "cuerdas": 0.75,
+      "lengua": 0.75,
+      "labios": 0.35
+    },
+    "o": {
+      "ipa": "o",
+      "pulmones": 0.55,
+      "cuerdas": 0.65,
+      "lengua": 0.35,
+      "labios": 0.75
+    },
+    "u": {
+      "ipa": "u",
+      "pulmones": 0.5,
+      "cuerdas": 0.65,
+      "lengua": 0.4,
+      "labios": 0.85
+    }
+  },
+  "consonantes": {
+    "b": {
+      "ipa": "b",
+      "pulmones": 0.45,
+      "cuerdas": 0.6,
+      "lengua": 0.4,
+      "labios": 0.85
+    },
+    "c": {
+      "ipa": "k/θ/s",
+      "nota": "c+e/i→θ(es) o s(am); else k"
+    },
+    "ch": {
+      "ipa": "tʃ",
+      "pulmones": 0.5,
+      "cuerdas": 0.2,
+      "lengua": 0.7,
+      "labios": 0.45
+    },
+    "d": {
+      "ipa": "d",
+      "pulmones": 0.45,
+      "cuerdas": 0.55,
+      "lengua": 0.55,
+      "labios": 0.4
+    },
+    "f": {
+      "ipa": "f",
+      "pulmones": 0.5,
+      "cuerdas": 0.1,
+      "lengua": 0.35,
+      "labios": 0.7
+    },
+    "g": {
+      "ipa": "g/x",
+      "nota": "g+e/i→x"
+    },
+    "j": {
+      "ipa": "x",
+      "pulmones": 0.55,
+      "cuerdas": 0.15,
+      "lengua": 0.55,
+      "labios": 0.4
+    },
+    "k": {
+      "ipa": "k",
+      "pulmones": 0.5,
+      "cuerdas": 0.1,
+      "lengua": 0.6,
+      "labios": 0.35
+    },
+    "l": {
+      "ipa": "l",
+      "pulmones": 0.45,
+      "cuerdas": 0.55,
+      "lengua": 0.55,
+      "labios": 0.4
+    },
+    "ll": {
+      "ipa": "ʝ/ʃ",
+      "nota": "yeísmo"
+    },
+    "m": {
+      "ipa": "m",
+      "pulmones": 0.4,
+      "cuerdas": 0.6,
+      "lengua": 0.35,
+      "labios": 0.9
+    },
+    "n": {
+      "ipa": "n",
+      "pulmones": 0.4,
+      "cuerdas": 0.55,
+      "lengua": 0.55,
+      "labios": 0.4
+    },
+    "ñ": {
+      "ipa": "ɲ",
+      "pulmones": 0.4,
+      "cuerdas": 0.55,
+      "lengua": 0.7,
+      "labios": 0.4
+    },
+    "p": {
+      "ipa": "p",
+      "pulmones": 0.5,
+      "cuerdas": 0.05,
+      "lengua": 0.35,
+      "labios": 0.9
+    },
+    "q": {
+      "ipa": "k",
+      "nota": "qu"
+    },
+    "r": {
+      "ipa": "ɾ/r",
+      "pulmones": 0.5,
+      "cuerdas": 0.5,
+      "lengua": 0.65,
+      "labios": 0.4
+    },
+    "rr": {
+      "ipa": "r",
+      "pulmones": 0.55,
+      "cuerdas": 0.55,
+      "lengua": 0.7,
+      "labios": 0.4
+    },
+    "s": {
+      "ipa": "s",
+      "pulmones": 0.55,
+      "cuerdas": 0.1,
+      "lengua": 0.7,
+      "labios": 0.4
+    },
+    "t": {
+      "ipa": "t",
+      "pulmones": 0.5,
+      "cuerdas": 0.05,
+      "lengua": 0.55,
+      "labios": 0.35
+    },
+    "v": {
+      "ipa": "b",
+      "nota": "como b"
+    },
+    "w": {
+      "ipa": "w/gw",
+      "pulmones": 0.5,
+      "cuerdas": 0.5,
+      "lengua": 0.4,
+      "labios": 0.8
+    },
+    "x": {
+      "ipa": "ks/s/x",
+      "pulmones": 0.55,
+      "cuerdas": 0.2,
+      "lengua": 0.6,
+      "labios": 0.4
+    },
+    "y": {
+      "ipa": "ʝ/i",
+      "pulmones": 0.5,
+      "cuerdas": 0.5,
+      "lengua": 0.65,
+      "labios": 0.4
+    },
+    "z": {
+      "ipa": "θ/s",
+      "nota": "θ es; s am"
+    },
+    "h": {
+      "ipa": "∅",
+      "pulmones": 0.2,
+      "cuerdas": 0.0,
+      "lengua": 0.3,
+      "labios": 0.4,
+      "nota": "mudo"
+    }
+  },
+  "nombres_especiales": {
+    "Waix": "uaix",
+    "FitoGF": "fito yiff",
+    "cursor-waix-1": "cursor uaix uno",
+    "grok-bot": "grok bot"
+  },
+  "actualizado": "2026-11-19T10:51:54-03:00"
+}

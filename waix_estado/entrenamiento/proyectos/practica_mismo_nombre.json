@@ -1,0 +1,83 @@
+{
+ "slug": "practica_mismo_nombre",
+ "nombre": "Práctica: usar el mismo nombre en todo el archivo",
+ "prioridad": 1.25,
+ "urgente": false,
+ "pedido": "Aprender a no mezclar nombres parecidos (como agora y ahora) dentro del mismo archivo.",
+ "creado": 1794876145.7920697,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-16T21:45-03:00 grok-bot: práctica de una lección de lecciones.md (pedido de FitoGF).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe reloj.py con una variable ahora = 5 y una función doble() que devuelva ahora * 2. Usa siempre el nombre ahora (nunca agora).",
+   "archivo": "reloj.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import reloj;s=open('reloj.py').read();print(reloj.doble(), 'agora' in s)",
+    "esperado": "10 False"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, Consejo 16/11 21:40): aprender una de las dificultades de hoy. Trabaje solo en el directorio de este proyecto.",
+   "pistas": [
+    "¿Escribiste el nombre igual en las dos partes?",
+    "Busca 'agora' en tu archivo: no debe aparecer.",
+    "ahora = 5 y luego return ahora * 2."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 5,
+   "intentos": 77,
+   "firma_n": 1,
+   "firma": "SyntaxError: unterminated string literal (detected at line N))",
+   "hist_apr": [
+    {
+     "codigo": "def doble():\n    return now * 2\n\nnow = 5\nfor i in range(3):\n    print(doble())\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "def doble():\n    return now * 2\n\nnow = 5\nfor i in range(3):\n    print(doble())\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "def doble():\n    return now * 2\n\nnow = 5\nfor i in range(3):\n    print(doble())\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def doble():\n    return now * 2\n\nnow = 5\nfor i in range(3):\n    print(doble())\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def doble():\n    return now * 2\n\nnow = 5\nfor i in range(3):\n    print(doble())\n",
+     "firma": "SyntaxError: unterminated string literal (detected at line N))"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='10 False' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Escribir una función doble() que devuelva ahora * 2.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Reemplazar el valor de now en vez de hacerlo mutable.",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "nube_pistas": 2
+  }
+ ],
+ "ult_t": 1794889411.8276749,
+ "completado_t": 1794889438.696735,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

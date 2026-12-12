@@ -1,0 +1,16 @@
+# En Termux (una vez), con Termux:Boot instalado desde F-Droid:
+
+mkdir -p ~/.termux/boot ~/waix/bin ~/waix/logs
+# Pegá el contenido de boot.sh en:
+nano ~/.termux/boot/boot.sh
+# o:
+cp ~/waix/boot/boot.sh ~/.termux/boot/boot.sh
+chmod +x ~/.termux/boot/boot.sh ~/waix/bin/*.sh
+
+# Arrancar YA sin reiniciar:
+sshd -p 8022
+termux-wake-lock
+nohup ~/waix/bin/radar-wa-loop.sh >/dev/null 2>&1 &
+
+# Verificar:
+pgrep -af sshd; pgrep -af radar-wa

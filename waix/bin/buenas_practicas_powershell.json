@@ -1,0 +1,46 @@
+[
+ {
+  "name": "comillas y variables",
+  "module": "buenas_practicas_powershell",
+  "args": "texto con variables",
+  "does": "Variables con $; comillas dobles expanden variables, simples no. Comparar con -eq, -ne, -gt (no ==).",
+  "example": "$n = 3; if ($n -eq 3) { Write-Output \"vale $n\" }",
+  "keywords": [
+   "variable",
+   "$",
+   "-eq",
+   "comillas",
+   "comparar"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "verificar antes de ejecutar",
+  "module": "buenas_practicas_powershell",
+  "args": "scripts",
+  "does": "Probar con -WhatIf los comandos que cambian cosas (Remove-Item, Move-Item). Nunca borrar sin OK de FitoGF.",
+  "example": "Remove-Item .\\viejo.txt -WhatIf",
+  "keywords": [
+   "whatif",
+   "remove-item",
+   "borrar",
+   "verificar"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "no borrar sin OK",
+  "module": "buenas_practicas_powershell",
+  "args": "Remove-Item",
+  "does": "Nunca Remove-Item / borrar sin OK de FitoGF. Probar con -WhatIf. Para editar: copia .bak antes.",
+  "example": "Remove-Item -Path archivo.txt -WhatIf",
+  "keywords": [
+   "borrar",
+   "remove-item",
+   "whatif",
+   "ok",
+   "bak"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026"
+ }
+]

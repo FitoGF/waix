@@ -1,0 +1,134 @@
+{
+ "slug": "mejora_gigu_copiloto_2",
+ "nombre": "Mejora: Gigu copiloto 2",
+ "urgente": false,
+ "creado": "2026-11-29T08:51:39-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.7,
+ "dir": "~/waix/work/proyecto_mejora_gigu_copiloto_2",
+ "chat_claves": [
+  "gigu_copiloto",
+  "mejora",
+  "actualizar",
+  "nuevo proyecto"
+ ],
+ "leccion": "Antes de sugerir viajes, conviene puntuar mejor horarios, zonas y metas sin romper el historial.",
+ "pedido": "Segunda ronda de mejoras de «Gigu copiloto»: programar funciones chicas (puntuar_zona, mejor_rango, sugerir_salida), cada una con su prueba automática.",
+ "nota_mentor": "2026-11-29T08:51:39-03:00 COMPOSER: nuevo proyecto derivado de gigu_copiloto para mejora autónoma. Sin UI (grok-bot).\n2026-11-29T09:26:25-03:00 COMPOSER: pausado en serie; espera turno tras mejora_voz_garganta_2.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "proyecto_base": "gigu_copiloto",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "puntuar_zona(viajes, zona)->float: promedio por_hora de una zona; vacío->0.0.",
+   "archivo": "zonas.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from zonas import puntuar_zona as f\nv=[{'zona':'centro','por_hora':100},{'zona':'centro','por_hora':80},{'zona':'norte','por_hora':50}]\nok=(f(v,'centro')==90 and f(v,'x')==0.0)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base gigu_copiloto sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 09:02",
+   "mochila_palabras": "zona, puntuar_zona, promedio_por_hora",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA verificar sintaxis: Antes de decir que el código está listo, comprobarlo: python3 -m py_compile archivo.py. Si da SyntaxError, lee\nhistorial.mejor_hora(viajes): viajes es una lista de dict con 'hora' (0-23) y 'por_hora'; devuelve la hora con el promedio de por_hora más alto. List e.g. mejor_hora(viajes)",
+   "firma_n": 1,
+   "firma": "falta puntuar_zona en zonas.py; tu archivo define: ['guardar_clave', 'cargar_clave']; escribe def puntuar_zona( arriba d",
+   "hist_apr": [
+    {
+     "codigo": "# NORMA GENERAL: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar y nunca toco claves.\n\nimport os\n\ndef guardar_clave(clave):\n    with open('clave.txt', 'a') as file:\n        file.write(clave + '\\n')\n\ndef cargar_clave():\n    if not os.path.exists('clave.txt'):\n        return None\n    with open('clave.txt', 'r') as file:\n        return file.read().strip()\n\n# Guardar y cargar claves de la forma recomendada.\nguardar_clave('waix')\nprint(cargar_clave())\n",
+     "firma": "falta puntuar_zona en zonas.py; tu archivo define: ['guardar_clave', 'cargar_clave']; escribe def puntuar_zona( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 2,
+   "tarea": "mejor_rango(viajes)->tuple[int,int]|None: hora mínima y máxima de los viajes con por_hora máximo.",
+   "archivo": "rango.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from rango import mejor_rango as f\nv=[{'hora':8,'por_hora':50},{'hora':10,'por_hora':80},{'hora':12,'por_hora':80}]\nok=(f(v)==(10,12) and f([]) is None)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base gigu_copiloto sin tocar UI.",
+   "estado": "pendiente",
+   "racha": 31,
+   "pistas_dadas": 4,
+   "intentos": 31,
+   "mochila_hecha": "2026-11-29 09:12",
+   "mochila_palabras": "旅行通过次数 最小值和最大值",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str\nhistorial.mejor_hora(viajes): viajes es una lista de dict con 'hora' (0-23) y 'por_hora'; devuelve la hora con el promedio de por_hora más alto. List e.g. mejor_hora(viajes)",
+   "firma_n": 1,
+   "firma": "TypeError: mejor_rango() missing N required positional argument: 'viajos",
+   "hist_apr": [
+    {
+     "codigo": "from zonas import puntuar_zona\nfrom zonas import puntuar_zona\n\ndef mejor_rango(arriba_del_todo, viajos):\n    if not viajos:\n        return (0, 0)\n    \n    zona_maxima = max(viajos, key=lambda x: x[1])[1]\n    \n    for i in range(2, len(viajos)):\n        zona_minima = min(viajos[i], key=lambda x: x[1])\n        \n        if zona_minima >= zona_maxima:\n            return (0, 0)\n            \n    return (zona_maxima, max_vias[vias.index(zona_maxima) + 1:])\n\n\n# rango.py stub\n# def mejor_rango(viajes):\n#   viajes: list[{hora, por_hora}] -> (hora_min, hora_max) del máximo por_hora; [] -> None\n\n\ndef valid_int(d):\n    try:\n        return int(d)\n    except ValueError:\n        return None\n",
+     "firma": "TypeError: mejor_rango() missing N required positional argument: 'viajos"
+    }
+   ],
+   "ult": "salida='' error='File \"<string>\", line 3, in <module> | ok=(f(v)==(10,12) and f([]) is None) | TypeError: mejor_rango() missing 1 required positional argument: \\'viajos\\''",
+   "tope_n": 2,
+   "tope_clave": "TypeError",
+   "est_n": 2,
+   "est_clase": "TypeError",
+   "micro_on": true,
+   "micro_sig": "mejor_rango",
+   "micro_hechas": [
+    "mejor_rango"
+   ],
+   "micro_vuelta": 27,
+   "pistas": [
+    "En rango.py agregá def max_por_hora(...): además de mejor_rango; no borres lo que ya anda."
+   ],
+   "estrategia": "nube_otro_enfoque",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada",
+    "nube_otro_enfoque"
+   ],
+   "est_desde": "2026-12-05 07:06",
+   "pausa_hasta": 0,
+   "est_vistas": [
+    "builtins.divmod(x, y, /): Return the tuple (x//y, x%y).  Invariant: div*y + mod ",
+    "BUENA return y print afuera: Las funciones devuelven el valor con return; el pri"
+   ],
+   "tope_ultimo": "2026-12-05 06:41",
+   "micro_div_vuelta": 27,
+   "hist_err": [
+    "TypeError: mejor_rango() missing N required positional argument: 'viajos"
+   ],
+   "fallos_ciclo": 1
+  },
+  {
+   "id": 3,
+   "tarea": "sugerir_salida(viajes)->dict|None con zona/hora_mejor si hay datos.",
+   "archivo": "sugerir.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from sugerir import sugerir_salida as f\nv=[{'zona':'centro','hora':10,'por_hora':80}]\nr=f(v)\nok=(r=={'zona':'centro','hora_mejor':10} and f([]) is None)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base gigu_copiloto sin tocar UI.",
+   "estado": "pendiente",
+   "pausa_hasta": 0
+  }
+ ],
+ "ult_t": 1797070894.409561,
+ "pausa_motivo": "serializado: una mejora_2 a la vez (debate grok 09:24; RAM/-np1)",
+ "origen_pedido": "FitoGF 29/11 08:46 (Para COMPOSER): Actualiza todos los proyectos autónomamente como nuevos proyectos para Waix"
+}

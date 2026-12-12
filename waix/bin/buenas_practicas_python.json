@@ -1,0 +1,189 @@
+[
+ {
+  "name": "verificar sintaxis",
+  "module": "buenas_practicas_python",
+  "args": "antes de entregar código",
+  "does": "Antes de decir que el código está listo, comprobarlo: python3 -m py_compile archivo.py. Si da SyntaxError, leer la línea indicada y corregir solo esa parte.",
+  "example": "python3 -m py_compile juego.py && echo OK",
+  "keywords": [
+   "syntaxerror",
+   "sintaxis",
+   "compilar",
+   "verificar",
+   "py_compile",
+   "python"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "no inventar nombres",
+  "module": "buenas_practicas_python",
+  "args": "llamar funciones o módulos",
+  "does": "Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe una función 'py' ni 'python()'. Si no sabes si existe, buscarla primero (diccionario o help()). NameError = nombre inventado o sin definir.",
+  "example": "import os; os.path.exists('a.txt')  # NO: py('a.txt')",
+  "keywords": [
+   "nameerror",
+   "py",
+   "inventar",
+   "funcion",
+   "no existe",
+   "definida"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "indentación",
+  "module": "buenas_practicas_python",
+  "args": "bloques if/for/def/class",
+  "does": "Usar siempre 4 espacios, nunca tabuladores mezclados. Todo bloque termina la línea anterior con ':'. IndentationError = espacios desparejos.",
+  "example": "def suma(a, b):\n    return a + b",
+  "keywords": [
+   "indentationerror",
+   "indentacion",
+   "sangria",
+   "espacios",
+   "dos puntos"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "cerrar paréntesis y comillas",
+  "module": "buenas_practicas_python",
+  "args": "cadenas, listas, llamadas",
+  "does": "Cada ( [ { y cada comilla debe cerrarse. Para textos con comillas dentro usar el otro tipo de comilla o triple comilla. 'EOL while scanning' / 'was never closed' = falta cerrar.",
+  "example": "print(\"Dijo 'hola'\")",
+  "keywords": [
+   "parentesis",
+   "comillas",
+   "eol",
+   "never closed",
+   "cerrar"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "leer y escribir archivos",
+  "module": "buenas_practicas_python",
+  "args": "open()",
+  "does": "Usar with open(ruta, encoding='utf-8') para que el archivo se cierre solo. Para no romper un archivo importante: copia .bak, escribir a .tmp y luego os.replace.",
+  "example": "with open('a.json', encoding='utf-8') as f: d = json.load(f)",
+  "keywords": [
+   "archivo",
+   "open",
+   "with",
+   "encoding",
+   "utf-8",
+   "tmp",
+   "bak"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "errores con try",
+  "module": "buenas_practicas_python",
+  "args": "código que puede fallar",
+  "does": "Atrapar solo el error esperado (except FileNotFoundError), no 'except:' vacío que esconde fallos. Mostrar el mensaje del error.",
+  "example": "try:\n    d = json.load(open(r))\nexcept FileNotFoundError as e:\n    print('falta', e)",
+  "keywords": [
+   "try",
+   "except",
+   "excepcion",
+   "error"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "imports arriba",
+  "module": "buenas_practicas_python",
+  "args": "módulos",
+  "does": "Poner todos los import al principio del archivo. Solo importar módulos que existen (os, json, re, time, subprocess...). ModuleNotFoundError = módulo inexistente o no instalado: no instalar sin OK de FitoGF.",
+  "example": "import json, os",
+  "keywords": [
+   "import",
+   "modulo",
+   "modulenotfounderror",
+   "importerror"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "tipos al sumar",
+  "module": "buenas_practicas_python",
+  "args": "texto y números",
+  "does": "No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str = mezcla de tipos.",
+  "example": "print(f'Tienes {n} puntos')",
+  "keywords": [
+   "typeerror",
+   "str",
+   "int",
+   "concatenar",
+   "fstring",
+   "tipos"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "definir antes de llamar",
+  "module": "buenas_practicas_python",
+  "args": "orden del archivo",
+  "does": "Escribir primero el def y después las llamadas. Nunca llamar a una función que todavía no está definida: NameError. El nombre de la función es el del enunciado (comando, no py ni otros inventados).",
+  "example": "def comando(args):\n    return len(args)\nprint(comando(['a']))",
+  "keywords": [
+   "nameerror",
+   "py",
+   "def",
+   "llamar",
+   "definir",
+   "comando",
+   "función",
+   "funcion",
+   "orden"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026; practica_funcion_comando"
+ },
+ {
+  "name": "entregar código no plan",
+  "module": "buenas_practicas_python",
+  "args": "respuesta del paso",
+  "does": "Si el paso pide un .py, entregar el código Python completo y corto. No responder con un plan en JSON ni con explicaciones sin archivo. Después: python3 -m py_compile.",
+  "example": "# util.py listo\ndef comando(args):\n    return len(args)",
+  "keywords": [
+   "plan",
+   "json",
+   "entregar",
+   "código",
+   "codigo",
+   "paso",
+   "py_compile"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026"
+ },
+ {
+  "name": "return y print afuera",
+  "module": "buenas_practicas_python",
+  "args": "funciones que dan un resultado",
+  "does": "Las funciones devuelven el valor con return; el print va afuera, una vez por resultado. Si la función hace print y además se escribe print(funcion()), sale una línea None de más.",
+  "example": "def doble(x):\n    return x * 2\nprint(doble(4))",
+  "keywords": [
+   "None",
+   "print",
+   "return",
+   "dos tareas"
+  ],
+  "probado": "pixel 17/11"
+ },
+ {
+  "name": "no usar nombres de Python",
+  "module": "buenas_practicas_python",
+  "args": "nombres de funciones y variables",
+  "does": "No usar len, sum, max, min, list, str, print ni open como nombre propio: tapa la función original (RecursionError o TypeError).",
+  "example": "total = sum([1, 2, 3])",
+  "keywords": [
+   "RecursionError",
+   "len",
+   "sum",
+   "nombre"
+  ],
+  "probado": "pixel 17/11"
+ }
+]

@@ -1,0 +1,72 @@
+{
+ "slug": "practica_funcion_comando",
+ "nombre": "Práctica: el nombre de la función es el del enunciado (no py)",
+ "prioridad": 1.24,
+ "urgente": false,
+ "pedido": "Error frecuente multi-día: NameError name py; nombre equivocado o llamada antes del def.",
+ "creado": 1794956992.6564322,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T20:09-03:00 cursor-waix-1: práctica por errores frecuentes (OK FitoGF 20:06).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe util.py con una función comando(args) que devuelva len(args). No cree ninguna función llamada py. No llame a comando (ni a nada) a nivel de módulo: solo el def.",
+   "archivo": "util.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "src=open('util.py',encoding='utf-8').read()\nok=('def comando' in src) and ('def py' not in src) and ('comando(' not in src.split('def comando',1)[0])\nimport util\nprint('OK' if ok and util.comando(['a','b','c'])==3 else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor por error frecuente. Solo este directorio.",
+   "pistas": [
+    "¿Cómo se llama la función en la tarea?",
+    "No escriba result = … arriba del def.",
+    "return len(args)"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 5,
+   "intentos": 15,
+   "firma_n": 3,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "hist_apr": [
+    {
+     "codigo": "def len(args):\n    return len(args)\n\n# Test the function with a list of arguments\nprint(len([\"apple\", \"banana\", \"cherry\"]))\n",
+     "firma": "RecursionError: maximum recursion depth exceeded"
+    },
+    {
+     "codigo": "def len(args):\n    return len(args)\n\n# Test the function with a list of arguments\nprint(len([\"apple\", \"banana\", \"cherry\"]))\n",
+     "firma": "RecursionError: maximum recursion depth exceeded"
+    },
+    {
+     "codigo": "def len(args):\n    return len(args)\n\n# Test the function with a list of arguments\nprint(len([\"apple\", \"banana\", \"cherry\"]))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def len(args):\n    return len(args)\n\n# Test the function with a list of arguments\nprint(len([\"apple\", \"banana\", \"cherry\"]))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def len(args):\n    return len(args)\n\n# Test the function with a list of arguments\nprint(len([\"apple\", \"banana\", \"cherry\"]))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "nube_pistas": 1,
+   "nube_mentor_dia": "2026-11-17"
+  }
+ ],
+ "ult_t": 1794962210.8845863,
+ "completado_t": 1794962332.5232146,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

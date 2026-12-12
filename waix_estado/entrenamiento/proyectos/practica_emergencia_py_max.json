@@ -1,0 +1,35 @@
+{
+ "slug": "practica_emergencia_py_max",
+ "nombre": "Práctica (python): máximo de una lista",
+ "prioridad": 8.5,
+ "urgente": false,
+ "pedido": "Respaldo local si no hay proyectos reales despausables.",
+ "creado": 1795307818.0320218,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-21T21:36-03:00 cursor-waix-1: práctica respaldo — sin reales despausables.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe maximo.py con una función maximo(nums) que devuelva el mayor número de la lista. Si está vacía, devuelve None.",
+   "archivo": "maximo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import importlib.util\nspec=importlib.util.spec_from_file_location('maximo','maximo.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\nok=m.maximo([1,9,3])==9 and m.maximo([-2,-8])==-2 and m.maximo([]) is None\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1795354893.7517614,
+ "completado_t": 1795354922.819674,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

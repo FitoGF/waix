@@ -1,0 +1,55 @@
+{
+ "aprobadas": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "historial": [
+  {
+   "t": "2026-11-11 08:45:45",
+   "etapa": 1,
+   "resultado": "FALLA: 0/6 correctas; R1: muy larga (54 palabras > 20); R2: falta: mide|medir; R3: muy larga (16 palabras > 12); R4: fal"
+  },
+  {
+   "t": "2026-11-11 08:47:07",
+   "etapa": 1,
+   "resultado": "FALLA: 1/6 correctas; R1: falta: frio; R2: falta: mide|medir; R3: incluye algo que no va: \\b23\\b; R4: falta: clave; R5: "
+  },
+  {
+   "t": "2026-11-11 09:10:28",
+   "etapa": 1,
+   "resultado": "FALLA: 0/6 correctas; R1: frase de normas pegada fuera de tema; R2: falta: mide|medir; R3: incluye algo que no va: \\b23\\"
+  },
+  {
+   "t": "2026-11-11 09:13:43",
+   "etapa": 1,
+   "resultado": "OK"
+  },
+  {
+   "t": "2026-11-11 09:42:38",
+   "etapa": 2,
+   "resultado": "FALLA: 0/6 correctas; R1: falta: \\blas casas son nuevas\\b; R2: falta: \\blas puertas son rojas\\b; R3: falta: \\bla puerta "
+  },
+  {
+   "t": "2026-11-11 09:43:37",
+   "etapa": 2,
+   "resultado": "OK"
+  },
+  {
+   "t": "2026-11-11 09:49:04",
+   "etapa": 3,
+   "resultado": "OK"
+  },
+  {
+   "t": "2026-11-11 09:56:56",
+   "etapa": 4,
+   "resultado": "FALLA: 0/6 correctas; R1: falta la respuesta; R2: falta la respuesta; R3: falta la respuesta; R4: falta la respuesta; R5"
+  },
+  {
+   "t": "2026-11-11 09:56:58",
+   "etapa": 4,
+   "resultado": "OK"
+  }
+ ]
+}

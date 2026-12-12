@@ -1,0 +1,153 @@
+{
+ "slug": "mejora_android_auto_2",
+ "nombre": "Mejora: Android Auto 2",
+ "urgente": false,
+ "creado": "2026-11-29T08:51:39-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.7,
+ "dir": "~/waix/work/proyecto_mejora_android_auto_2",
+ "chat_claves": [
+  "android_auto",
+  "mejora",
+  "actualizar",
+  "nuevo proyecto"
+ ],
+ "leccion": "Al manejar: menos distracción, respuestas mínimas y comandos listos para voz.",
+ "pedido": "Segunda ronda de mejoras de «Android Auto»: programar funciones chicas (ordenar_comandos, resumir_para_manejo, acciones_seguras), cada una con su prueba automática.",
+ "nota_mentor": "2026-11-29T08:51:39-03:00 COMPOSER: nuevo proyecto derivado de android_auto para mejora autónoma. Sin UI (grok-bot).\n2026-11-29T09:26:25-03:00 COMPOSER: pausado en serie; espera turno tras mejora_voz_garganta_2.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "proyecto_base": "android_auto",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "ordenar_comandos(comandos)->list[str]: comandos más cortos primero, luego alfabético.",
+   "archivo": "prioridad.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from prioridad import ordenar_comandos as f\nok=(f(['llamar','ok','abrir'])==['ok','abrir','llamar'])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base android_auto sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "mochila_hecha": "2026-11-29 08:56",
+   "mochila_palabras": "diccionario1, ordenar_comandos, tareas",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str",
+   "firma_n": 1,
+   "firma": "SyntaxError: invalid syntax)",
+   "hist_apr": [],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "micro_on": false,
+   "micro_sig": "ordenar_comandos",
+   "micro_hechas": [
+    "ordenar_comandos"
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "resumir_para_manejo(texto, max_palabras=8)->str: recorta a pocas palabras sin vaciar.",
+   "archivo": "voz_corta.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from voz_corta import resumir_para_manejo as f\ns=f('esto es una prueba larga para manejar',4)\nok=(isinstance(s,str) and 1 <= len(s.split()) <= 4)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base android_auto sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 8,
+   "mochila_hecha": "2026-11-29 09:21",
+   "mochila_palabras": "diccionario1, diccionario2, max_palabras.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str",
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "def palabra_mas_larga(texto):\n    return max(texto.split(), key=len)\n\ndef filtrar_vacios(limpiar, datos):\n    return [x for x in limpiar if not x.strip()]\n",
+     "firma": "falta resumir_para_manejo en voz_corta.py; tu archivo define: ['palabra_mas_larga', 'filtrar_vacios']; escribe def resumir_para_manejo( arriba del todo, sin cla"
+    },
+    {
+     "codigo": "def resumir_para_manejo(texto, max_palabras=8):\n    # Recorta a menos de 8 palabras y guardas el resultado.\n    return texto.split()[0:max_palabras]\n\n# Request: FitoGF 29/11 08:46 (Para COMPOSER): Actualiza todos los proyectos autónomamente como nuevos proyectos para Waix\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "UnboundLocalError",
+   "micro_on": false,
+   "micro_sig": "resumir_para_manejo",
+   "micro_hechas": [
+    "resumir_para_manejo"
+   ],
+   "pistas": [],
+   "micro_vuelta": 5,
+   "pausa_hasta": 0
+  },
+  {
+   "id": 3,
+   "tarea": "acciones_seguras()->list[str]: devuelve lista fija de acciones no distractivas.",
+   "archivo": "acciones_auto.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from acciones_auto import acciones_seguras as f\nxs=f()\nok=(isinstance(xs,list) and all(isinstance(x,str) for x in xs) and len(xs)>=2)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base android_auto sin tocar UI.",
+   "estado": "ok",
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "mochila_hecha": "2026-11-29 13:29",
+   "mochila_palabras": "acciones_no_distractorias, list_fito, search_dict",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\noracion.comillas(texto): List the texts between single quotes, in order. e.g. comillas(\"buscar 'x' en 'a.txt'\")",
+   "firma_n": 1,
+   "firma": "falta acciones_seguras en acciones_auto.py; tu archivo define: ['acciones_segura']; escribe def acciones_seguras( arriba",
+   "hist_apr": [
+    {
+     "codigo": "# Step 3/3: acciones_seguras()->list[str]: devuelve lista fija de acciones no distractivas.\n\ndef acciones_segura():\n    return [\"copia\", \"deshacer\", \"revertir\"]\n\nprint(acciones_segura())\n",
+     "firma": "falta acciones_seguras en acciones_auto.py; tu archivo define: ['acciones_segura']; escribe def acciones_seguras( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "NameError",
+   "micro_on": false,
+   "micro_sig": "acciones_seguras",
+   "micro_hechas": [
+    "acciones_seguras"
+   ],
+   "micro_vuelta": 1
+  }
+ ],
+ "ult_t": 1795977585.67423,
+ "pausa_motivo": "serializado: una mejora_2 a la vez (debate grok 09:24; RAM/-np1)",
+ "completado_t": 1795977606.0621252,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795977726.5813804,
+  "nota": "3 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1795977726.5900931,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ },
+ "origen_pedido": "FitoGF 29/11 08:46 (Para COMPOSER): Actualiza todos los proyectos autónomamente como nuevos proyectos para Waix"
+}

@@ -1,0 +1,150 @@
+{
+ "slug": "juego_monopolio",
+ "nombre": "Monopolio digital",
+ "urgente": false,
+ "creado": "2026-12-05T19:25-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2.5,
+ "dir": "~/waix/work/proyecto_juego_monopolio",
+ "chat_claves": [
+  "monopolio",
+  "monopoly",
+  "alquiler"
+ ],
+ "leccion": "Un juego de mesa se construye por partes: primero las reglas en código que se puedan probar, después el dibujo, el ícono y la captura.",
+ "pedido": "FitoGF 05/12 18:44 (vía COMPOSER): nuevos proyectos de juegos de mesa digitales: ajedrez, dominó, parchís, damas, monopolio.",
+ "nota_mentor": "2026-12-05T19:25-03:00 GROK: fase 1 = reglas básicas probadas. Fase 2 (después): tablero dibujado, ícono propio y captura revisada con acabado_apps.",
+ "siguiente": "",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "grok-bot",
+ "proyecto_base": "",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "mover(pos:int, d1:int, d2:int)->tuple: el tablero tiene 40 casillas (0 a 39). Devuelve (nueva_pos, paso_por_salida).",
+   "archivo": "monopolio.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('monopolio','mover')\nfor a,e in [((0,3,4),(7,False)),((38,1,3),(2,True))]:\n    r=f(*a)\n    if r!=e: _falla('mover%s esperado %s (casilla, paso_por_salida); obtuvo %s' % (a,e,_r(r)))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Se suman los dos dados; si se pasa de la 39 se vuelve a empezar desde 0 y eso cuenta como pasar por la salida.",
+   "estado": "pendiente",
+   "racha": 9,
+   "pistas_dadas": 3,
+   "intentos": 104,
+   "mochila_hecha": "2026-12-06 09:06",
+   "mochila_palabras": "posiciones, cambio, tuplas.",
+   "mochila": "",
+   "firma_n": 1,
+   "firma": "NameError: name 'old_pos' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "import os\nfrom random import randint\nimport random\nfrom random import randint, sample\n\ndef mover(pos:int, d1:int, d2:int):\n    if pos >= 0 and pos <= 49:\n        nueva_pos = (pos + d1) % 50\n        paso_por_salida = \"Mover a la posición de destino\"\n        return (nueva_pos, paso_por_salida)\n    else:\n        return (\"Posición no válida\", \"Error: Posición no válida\")\n\n\ndef validar_entero(n):\n    if n is None or not isinstance(n, int):\n        raise ValueError(\"Nodo incorrecto\")\n    return n\n\n\ndef mover_2d(pos1, pos2):\n    if len(pos1) != 3:\n        raise ValueError(\"Posiciones incorrectas: solo tres números por vez.\")\n    \n    for i in range(len(pos1)):\n        if not isinstance(pos1[i], int) or not (0 <= pos1[i] < 50):\n            raise ValueError(f\"Error: Posición {i} no válida\")\n        \n    return tuple(map(mover, pos1))\n\n\ndef validar_email(email):\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    \n    if not re.fullmatch(pattern, email):\n        raise ValueError(\"Email incorrecto\")\n        \n    return True\n",
+     "firma": "salida=\"FALLA: mover(N, N, N) esperado (N, False) (casilla, paso_por_salida); obtuvo (N, 'Mover a la posición de destino')\" error="
+    },
+    {
+     "codigo": "import os\nfrom random import randint\nimport random\nfrom random import randint, sample\n\ndef mover(pos:int, d1:int, d2:int):\n    if pos < 0 or pos > 49:\n        return (-1, \"Posición no válida: debe ir de 0 a 39\")\n    \n    casilla = validar_entero(d1)\n    if not casilla:\n        return (-1, \"Error al parsear la entrada: el valor ingresado no es válido\")\n\n    nueva_pos = pos + d2\n    if nueva_pos < 0 or nueva_pos > 48:\n        return (nueva_pos, \"Posición fuera del tablero\")\n    \n    return (nueva_pos, None)\n\n\ndef validar_entero(d):\n    try:\n        int(d)\n    except ValueError:\n        return None\n",
+     "firma": "salida=\"FALLA: mover(N, N, N) esperado (N, False) (casilla, paso_por_salida); obtuvo (-N, 'Error al parsear la entrada: el valor ingresado no es válido')\" error"
+    },
+    {
+     "codigo": "import os\nfrom random import randint\nimport random\nfrom random import randint, sample\n\ndef mover(pos:int, d1:int, d2:int):\n    if not (-5 <= pos < 0): # Check position within bounds\n        return None, \"Position out of range\"\n    \n    state = pos % 6 + 1 # Convert to a number between 1 and 7 for easy manipulation\n    \n    if not (0 <= state < 5): \n        return None, f\"Invalid move: State must be in the range [0..4]\"\n    \n    new_pos = (state * d1) + (d2 * pos)\n    \n    if not (-5 <= new_pos < 0):\n        return None, \"Position out of range after movement\"\n        \n    return new_pos, \"Ficha movida a la posición de destino\"\n\n\ndef validar_entero(n):\n    try:\n        n = int(n)\n    except (ValueError, TypeError):\n        n = None\n    return n\n\n\ndef validar_email(email):\n    import re\n    \n    valido = bool(re.fullmatch(r'[^@\\s]+@[^@\\s]+\\.[^@\\s]+', email))\n    \n    if not valido:\n        return \"Invalid email\"\n    \n    return email\n",
+     "firma": "salida=\"FALLA: mover(N, N, N) esperado (N, False) (casilla, paso_por_salida); obtuvo (None, 'Position out of range')\" error="
+    },
+    {
+     "codigo": "import os\nfrom random import randint\nimport random\nfrom random import randint, sample\n\ndef mover(pos:int, d1:int, d2:int):  # returns tuple\n    if pos == 0:\n        return (3, False)\n\n    for i in range(4):\n        new_pos = i + d1 * i + d2 * i + pos % 5\n    \n        if new_pos >= 0 and new_pos <= 39:\n            return (new_pos, None)\n",
+     "firma": "FALLA: mover(N, N, N) esperado (N, False) (casilla, paso_por_salida); obtuvo (N, False)"
+    },
+    {
+     "codigo": "import os\nfrom random import randint\nimport random\nfrom random import randint, sample\n\ndef mover(pos:int, d1:int, d2:int):\n    # Check if pos is an integer and within valid range [0, 40]\n    if not isinstance(pos, int) or pos < 0 or pos > 39:\n        return (pos, 'Position out of bounds')\n    \n    new_pos = (old_pos[i] + d1) % 40\n    return (new_pos, None)\n\n\ndef validar_entero(dato):\n    try:\n        n = int(dato)\n    except (ValueError, TypeError):\n        n = None\n    \n    if not n:\n        raise ValueError(\"Invalid input\")\n    \n    return n\n\n\ndef validar_email(email):\n    import re\n    validos = False\n    for pattern in ['^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$']:\n        match = re.fullmatch(pattern, email)\n        if match:\n            validos = True\n    \n    if not valido:\n        raise ValueError(\"Invalid input\")\n    \n    return valido\n\n\ndef main():\n    os.system('cls' if os.name == 'nt' else 'clear')\n    print(\"Mover a la posición 35 con d1=2 y d2=7.\")\n    pos = int(input(\"Posición: \"))\n    d1, d2 = map(int, input(\"d1:d2: \").split())\n    \n    if not validar_entero(pos):\n        raise ValueError(\"Invalid input\")\n        \n    new_pos, error = mover(pos, d1, d2)\n    \n    if error:\n        print(error)\n    else:\n        print(new_pos)\n",
+     "firma": "NameError: name 'old_pos' is not defined"
+    }
+   ],
+   "ult": "salida='' error='respuesta cortada por límite de tokens (500/500): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque'",
+   "tope_n": 1,
+   "tope_clave": "checker:respuesta cortada por límite de tokens (",
+   "est_n": 1,
+   "est_clase": "cortada",
+   "firma_pedida": "",
+   "pistas": [],
+   "micro_plan": [
+    "Mover a la posición 35 con d1=2 y d2=7.",
+    "Mover a la posición -1 con d1=-1 y d2=8."
+   ],
+   "micro_on": true,
+   "micro_sig": "mover",
+   "micro_hechas": [
+    "mover"
+   ],
+   "micro_vuelta": 69,
+   "estrategia": "otra_entrada",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada"
+   ],
+   "est_desde": "2026-12-12 08:33",
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-12 02:59",
+   "micro_div_vuelta": 69,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Mover a la posición 35 con d1=2 y d2=7.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Mover a la posición -1 con d1=-1 y d2=8.",
+     "estado": "ok"
+    }
+   ],
+   "est_vistas": [
+    "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):",
+    "implementar.implementar(slug, proyecto_dir, destinos, ok_dir, verificar=None): I",
+    "NORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el ",
+    "ERRORES: ERROR, expected_pos=0, actual_pos=0) esperado (pos_: salida=\"FALLA: mov"
+   ],
+   "nube_pistas": 3,
+   "nube_mentor_dia": "2026-12-11",
+   "est_nube_dia": "2026-12-07",
+   "est_nube_desde": "2026-12-07 10:22|1",
+   "fallos_ciclo": 9,
+   "autopista_pista": "AttributeError: 'int' object has no attribute 'isdigit': > >numOfYears = 0 cpi = eval(input(\"Enter the CPI for July 2015: \")) if cpi.isdigit(): while cpi < (cpi * 2): cpi *= 1.025 numOfYears += 1 print(\"Consumer prices w",
+   "autopista_ultima": "AttributeError: 'int' object has no attribute 'isdigit': > >numOfYears = 0 cpi = eval(input(\"Enter the CPI for July 2015: \")) if cpi.isdigit(): while cpi < (cpi * 2): cpi *= 1.025 numOfYears += 1 print(\"Consumer prices w",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "web_firma": "NameError: name 'old_pos' is not defined",
+   "pausa_motivo": "12/12 03:33: 30 intentos fallidos; último error: FALLA: mover(0, 3, 4) esperado (7, False) (casilla, paso_por_salida); obtuvo (1, 4)",
+   "pausas_intentos_n": 1,
+   "hist_err": [
+    "FALLA: mover(N, N, N) esperado (N, False) (casilla, paso_por_salida); obtuvo (N,",
+    "NameError: name 'old_pos' is not defined"
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "alquiler(base:int, casas:int)->int: sin casas cobra base; con casas cobra base*(casas+1). casas va de 0 a 4.",
+   "archivo": "monopolio.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('monopolio','alquiler')\nfor a,e in [((10,0),10),((10,2),30),((6,4),30)]:\n    r=f(*a)\n    if r!=e: _falla('alquiler%s esperado %s; obtuvo %s' % (a,e,_r(r)))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Cada casa construida hace subir lo que paga quien cae ahí.",
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pausa_hasta": 0
+  }
+ ],
+ "ult_t": 1797087477.8184242
+}

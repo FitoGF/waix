@@ -1,0 +1,263 @@
+{
+ "aprobadas": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "historial": [
+  {
+   "t": "2026-11-11 21:12:06",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:13:02",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:13:52",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:14:40",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:15:17",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:19:37",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:21:38",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:24:32",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:24:36",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:25:17",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:26:33",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:27:15",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:29:09",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:29:14",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:30:40",
+   "etapa": 7,
+   "resultado": "FALLA: AttributeError: module 'waix_b7_animacion' has no attribute 'interpolar'"
+  },
+  {
+   "t": "2026-11-11 21:30:46",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:32:51",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:33:56",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:34:29",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:35:01",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:35:07",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:37:08",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:39:12",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:39:15",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:42:13",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:43:22",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:43:56",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:44:45",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:45:16",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:45:54",
+   "etapa": 7,
+   "resultado": "FALLA: TypeError: object of type 'int' has no len()"
+  },
+  {
+   "t": "2026-11-11 21:45:59",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:46:34",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:47:25",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:47:33",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:49:47",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:50:30",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 21:51:00",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:51:47",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:51:50",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:52:19",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 21:53:35",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 22:01:26",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 22:02:09",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 22:02:38",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 22:03:26",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 22:03:40",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 22:05:43",
+   "etapa": 7,
+   "resultado": "FALLA: cuadros 120×120 (120×120), primero≠último=False, cuadros seguidos iguales=21"
+  },
+  {
+   "t": "2026-11-11 22:11:42",
+   "etapa": 7,
+   "resultado": "FALLA: el script dio error: File \"<string>\", line 1, in <module> | import resource,runpy,sys;sys.argv=['b7_animacion.py'"
+  },
+  {
+   "t": "2026-11-11 22:12:17",
+   "etapa": 7,
+   "resultado": "FALLA: TypeError: object of type 'int' has no len()"
+  },
+  {
+   "t": "2026-11-11 22:12:22",
+   "etapa": 7,
+   "resultado": "OK"
+  }
+ ]
+}

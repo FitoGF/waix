@@ -1,0 +1,2 @@
+## pista avatar_3d paso 6
+Esc.acomp avatar_3d paso6 FINAL: pasos 1–5 OK. Edite SOLO la COPIA index_app.html (en work/avatar_3d/), NO www/index.html. Agregue <iframe id="avatarWaix" src="/work/avatar_3d/index.html"> arriba del chat. Al responder el chat, llame avatarWaix.contentWindow.hablar(textoRespuesta, avatarWaix.contentWindow.av) si existe. Conserve Bóveda y Backstage. NO borre nada existente. SIN plan JSON.

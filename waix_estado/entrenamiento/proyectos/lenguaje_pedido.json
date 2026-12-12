@@ -1,0 +1,43 @@
+{
+ "slug": "lenguaje_pedido",
+ "nombre": "Distinguir el lenguaje pedido (JS)",
+ "prioridad": 1.2,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 15:59/16:02: proyectos nuevos para la cola (rotar lenguaje, atacar debilidades, C++/Windows/Apple vía GitHub Actions).",
+ "creado": 1793732736.501958,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1793738392.9853911,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create detectar.js (Node.js, JavaScript only) exporting detectar(codigo): returns 'python' if it has 'def ' or 'import ' or print( without ';', 'javascript' if it has console.log or let/const, else 'bash'. module.exports = { detectar };",
+   "archivo": "detectar.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run('node -e \"const d=require(\\'./detectar.js\\').detectar;console.log(d(\\'def f():\\\\n  pass\\'),d(\\'let x=1;console.log(x);\\'),d(\\'echo hola\\'))\"',shell=True,capture_output=True,text=True).stdout.strip())",
+    "esperado": "python javascript bash"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='' error=",
+   "hist_apr": [
+    {
+     "codigo": "javascript ...\n",
+     "firma": "salida='' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='python javascript bash' error=''"
+  }
+ ],
+ "completado_t": 1793798151.1330292,
+ "nota_mentor": "04/11: marcado completado por el mentor con OK del usuario (todos los pasos ok)."
+}

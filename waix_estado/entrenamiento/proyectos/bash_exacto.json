@@ -1,0 +1,77 @@
+{
+ "slug": "bash_exacto",
+ "nombre": "Bash exacto: separadores y mayúsculas",
+ "prioridad": 1.0,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 15:59/16:02: proyectos nuevos para la cola (rotar lenguaje, atacar debilidades, C++/Windows/Apple vía GitHub Actions).",
+ "creado": 1793732736.501958,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1793733389.041555,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create unir.sh: prints its arguments joined by ', ' (comma+space), nothing else. Example: bash unir.sh luna tren -> luna, tren",
+   "archivo": "unir.sh",
+   "fmt": "bash",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run('bash unir.sh luna tren nube',shell=True,capture_output=True,text=True).stdout.strip())",
+    "esperado": "luna, tren, nube"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='luna tren' error=",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# This script prints the arguments passed to it, joined by ', ' (comma+space).\n# Example: bash unir.sh luna tren -> luna, tren\n\nunir() {\n    echo \"$1\" $2 $3 $4 $5 $6 $7 $8\n}\n\n# Call the function with example input.\nunir \"luna\" \"tren\"\n",
+     "firma": "salida='luna tren' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='luna, tren, nube' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Add to unir.sh: if the first argument is -M, print the rest in UPPERCASE joined by ', '.",
+   "archivo": "unir.sh",
+   "fmt": "bash",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run('bash unir.sh -M sol mar; bash unir.sh a b',shell=True,capture_output=True,text=True).stdout.strip())",
+    "esperado": "SOL, MAR\na, b"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='-M, sol, mar' error=",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Check if the first argument is -M\nif [ \"$1\" = \"-M\" ]; then\n  # Print the rest in UPPERCASE joined by ', '\n  echo \"$(echo \"$*\" | sed 's/ /, /g')\"\nfi\n",
+     "firma": "salida='-M, sol, mar' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='SOL, MAR\\na, b' error=''"
+  }
+ ],
+ "completado_t": 1793798151.1304698,
+ "nota_mentor": "04/11: marcado completado por el mentor con OK del usuario (todos los pasos ok).",
+ "tipo": "entrenamiento",
+ "recategorizado": {
+  "t": 1795616223.5597334,
+  "por": "GROK",
+  "de": "proyecto",
+  "a": "entrenamiento",
+  "motivo": "Ejercicio de aprendizaje sin uso real en la app (regla FitoGF 25/11)."
+ }
+}

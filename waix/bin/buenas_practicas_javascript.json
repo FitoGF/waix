@@ -1,0 +1,104 @@
+[
+ {
+  "name": "verificar sintaxis",
+  "module": "buenas_practicas_javascript",
+  "args": "antes de entregar",
+  "does": "Comprobar un .js con node --check archivo.js. En HTML, abrir la consola del navegador y mirar errores rojos.",
+  "example": "node --check juego.js && echo OK",
+  "keywords": [
+   "sintaxis",
+   "node --check",
+   "verificar",
+   "syntaxerror",
+   "consola"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "let y const",
+  "module": "buenas_practicas_javascript",
+  "args": "variables",
+  "does": "Usar const si el valor no cambia y let si cambia; no usar var. Declarar antes de usar: ReferenceError = variable no declarada o mal escrita.",
+  "example": "const lienzo = document.getElementById('c'); let puntos = 0;",
+  "keywords": [
+   "let",
+   "const",
+   "var",
+   "referenceerror",
+   "variable"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "comparar con ===",
+  "module": "buenas_practicas_javascript",
+  "args": "condiciones",
+  "does": "Usar === y !== (comparan también el tipo). == da resultados raros.",
+  "example": "if (vidas === 0) finJuego();",
+  "keywords": [
+   "===",
+   "comparar",
+   "igualdad"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "llaves y punto y coma",
+  "module": "buenas_practicas_javascript",
+  "args": "bloques",
+  "does": "Cada { se cierra con }. Terminar instrucciones con ;. 'Unexpected end of input' = falta cerrar una llave o paréntesis.",
+  "example": "function mover() { x += 1; }",
+  "keywords": [
+   "llaves",
+   "punto y coma",
+   "unexpected end",
+   "cerrar"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "esperar el DOM",
+  "module": "buenas_practicas_javascript",
+  "args": "buscar elementos HTML",
+  "does": "Buscar elementos después de que la página cargó (script al final del body o DOMContentLoaded). 'Cannot read properties of null' = el elemento no existe o el id está mal.",
+  "example": "document.addEventListener('DOMContentLoaded', () => { ... });",
+  "keywords": [
+   "null",
+   "dom",
+   "getelementbyid",
+   "cannot read properties",
+   "cargar"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "addEventListener",
+  "module": "buenas_practicas_javascript",
+  "args": "botones",
+  "does": "Conectar botones con addEventListener en vez de onclick dentro del HTML.",
+  "example": "boton.addEventListener('click', guardar);",
+  "keywords": [
+   "boton",
+   "click",
+   "evento",
+   "addeventlistener"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "no reescribir el HTML desde JS",
+  "module": "buenas_practicas_javascript",
+  "args": "cambios chicos",
+  "does": "Para un botón o listener, editar solo el script o el nodo; no regenerar document.body.innerHTML entero (se pierden listeners e ids).",
+  "example": "document.getElementById('btnReset').addEventListener('click', fn);",
+  "keywords": [
+   "innerHTML",
+   "reescribir",
+   "botón",
+   "boton",
+   "listener",
+   "dom"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026"
+ }
+]

@@ -1,0 +1,156 @@
+{
+ "slug": "mejora_titiritero_apps_2",
+ "nombre": "Mejora: Titiritero apps 2",
+ "urgente": false,
+ "creado": "2026-11-29T08:51:39-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.7,
+ "dir": "~/waix/work/proyecto_mejora_titiritero_apps_2",
+ "chat_claves": [
+  "titiritero",
+  "mejora",
+  "actualizar",
+  "nuevo proyecto"
+ ],
+ "leccion": "El titiritero mejora cuando convierte una intención en un comando seguro del teléfono.",
+ "pedido": "FitoGF 29/11 08:46 (Para COMPOSER): Actualiza todos los proyectos autónomamente como nuevos proyectos para Waix",
+ "nota_mentor": "2026-11-29T08:51:39-03:00 COMPOSER: nuevo proyecto derivado de titiritero para mejora autónoma. Sin UI (grok-bot).\n2026-11-29T09:26:25-03:00 COMPOSER: pausado en serie; espera turno tras mejora_voz_garganta_2.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "proyecto_base": "titiritero",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "cmd_app(nombre)->list[str]|None para 'contactos','calendario','camara'.",
+   "archivo": "intents.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from intents import cmd_app as f\nok=(f('contactos')[0]=='am' and f('calendario')[0]=='am' and f('x') is None)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base titiritero sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "mochila_hecha": "2026-11-29 09:05",
+   "mochila_palabras": "contacts, calender, camara.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nabrir_contactos.cmd_abrir_contactos(): comando am para abrir la app Contactos del teléfono (MAIN + APP_CONTACTS). Sin ejecutar am; solo devolver el argv. e.g. cmd_abrir_contactos()",
+   "firma_n": 1,
+   "firma": "NameError: name 'intents' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "# REQUIRED NAMES:\n\ndef f():\n    pass\n\nlista = []\n\nprint(intents.py)\n",
+     "firma": "NameError: name 'intents' is not defined"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "micro_on": false,
+   "micro_sig": "cmd_app",
+   "micro_hechas": [
+    "cmd_app"
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "es_accion_segura(nombre)->bool solo para apps permitidas.",
+   "archivo": "seguridad.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from seguridad import es_accion_segura as f\ng=[f('contactos'), f('camara'), f('borrar_todo')]\nok=(g[0] is True and g[1] is True and g[2] is False)\nprint('OK' if ok else 'FALLA got contactos=%r camara=%r borrar_todo=%r (se esperaba True, True, False)' % tuple(g))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base titiritero sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 12,
+   "mochila_hecha": "2026-11-29 09:29",
+   "mochila_palabras": "permissions, allowed_apps, check",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nvalidar.validar(lista): Return '' if a block list is valid, else short error starting with block index. e.g. validar([{'b':'leer'}])\nimplementar.compila(destinos): True if every .py in the list compiles. e.g. compila(['x.py'])",
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:motivo: checker FALLA sin detalle",
+   "micro_on": false,
+   "micro_sig": "es_accion_segura",
+   "micro_hechas": [
+    "es_accion_segura"
+   ],
+   "micro_vuelta": 9,
+   "pistas": [],
+   "pausa_hasta": 0
+  },
+  {
+   "id": 3,
+   "tarea": "plan_app(nombre)->dict con accion/cmd si es segura.",
+   "archivo": "plan.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _falla(m):\n    print('FALLA: '+m); raise SystemExit\ntry:\n    from plan import plan_app as f\nexcept SyntaxError as e:\n    _falla('plan.py no compila (linea %s): %s' % (e.lineno, e.msg))\nexcept ImportError as e:\n    _falla('no se pudo importar plan_app desde plan.py: %s' % e)\ntry:\n    r=f('contactos')\nexcept Exception as e:\n    _falla(\"plan_app('contactos') lanzo %s: %s\" % (type(e).__name__, e))\nif not isinstance(r,dict):\n    _falla(\"plan_app('contactos') debe devolver un dict; devolvio %r\" % (r,))\nif r.get('accion')!='abrir':\n    _falla(\"en el dict, 'accion' debe ser 'abrir'; es %r\" % (r.get('accion'),))\nc=r.get('cmd')\nif not isinstance(c,list) or not c or c[0]!='am':\n    _falla(\"'cmd' debe ser una lista que empieza con 'am'; es %r\" % (c,))\ntry:\n    m=f('borrar_todo')\nexcept Exception as e:\n    _falla(\"plan_app('borrar_todo') lanzo %s: %s\" % (type(e).__name__, e))\nif m is not None:\n    _falla(\"plan_app('borrar_todo') debe devolver None (no es segura); devolvio %r\" % (m,))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base titiritero sin tocar UI.",
+   "estado": "pendiente",
+   "pausa_hasta": 0,
+   "racha": 664,
+   "pistas_dadas": 30,
+   "intentos": 664,
+   "mochila_hecha": "2026-12-05 01:13",
+   "mochila_palabras": "plan_app, nombre, dict.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nmodulos.registrar(nombre, archivo, ruta='modulos.json'): load the JSON dict at ruta ({} if missing); if nombre is already there return False; else add data[nombre]={'archivo': e.g. registrar(nombre, archivo, ruta='modulos.json')",
+   "firma_n": 1,
+   "firma": "falta es_accion_segura en plan.py; tu archivo define: ['plan_app', 'es_accion_segura', 'f']; escribe def es_accion_segur",
+   "hist_apr": [
+    {
+     "codigo": "from intents import cmd_app, es_accion_segura\nimport string\n\ndef plan_app(arriba_del_todo, sin_clase_y_self=None):\n    if not isinstance(arriba_del_todo, dict):\n        raise ValueError(\"El valor ingresado no es una lista.\")\n    \n    if 'accion' not in arriba_del_todo:\n        return None\n    \n    try:\n        es_accion_segura = es_accion_segura(arriba_del_todo['accion'])\n    except TypeError as e:\n        print(e)\n        return None\n\n    if not isinstance(es_accion_segura, bool):\n        raise ValueError(\"La acción ingresada no está definida como booleano.\")\n    \n    return es_accion_segura\n\ndef es_accion_segura(accion, nombre=None):\n    if not nombre:\n        nombre = 'accion'\n    \n    try:\n        return cmd_app(nombre)\n    except KeyError as e:\n        print(e.args[0])\n        raise ValueError('File \"%s\", line %d: %s' % (nombre, len(sys.argv) + 1, str(e))) from e\n\n\n# plan.py stub\n# from intents import cmd_app\n# from seguridad import es_accion_segura\n# def plan_app(nombre): ...\n\n\ndef f():\n    pass\n",
+     "firma": "falta es_accion_segura en plan.py; tu archivo define: ['plan_app', 'es_accion_segura', 'f']; escribe def es_accion_segura( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "salida=\"FALLA: no se pudo importar plan_app desde plan.py: cannot import name 'es_accion_segura' from 'intents' (/data/data/com.termux/files/home/waix/work/proyecto_mejora_titiritero_apps_2/intents.py)\" error='' | falta es_accion_segura en plan.py; tu archivo define: ['plan_app', 'es_accion_segura']; escribe def es_accion_segura( arriba del todo, sin clase ni self",
+   "tope_n": 1,
+   "tope_clave": "checker:falta es_accion_segura en plan.py; tu ar",
+   "est_n": 1,
+   "est_clase": "checker:falta es_accion_segura en plan.py; tu ar",
+   "micro_on": true,
+   "micro_sig": "plan_app",
+   "micro_hechas": [
+    "plan_app"
+   ],
+   "micro_vuelta": 579,
+   "pistas": [],
+   "estrategia": "otra_entrada",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada"
+   ],
+   "est_desde": "2026-12-06 08:44",
+   "est_vistas": [
+    "Error tip: A dict key does not exist. Fix: Use d.get(key, default) or check 'key",
+    "NORMA modelo local: Mi motor local es Qwen2.5-0.5B (~/waix/models/qwen0.5.gguf) ",
+    "Error tip: motivo: checker FALLA sin detalle Fix: Esc.1 mejora_detector_vr_2 pas",
+    "modulos.compila(archivo): True if py_compile.compile(archivo, doraise=True) work",
+    "ERRORES: ValueError: Acción no segura: <function cmd_app at 0x70039ae: ValueErro"
+   ],
+   "tope_ultimo": "2026-12-06 08:40",
+   "micro_div_vuelta": 579,
+   "hist_err": [
+    "falta es_accion_segura en plan.py; tu archivo define: ['plan_app', 'es_accion_se"
+   ],
+   "fallos_ciclo": 1
+  }
+ ],
+ "ult_t": 1797068903.654732,
+ "pausa_motivo": "serializado: una mejora_2 a la vez (debate grok 09:24; RAM/-np1)"
+}

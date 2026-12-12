@@ -1,0 +1,17 @@
+{
+"avatar_2:2": "Varias posiciones en la retina con sus ojos.",
+"detector_vr:1": "-",
+"voz_garganta_2:1": "Articulacion.py: muestra las sílaba y el palado de una palabra según sus propiedades específicas, sin importar la mayusculas.",
+"gigu_copiloto:1": "Escribo una función tarifa.py que calcula la factura según las metrics proporcionadas, con rounded values for precision.",
+"gigu_copiloto:2": "Califica la partida con color.",
+"bloques_primero:2": "Arma.py: Agregue ~/waix/bin al sistema de Python y importe bloques.",
+"neuroevolucion:4": "Evolucion.py: Inicializa una pista para el mejor y guardo el historial.",
+"juego_domino:2": "Varias fichas pueden ser partidas; primero reviso las existentes en el archivo.json.",
+"juego_ajedrez:1": "Varias jugadas y movimientos para un tablero inicial con las especificaciones del paso.",
+"juego_monopolio:1": "Mueve un jugador pasando las posiciones de la IA y el número de pasos por salida que le des.",
+"aprender_de_errores:2": "-",
+"partituras_piano:7": "Varias notas: primero calculo el tiempo de vida con la función bpm, luego guardo ese valor en silencio y corro solo con el resto del BPM con frecuencia y duración.",
+"juego_ajedrez:2": "Varias formas de resolver esto: con listas separadas por fila y columna, o con una función que calcule las posiciones válidas para el caballo.",
+"juego_damas:1": "Varias IA en la nube: evaluando y adaptándose a nuevas situaciones, con un tope de 8 filas por segundo.",
+"juego_parchis:1": "Varias soluciones posibles según el orden dado y el estado del tablero: si la última = 68, vuelve a ser la primera; si no, avanza hasta el siguiente casilla con valor igual o mayor"
+}

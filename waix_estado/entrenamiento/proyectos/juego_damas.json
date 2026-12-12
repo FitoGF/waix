@@ -1,0 +1,144 @@
+{
+ "slug": "juego_damas",
+ "nombre": "Damas digitales",
+ "urgente": false,
+ "creado": "2026-12-05T19:25-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2.5,
+ "dir": "~/waix/work/proyecto_juego_damas",
+ "chat_claves": [
+  "damas",
+  "dama",
+  "coronar"
+ ],
+ "leccion": "Un juego de mesa se construye por partes: primero las reglas en código que se puedan probar, después el dibujo, el ícono y la captura.",
+ "pedido": "FitoGF 05/12 18:44 (vía COMPOSER): nuevos proyectos de juegos de mesa digitales: ajedrez, dominó, parchís, damas, monopolio.",
+ "nota_mentor": "2026-12-05T19:25-03:00 GROK: fase 1 = reglas básicas probadas. Fase 2 (después): tablero dibujado, ícono propio y captura revisada con acabado_apps.",
+ "siguiente": "",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "grok-bot",
+ "proyecto_base": "",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "tablero_inicial()->list[str]: 8 filas de 8. En casillas oscuras ((fila+col)%2==1): filas 0-2 'b', filas 5-7 'n'; el resto '.'.",
+   "archivo": "damas.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('damas','tablero_inicial')\nt=f()\nif not isinstance(t,list): _falla('debe devolver una lista; devolvio '+type(t).__name__)\nif len(t)!=8: _falla('debe tener 8 filas; tiene %d' % len(t))\nif any(len(r)!=8 for r in t): _falla('cada fila debe tener 8 casillas; largos: '+_r([len(r) for r in t]))\nnb=sum(list(r).count('b') for r in t); nn=sum(list(r).count('n') for r in t)\nif nb!=12: _falla(\"debe haber 12 'b'; hay %d\" % nb)\nif nn!=12: _falla(\"debe haber 12 'n'; hay %d\" % nn)\nif t[0][1]!='b': _falla(\"t[0][1] (casilla oscura, fila 0) debe ser 'b'; es \"+_r(t[0][1]))\nif t[0][0]!='.': _falla(\"t[0][0] (casilla clara) debe ser '.'; es \"+_r(t[0][0]))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Cada jugador empieza con 12 fichas, solo en las casillas oscuras.",
+   "estado": "pendiente",
+   "racha": 8,
+   "pistas_dadas": 2,
+   "intentos": 128,
+   "mochila_hecha": "2026-12-06 08:58",
+   "mochila_palabras": "posicion, fila, columna.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\noracion.comillas(texto): List the texts between single quotes, in order. e.g. comillas(\"buscar 'x' en 'a.txt'\")",
+   "firma_n": 1,
+   "firma": "FALLA: cada fila debe tener N casillas; largos: [N, N, N, N, N, N, N, N]",
+   "hist_apr": [
+    {
+     "codigo": "from random import choice\n\nimport random\n\nimport os\n\n\nfrom random import choice, randint\n\ndef tablero_inicial():\n    # Returns list[str] with 8 strings, each representing a column from 'b' to 'n'.\n    return ['.' for _ in range(9)]\n\ndef elegir_fila_coluna(tablero):\n    fila = randint(0, len(tablero) - 1)\n    col = randint(0, len(tablero[0]) - 1)\n    while (tablero[fila+col] == 'b') or (tablero[fila+col] == 'n'):\n        if tablero[fila+col] == 'b':\n            fila += 1\n        else:\n            col -= 1\n    return [fila, col]\n\ndef juego_damas():\n    tablero = tablero_inicial()\n    for i in range(8):\n        print(f'{i} ', end='')\n        fila_coluna = elegir_fila_coluna(tablero)\n        for j in range(len(fila_coluna)):\n            if (j % 2 == 0) and (tablero[fila_coluna[j]] != 'b'):\n                tablero[fila_coluna[j]] = '.'\n            else:\n                tablero[fila_coluna[j]] = 'b'\n    print()\n    return ''.join(tablero)\n\n\ndef guardar_tablero():\n    if len(tablero_inicial) == 8:\n        with open('damas.tab', 'w') as archivo:\n            for fila in range(9):\n                archivo.write(f'{fila} ')\n            archivo.close()\n        print(\"El tablero ha sido guardado en damas.tab\")\n    else:\n        print(\"El tablero no puede formar un array de 8 filas\")\n",
+     "firma": "FALLA: debe tener N filas; tiene N"
+    },
+    {
+     "codigo": "from random import choice\n\nimport random\n\nimport os\n\n\nfrom random import choice, randint\n\ndef tablero_inicial(): \n    # Returns list[str] with 8 rows and 8 columns, filled with 'b' for black squares and '.' for white ones.\n    return [''.join(['b']*(7-i)%2+['.']*(i%2==1) for i in range(9))]\n\ndef elegir_fila_coluna(tablero):\n    fila = randint(0, len(tablero) - 1)\n    col = randint(0, len(tablero[0]) - 1)\n    while (tablero[fila+col] == 'b') or (tablero[fila+col] == 'n'):\n        if tablero[fila+col] == 'b':\n            fila += 1\n        else:\n            col -= 1\n    return [fila, col]\n\ndef juego_damas():\n    tablero = tablero_inicial()\n    for i in range(8):\n        print(f'{i} ', end='')\n        fila_coluna = elegir_fila_coluna(tablero)\n        for j in range(len(fila_coluna)):\n            if (j % 2 == 0) and (tablero[fila_coluna[j]] != 'b'):\n                tablero[fila_coluna[j]] = '.'\n            else:\n                tablero[fila_coluna[j]] = 'b'\n    print()\n    return ''.join(tablero)\n",
+     "firma": "TypeError: unsupported operand type(s) for %: 'list' and 'int"
+    },
+    {
+     "codigo": "from random import choice\n\nimport random\n\nimport os\n\n\nfrom random import choice, randint\n\ndef tablero_inicial(): \n    # Returns list[str] with 8 rows and 8 columns, filled with '.' for empty spaces and 'b' for black squares.\n    return [['.' for _ in range(8)] for _ in range(8)]\n\ndef elegir_fila_coluna(tablero):\n    fila = randint(0, len(tablero) - 1)\n    col = randint(0, len(tablero[0]) - 1)\n    while (tablero[fila+col] == 'b') or (tablero[fila+col] == 'n'):\n        if tablero[fila+col] == 'b':\n            fila += 1\n        else:\n            col -= 1\n    return [fila, col]\n\ndef juego_damas():\n    tablero = tablero_inicial()\n    for i in range(8):\n        print(f'{i} ', end='')\n        fila_coluna = elegir_fila_coluna(tablero)\n        for j in range(len(fila_coluna)):\n            if (j % 2 == 0) and (tablero[fila_coluna[j]] != 'b'):\n                tablero[fila_coluna[j]] = '.'\n            else:\n                tablero[fila_coluna[j]] = 'b'\n    print()\n    return ''.join(tablero)\n",
+     "firma": "salida=\"FALLA: debe haber N 'b'; hay N\" error="
+    },
+    {
+     "codigo": "from random import choice\n\nimport random\n\nimport os\n\n\nfrom random import choice, randint\n\ndef tablero_inicial(): # returns list[str]\n    return ['.']*8 + ['b']*(7-1)\n\ndef elegir_fila_coluna(tablero):\n    fila = randint(0, len(tablero) - 1)\n    col = randint(0, len(tablero[0]) - 1)\n    while (tablero[fila+col] == 'b') or (tablero[fila+col] == 'n'):\n        if tablero[fila+col] == 'b':\n            fila += 1\n        else:\n            col -= 1\n    return [fila, col]\n\ndef juego_damas():\n    tablero = tablero_inicial()\n    for i in range(8):\n        print(f'{i} ', end='')\n        fila_coluna = elegir_fila_coluna(tablero)\n        for j in range(len(fila_coluna)):\n            if (j % 2 == 0) and (tablero[fila_coluna[j]] != 'b'):\n                tablero[fila_coluna[j]] = '.'\n            else:\n                tablero[fila_coluna[j]] = 'b'\n    print()\n    return ''.join(tablero)\n\n\ndef list_to_string(lst):\n    if not lst:\n        return ''\n    return '[' + ', '.join(map(str, lst)) + ']'\n",
+     "firma": "FALLA: debe tener N filas; tiene N"
+    },
+    {
+     "codigo": "from random import choice\n\nimport random\n\nimport os\n\n\nfrom random import choice, randint\n\ndef tablero_inicial(): \n    # Returns list[str] with 'b' for black and '.' for white, starting from index [0][0]\n    return ['\\'.'] + ['\\'.']*(8-1)\n\ndef elegir_fila_coluna(tablero):\n    fila = randint(0, len(tablero) - 1)\n    col = randint(0, len(tablero[0]) - 1)\n    while (tablero[fila+col] == 'b') or (tablero[fila+col] == 'n'):\n        if tablero[fila+col] == 'b':\n            fila += 1\n        else:\n            col -= 1\n    return [fila, col]\n\ndef juego_damas():\n    tablero = tablero_inicial()\n    for i in range(8):\n        print(f'{i} ', end='')\n        fila_coluna = elegir_fila_coluna(tablero)\n        for j in range(len(fila_coluna)):\n            if (j % 2 == 0) and (tablero[fila_coluna[j]] != 'b'):\n                tablero[fila_coluna[j]] = '.'\n            else:\n                tablero[fila_coluna[j]] = 'b'\n    print()\n    return ''.join(tablero)\n\n\ndef guardar_resultado(resultado_guardado):\n    with open('result.txt', 'w') as resultado_guardado:\n        resultado_guardado.write(str(resultado_guardado))\n",
+     "firma": "FALLA: cada fila debe tener N casillas; largos: [N, N, N, N, N, N, N, N]"
+    }
+   ],
+   "ult": "salida='FALLA: debe tener 8 filas; tiene 4' error=''",
+   "tope_n": 1,
+   "tope_clave": "checker:FALLA: debe tener N filas; tiene N",
+   "est_n": 1,
+   "est_clase": "checker:FALLA: debe tener N filas; tiene N",
+   "micro_on": true,
+   "micro_sig": "tablero_inicial",
+   "micro_hechas": [
+    "tablero_inicial"
+   ],
+   "micro_vuelta": 81,
+   "pistas": [],
+   "estrategia": "nube_otro_enfoque",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada",
+    "nube_otro_enfoque"
+   ],
+   "est_desde": "2026-12-12 08:41",
+   "est_vistas": [
+    "NORMA checklist antes de actuar: Orden: 1) Releo tarea y prueba. 2) Busco en mis",
+    "ERRORES: FALLA: cada fila debe tener 8 casillas; largos: [9, 9, 9, 9,: FALLA: ca",
+    "validar.validar(lista): Return '' if a block list is valid, else short error sta",
+    "NORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba a",
+    "ajedrez.tablero_inicial(): 8 filas de 8 letras. Fila 0 'rnbqkbnr', fila 1 'ppppp",
+    "NORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi ",
+    "BUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca",
+    "ERRORES: FALLA: cada fila debe tener 8 casillas; largos: [1, 1, 1, 1,: FALLA: ca",
+    "ERRORES: FALLA: falta la funcion tablero_inicial en damas.py: FALLA: falta la fu",
+    "ERRORES: FALLA: debe tener 8 filas; tiene 1: FALLA: debe tener 8 filas; tiene 1 ",
+    "ERRORES: FALLA: cada fila debe tener 8 casillas; largos: [3, 4, 5, 6,: FALLA: ca"
+   ],
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-06 11:42",
+   "micro_div_vuelta": 81,
+   "micro_plan": [
+    "RepetirFor",
+    "OrdenarLista"
+   ],
+   "firma_pedida": "",
+   "nube_pistas": 2,
+   "nube_mentor_dia": "2026-12-06",
+   "est_nube_dia": "2026-12-06",
+   "est_nube_desde": "2026-12-06 10:48|0",
+   "fallos_ciclo": 8,
+   "web_firma": "FALLA: cada fila debe tener N casillas; largos: [N, N, N, N, N, N, N, N]",
+   "pausa_motivo": "12/12 06:16: 30 intentos fallidos; último error: salida=\"FALLA: debe haber 12 'b'; hay 0\" error=",
+   "pausas_intentos_n": 2,
+   "reactivado": true,
+   "hist_err": [
+    "TypeError: unsupported operand type(s) for %: 'list' and 'int",
+    "salida=\"FALLA: debe haber N 'b'; hay N\" error=",
+    "FALLA: debe tener N filas; tiene N",
+    "FALLA: cada fila debe tener N casillas; largos: [N, N, N, N, N, N, N, N]"
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "movs_simples(t:list[str], f:int, c:int)->list: para una ficha 'n' (sube: fila-1), casillas diagonales vacías ('.') dentro del tablero, ordenadas.",
+   "archivo": "damas.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('damas','movs_simples')\nt=['........']*8\nt=t[:5]+['n.......']+t[6:]\na=f(t,5,0)\nif a!=[(4,1)]: _falla(\"ficha 'n' en (5,0): esperado [(4,1)]; obtuvo \"+_r(a))\nt2=t[:5]+['..n.....']+t[6:]\nb=f(t2,5,2)\nif b!=[(4,1),(4,3)]: _falla(\"ficha 'n' en (5,2): esperado [(4,1),(4,3)] ordenado; obtuvo \"+_r(b))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Las fichas normales avanzan en diagonal una casilla hacia adelante, y solo si está vacía.",
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pausa_hasta": 0
+  }
+ ],
+ "ult_t": 1797086310.6057088
+}

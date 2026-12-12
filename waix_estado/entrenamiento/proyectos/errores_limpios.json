@@ -1,0 +1,176 @@
+{
+ "slug": "errores_limpios",
+ "nombre": "Errores limpios: sin rutas como patrón y cada error en su lenguaje",
+ "prioridad": 1.0,
+ "urgente": false,
+ "pedido": "Pedido del usuario 04/11 (t647u): Waix arregla él mismo errores.json y propone el cambio a _aprender_error.",
+ "creado": 1793809614.5881226,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create limpiar_errores.py with limpiar(ruta) -> int: first copy ruta to ruta+'.bak-waix' (shutil.copy2), then load the JSON list, remove every entry whose 'pattern' is a file path from the sandbox (contains 'sandbox' or starts with '/data/'), save the rest as JSON, and return how many were removed.",
+   "archivo": "limpiar_errores.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json,os,limpiar_errores as L\nf='t_err.json';json.dump([{'pattern':'/data/x/waix/sandbox/2026\\\\-11\\\\-04/rep','cause':'c','fix':'x'},{'pattern':'KeyError','cause':'c','fix':'x'}],open(f,'w'))\nn=L.limpiar(f);d=json.load(open(f));ok=n==1 and len(d)==1 and d[0]['pattern']=='KeyError' and os.path.exists(f+'.bak-waix')\nR=os.path.expanduser('~/waix/bin/errores.json')\nif ok: L.limpiar(R)\nr=json.load(open(R));print(ok,any('sandbox' in e['pattern'] for e in r),len(r)>=30,os.path.exists(R+'.bak-waix'))",
+    "esperado": "True False True True"
+   },
+   "pistas": [
+    "Busca en tu diccionario: shutil.copy2, json.load, sandbox.",
+    "Copia de seguridad ANTES de escribir.",
+    "Quédate con las entradas cuyo pattern NO tiene 'sandbox' ni empieza con '/data/'."
+   ],
+   "contexto": "Proyecto errores_limpios: Waix arregla su propio registro de errores. Nunca uses red ni instales nada. No edites entreno_local.py: solo propones.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "NameError: name 'shutil' is not defined. Did you forget to import 'shutil'?",
+   "hist_apr": [
+    {
+     "codigo": "def create_limpiar_errores():\n    ruta = 'ruta'\n    \n    # Copy the path to a backup named after Waix (shutil.copy2)\n    shutil.copy2(ruta, r'../limpiar_errores_backup-waix')\n    \n    # Load the JSON list and remove entries whose pattern is a file path from the sandbox\n    with open('sandbox.json', 'r') as f:\n        json_list = json.load(f)\n        \n        for entry in json_list:\n            if isinstance(entry['pattern'], str) and entry['pattern'].startswith('/data/') or entry['pattern'] == 'sandbox':\n                del entry['pattern']\n                \n    # Save the modified JSON list back to a new file\n    with open('sanity.json', 'w') as f:\n        json.dump(json_list, f)\n    \n    return len(json_list)\n\nprint(create_limpiar_errores())\n",
+     "firma": "NameError: name 'shutil' is not defined. Did you forget to import 'shutil'?"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True False True True' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Create propuesta_aprender_error.py (a PROPOSAL, do not edit entreno_local.py). First copy ~/waix/bin/entreno_local.py to ~/waix/bin/entreno_local.py.bak-propuesta if it does not exist. Define _aprender_error(err, code, lang, C=None): C defaults to the consulta module. ruta = C.ruta_err(lang). If not err.strip() or C.error_pista(err, ruta): return False. n = C.nombre_error(err) or the last line of err with any leading file path removed (text before ': line N:' or up to the last ': ' that follows a path). If n is empty or still contains '/' or 'sandbox', return False. Else return C.agregar_error(dict(pattern=re.escape(n), cause=n[:120], fix='Se resolvió cambiando el código; ejemplo: ' + code.strip()[:120]), ruta).",
+   "archivo": "propuesta_aprender_error.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,propuesta_aprender_error as P\nclass C:\n c=[]\n def error_pista(s,t,ruta=None):return ''\n def nombre_error(s,t):return ''\n def ruta_err(s,l):return 'R_'+l\n def agregar_error(s,e,ruta=None):s.c.append((e['pattern'],ruta));return True\nc=C();e='/data/data/com.termux/files/home/waix/sandbox/2026-11-04/r/sol.sh: line 2: foo: command not found'\na=P._aprender_error(e,'echo hola','bash',c);b=P._aprender_error('/data/x/sandbox/a/sol.sh','x','bash',c)\nprint(a,b,len(c.c),c.c[0][1] if c.c else '-',all('/' not in p and 'sandbox' not in p for p,_ in c.c),os.path.exists(os.path.expanduser('~/waix/bin/entreno_local.py.bak-propuesta')))",
+    "esperado": "True False 1 R_bash True True"
+   },
+   "pistas": [
+    "Busca en tu diccionario: ruta_err, agregar_error, nombre_error.",
+    "Quita la ruta: lo que va después de ': line 2: ' es el error.",
+    "Pasa ruta a agregar_error como segundo argumento."
+   ],
+   "contexto": "Proyecto errores_limpios: Waix arregla su propio registro de errores. Nunca uses red ni instales nada. No edites entreno_local.py: solo propones.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 6,
+   "intentos": 55,
+   "firma_n": 45,
+   "firma": "salida='True False N R_bash True False' error=",
+   "hist_apr": [
+    {
+     "codigo": "import os\nimport re\nimport shutil\nimport py_compile\n\ndef _aprender_error(err, code, lang, C=None):\n    if C is None:\n        import consulta as C\n    ruta = C.ruta_err(lang)\n    if not err.strip() or C.error_pista(err, ruta):\n        return False\n    n = C.nombre_error(err)\n    if not n:\n        last_line = err.strip().splitlines()[-1]\n        m = re.search(r': line \\d+:', last_line)\n        if m:\n            n = last_line[m.end():].strip()\n        else:\n            idx = last_line.rfind(': ')\n            if idx != -1:\n                n = last_line[idx+2:].strip()\n            else:\n                n = last_line.strip()\n    if not n or '/' in n or 'sandbox' in n:\n        return False\n    return C.agregar_error(\n        dict(\n            pattern=re.escape(n),\n            cause=n[:120],\n            fix='Se resolvió cambiando el código; ejemplo: ' + code.strip()[:120]\n        ),\n        ruta\n    )\n\n\n{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Crear propuesta_aprender_error.py\"\n        }\n    ]\n}\n",
+     "firma": "salida='True False N R_bash True False' error="
+    },
+    {
+     "codigo": "import os\nimport re\nimport shutil\nimport py_compile\n\ndef _aprender_error(err, code, lang, C=None):\n    if C is None:\n        import consulta as C\n    ruta = C.ruta_err(lang)\n    if not err.strip() or C.error_pista(err, ruta):\n        return False\n    n = C.nombre_error(err)\n    if not n:\n        last_line = err.strip().splitlines()[-1]\n        m = re.search(r': line \\d+:', last_line)\n        if m:\n            n = last_line[m.end():].strip()\n        else:\n            idx = last_line.rfind(': ')\n            if idx != -1:\n                n = last_line[idx+2:].strip()\n            else:\n                n = last_line.strip()\n    if not n or '/' in n or 'sandbox' in n:\n        return False\n    return C.agregar_error(\n        dict(\n            pattern=re.escape(n),\n            cause=n[:120],\n            fix='Se resolvió cambiando el código; ejemplo: ' + code.strip()[:120]\n        ),\n        ruta\n    )\n\n\n{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Crear propuesta_aprender_error.py\"\n        }\n    ]\n}\n",
+     "firma": "salida='True False N R_bash True False' error="
+    },
+    {
+     "codigo": "import os\nimport re\nimport shutil\nimport py_compile\n\ndef _aprender_error(err, code, lang, C=None):\n    if C is None:\n        import consulta as C\n    ruta = C.ruta_err(lang)\n    if not err.strip() or C.error_pista(err, ruta):\n        return False\n    n = C.nombre_error(err)\n    if not n:\n        last_line = err.strip().splitlines()[-1]\n        m = re.search(r': line \\d+:', last_line)\n        if m:\n            n = last_line[m.end():].strip()\n        else:\n            idx = last_line.rfind(': ')\n            if idx != -1:\n                n = last_line[idx+2:].strip()\n            else:\n                n = last_line.strip()\n    if not n or '/' in n or 'sandbox' in n:\n        return False\n    return C.agregar_error(\n        dict(\n            pattern=re.escape(n),\n            cause=n[:120],\n            fix='Se resolvió cambiando el código; ejemplo: ' + code.strip()[:120]\n        ),\n        ruta\n    )\n\n\n{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Crear propuesta_aprender_error.py\"\n        }\n    ]\n}\n",
+     "firma": "salida='True False N R_bash True False' error="
+    },
+    {
+     "codigo": "import os\nimport re\nimport shutil\nimport py_compile\n\ndef _aprender_error(err, code, lang, C=None):\n    if C is None:\n        import consulta as C\n    ruta = C.ruta_err(lang)\n    if not err.strip() or C.error_pista(err, ruta):\n        return False\n    n = C.nombre_error(err)\n    if not n:\n        last_line = err.strip().splitlines()[-1]\n        m = re.search(r': line \\d+:', last_line)\n        if m:\n            n = last_line[m.end():].strip()\n        else:\n            idx = last_line.rfind(': ')\n            if idx != -1:\n                n = last_line[idx+2:].strip()\n            else:\n                n = last_line.strip()\n    if not n or '/' in n or 'sandbox' in n:\n        return False\n    return C.agregar_error(\n        dict(\n            pattern=re.escape(n),\n            cause=n[:120],\n            fix='Se resolvió cambiando el código; ejemplo: ' + code.strip()[:120]\n        ),\n        ruta\n    )\n\n\n{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Crear propuesta_aprender_error.py\"\n        }\n    ]\n}\n",
+     "firma": "salida='True False N R_bash True False' error="
+    },
+    {
+     "codigo": "import os\nimport re\nimport shutil\nimport py_compile\n\ndef _aprender_error(err, code, lang, C=None):\n    if C is None:\n        import consulta as C\n    ruta = C.ruta_err(lang)\n    if not err.strip() or C.error_pista(err, ruta):\n        return False\n    n = C.nombre_error(err)\n    if not n:\n        last_line = err.strip().splitlines()[-1]\n        m = re.search(r': line \\d+:', last_line)\n        if m:\n            n = last_line[m.end():].strip()\n        else:\n            idx = last_line.rfind(': ')\n            if idx != -1:\n                n = last_line[idx+2:].strip()\n            else:\n                n = last_line.strip()\n    if not n or '/' in n or 'sandbox' in n:\n        return False\n    return C.agregar_error(\n        dict(\n            pattern=re.escape(n),\n            cause=n[:120],\n            fix='Se resolvió cambiando el código; ejemplo: ' + code.strip()[:120]\n        ),\n        ruta\n    )\n\n\n{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Crear propuesta_aprender_error.py\"\n        }\n    ]\n}\n",
+     "firma": "salida='True False N R_bash True False' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True False 1 R_bash True True' error=''",
+   "firma_pedida": "salida='True False N R_bash True False' error=",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Define _aprender_error(err, code, lang)",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Crea propuesta_aprender_error",
+     "estado": "ok"
+    }
+   ],
+   "nube_pistas": 3
+  },
+  {
+   "id": 3,
+   "tarea": "Create prueba_lenguaje.py with probar(d) -> tuple: create empty JSON lists d/errores.json and d/errores_bash.json; build a helper object whose ruta_err(lang) returns d/errores_<lang>.json for bash and d/errores.json otherwise, and that uses consulta.error_pista, consulta.nombre_error and consulta.agregar_error; call propuesta_aprender_error._aprender_error with a bash error like '/x/sandbox/s.sh: line 2: foo: command not found', lang 'bash'; return (entries in errores_bash.json, entries in errores.json).",
+   "archivo": "prueba_lenguaje.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json,os,shutil,prueba_lenguaje as T\nshutil.rmtree('t3',ignore_errors=True);os.makedirs('t3')\nprint(T.probar('t3'),os.path.exists('t3/errores_bash.json'),json.load(open('t3/errores.json')) if os.path.exists('t3/errores.json') else [])",
+    "esperado": "(1, 0) True []"
+   },
+   "pistas": [
+    "Busca en tu diccionario: ruta_err, agregar_error.",
+    "import sys; sys.path.insert(0, os.path.expanduser('~/waix/bin')) para importar consulta.",
+    "Cuenta len(json.load(...)) de cada archivo."
+   ],
+   "contexto": "Proyecto errores_limpios: Waix arregla su propio registro de errores. Nunca uses red ni instales nada. No edites entreno_local.py: solo propones.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 9,
+   "intentos": 112,
+   "firma_n": 1,
+   "firma": "SyntaxError: closing parenthesis '}' does not match opening parenthesis '[' on line N",
+   "hist_apr": [
+    {
+     "codigo": "import sys\nimport os\nimport json\nimport consulta\nimport propuesta_aprender_error\n\ndef probar(d):\n    ruta_err = os.path.join(d, \"errores.json\")\n    ruta_bash = os.path.join(d, \"errores_bash.json\")\n\n    with open(ruta_err, \"w\", encoding=\"utf-8\") as f:\n        json.dump([], f)\n\n    with open(ruta_bash, \"w\", encoding=\"utf-8\") as f:\n        json.dump([], f)\n\n    class Helper:\n        def __init__(self, base_dir):\n            self.base_dir = base_dir\n\n        def ruta_err(self, lang):\n            return consulta.ruta_err(lang)\n\n        def error_pista(self, msg):\n            return consulta.error_pista(msg)\n\n        def nombre_error(self, msg):\n            return consulta.nombre_error(msg)\n\n        def agregar_error(self, lang, msg, pista):\n            ruta = self.ruta_err(lang)\n            with open(ruta, \"r\", encoding=\"utf-8\") as f:\n                data = json.load(f)\n            data.append({\n                \"mensaje\": msg,\n                \"pista\": pista\n            })\n            with open(ruta, \"w\", encoding=\"utf-8\") as f:\n                json.dump(data, f)\n\n    helper = Helper(d)\n\n    propuesta_aprender_error._aprender_error(\n        \"/x/sandbox/s.sh: line 2: foo: command not found\",\n        \"bash\",\n        helper\n    )\n\n    with open(ruta_bash, \"r\", encoding=\"utf-8\") as f:\n        entries_bash = json.load(f)\n\n    with open(ruta_err, \"r\", encoding=\"utf-8\") as f:\n        entries_other = json.load(f)\n\n    return (entries_bash, entries_other)\n\n\n{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Create prueba_lenguaje\"\n        }\n    ]\n}\n",
+     "firma": "ModuleNotFoundError: No module named 'consulta"
+    },
+    {
+     "codigo": "import sys\nimport os\nimport json\nimport consulta\nimport propuesta_aprender_error\n\ndef probar(d):\n    ruta_err = os.path.join(d, \"errores.json\")\n    ruta_bash = os.path.join(d, \"errores_bash.json\")\n\n    with open(ruta_err, \"w\", encoding=\"utf-8\") as f:\n        json.dump([], f)\n\n    with open(ruta_bash, \"w\", encoding=\"utf-8\") as f:\n        json.dump([], f)\n\n    class Helper:\n        def __init__(self, base_dir):\n            self.base_dir = base_dir\n\n        def ruta_err(self, lang):\n            return consulta.ruta_err(lang)\n\n        def error_pista(self, msg):\n            return consulta.error_pista(msg)\n\n        def nombre_error(self, msg):\n            return consulta.nombre_error(msg)\n\n        def agregar_error(self, lang, msg, pista):\n            ruta = self.ruta_err(lang)\n            with open(ruta, \"r\", encoding=\"utf-8\") as f:\n                data = json.load(f)\n            data.append({\n                \"mensaje\": msg,\n                \"pista\": pista\n            })\n            with open(ruta, \"w\", encoding=\"utf-8\") as f:\n                json.dump(data, f)\n\n    helper = Helper(d)\n\n    propuesta_aprender_error._aprender_error(\n        \"/x/sandbox/s.sh: line 2: foo: command not found\",\n        \"bash\",\n        helper\n    )\n\n    with open(ruta_bash, \"r\", encoding=\"utf-8\") as f:\n        entries_bash = json.load(f)\n\n    with open(ruta_err, \"r\", encoding=\"utf-8\") as f:\n        entries_other = json.load(f)\n\n    return (entries_bash, entries_other)\n\n\n{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Create prueba_lenguaje.py\",\n            \"tarea\": \"py with probar(d)\",\n            \"tarea\": \"[create empty JSON lists d/errores, errores.json and d/errores_bash.json]\",\n            \"tarea\": \"[build a helper object whose ruta_err(lang) returns d/errores_<lang>.json for bash and d/errores.json otherwise, and that uses consulta.error_pista, consulta.nombre_error and consulta.agregar_error; call propuesta_aprender_error._aprender_error with a bash error like '/x/sandbox/s.sh: line 2: foo: command not found', lang 'bash'; return (entries in errores_bash.json, entries in errores.json).\"\n        }\n    ]\n}\n",
+     "firma": "ModuleNotFoundError: No module named 'consulta"
+    },
+    {
+     "codigo": "import sys\nimport os\nimport json\nimport consulta\nimport propuesta_aprender_error\n\ndef probar(d):\n    ruta_err = os.path.join(d, \"errores.json\")\n    ruta_bash = os.path.join(d, \"errores_bash.json\")\n\n    with open(ruta_err, \"w\", encoding=\"utf-8\") as f:\n        json.dump([], f)\n\n    with open(ruta_bash, \"w\", encoding=\"utf-8\") as f:\n        json.dump([], f)\n\n    class Helper:\n        def __init__(self, base_dir):\n            self.base_dir = base_dir\n\n        def ruta_err(self, lang):\n            return consulta.ruta_err(lang)\n\n        def error_pista(self, msg):\n            return consulta.error_pista(msg)\n\n        def nombre_error(self, msg):\n            return consulta.nombre_error(msg)\n\n        def agregar_error(self, lang, msg, pista):\n            ruta = self.ruta_err(lang)\n            with open(ruta, \"r\", encoding=\"utf-8\") as f:\n                data = json.load(f)\n            data.append({\n                \"mensaje\": msg,\n                \"pista\": pista\n            })\n            with open(ruta, \"w\", encoding=\"utf-8\") as f:\n                json.dump(data, f)\n\n    helper = Helper(d)\n\n    propuesta_aprender_error._aprender_error(\n        \"/x/sandbox/s.sh: line 2: foo: command not found\",\n        \"bash\",\n        helper\n    )\n\n    with open(ruta_bash, \"r\", encoding=\"utf-8\") as f:\n        entries_bash = json.load(f)\n\n    with open(ruta_err, \"r\", encoding=\"utf-8\") as f:\n        entries_other = json.load(f)\n\n    return (entries_bash, entries_other)\n\n\n{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Create prueba_lenguaje\"\n        }\n    ]\n}\n",
+     "firma": "ModuleNotFoundError: No module named 'consulta"
+    },
+    {
+     "codigo": "import sys\nimport os\nimport json\nimport consulta\nimport propuesta_aprender_error\n\ndef probar(d):\n    ruta_err = os.path.join(d, \"errores.json\")\n    ruta_bash = os.path.join(d, \"errores_bash.json\")\n\n    with open(ruta_err, \"w\", encoding=\"utf-8\") as f:\n        json.dump([], f)\n\n    with open(ruta_bash, \"w\", encoding=\"utf-8\") as f:\n        json.dump([], f)\n\n    class Helper:\n        def __init__(self, base_dir):\n            self.base_dir = base_dir\n\n        def ruta_err(self, lang):\n            return consulta.ruta_err(lang)\n\n        def error_pista(self, msg):\n            return consulta.error_pista(msg)\n\n        def nombre_error(self, msg):\n            return consulta.nombre_error(msg)\n\n        def agregar_error(self, lang, msg, pista):\n            ruta = self.ruta_err(lang)\n            with open(ruta, \"r\", encoding=\"utf-8\") as f:\n                data = json.load(f)\n            data.append({\n                \"mensaje\": msg,\n                \"pista\": pista\n            })\n            with open(ruta, \"w\", encoding=\"utf-8\") as f:\n                json.dump(data, f)\n\n    helper = Helper(d)\n\n    propuesta_aprender_error._aprender_error(\n        \"/x/sandbox/s.sh: line 2: foo: command not found\",\n        \"bash\",\n        helper\n    )\n\n    with open(ruta_bash, \"r\", encoding=\"utf-8\") as f:\n        entries_bash = json.load(f)\n\n    with open(ruta_err, \"r\", encoding=\"utf-8\") as f:\n        entries_other = json.load(f)\n\n    return (entries_bash, entries_other)\n\n\n{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Create prueba_lenguaje.py\",\n            \"tarea\": \"py with probar(d) -> tuple: create empty JSON lists d/errores, errores_bash.json and d/errores_bash.json\"\n        },\n        json,\n        json\n    ]\n}\n",
+     "firma": "ModuleNotFoundError: No module named 'consulta"
+    },
+    {
+     "codigo": "{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Create prueba_lenguaje.py\",\n            \"tareas\": [\"create empty JSON lists d/errores\", \"build a helper object whose ruta_err(lang) returns d/errores_<lang> for bash and d/errores.json otherwise, and that uses consulta.error_pista, consulta.nombre_error and consulta.agregar_error; call propuesta_aprender_error._aprender_error with a bash error like '/x/sandbox/s.sh: line 2: foo: command not found', lang 'bash'; return (entries in errores_bash.json, entries in errores.json).\"\n        },\n        {\n            \"tarea\": \"Create prueba_lenguaje.py\",\n            \"tareas\": [\"json\"],\n            \"subpasos\": [\n                {\n                    \"tarea\": \"d/errores_bash\",\n                    \"tareas\": [],\n                    \"subpasos\": []\n                }\n            ]\n        },\n        {\n",
+     "firma": "SyntaxError: closing parenthesis '}' does not match opening parenthesis '[' on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='(1, 0) True []' error=''",
+   "firma_pedida": "ModuleNotFoundError: No module named 'consulta",
+   "nube_pistas": 6,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Create prueba_lenguaje.py",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "py with probar(d) -> tuple: create empty JSON lists d/errores",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "json",
+     "estado": "ok"
+    }
+   ]
+  }
+ ],
+ "ult_t": 1794339040.40928,
+ "completado_t": 1794339226.4882905,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "sin_uso": {
+  "t": 1795616223.5870438,
+  "nota": "Terminado pero su código no se usa en Waix ni tiene botón: el mentor debe integrarlo o pasarlo a práctica."
+ }
+}

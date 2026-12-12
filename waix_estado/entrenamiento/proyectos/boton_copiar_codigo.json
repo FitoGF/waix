@@ -1,0 +1,283 @@
+{
+ "slug": "boton_copiar_codigo",
+ "nombre": "Botón Copiar en burbujas con código",
+ "urgente": false,
+ "creado": "2026-11-29T10:20-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.5,
+ "dir": "~/waix/work/proyecto_boton_copiar_codigo",
+ "chat_claves": [
+  "boton copiar",
+  "copiar codigo",
+  "burbuja codigo"
+ ],
+ "leccion": "Una mejora de pantalla se arma en funciones chicas que se pueden probar solas (agregar botón, sacar el texto, copiar) antes de tocar la app.",
+ "pedido": "FitoGF 29/11 10:16 (Para GROK): Quiero que Waix haga esto (Interfaz): Botón «Copiar» en las burbujas que traen código.",
+ "nota_mentor": "2026-11-29T10:20-03:00 GROK: 3 pasos chicos en copiar_codigo.js (conBotonCopiar, textoACopiar, copiar), probados con node. Cuando estén OK, GROK los engancha en la burbuja del chat (donde index.html arma los bloques de código) con copia de respaldo.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe copiar_codigo.js con function conBotonCopiar(html): devuelve el mismo html pero con '<button class=\"btnCopiar\">Copiar</button>' justo antes de cada '<pre'. Si no hay '<pre', devuelve html igual. Al final: if(typeof module!=='undefined') module.exports={conBotonCopiar};",
+   "archivo": "copiar_codigo.js",
+   "fmt": "js",
+   "check": {
+    "tipo": "cmd",
+    "cmd": "node -e \"const m=require('./copiar_codigo.js');const B='<button class=\\\"btnCopiar\\\">Copiar</button>';const a=m.conBotonCopiar('hola');const b=m.conBotonCopiar('x<pre>1</pre>y<pre>2</pre>');console.log(a==='hola'&&b==='x'+B+'<pre>1</pre>y'+B+'<pre>2</pre>'?'OK':'FALLA '+b)\"",
+    "esperado": "OK"
+   },
+   "contexto": "Pedido FitoGF 29/11 10:16 (Interfaz): botón «Copiar» en las burbujas del chat que traen código. Todo en un archivo copiar_codigo.js (JS del navegador); al final exportar con: if(typeof module!=='undefined') module.exports={...}. GROK lo engancha a la app cuando esté aprobado.",
+   "pistas": [
+    "html.split('<pre').join(B+'<pre') hace todo de una vez.",
+    "B es el texto exacto del botón, con comillas dobles en class.",
+    "No olvides module.exports al final."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 34,
+   "mochila_hecha": "2026-11-29 10:19",
+   "mochila_palabras": "JavaScript, copy_code, button_copy",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod\nconsole.log(...valores): Print values separated by space, newline at end. e.g. console.log('hola', 2)\njavascript.let/const(nombre = valor): Block-scoped variables; const cannot be reassigned. e.g. const a = 2; let b = a * 3; console.log(b)",
+   "firma_n": 2,
+   "firma": "Node.js vN.N.N",
+   "hist_apr": [
+    {
+     "codigo": "// copiar_codigo.js\n\nfunction conBotonCopiar(html) {\n    if (!html || html === '') return html;\n\n    let result = '';\n    const parser = new DOMParser();\n    const doc = parser.parseFromString(html, 'text/html');\n    \n    for (let i = 0; i < doc.body.childNodes.length; i++) {\n        const node = doc.body.childNodes[i];\n        \n        if (!node || node.nodeType !== Node.ELEMENT_NODE) continue;\n        \n        let className = '';\n        while ((className = node.className).indexOf('btnCopiar') === -1 && className !== '') {\n            node.className += ' btnCopiar';\n        }\n        \n        result += `<button class=\"${className}\">Copiar</button>`;\n    }\n\n    return result;\n}\n\nmodule.exports={conBotonCopiar};\n",
+     "firma": "Node.js v26.N.N"
+    },
+    {
+     "codigo": "// copiar_codigo.js\n\nfunction conBotonCopiar(html) {\n    if (!html || html === '') return html;\n\n    let result = '';\n    let foundButton = false;\n    \n    while ((result += '<button class=\"btnCopiar\">Copiar</button>' + html)) {\n        const buttonElement = document.querySelector('.btnCopiar');\n        \n        if (foundButton) break; // Si ya había el elemento antes de esta vez, no lo copia más.\n        foundButton = true;\n    }\n    \n    return result;\n}\n\nmodule.exports={conBotonCopiar};\n",
+     "firma": "Node.js v26.N.N"
+    },
+    {
+     "codigo": "// copiar_codigo.js\n\nfunction conBotonCopiar(html) {\n    if (!html.includes('<pre>') || html === '') return html;\n    \n    let result = '';\n    let foundPre = false;\n\n    while ((foundPre = html.indexOf('</pre>', 0)) !== -1) {\n        result += '<button class=\"btnCopiar\">Copiar</button>';\n        html = html.slice(foundPre + 7);\n        \n        if (!html.includes('<pre>')) break;\n    }\n\n    return result;\n}\n\nmodule.exports={conBotonCopiar};\n",
+     "firma": "FALLA <button class=\"btnCopiar\">Copiar</button><button class=\"btnCopiar\">Copiar</button>' esperado='OK"
+    },
+    {
+     "codigo": "// copiar_codigo.js\n\nfunction conBotonCopiar(html) {\n    if (!html || html === '') return html;\n    \n    let result = '';\n    const parser = new DOMParser();\n    const doc = parser.parseFromString(html, 'text/html');\n    \n    for (let i = 0; i < doc.getElementsByTagName('pre').length; i++) {\n        result += '<button class=\"btnCopiar\">Copiar</button>';\n        \n        let preHtml = doc.getElementsByTagName('pre')[i].innerHTML;\n        if (!preHtml) return html;\n        \n        const textNodes = document.createElement('div');\n        for (let j = 0; j < preHtml.length; j++) {\n            const node = document.createTextNode(preHtml[j]);\n            textNodes.appendChild(node);\n            \n            result += '<button class=\"btnCopiar\">Copiar</button>';\n        }\n    }\n\n    return result;\n}\n\nmodule.exports={conBotonCopiar};\n",
+     "firma": "Node.js v26.N.N"
+    },
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\nfunction conBotonCopiar(html) {\n  if (!html.includes('<pre')) return html;\n  \n  let result = html.split('<pre').join(B + '<pre');\n  \n  while (result.indexOf('</pre>') !== -1) { // Corre el ejercicio si hay un '</pre>'\n    result = result.slice(0, result.lastIndexOf('</pre>')).split('&lt;')[0] + '&lt;'\n    \n    if (!html.includes('<pre')) return html;\n  }\n  \n  return result;\n}\n",
+     "firma": "Node.js v26.N.N"
+    }
+   ],
+   "ult": "salida='OK' esperado='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:no se guardó: el contenido es un plan JS",
+   "micro_on": false
+  },
+  {
+   "id": 2,
+   "tarea": "En copiar_codigo.js agrega function textoACopiar(codeHtml): convierte el html escapado de un bloque de código en texto normal: &lt; a <, &gt; a >, &quot; a \", &#39; a ', y &amp; a & (este al final). Conserva conBotonCopiar y exporta las dos.",
+   "archivo": "copiar_codigo.js",
+   "fmt": "js",
+   "check": {
+    "tipo": "cmd",
+    "cmd": "node -e \"const m=require('./copiar_codigo.js');if(typeof m.textoACopiar!=='function'){console.log('FALLA: falta function textoACopiar');process.exit(0)}if(typeof m.conBotonCopiar!=='function'){console.log('FALLA: falta function conBotonCopiar');process.exit(0)}const t=m.textoACopiar('if(a&lt;b &amp;&amp; c&gt;0) print(&quot;hola&quot;, &#39;x&#39;) &amp;lt;');const ok=t==='if(a<b && c>0) print(\\\"hola\\\", \\'x\\') &lt;';console.log(ok?'OK':('FALLA textoACopiar devolvió: '+JSON.stringify(t)))\"",
+    "esperado": "OK"
+   },
+   "contexto": "Pedido FitoGF 29/11 10:16 (Interfaz): botón «Copiar» en las burbujas del chat que traen código. Todo en un archivo copiar_codigo.js (JS del navegador); al final exportar con: if(typeof module!=='undefined') module.exports={...}. GROK lo engancha a la app cuando esté aprobado.",
+   "pistas": [
+    "Usa .replace con /&lt;/g y así para cada uno.",
+    "&amp; va al final, si no '&amp;lt;' terminaría como '<'.",
+    "module.exports={conBotonCopiar, textoACopiar}",
+    "No reescribas el archivo: usá reemplazar_bloque solo en el module.exports para agregar textoACopiar."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 11,
+   "intentos": 25,
+   "mochila_hecha": "2026-11-29 11:25",
+   "mochila_palabras": "python,javascript,BotónCopiar",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal\nconsole.log(...valores): Print values separated by space, newline at end. e.g. console.log('hola', 2)\njavascript.let/const(nombre = valor): Block-scoped variables; const cannot be reassigned. e.g. const a = 2; let b = a * 3; console.log(b)",
+   "firma_n": 2,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "hist_apr": [
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\nfunction conBotonCopiar(html) {\n  if (!html.includes('<pre')) return html;\n  return html.split('<pre').join(B + '<pre');\n}\nif (typeof module !== 'undefined') module.exports = { conBotonCopiar };\n",
+     "firma": "FALLA: falta function textoACopiar' esperado='OK"
+    },
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\nfunction conBotonCopiar(html) {\n  if (!html.includes('<pre')) return html;\n  return html.split('<pre').join(B + '<pre');\n}\nif (typeof module !== 'undefined') module.exports = { conBotonCopiar };\n",
+     "firma": "FALLA: falta function textoACopiar' esperado='OK"
+    },
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\nfunction conBotonCopiar(html) {\n  if (!html.includes('<pre')) return html;\n  return html.split('<pre').join(B + '<pre');\n}\nif (typeof module !== 'undefined') module.exports = { conBotonCopiar };\n",
+     "firma": "FALLA: falta function textoACopiar' esperado='OK"
+    },
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\nfunction conBotonCopiar(html) {\n  if (!html.includes('<pre')) return html;\n  return html.split('<pre').join(B + '<pre');\n}\nif (typeof module !== 'undefined') module.exports = { conBotonCopiar };\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\nfunction conBotonCopiar(html) {\n  if (!html.includes('<pre')) return html;\n  return html.split('<pre').join(B + '<pre');\n}\nif (typeof module !== 'undefined') module.exports = { conBotonCopiar };\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' esperado='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:FALLA: falta function textoACopiar' espe",
+   "micro_plan": [
+    "Convierte HTML escapado en texto normal y lo copie con botón copiar. Guarda las dos pasadas.",
+    "Copia código escrito en un archivo llamado 'boton_copiar_codigo'."
+   ],
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Convierte HTML escapado en texto normal y lo copie con botón copiar. Guarda las dos pasadas.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Copia código escrito en un archivo llamado 'boton_copiar_codigo'.",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "FALLA: falta function textoACopiar' esperado='OK",
+   "nube_pistas": 6,
+   "nube_mentor_dia": "2026-11-29",
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-11-29 12:05",
+   "micro_on": false
+  },
+  {
+   "id": 3,
+   "tarea": "En copiar_codigo.js agrega function copiar(texto, avisar): si existe navigator.clipboard, llama navigator.clipboard.writeText(texto) y cuando termina llama avisar('Copiado'); si falla o no hay clipboard, llama avisar('No se pudo copiar'). Devuelve la promesa. Conserva y exporta las tres funciones.",
+   "archivo": "copiar_codigo.js",
+   "fmt": "js",
+   "check": {
+    "tipo": "cmd",
+    "cmd": "node -e \"global.navigator={clipboard:{writeText:function(t){global.g=t;return Promise.resolve()}}};const m=require('./copiar_codigo.js');if(typeof m.copiar!=='function'){console.log('FALLA: falta function copiar');process.exit(0)}if(typeof m.textoACopiar!=='function'){console.log('FALLA: falta function textoACopiar');process.exit(0)}if(typeof m.conBotonCopiar!=='function'){console.log('FALLA: falta function conBotonCopiar');process.exit(0)}m.copiar('abc',function(s1){global.navigator={};Promise.resolve(m.copiar('z',function(s2){console.log(global.g==='abc'&&s1==='Copiado'&&s2==='No se pudo copiar'?'OK':('FALLA got '+s1+'|'+s2+' g='+global.g))}))})\"",
+    "esperado": "OK"
+   },
+   "contexto": "Pedido FitoGF 29/11 10:16 (Interfaz): botón «Copiar» en las burbujas del chat que traen código. Todo en un archivo copiar_codigo.js (JS del navegador); al final exportar con: if(typeof module!=='undefined') module.exports={...}. GROK lo engancha a la app cuando esté aprobado.",
+   "pistas": [
+    "Usa typeof navigator!=='undefined' && navigator.clipboard para saber si hay portapapeles.",
+    "Sin portapapeles: avisar('No se pudo copiar') y return Promise.resolve().",
+    "writeText(texto).then(()=>avisar('Copiado'), ()=>avisar('No se pudo copiar'))",
+    "No reescribas: agregá function copiar(texto,avisar) y exportá {conBotonCopiar,textoACopiar,copiar}.",
+    "Si el archivo quedó con código ajeno o el guardado rechaza plan JSON: reescribí TODO el .js con solo esto — function conBotonCopiar(html){return String(html).split('<pre').join('<button>Copiar</button><pre')} function textoACopiar(bloque){return String(bloque).replace(/^```[\\w]*\\n?/,'').replace(/```$/,'').trim()} function copiar(texto,avisar){if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto);avisar('Copiado')}else{avisar('No se pudo copiar')}} module.exports={conBotonCopiar,textoACopiar,copiar};",
+    "Restaurá base desde copiar_codigo.js.aprobado_paso2 (copiá ese contenido a copiar_codigo.js) y agregá function copiar + export. No pegues plan JSON."
+   ],
+   "estado": "pendiente",
+   "racha": 468,
+   "pistas_dadas": 30,
+   "intentos": 468,
+   "pausa_hasta": 0,
+   "mochila_hecha": "2026-11-29 12:37",
+   "mochila_palabras": "copy_code, promesa, diccionario",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA mentor: El mentor es el asistente (no es FitoGF) que revisa mi trabajo y me deja pistas. Le escribo en ~/.waix/entrenamiento/para_mentor.md (avisos, pausas, proyectos c\njavascript.Object({k: v}): Key-value object; Object.keys lists keys. e.g. const o = {a: 1, b: 2}; console.log(Object.keys(o).join(','))\njavascript.arrow((a) => expr): Short function expression. e.g. const doble = x => x * 2; console.log(doble(4))",
+   "firma_n": 61,
+   "firma": "FALLA: falta function copiar' esperado='OK",
+   "hist_apr": [
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\n\nfunction conBotonCopiar(html) {\n  if (!html.includes('<pre')) return html;\n  return html.split('<pre').join(B + '<pre');\n}\n\nfunction textoACopiar(codeHtml) {\n  return codeHtml\n    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>')\n    .replace(/&quot;/g, '\"')\n    .replace(/&#39;/g, \"'\")\n    .replace(/&amp;/g, '&');\n}\n\nif (typeof module !== 'undefined') module.exports = { conBotonCopiar, textoACopiar };\n",
+     "firma": "FALLA: falta function copiar' esperado='OK"
+    },
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\n\nfunction conBotonCopier(texto){\n  return texto.replace(/&lt;/g, '<').replace(/&gt;/g, '>')\n              .replace(/&quot;/g, '\"')\n              .replace(/&#39;/g, \"'\")\n              .replace(/&amp;/g, '&');\n}\n\nfunction textoACopiar(html) {\n    if (!html.includes('<pre')) return html;\n    return html.split('<pre').join(B + '<pre');\n}\n",
+     "firma": "FALLA: falta function copiar' esperado='OK"
+    },
+    {
+     "codigo": "async function copiar(texto){\n    if (!navigator.clipboard.writeText(texto)){\n        return 'No se pudo copiar';\n    }\n}\n",
+     "firma": "FALLA: falta function copiar' esperado='OK"
+    },
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\n\nfunction conBotonCopiar(html) {\n  if (!html.includes('<pre')) return html;\n  return html.split('<pre').join(B + '<pre');\n}\n\nfunction textoACopiar(codeHtml) {\n  return codeHtml\n    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>')\n    .replace(/&quot;/g, '\"')\n    .replace(/&#39;/g, \"'\")\n    .replace(/&amp;/g, '&');\n}\n\nif (typeof module !== 'undefined') module.exports = { conBotonCopiar, textoACopiar };\n",
+     "firma": "FALLA: falta function copiar' esperado='OK"
+    },
+    {
+     "codigo": "const B = '<button class=\"btnCopiar\">Copiar</button>';\n\nfunction conBotonCopiar(html) {\n    if (!html.includes('<pre')) return html;\n    return html.split('<pre').join(B + '<pre');\n}\n\nasync function textoACopiar(codeHtml) {\n    const result = codeHtml.replace(/&lt;/g, '<')\n                    .replace(/&gt;/g, '>')\n                    .replace(/&quot;/g, '\"')\n                    .replace(/&#39;/g, \"'\")\n                    .replace(/&amp;/g, '&');\n    \n    return result;\n}\n\nif (typeof module !== 'undefined') {\n    module.exports = { conBotonCopiar, textoACopiar };\n}\n",
+     "firma": "FALLA: falta function copiar' esperado='OK"
+    }
+   ],
+   "ult": "salida='FALLA: falta function copiar' esperado='OK' error=''",
+   "tope_n": 2,
+   "tope_clave": "checker:FALLA: falta function copiar' esperado='",
+   "est_n": 2,
+   "est_clase": "checker:FALLA: falta function copiar' esperado='",
+   "firma_pedida": "FALLA: falta function copiar' esperado='OK",
+   "nube_pistas": 24,
+   "estrategia": "nube_otro_enfoque",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada",
+    "nube_otro_enfoque"
+   ],
+   "est_desde": "2026-12-06 08:30",
+   "nube_mentor_dia": "2026-12-06",
+   "micro_plan": [
+    "Guarda y exporta las dos funciones con la nueva estructura.",
+    "En el archivo copiar_codigo.js agrega function textoACopiar(texto,avisar){navigator.clipboard.writeText(texto).then(function(){avisar('Copiado');}).catch(function(){avisar('No se pudo copiar').});",
+    "Conserva y exporta las tres funciones."
+   ],
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "async function copiar(texto){ await navigator.clipboard.writeText(texto); }",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Guarda y exporta las dos.",
+     "estado": "ok"
+    }
+   ],
+   "est_vistas": [
+    "javascript.function(f(a, b) { return ...; }): Declare a function. e.g. function ",
+    "NORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi "
+   ],
+   "est_nube_dia": "2026-12-06",
+   "est_nube_desde": "2026-12-06 08:30|0",
+   "subpasos_previos": [
+    [
+     {
+      "id": 1,
+      "tarea": "Copia HTML a texto conbotoncopiar",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Guardo y exporta las tres funciones",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "Copia HTML a texto conbotoncopiar",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Guardo y exporta las tres funciones",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "Copia HTML a texto conbotoncopiar",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Guardo y exporta las tres funciones",
+      "estado": "ok"
+     }
+    ]
+   ],
+   "redivisiones": 25,
+   "tope_ultimo": "2026-12-06 07:30"
+  }
+ ],
+ "mentor": "grok-bot",
+ "ult_t": 1796557756.3729799,
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

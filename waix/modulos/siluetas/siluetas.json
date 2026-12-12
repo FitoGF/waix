@@ -1,0 +1,7131 @@
+[
+ {
+  "id": "guerrero_de_pie",
+  "categoria": "personaje",
+  "es": [
+   "guerrero",
+   "soldado",
+   "caballero",
+   "luchador",
+   "de pie"
+  ],
+  "en": [
+   "warrior",
+   "knight",
+   "soldier",
+   "fighter",
+   "standing"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     27.8
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      57.0,
+      65.8
+     ],
+     [
+      43.0,
+      65.8
+     ]
+    ],
+    "pivote": [
+     50,
+     65.8
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     40.8
+    ],
+    "b": [
+     37.010119420373776,
+     64.27554241761133
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     40.8
+    ],
+    "b": [
+     62.989880579626224,
+     64.27554241761133
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     65.8
+    ],
+    "b": [
+     42.8641461019704,
+     95.6356568610482
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     65.8
+    ],
+    "b": [
+     57.1358538980296,
+     95.6356568610482
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "espada",
+    "tipo": "trazo",
+    "a": [
+     62.989880579626224,
+     64.27554241761133
+    ],
+    "b": [
+     69.98988057962623,
+     40.275542417611334
+    ],
+    "w": 3,
+    "pivote": [
+     62.989880579626224,
+     64.27554241761133
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "escudo",
+    "tipo": "elipse",
+    "c": [
+     35.010119420373776,
+     58.275542417611334
+    ],
+    "r": [
+     8,
+     10
+    ],
+    "pivote": [
+     37.010119420373776,
+     64.27554241761133
+    ],
+    "sigue": "brazo_izq"
+   },
+   {
+    "nombre": "casco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      42.0,
+      23.8
+     ],
+     [
+      50.0,
+      13.8
+     ],
+     [
+      58.0,
+      23.8
+     ]
+    ],
+    "pivote": [
+     50,
+     27.8
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "espada",
+   "escudo",
+   "casco"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "espada",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "escudo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "casco",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "guerrero_corriendo",
+  "categoria": "personaje",
+  "es": [
+   "guerrero",
+   "soldado",
+   "caballero",
+   "luchador",
+   "corriendo"
+  ],
+  "en": [
+   "warrior",
+   "knight",
+   "soldier",
+   "fighter",
+   "running"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     27.8
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      57.0,
+      65.8
+     ],
+     [
+      43.0,
+      65.8
+     ]
+    ],
+    "pivote": [
+     50,
+     65.8
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     40.8
+    ],
+    "b": [
+     60.38506663485548,
+     56.22690263247694
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     40.8
+    ],
+    "b": [
+     39.61493336514452,
+     56.22690263247694
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     65.8
+    ],
+    "b": [
+     28.79270690946862,
+     90.37456132866976
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     65.8
+    ],
+    "b": [
+     69.0,
+     91.78076211353316
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "espada",
+    "tipo": "trazo",
+    "a": [
+     39.61493336514452,
+     56.22690263247694
+    ],
+    "b": [
+     46.61493336514452,
+     32.22690263247694
+    ],
+    "w": 3,
+    "pivote": [
+     39.61493336514452,
+     56.22690263247694
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "escudo",
+    "tipo": "elipse",
+    "c": [
+     58.38506663485548,
+     50.22690263247694
+    ],
+    "r": [
+     8,
+     10
+    ],
+    "pivote": [
+     60.38506663485548,
+     56.22690263247694
+    ],
+    "sigue": "brazo_izq"
+   },
+   {
+    "nombre": "casco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      42.0,
+      23.8
+     ],
+     [
+      50.0,
+      13.8
+     ],
+     [
+      58.0,
+      23.8
+     ]
+    ],
+    "pivote": [
+     50,
+     27.8
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "espada",
+   "escudo",
+   "casco"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "espada",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "escudo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "casco",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "guerrero_atacando",
+  "categoria": "personaje",
+  "es": [
+   "guerrero",
+   "soldado",
+   "caballero",
+   "luchador",
+   "atacando"
+  ],
+  "en": [
+   "warrior",
+   "knight",
+   "soldier",
+   "fighter",
+   "attacking"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     27.8
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      57.0,
+      65.8
+     ],
+     [
+      43.0,
+      65.8
+     ]
+    ],
+    "pivote": [
+     50,
+     65.8
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     40.8
+    ],
+    "b": [
+     33.79151656018395,
+     63.352622898861796
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     40.8
+    ],
+    "b": [
+     70.0,
+     20.01539030917347
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     65.8
+    ],
+    "b": [
+     33.32145214777901,
+     92.9892336110995
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     65.8
+    ],
+    "b": [
+     64.26060429977007,
+     93.99077862357726
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "espada",
+    "tipo": "trazo",
+    "a": [
+     70.0,
+     20.01539030917347
+    ],
+    "b": [
+     96.0,
+     14.015390309173469
+    ],
+    "w": 3,
+    "pivote": [
+     70.0,
+     20.01539030917347
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "escudo",
+    "tipo": "elipse",
+    "c": [
+     31.79151656018395,
+     57.352622898861796
+    ],
+    "r": [
+     8,
+     10
+    ],
+    "pivote": [
+     33.79151656018395,
+     63.352622898861796
+    ],
+    "sigue": "brazo_izq"
+   },
+   {
+    "nombre": "casco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      42.0,
+      23.8
+     ],
+     [
+      50.0,
+      13.8
+     ],
+     [
+      58.0,
+      23.8
+     ]
+    ],
+    "pivote": [
+     50,
+     27.8
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "espada",
+   "escudo",
+   "casco"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "espada",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "escudo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "casco",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "guerrero_sentado",
+  "categoria": "personaje",
+  "es": [
+   "guerrero",
+   "soldado",
+   "caballero",
+   "luchador",
+   "sentado"
+  ],
+  "en": [
+   "warrior",
+   "knight",
+   "soldier",
+   "fighter",
+   "sitting"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     50.3
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     61.3
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      61.3
+     ],
+     [
+      59.0,
+      61.3
+     ],
+     [
+      57.0,
+      88.3
+     ],
+     [
+      43.0,
+      88.3
+     ]
+    ],
+    "pivote": [
+     50,
+     88.3
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     63.3
+    ],
+    "b": [
+     33.79151656018395,
+     85.8526228988618
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     63.3
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     63.3
+    ],
+    "b": [
+     66.20848343981605,
+     85.8526228988618
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     63.3
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     88.3
+    ],
+    "b": [
+     75.54423259036625,
+     93.5094453300079
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     88.3
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     88.3
+    ],
+    "b": [
+     83.54423259036625,
+     93.5094453300079
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     88.3
+    ]
+   },
+   {
+    "nombre": "espada",
+    "tipo": "trazo",
+    "a": [
+     66.20848343981605,
+     85.8526228988618
+    ],
+    "b": [
+     73.20848343981605,
+     61.852622898861796
+    ],
+    "w": 3,
+    "pivote": [
+     66.20848343981605,
+     85.8526228988618
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "escudo",
+    "tipo": "elipse",
+    "c": [
+     31.79151656018395,
+     79.8526228988618
+    ],
+    "r": [
+     8,
+     10
+    ],
+    "pivote": [
+     33.79151656018395,
+     85.8526228988618
+    ],
+    "sigue": "brazo_izq"
+   },
+   {
+    "nombre": "casco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      42.0,
+      46.3
+     ],
+     [
+      50.0,
+      36.3
+     ],
+     [
+      58.0,
+      46.3
+     ]
+    ],
+    "pivote": [
+     50,
+     50.3
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "espada",
+   "escudo",
+   "casco"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "espada",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "escudo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "casco",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "mago_de_pie",
+  "categoria": "personaje",
+  "es": [
+   "mago",
+   "hechicero",
+   "brujo",
+   "de pie"
+  ],
+  "en": [
+   "wizard",
+   "mage",
+   "sorcerer",
+   "standing"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     27.8
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      57.0,
+      65.8
+     ],
+     [
+      43.0,
+      65.8
+     ]
+    ],
+    "pivote": [
+     50,
+     65.8
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     40.8
+    ],
+    "b": [
+     37.010119420373776,
+     64.27554241761133
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     40.8
+    ],
+    "b": [
+     62.989880579626224,
+     64.27554241761133
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     65.8
+    ],
+    "b": [
+     42.8641461019704,
+     95.6356568610482
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     65.8
+    ],
+    "b": [
+     57.1358538980296,
+     95.6356568610482
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "sombrero",
+    "tipo": "poligono",
+    "pts": [
+     [
+      37.0,
+      22.8
+     ],
+     [
+      63.0,
+      22.8
+     ],
+     [
+      53.0,
+      -2.1999999999999993
+     ]
+    ],
+    "pivote": [
+     50,
+     22.8
+    ]
+   },
+   {
+    "nombre": "tunica",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      66.0,
+      93.0
+     ],
+     [
+      34.0,
+      93.0
+     ]
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "baston",
+    "tipo": "trazo",
+    "a": [
+     62.989880579626224,
+     34.275542417611334
+    ],
+    "b": [
+     62.989880579626224,
+     84.27554241761133
+    ],
+    "w": 2.5,
+    "pivote": [
+     62.989880579626224,
+     64.27554241761133
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "orbe",
+    "tipo": "elipse",
+    "c": [
+     62.989880579626224,
+     32.275542417611334
+    ],
+    "r": [
+     4,
+     4
+    ],
+    "pivote": [
+     62.989880579626224,
+     64.27554241761133
+    ],
+    "sigue": "brazo_der"
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "sombrero",
+   "tunica",
+   "baston",
+   "orbe"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "sombrero",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "tunica",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "baston",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "orbe",
+    "figura": "circulo"
+   }
+  ]
+ },
+ {
+  "id": "mago_atacando",
+  "categoria": "personaje",
+  "es": [
+   "mago",
+   "hechicero",
+   "brujo",
+   "atacando"
+  ],
+  "en": [
+   "wizard",
+   "mage",
+   "sorcerer",
+   "attacking"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     27.8
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      57.0,
+      65.8
+     ],
+     [
+      43.0,
+      65.8
+     ]
+    ],
+    "pivote": [
+     50,
+     65.8
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     40.8
+    ],
+    "b": [
+     33.79151656018395,
+     63.352622898861796
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     40.8
+    ],
+    "b": [
+     70.0,
+     20.01539030917347
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     65.8
+    ],
+    "b": [
+     33.32145214777901,
+     92.9892336110995
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     65.8
+    ],
+    "b": [
+     64.26060429977007,
+     93.99077862357726
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "sombrero",
+    "tipo": "poligono",
+    "pts": [
+     [
+      37.0,
+      22.8
+     ],
+     [
+      63.0,
+      22.8
+     ],
+     [
+      53.0,
+      -2.1999999999999993
+     ]
+    ],
+    "pivote": [
+     50,
+     22.8
+    ]
+   },
+   {
+    "nombre": "tunica",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      66.0,
+      93.0
+     ],
+     [
+      34.0,
+      93.0
+     ]
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "baston",
+    "tipo": "trazo",
+    "a": [
+     70.0,
+     -9.984609690826531
+    ],
+    "b": [
+     70.0,
+     40.01539030917347
+    ],
+    "w": 2.5,
+    "pivote": [
+     70.0,
+     20.01539030917347
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "orbe",
+    "tipo": "elipse",
+    "c": [
+     70.0,
+     -11.984609690826531
+    ],
+    "r": [
+     4,
+     4
+    ],
+    "pivote": [
+     70.0,
+     20.01539030917347
+    ],
+    "sigue": "brazo_der"
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "sombrero",
+   "tunica",
+   "baston",
+   "orbe"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "sombrero",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "tunica",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "baston",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "orbe",
+    "figura": "circulo"
+   }
+  ]
+ },
+ {
+  "id": "mago_sentado",
+  "categoria": "personaje",
+  "es": [
+   "mago",
+   "hechicero",
+   "brujo",
+   "sentado"
+  ],
+  "en": [
+   "wizard",
+   "mage",
+   "sorcerer",
+   "sitting"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     50.3
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     61.3
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      61.3
+     ],
+     [
+      59.0,
+      61.3
+     ],
+     [
+      57.0,
+      88.3
+     ],
+     [
+      43.0,
+      88.3
+     ]
+    ],
+    "pivote": [
+     50,
+     88.3
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     63.3
+    ],
+    "b": [
+     33.79151656018395,
+     85.8526228988618
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     63.3
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     63.3
+    ],
+    "b": [
+     66.20848343981605,
+     85.8526228988618
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     63.3
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     88.3
+    ],
+    "b": [
+     75.54423259036625,
+     93.5094453300079
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     88.3
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     88.3
+    ],
+    "b": [
+     83.54423259036625,
+     93.5094453300079
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     88.3
+    ]
+   },
+   {
+    "nombre": "sombrero",
+    "tipo": "poligono",
+    "pts": [
+     [
+      37.0,
+      45.3
+     ],
+     [
+      63.0,
+      45.3
+     ],
+     [
+      53.0,
+      20.299999999999997
+     ]
+    ],
+    "pivote": [
+     50,
+     45.3
+    ]
+   },
+   {
+    "nombre": "tunica",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      61.3
+     ],
+     [
+      59.0,
+      61.3
+     ],
+     [
+      66.0,
+      72.5
+     ],
+     [
+      34.0,
+      72.5
+     ]
+    ],
+    "pivote": [
+     50,
+     61.3
+    ]
+   },
+   {
+    "nombre": "baston",
+    "tipo": "trazo",
+    "a": [
+     66.20848343981605,
+     55.852622898861796
+    ],
+    "b": [
+     66.20848343981605,
+     95
+    ],
+    "w": 2.5,
+    "pivote": [
+     66.20848343981605,
+     85.8526228988618
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "orbe",
+    "tipo": "elipse",
+    "c": [
+     66.20848343981605,
+     53.852622898861796
+    ],
+    "r": [
+     4,
+     4
+    ],
+    "pivote": [
+     66.20848343981605,
+     85.8526228988618
+    ],
+    "sigue": "brazo_der"
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "sombrero",
+   "tunica",
+   "baston",
+   "orbe"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "sombrero",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "tunica",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "baston",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "orbe",
+    "figura": "circulo"
+   }
+  ]
+ },
+ {
+  "id": "arquero_de_pie",
+  "categoria": "personaje",
+  "es": [
+   "arquero",
+   "cazador",
+   "de pie"
+  ],
+  "en": [
+   "archer",
+   "hunter",
+   "ranger",
+   "standing"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     27.8
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      57.0,
+      65.8
+     ],
+     [
+      43.0,
+      65.8
+     ]
+    ],
+    "pivote": [
+     50,
+     65.8
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     40.8
+    ],
+    "b": [
+     37.010119420373776,
+     64.27554241761133
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     40.8
+    ],
+    "b": [
+     62.989880579626224,
+     64.27554241761133
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     65.8
+    ],
+    "b": [
+     42.8641461019704,
+     95.6356568610482
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     65.8
+    ],
+    "b": [
+     57.1358538980296,
+     95.6356568610482
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "arco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      68.98988057962623,
+      42.275542417611334
+     ],
+     [
+      77.98988057962623,
+      64.27554241761133
+     ],
+     [
+      68.98988057962623,
+      86.27554241761133
+     ],
+     [
+      72.98988057962623,
+      64.27554241761133
+     ]
+    ],
+    "pivote": [
+     62.989880579626224,
+     64.27554241761133
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "flecha",
+    "tipo": "trazo",
+    "a": [
+     50.989880579626224,
+     64.27554241761133
+    ],
+    "b": [
+     80.98988057962623,
+     64.27554241761133
+    ],
+    "w": 1.5,
+    "pivote": [
+     62.989880579626224,
+     64.27554241761133
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "capucha",
+    "tipo": "poligono",
+    "pts": [
+     [
+      40.0,
+      29.8
+     ],
+     [
+      48.0,
+      14.8
+     ],
+     [
+      59.0,
+      23.8
+     ],
+     [
+      60.0,
+      33.8
+     ]
+    ],
+    "pivote": [
+     50,
+     27.8
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "arco",
+   "flecha",
+   "capucha"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "arco",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "flecha",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "capucha",
+    "figura": "cuadrilatero"
+   }
+  ]
+ },
+ {
+  "id": "arquero_atacando",
+  "categoria": "personaje",
+  "es": [
+   "arquero",
+   "cazador",
+   "atacando"
+  ],
+  "en": [
+   "archer",
+   "hunter",
+   "ranger",
+   "attacking"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     27.8
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      57.0,
+      65.8
+     ],
+     [
+      43.0,
+      65.8
+     ]
+    ],
+    "pivote": [
+     50,
+     65.8
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     40.8
+    ],
+    "b": [
+     33.79151656018395,
+     63.352622898861796
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     40.8
+    ],
+    "b": [
+     70.0,
+     20.01539030917347
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     65.8
+    ],
+    "b": [
+     33.32145214777901,
+     92.9892336110995
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     65.8
+    ],
+    "b": [
+     64.26060429977007,
+     93.99077862357726
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "arco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      76.0,
+      -1.984609690826531
+     ],
+     [
+      85.0,
+      20.01539030917347
+     ],
+     [
+      76.0,
+      42.01539030917347
+     ],
+     [
+      80.0,
+      20.01539030917347
+     ]
+    ],
+    "pivote": [
+     70.0,
+     20.01539030917347
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "flecha",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     20.01539030917347
+    ],
+    "b": [
+     88.0,
+     20.01539030917347
+    ],
+    "w": 1.5,
+    "pivote": [
+     70.0,
+     20.01539030917347
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "capucha",
+    "tipo": "poligono",
+    "pts": [
+     [
+      40.0,
+      29.8
+     ],
+     [
+      48.0,
+      14.8
+     ],
+     [
+      59.0,
+      23.8
+     ],
+     [
+      60.0,
+      33.8
+     ]
+    ],
+    "pivote": [
+     50,
+     27.8
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "arco",
+   "flecha",
+   "capucha"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "arco",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "flecha",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "capucha",
+    "figura": "cuadrilatero"
+   }
+  ]
+ },
+ {
+  "id": "arquero_corriendo",
+  "categoria": "personaje",
+  "es": [
+   "arquero",
+   "cazador",
+   "corriendo"
+  ],
+  "en": [
+   "archer",
+   "hunter",
+   "ranger",
+   "running"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     27.8
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     38.8
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      41.0,
+      38.8
+     ],
+     [
+      59.0,
+      38.8
+     ],
+     [
+      57.0,
+      65.8
+     ],
+     [
+      43.0,
+      65.8
+     ]
+    ],
+    "pivote": [
+     50,
+     65.8
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     42.0,
+     40.8
+    ],
+    "b": [
+     60.38506663485548,
+     56.22690263247694
+    ],
+    "w": 5.5,
+    "pivote": [
+     42.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     58.0,
+     40.8
+    ],
+    "b": [
+     39.61493336514452,
+     56.22690263247694
+    ],
+    "w": 5.5,
+    "pivote": [
+     58.0,
+     40.8
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.0,
+     65.8
+    ],
+    "b": [
+     28.79270690946862,
+     90.37456132866976
+    ],
+    "w": 7.0,
+    "pivote": [
+     46.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     54.0,
+     65.8
+    ],
+    "b": [
+     69.0,
+     91.78076211353316
+    ],
+    "w": 7.0,
+    "pivote": [
+     54.0,
+     65.8
+    ]
+   },
+   {
+    "nombre": "arco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      45.61493336514452,
+      34.22690263247694
+     ],
+     [
+      54.61493336514452,
+      56.22690263247694
+     ],
+     [
+      45.61493336514452,
+      78.22690263247694
+     ],
+     [
+      49.61493336514452,
+      56.22690263247694
+     ]
+    ],
+    "pivote": [
+     39.61493336514452,
+     56.22690263247694
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "flecha",
+    "tipo": "trazo",
+    "a": [
+     27.614933365144523,
+     56.22690263247694
+    ],
+    "b": [
+     57.61493336514452,
+     56.22690263247694
+    ],
+    "w": 1.5,
+    "pivote": [
+     39.61493336514452,
+     56.22690263247694
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "capucha",
+    "tipo": "poligono",
+    "pts": [
+     [
+      40.0,
+      29.8
+     ],
+     [
+      48.0,
+      14.8
+     ],
+     [
+      59.0,
+      23.8
+     ],
+     [
+      60.0,
+      33.8
+     ]
+    ],
+    "pivote": [
+     50,
+     27.8
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "arco",
+   "flecha",
+   "capucha"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "arco",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "flecha",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "capucha",
+    "figura": "cuadrilatero"
+   }
+  ]
+ },
+ {
+  "id": "nino_de_pie",
+  "categoria": "personaje",
+  "es": [
+   "niño",
+   "niña",
+   "chico",
+   "de pie"
+  ],
+  "en": [
+   "child",
+   "kid",
+   "boy",
+   "girl",
+   "standing"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     43.250000000000014
+    ],
+    "r": [
+     8.075,
+     9.5
+    ],
+    "pivote": [
+     50,
+     55.750000000000014
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      43.52,
+      55.750000000000014
+     ],
+     [
+      56.48,
+      55.750000000000014
+     ],
+     [
+      55.04,
+      74.35000000000001
+     ],
+     [
+      44.96,
+      74.35000000000001
+     ]
+    ],
+    "pivote": [
+     50,
+     74.35000000000001
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     44.24,
+     57.750000000000014
+    ],
+    "b": [
+     40.64728598266912,
+     74.65239054068017
+    ],
+    "w": 3.96,
+    "pivote": [
+     44.24,
+     57.750000000000014
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     55.76,
+     57.750000000000014
+    ],
+    "b": [
+     59.35271401733088,
+     74.65239054068017
+    ],
+    "w": 3.96,
+    "pivote": [
+     55.76,
+     57.750000000000014
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     47.12,
+     74.35000000000001
+    ],
+    "b": [
+     44.86218519341868,
+     95.83167293995471
+    ],
+    "w": 5.04,
+    "pivote": [
+     47.12,
+     74.35000000000001
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     52.88,
+     74.35000000000001
+    ],
+    "b": [
+     55.13781480658132,
+     95.83167293995471
+    ],
+    "w": 5.04,
+    "pivote": [
+     52.88,
+     74.35000000000001
+    ]
+   },
+   {
+    "nombre": "pelo",
+    "tipo": "elipse",
+    "c": [
+     50,
+     37.55000000000001
+    ],
+    "r": [
+     8.55,
+     4.75
+    ],
+    "pivote": [
+     50,
+     43.250000000000014
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "pelo"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pelo",
+    "figura": "elipse"
+   }
+  ]
+ },
+ {
+  "id": "nino_corriendo",
+  "categoria": "personaje",
+  "es": [
+   "niño",
+   "niña",
+   "chico",
+   "corriendo"
+  ],
+  "en": [
+   "child",
+   "kid",
+   "boy",
+   "girl",
+   "running"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     43.250000000000014
+    ],
+    "r": [
+     8.075,
+     9.5
+    ],
+    "pivote": [
+     50,
+     55.750000000000014
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      43.52,
+      55.750000000000014
+     ],
+     [
+      56.48,
+      55.750000000000014
+     ],
+     [
+      55.04,
+      74.35000000000001
+     ],
+     [
+      44.96,
+      74.35000000000001
+     ]
+    ],
+    "pivote": [
+     50,
+     74.35000000000001
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     44.24,
+     57.750000000000014
+    ],
+    "b": [
+     57.47724797709594,
+     68.85736989538341
+    ],
+    "w": 3.96,
+    "pivote": [
+     44.24,
+     57.750000000000014
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     55.76,
+     57.750000000000014
+    ],
+    "b": [
+     42.52275202290406,
+     68.85736989538341
+    ],
+    "w": 3.96,
+    "pivote": [
+     55.76,
+     57.750000000000014
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     47.12,
+     74.35000000000001
+    ],
+    "b": [
+     34.7307489748174,
+     92.04368415664223
+    ],
+    "w": 5.04,
+    "pivote": [
+     47.12,
+     74.35000000000001
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     52.88,
+     74.35000000000001
+    ],
+    "b": [
+     63.68,
+     93.05614872174388
+    ],
+    "w": 5.04,
+    "pivote": [
+     52.88,
+     74.35000000000001
+    ]
+   },
+   {
+    "nombre": "pelo",
+    "tipo": "elipse",
+    "c": [
+     50,
+     37.55000000000001
+    ],
+    "r": [
+     8.55,
+     4.75
+    ],
+    "pivote": [
+     50,
+     43.250000000000014
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "pelo"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pelo",
+    "figura": "elipse"
+   }
+  ]
+ },
+ {
+  "id": "nino_sentado",
+  "categoria": "personaje",
+  "es": [
+   "niño",
+   "niña",
+   "chico",
+   "sentado"
+  ],
+  "en": [
+   "child",
+   "kid",
+   "boy",
+   "girl",
+   "sitting"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     59.45000000000002
+    ],
+    "r": [
+     8.075,
+     9.5
+    ],
+    "pivote": [
+     50,
+     71.95000000000002
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      43.52,
+      71.95000000000002
+     ],
+     [
+      56.48,
+      71.95000000000002
+     ],
+     [
+      55.04,
+      90.55000000000001
+     ],
+     [
+      44.96,
+      90.55000000000001
+     ]
+    ],
+    "pivote": [
+     50,
+     90.55000000000001
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     44.24,
+     73.95000000000002
+    ],
+    "b": [
+     38.32989192333245,
+     90.18788848718052
+    ],
+    "w": 3.96,
+    "pivote": [
+     44.24,
+     73.95000000000002
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     55.76,
+     73.95000000000002
+    ],
+    "b": [
+     61.67010807666755,
+     90.18788848718052
+    ],
+    "w": 3.96,
+    "pivote": [
+     55.76,
+     73.95000000000002
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     47.12,
+     90.55000000000001
+    ],
+    "b": [
+     68.39184746506369,
+     94.3008006376057
+    ],
+    "w": 5.04,
+    "pivote": [
+     47.12,
+     90.55000000000001
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     52.88,
+     90.55000000000001
+    ],
+    "b": [
+     74.1518474650637,
+     94.3008006376057
+    ],
+    "w": 5.04,
+    "pivote": [
+     52.88,
+     90.55000000000001
+    ]
+   },
+   {
+    "nombre": "pelo",
+    "tipo": "elipse",
+    "c": [
+     50,
+     53.750000000000014
+    ],
+    "r": [
+     8.55,
+     4.75
+    ],
+    "pivote": [
+     50,
+     59.45000000000002
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "pelo"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pelo",
+    "figura": "elipse"
+   }
+  ]
+ },
+ {
+  "id": "anciano_de_pie",
+  "categoria": "personaje",
+  "es": [
+   "anciano",
+   "abuelo",
+   "viejo",
+   "sabio",
+   "de pie"
+  ],
+  "en": [
+   "elder",
+   "old man",
+   "sage",
+   "standing"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     56,
+     30.8
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     41.8
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      47.45,
+      41.8
+     ],
+     [
+      64.55,
+      41.8
+     ],
+     [
+      56.65,
+      67.3
+     ],
+     [
+      43.35,
+      67.3
+     ]
+    ],
+    "pivote": [
+     50,
+     67.3
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     48.4,
+     43.8
+    ],
+    "b": [
+     43.659613449355085,
+     66.10176529673076
+    ],
+    "w": 5.225,
+    "pivote": [
+     48.4,
+     43.8
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     63.6,
+     43.8
+    ],
+    "b": [
+     68.34038655064491,
+     66.10176529673076
+    ],
+    "w": 5.225,
+    "pivote": [
+     63.6,
+     43.8
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.2,
+     67.3
+    ],
+    "b": [
+     43.22093879687188,
+     95.64387401799578
+    ],
+    "w": 6.6499999999999995,
+    "pivote": [
+     46.2,
+     67.3
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     53.8,
+     67.3
+    ],
+    "b": [
+     56.77906120312812,
+     95.64387401799578
+    ],
+    "w": 6.6499999999999995,
+    "pivote": [
+     53.8,
+     67.3
+    ]
+   },
+   {
+    "nombre": "baston",
+    "tipo": "trazo",
+    "a": [
+     70.34038655064491,
+     62.10176529673076
+    ],
+    "b": [
+     74.34038655064491,
+     95
+    ],
+    "w": 2.5,
+    "pivote": [
+     68.34038655064491,
+     66.10176529673076
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "barba",
+    "tipo": "poligono",
+    "pts": [
+     [
+      50.0,
+      33.8
+     ],
+     [
+      62.0,
+      33.8
+     ],
+     [
+      57.0,
+      48.8
+     ]
+    ],
+    "pivote": [
+     50,
+     30.8
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "baston",
+   "barba"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "baston",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "barba",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "anciano_sentado",
+  "categoria": "personaje",
+  "es": [
+   "anciano",
+   "abuelo",
+   "viejo",
+   "sabio",
+   "sentado"
+  ],
+  "en": [
+   "elder",
+   "old man",
+   "sage",
+   "sitting"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     56,
+     52.175
+    ],
+    "r": [
+     6.8,
+     8
+    ],
+    "pivote": [
+     50,
+     63.175
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      47.45,
+      63.175
+     ],
+     [
+      64.55,
+      63.175
+     ],
+     [
+      56.65,
+      88.675
+     ],
+     [
+      43.35,
+      88.675
+     ]
+    ],
+    "pivote": [
+     50,
+     88.675
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "trazo",
+    "a": [
+     48.4,
+     65.175
+    ],
+    "b": [
+     40.601940732174754,
+     86.59999175391872
+    ],
+    "w": 5.225,
+    "pivote": [
+     48.4,
+     65.175
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "trazo",
+    "a": [
+     63.6,
+     65.175
+    ],
+    "b": [
+     71.39805926782525,
+     86.59999175391872
+    ],
+    "w": 5.225,
+    "pivote": [
+     63.6,
+     65.175
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "trazo",
+    "a": [
+     46.2,
+     88.675
+    ],
+    "b": [
+     74.26702096084793,
+     93.62397306350752
+    ],
+    "w": 6.6499999999999995,
+    "pivote": [
+     46.2,
+     88.675
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "trazo",
+    "a": [
+     53.8,
+     88.675
+    ],
+    "b": [
+     81.86702096084792,
+     93.62397306350752
+    ],
+    "w": 6.6499999999999995,
+    "pivote": [
+     53.8,
+     88.675
+    ]
+   },
+   {
+    "nombre": "baston",
+    "tipo": "trazo",
+    "a": [
+     73.39805926782525,
+     82.59999175391872
+    ],
+    "b": [
+     77.39805926782525,
+     95
+    ],
+    "w": 2.5,
+    "pivote": [
+     71.39805926782525,
+     86.59999175391872
+    ],
+    "sigue": "brazo_der"
+   },
+   {
+    "nombre": "barba",
+    "tipo": "poligono",
+    "pts": [
+     [
+      50.0,
+      55.175
+     ],
+     [
+      62.0,
+      55.175
+     ],
+     [
+      57.0,
+      70.175
+     ]
+    ],
+    "pivote": [
+     50,
+     52.175
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der",
+   "baston",
+   "barba"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "baston",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "barba",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "dragon",
+  "categoria": "criatura",
+  "es": [
+   "dragón",
+   "dragon",
+   "reptil alado"
+  ],
+  "en": [
+   "dragon",
+   "wyvern"
+  ],
+  "partes": [
+   {
+    "nombre": "cuerpo",
+    "tipo": "elipse",
+    "c": [
+     50,
+     62
+    ],
+    "r": [
+     22,
+     13
+    ],
+    "pivote": [
+     50,
+     62
+    ]
+   },
+   {
+    "nombre": "cuello",
+    "tipo": "poligono",
+    "pts": [
+     [
+      62.0,
+      55.0
+     ],
+     [
+      72.0,
+      30.0
+     ],
+     [
+      79.0,
+      33.0
+     ],
+     [
+      70.0,
+      60.0
+     ]
+    ],
+    "pivote": [
+     66,
+     58
+    ]
+   },
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     80,
+     28
+    ],
+    "r": [
+     9,
+     6
+    ],
+    "pivote": [
+     74,
+     32
+    ]
+   },
+   {
+    "nombre": "ala",
+    "tipo": "poligono",
+    "pts": [
+     [
+      45.0,
+      52.0
+     ],
+     [
+      30.0,
+      15.0
+     ],
+     [
+      55.0,
+      30.0
+     ],
+     [
+      62.0,
+      50.0
+     ]
+    ],
+    "pivote": [
+     50,
+     52
+    ]
+   },
+   {
+    "nombre": "cola",
+    "tipo": "poligono",
+    "pts": [
+     [
+      30.0,
+      62.0
+     ],
+     [
+      8.0,
+      75.0
+     ],
+     [
+      4.0,
+      68.0
+     ],
+     [
+      12.0,
+      72.0
+     ],
+     [
+      32.0,
+      70.0
+     ]
+    ],
+    "pivote": [
+     32,
+     65
+    ]
+   },
+   {
+    "nombre": "pata_del",
+    "tipo": "trazo",
+    "a": [
+     62,
+     70
+    ],
+    "b": [
+     63.91742634044848,
+     91.9162833580184
+    ],
+    "w": 6,
+    "pivote": [
+     62,
+     70
+    ]
+   },
+   {
+    "nombre": "pata_tras",
+    "tipo": "trazo",
+    "a": [
+     38,
+     70
+    ],
+    "b": [
+     36.08257365955152,
+     91.9162833580184
+    ],
+    "w": 7,
+    "pivote": [
+     38,
+     70
+    ]
+   },
+   {
+    "nombre": "cuernos",
+    "tipo": "poligono",
+    "pts": [
+     [
+      78.0,
+      23.0
+     ],
+     [
+      74.0,
+      13.0
+     ],
+     [
+      82.0,
+      22.0
+     ]
+    ],
+    "pivote": [
+     80,
+     25
+    ]
+   }
+  ],
+  "modificables": [
+   "cuerpo",
+   "cuello",
+   "cabeza",
+   "ala",
+   "cola",
+   "pata_del",
+   "pata_tras",
+   "cuernos"
+  ],
+  "receta": [
+   {
+    "pieza": "cuerpo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "cuello",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "ala",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "cola",
+    "figura": "poligono de 5 lados"
+   },
+   {
+    "pieza": "pata_del",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata_tras",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "cuernos",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "lobo",
+  "categoria": "criatura",
+  "es": [
+   "lobo",
+   "perro",
+   "zorro"
+  ],
+  "en": [
+   "wolf",
+   "dog",
+   "fox"
+  ],
+  "partes": [
+   {
+    "nombre": "cuerpo",
+    "tipo": "elipse",
+    "c": [
+     48,
+     60
+    ],
+    "r": [
+     24,
+     11
+    ],
+    "pivote": [
+     48,
+     60
+    ]
+   },
+   {
+    "nombre": "cabeza",
+    "tipo": "poligono",
+    "pts": [
+     [
+      68.0,
+      52.0
+     ],
+     [
+      88.0,
+      50.0
+     ],
+     [
+      93.0,
+      56.0
+     ],
+     [
+      80.0,
+      62.0
+     ],
+     [
+      70.0,
+      64.0
+     ]
+    ],
+    "pivote": [
+     70,
+     56
+    ]
+   },
+   {
+    "nombre": "orejas",
+    "tipo": "poligono",
+    "pts": [
+     [
+      72.0,
+      50.0
+     ],
+     [
+      75.0,
+      38.0
+     ],
+     [
+      80.0,
+      50.0
+     ]
+    ],
+    "pivote": [
+     76,
+     50
+    ]
+   },
+   {
+    "nombre": "cola",
+    "tipo": "poligono",
+    "pts": [
+     [
+      26.0,
+      56.0
+     ],
+     [
+      6.0,
+      44.0
+     ],
+     [
+      10.0,
+      52.0
+     ],
+     [
+      25.0,
+      64.0
+     ]
+    ],
+    "pivote": [
+     26,
+     60
+    ]
+   },
+   {
+    "nombre": "pata_del1",
+    "tipo": "trazo",
+    "a": [
+     62,
+     66
+    ],
+    "b": [
+     62.0,
+     94.0
+    ],
+    "w": 5,
+    "pivote": [
+     62,
+     66
+    ]
+   },
+   {
+    "nombre": "pata_del2",
+    "tipo": "trazo",
+    "a": [
+     56,
+     66
+    ],
+    "b": [
+     59.896846826881834,
+     93.72750592476397
+    ],
+    "w": 5,
+    "pivote": [
+     56,
+     66
+    ]
+   },
+   {
+    "nombre": "pata_tras1",
+    "tipo": "trazo",
+    "a": [
+     34,
+     66
+    ],
+    "b": [
+     31.073203028505702,
+     93.84661307031165
+    ],
+    "w": 5.5,
+    "pivote": [
+     34,
+     66
+    ]
+   },
+   {
+    "nombre": "pata_tras2",
+    "tipo": "trazo",
+    "a": [
+     40,
+     66
+    ],
+    "b": [
+     41.95318126483551,
+     93.93179340727508
+    ],
+    "w": 5.5,
+    "pivote": [
+     40,
+     66
+    ]
+   }
+  ],
+  "modificables": [
+   "cuerpo",
+   "cabeza",
+   "orejas",
+   "cola",
+   "pata_del1",
+   "pata_del2",
+   "pata_tras1",
+   "pata_tras2"
+  ],
+  "receta": [
+   {
+    "pieza": "cuerpo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "cabeza",
+    "figura": "poligono de 5 lados"
+   },
+   {
+    "pieza": "orejas",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "cola",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "pata_del1",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata_del2",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata_tras1",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata_tras2",
+    "figura": "rectangulo (linea gruesa)"
+   }
+  ]
+ },
+ {
+  "id": "ave",
+  "categoria": "criatura",
+  "es": [
+   "ave",
+   "pájaro",
+   "cuervo",
+   "águila"
+  ],
+  "en": [
+   "bird",
+   "crow",
+   "eagle"
+  ],
+  "partes": [
+   {
+    "nombre": "cuerpo",
+    "tipo": "elipse",
+    "c": [
+     50,
+     55
+    ],
+    "r": [
+     18,
+     10
+    ],
+    "pivote": [
+     50,
+     55
+    ]
+   },
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     70,
+     45
+    ],
+    "r": [
+     7,
+     6
+    ],
+    "pivote": [
+     66,
+     50
+    ]
+   },
+   {
+    "nombre": "pico",
+    "tipo": "poligono",
+    "pts": [
+     [
+      76.0,
+      43.0
+     ],
+     [
+      86.0,
+      46.0
+     ],
+     [
+      76.0,
+      48.0
+     ]
+    ],
+    "pivote": [
+     76,
+     46
+    ]
+   },
+   {
+    "nombre": "ala",
+    "tipo": "poligono",
+    "pts": [
+     [
+      42.0,
+      50.0
+     ],
+     [
+      25.0,
+      15.0
+     ],
+     [
+      58.0,
+      45.0
+     ]
+    ],
+    "pivote": [
+     48,
+     50
+    ]
+   },
+   {
+    "nombre": "cola",
+    "tipo": "poligono",
+    "pts": [
+     [
+      33.0,
+      54.0
+     ],
+     [
+      14.0,
+      62.0
+     ],
+     [
+      16.0,
+      50.0
+     ]
+    ],
+    "pivote": [
+     33,
+     55
+    ]
+   },
+   {
+    "nombre": "pata",
+    "tipo": "trazo",
+    "a": [
+     52,
+     64
+    ],
+    "b": [
+     52.0,
+     78.0
+    ],
+    "w": 2,
+    "pivote": [
+     52,
+     64
+    ]
+   }
+  ],
+  "modificables": [
+   "cuerpo",
+   "cabeza",
+   "pico",
+   "ala",
+   "cola",
+   "pata"
+  ],
+  "receta": [
+   {
+    "pieza": "cuerpo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "pico",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "ala",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "cola",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "pata",
+    "figura": "rectangulo (linea gruesa)"
+   }
+  ]
+ },
+ {
+  "id": "hormiga",
+  "categoria": "criatura",
+  "es": [
+   "hormiga",
+   "insecto",
+   "obrera"
+  ],
+  "en": [
+   "ant",
+   "insect",
+   "worker ant"
+  ],
+  "partes": [
+   {
+    "nombre": "abdomen",
+    "tipo": "elipse",
+    "c": [
+     24,
+     58
+    ],
+    "r": [
+     15,
+     11
+    ],
+    "pivote": [
+     36,
+     58
+    ]
+   },
+   {
+    "nombre": "torax",
+    "tipo": "elipse",
+    "c": [
+     46,
+     56
+    ],
+    "r": [
+     9,
+     6
+    ],
+    "pivote": [
+     46,
+     56
+    ]
+   },
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     64,
+     52
+    ],
+    "r": [
+     9,
+     8
+    ],
+    "pivote": [
+     56,
+     55
+    ]
+   },
+   {
+    "nombre": "antena1",
+    "tipo": "trazo",
+    "a": [
+     68,
+     45
+    ],
+    "b": [
+     80,
+     28
+    ],
+    "w": 1.8,
+    "pivote": [
+     68,
+     45
+    ]
+   },
+   {
+    "nombre": "antena2",
+    "tipo": "trazo",
+    "a": [
+     63,
+     44
+    ],
+    "b": [
+     70,
+     26
+    ],
+    "w": 1.8,
+    "pivote": [
+     63,
+     44
+    ]
+   },
+   {
+    "nombre": "pata0",
+    "tipo": "trazo",
+    "a": [
+     40,
+     60
+    ],
+    "b": [
+     27.38131840027699,
+     78.02134497435782
+    ],
+    "w": 2.2,
+    "pivote": [
+     40,
+     60
+    ]
+   },
+   {
+    "nombre": "pata1",
+    "tipo": "trazo",
+    "a": [
+     45,
+     60
+    ],
+    "b": [
+     45.0,
+     82.0
+    ],
+    "w": 2.2,
+    "pivote": [
+     45,
+     60
+    ]
+   },
+   {
+    "nombre": "pata2",
+    "tipo": "trazo",
+    "a": [
+     50,
+     60
+    ],
+    "b": [
+     62.61868159972301,
+     78.02134497435782
+    ],
+    "w": 2.2,
+    "pivote": [
+     50,
+     60
+    ]
+   }
+  ],
+  "modificables": [
+   "abdomen",
+   "torax",
+   "cabeza",
+   "antena1",
+   "antena2",
+   "pata0",
+   "pata1",
+   "pata2"
+  ],
+  "receta": [
+   {
+    "pieza": "abdomen",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "torax",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "antena1",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "antena2",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata0",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata1",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata2",
+    "figura": "rectangulo (linea gruesa)"
+   }
+  ]
+ },
+ {
+  "id": "escarabajo",
+  "categoria": "criatura",
+  "es": [
+   "escarabajo",
+   "bicho",
+   "insecto"
+  ],
+  "en": [
+   "beetle",
+   "bug",
+   "insect"
+  ],
+  "partes": [
+   {
+    "nombre": "caparazon",
+    "tipo": "elipse",
+    "c": [
+     50,
+     55
+    ],
+    "r": [
+     24,
+     18
+    ],
+    "pivote": [
+     50,
+     55
+    ]
+   },
+   {
+    "nombre": "cabeza",
+    "tipo": "elipse",
+    "c": [
+     50,
+     32
+    ],
+    "r": [
+     9,
+     7
+    ],
+    "pivote": [
+     50,
+     36
+    ]
+   },
+   {
+    "nombre": "cuerno",
+    "tipo": "trazo",
+    "a": [
+     50,
+     28
+    ],
+    "b": [
+     50,
+     12
+    ],
+    "w": 3,
+    "pivote": [
+     50,
+     28
+    ]
+   },
+   {
+    "nombre": "pata0",
+    "tipo": "trazo",
+    "a": [
+     30,
+     48
+    ],
+    "b": [
+     14.964918067425467,
+     53.4723222932107
+    ],
+    "w": 2.5,
+    "pivote": [
+     30,
+     48
+    ]
+   },
+   {
+    "nombre": "pata1",
+    "tipo": "trazo",
+    "a": [
+     30,
+     57
+    ],
+    "b": [
+     14.964918067425467,
+     62.4723222932107
+    ],
+    "w": 2.5,
+    "pivote": [
+     30,
+     57
+    ]
+   },
+   {
+    "nombre": "pata2",
+    "tipo": "trazo",
+    "a": [
+     30,
+     66
+    ],
+    "b": [
+     14.964918067425467,
+     71.4723222932107
+    ],
+    "w": 2.5,
+    "pivote": [
+     30,
+     66
+    ]
+   },
+   {
+    "nombre": "pata3",
+    "tipo": "trazo",
+    "a": [
+     70,
+     48
+    ],
+    "b": [
+     85.03508193257453,
+     53.4723222932107
+    ],
+    "w": 2.5,
+    "pivote": [
+     70,
+     48
+    ]
+   },
+   {
+    "nombre": "pata4",
+    "tipo": "trazo",
+    "a": [
+     70,
+     57
+    ],
+    "b": [
+     85.03508193257453,
+     62.4723222932107
+    ],
+    "w": 2.5,
+    "pivote": [
+     70,
+     57
+    ]
+   },
+   {
+    "nombre": "pata5",
+    "tipo": "trazo",
+    "a": [
+     70,
+     66
+    ],
+    "b": [
+     85.03508193257453,
+     71.4723222932107
+    ],
+    "w": 2.5,
+    "pivote": [
+     70,
+     66
+    ]
+   }
+  ],
+  "modificables": [
+   "caparazon",
+   "cabeza",
+   "cuerno",
+   "pata0",
+   "pata1",
+   "pata2",
+   "pata3",
+   "pata4",
+   "pata5"
+  ],
+  "receta": [
+   {
+    "pieza": "caparazon",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "cabeza",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "cuerno",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata0",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata1",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata2",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata3",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata4",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "pata5",
+    "figura": "rectangulo (linea gruesa)"
+   }
+  ]
+ },
+ {
+  "id": "slime",
+  "categoria": "criatura",
+  "es": [
+   "slime",
+   "gelatina",
+   "baba",
+   "blob"
+  ],
+  "en": [
+   "slime",
+   "blob",
+   "jelly"
+  ],
+  "partes": [
+   {
+    "nombre": "cuerpo",
+    "tipo": "poligono",
+    "pts": [
+     [
+      18.0,
+      95.0
+     ],
+     [
+      14.0,
+      75.0
+     ],
+     [
+      25.0,
+      52.0
+     ],
+     [
+      50.0,
+      40.0
+     ],
+     [
+      75.0,
+      52.0
+     ],
+     [
+      86.0,
+      75.0
+     ],
+     [
+      82.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   },
+   {
+    "nombre": "gota",
+    "tipo": "elipse",
+    "c": [
+     72,
+     38
+    ],
+    "r": [
+     4,
+     6
+    ],
+    "pivote": [
+     72,
+     38
+    ]
+   }
+  ],
+  "modificables": [
+   "cuerpo",
+   "gota"
+  ],
+  "receta": [
+   {
+    "pieza": "cuerpo",
+    "figura": "poligono de 7 lados"
+   },
+   {
+    "pieza": "gota",
+    "figura": "elipse"
+   }
+  ]
+ },
+ {
+  "id": "golem",
+  "categoria": "criatura",
+  "es": [
+   "gólem",
+   "golem",
+   "gigante de piedra"
+  ],
+  "en": [
+   "golem",
+   "stone giant"
+  ],
+  "partes": [
+   {
+    "nombre": "cabeza",
+    "tipo": "poligono",
+    "pts": [
+     [
+      42.0,
+      12.0
+     ],
+     [
+      58.0,
+      12.0
+     ],
+     [
+      60.0,
+      26.0
+     ],
+     [
+      40.0,
+      26.0
+     ]
+    ],
+    "pivote": [
+     50,
+     28
+    ]
+   },
+   {
+    "nombre": "torso",
+    "tipo": "poligono",
+    "pts": [
+     [
+      28.0,
+      28.0
+     ],
+     [
+      72.0,
+      28.0
+     ],
+     [
+      66.0,
+      62.0
+     ],
+     [
+      34.0,
+      62.0
+     ]
+    ],
+    "pivote": [
+     50,
+     62
+    ]
+   },
+   {
+    "nombre": "brazo_izq",
+    "tipo": "poligono",
+    "pts": [
+     [
+      18.0,
+      30.0
+     ],
+     [
+      30.0,
+      30.0
+     ],
+     [
+      28.0,
+      70.0
+     ],
+     [
+      14.0,
+      72.0
+     ]
+    ],
+    "pivote": [
+     26,
+     32
+    ]
+   },
+   {
+    "nombre": "brazo_der",
+    "tipo": "poligono",
+    "pts": [
+     [
+      70.0,
+      30.0
+     ],
+     [
+      82.0,
+      30.0
+     ],
+     [
+      86.0,
+      72.0
+     ],
+     [
+      72.0,
+      70.0
+     ]
+    ],
+    "pivote": [
+     74,
+     32
+    ]
+   },
+   {
+    "nombre": "pierna_izq",
+    "tipo": "poligono",
+    "pts": [
+     [
+      34.0,
+      62.0
+     ],
+     [
+      48.0,
+      62.0
+     ],
+     [
+      46.0,
+      95.0
+     ],
+     [
+      32.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     40,
+     62
+    ]
+   },
+   {
+    "nombre": "pierna_der",
+    "tipo": "poligono",
+    "pts": [
+     [
+      52.0,
+      62.0
+     ],
+     [
+      66.0,
+      62.0
+     ],
+     [
+      68.0,
+      95.0
+     ],
+     [
+      54.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     60,
+     62
+    ]
+   }
+  ],
+  "modificables": [
+   "cabeza",
+   "torso",
+   "brazo_izq",
+   "brazo_der",
+   "pierna_izq",
+   "pierna_der"
+  ],
+  "receta": [
+   {
+    "pieza": "cabeza",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "torso",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_izq",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "brazo_der",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "pierna_izq",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "pierna_der",
+    "figura": "cuadrilatero"
+   }
+  ]
+ },
+ {
+  "id": "pez",
+  "categoria": "criatura",
+  "es": [
+   "pez",
+   "pescado"
+  ],
+  "en": [
+   "fish"
+  ],
+  "partes": [
+   {
+    "nombre": "cuerpo",
+    "tipo": "elipse",
+    "c": [
+     50,
+     50
+    ],
+    "r": [
+     26,
+     13
+    ],
+    "pivote": [
+     50,
+     50
+    ]
+   },
+   {
+    "nombre": "cola",
+    "tipo": "poligono",
+    "pts": [
+     [
+      26.0,
+      50.0
+     ],
+     [
+      8.0,
+      36.0
+     ],
+     [
+      8.0,
+      64.0
+     ]
+    ],
+    "pivote": [
+     26,
+     50
+    ]
+   },
+   {
+    "nombre": "aleta",
+    "tipo": "poligono",
+    "pts": [
+     [
+      46.0,
+      38.0
+     ],
+     [
+      56.0,
+      24.0
+     ],
+     [
+      62.0,
+      39.0
+     ]
+    ],
+    "pivote": [
+     54,
+     39
+    ]
+   }
+  ],
+  "modificables": [
+   "cuerpo",
+   "cola",
+   "aleta"
+  ],
+  "receta": [
+   {
+    "pieza": "cuerpo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "cola",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "aleta",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "casa",
+  "categoria": "edificio",
+  "es": [
+   "casa",
+   "cabaña",
+   "hogar"
+  ],
+  "en": [
+   "house",
+   "cottage",
+   "home"
+  ],
+  "partes": [
+   {
+    "nombre": "muro",
+    "tipo": "poligono",
+    "pts": [
+     [
+      22.0,
+      95.0
+     ],
+     [
+      22.0,
+      55.0
+     ],
+     [
+      78.0,
+      55.0
+     ],
+     [
+      78.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   },
+   {
+    "nombre": "techo",
+    "tipo": "poligono",
+    "pts": [
+     [
+      14.0,
+      57.0
+     ],
+     [
+      50.0,
+      25.0
+     ],
+     [
+      86.0,
+      57.0
+     ]
+    ],
+    "pivote": [
+     50,
+     55
+    ]
+   },
+   {
+    "nombre": "chimenea",
+    "tipo": "poligono",
+    "pts": [
+     [
+      64.0,
+      40.0
+     ],
+     [
+      64.0,
+      26.0
+     ],
+     [
+      71.0,
+      26.0
+     ],
+     [
+      71.0,
+      46.0
+     ]
+    ],
+    "pivote": [
+     67,
+     40
+    ]
+   }
+  ],
+  "modificables": [
+   "muro",
+   "techo",
+   "chimenea"
+  ],
+  "receta": [
+   {
+    "pieza": "muro",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "techo",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "chimenea",
+    "figura": "cuadrilatero"
+   }
+  ]
+ },
+ {
+  "id": "torre",
+  "categoria": "edificio",
+  "es": [
+   "torre",
+   "faro",
+   "atalaya"
+  ],
+  "en": [
+   "tower",
+   "lighthouse",
+   "watchtower"
+  ],
+  "partes": [
+   {
+    "nombre": "cuerpo",
+    "tipo": "poligono",
+    "pts": [
+     [
+      38.0,
+      95.0
+     ],
+     [
+      40.0,
+      30.0
+     ],
+     [
+      60.0,
+      30.0
+     ],
+     [
+      62.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   },
+   {
+    "nombre": "almenas",
+    "tipo": "poligono",
+    "pts": [
+     [
+      36.0,
+      30.0
+     ],
+     [
+      36.0,
+      22.0
+     ],
+     [
+      42.0,
+      22.0
+     ],
+     [
+      42.0,
+      26.0
+     ],
+     [
+      47.0,
+      26.0
+     ],
+     [
+      47.0,
+      22.0
+     ],
+     [
+      53.0,
+      22.0
+     ],
+     [
+      53.0,
+      26.0
+     ],
+     [
+      58.0,
+      26.0
+     ],
+     [
+      58.0,
+      22.0
+     ],
+     [
+      64.0,
+      22.0
+     ],
+     [
+      64.0,
+      30.0
+     ]
+    ],
+    "pivote": [
+     50,
+     30
+    ]
+   },
+   {
+    "nombre": "techo",
+    "tipo": "poligono",
+    "pts": [
+     [
+      36.0,
+      22.0
+     ],
+     [
+      50.0,
+      4.0
+     ],
+     [
+      64.0,
+      22.0
+     ]
+    ],
+    "pivote": [
+     50,
+     22
+    ]
+   }
+  ],
+  "modificables": [
+   "cuerpo",
+   "almenas",
+   "techo"
+  ],
+  "receta": [
+   {
+    "pieza": "cuerpo",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "almenas",
+    "figura": "poligono de 12 lados"
+   },
+   {
+    "pieza": "techo",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "castillo",
+  "categoria": "edificio",
+  "es": [
+   "castillo",
+   "fortaleza",
+   "palacio"
+  ],
+  "en": [
+   "castle",
+   "fortress",
+   "palace"
+  ],
+  "partes": [
+   {
+    "nombre": "muro",
+    "tipo": "poligono",
+    "pts": [
+     [
+      15.0,
+      95.0
+     ],
+     [
+      15.0,
+      55.0
+     ],
+     [
+      85.0,
+      55.0
+     ],
+     [
+      85.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   },
+   {
+    "nombre": "torre_izq",
+    "tipo": "poligono",
+    "pts": [
+     [
+      8.0,
+      95.0
+     ],
+     [
+      8.0,
+      35.0
+     ],
+     [
+      24.0,
+      35.0
+     ],
+     [
+      24.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     16,
+     95
+    ]
+   },
+   {
+    "nombre": "torre_der",
+    "tipo": "poligono",
+    "pts": [
+     [
+      76.0,
+      95.0
+     ],
+     [
+      76.0,
+      35.0
+     ],
+     [
+      92.0,
+      35.0
+     ],
+     [
+      92.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     84,
+     95
+    ]
+   },
+   {
+    "nombre": "torre_central",
+    "tipo": "poligono",
+    "pts": [
+     [
+      40.0,
+      55.0
+     ],
+     [
+      40.0,
+      22.0
+     ],
+     [
+      60.0,
+      22.0
+     ],
+     [
+      60.0,
+      55.0
+     ]
+    ],
+    "pivote": [
+     50,
+     55
+    ]
+   },
+   {
+    "nombre": "techo_izq",
+    "tipo": "poligono",
+    "pts": [
+     [
+      6.0,
+      35.0
+     ],
+     [
+      16.0,
+      18.0
+     ],
+     [
+      26.0,
+      35.0
+     ]
+    ],
+    "pivote": [
+     16,
+     35
+    ]
+   },
+   {
+    "nombre": "techo_der",
+    "tipo": "poligono",
+    "pts": [
+     [
+      74.0,
+      35.0
+     ],
+     [
+      84.0,
+      18.0
+     ],
+     [
+      94.0,
+      35.0
+     ]
+    ],
+    "pivote": [
+     84,
+     35
+    ]
+   },
+   {
+    "nombre": "techo_central",
+    "tipo": "poligono",
+    "pts": [
+     [
+      38.0,
+      22.0
+     ],
+     [
+      50.0,
+      4.0
+     ],
+     [
+      62.0,
+      22.0
+     ]
+    ],
+    "pivote": [
+     50,
+     22
+    ]
+   }
+  ],
+  "modificables": [
+   "muro",
+   "torre_izq",
+   "torre_der",
+   "torre_central",
+   "techo_izq",
+   "techo_der",
+   "techo_central"
+  ],
+  "receta": [
+   {
+    "pieza": "muro",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "torre_izq",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "torre_der",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "torre_central",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "techo_izq",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "techo_der",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "techo_central",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "tienda",
+  "categoria": "edificio",
+  "es": [
+   "tienda",
+   "carpa",
+   "campamento"
+  ],
+  "en": [
+   "tent",
+   "camp"
+  ],
+  "partes": [
+   {
+    "nombre": "lona",
+    "tipo": "poligono",
+    "pts": [
+     [
+      12.0,
+      95.0
+     ],
+     [
+      50.0,
+      30.0
+     ],
+     [
+      88.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   },
+   {
+    "nombre": "mastil",
+    "tipo": "trazo",
+    "a": [
+     50,
+     30
+    ],
+    "b": [
+     50,
+     18
+    ],
+    "w": 2,
+    "pivote": [
+     50,
+     30
+    ]
+   }
+  ],
+  "modificables": [
+   "lona",
+   "mastil"
+  ],
+  "receta": [
+   {
+    "pieza": "lona",
+    "figura": "triangulo"
+   },
+   {
+    "pieza": "mastil",
+    "figura": "rectangulo (linea gruesa)"
+   }
+  ]
+ },
+ {
+  "id": "muralla",
+  "categoria": "edificio",
+  "es": [
+   "muralla",
+   "muro",
+   "pared"
+  ],
+  "en": [
+   "wall",
+   "rampart"
+  ],
+  "partes": [
+   {
+    "nombre": "muro",
+    "tipo": "poligono",
+    "pts": [
+     [
+      4.0,
+      95.0
+     ],
+     [
+      4.0,
+      60.0
+     ],
+     [
+      4.0,
+      60.0
+     ],
+     [
+      12.0,
+      60.0
+     ],
+     [
+      12.0,
+      52.0
+     ],
+     [
+      20.0,
+      52.0
+     ],
+     [
+      20.0,
+      60.0
+     ],
+     [
+      28.0,
+      60.0
+     ],
+     [
+      28.0,
+      52.0
+     ],
+     [
+      36.0,
+      52.0
+     ],
+     [
+      36.0,
+      60.0
+     ],
+     [
+      44.0,
+      60.0
+     ],
+     [
+      44.0,
+      52.0
+     ],
+     [
+      52.0,
+      52.0
+     ],
+     [
+      52.0,
+      60.0
+     ],
+     [
+      60.0,
+      60.0
+     ],
+     [
+      60.0,
+      52.0
+     ],
+     [
+      68.0,
+      52.0
+     ],
+     [
+      68.0,
+      60.0
+     ],
+     [
+      76.0,
+      60.0
+     ],
+     [
+      76.0,
+      52.0
+     ],
+     [
+      84.0,
+      52.0
+     ],
+     [
+      84.0,
+      60.0
+     ],
+     [
+      92.0,
+      60.0
+     ],
+     [
+      92.0,
+      52.0
+     ],
+     [
+      100.0,
+      52.0
+     ],
+     [
+      96.0,
+      60.0
+     ],
+     [
+      96.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   }
+  ],
+  "modificables": [
+   "muro"
+  ],
+  "receta": [
+   {
+    "pieza": "muro",
+    "figura": "poligono de 28 lados"
+   }
+  ]
+ },
+ {
+  "id": "puente",
+  "categoria": "edificio",
+  "es": [
+   "puente"
+  ],
+  "en": [
+   "bridge"
+  ],
+  "partes": [
+   {
+    "nombre": "arco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      5.0,
+      60.0
+     ],
+     [
+      95.0,
+      60.0
+     ],
+     [
+      95.0,
+      95.0
+     ],
+     [
+      82.0,
+      95.0
+     ],
+     [
+      78.0,
+      78.0
+     ],
+     [
+      64.0,
+      70.0
+     ],
+     [
+      50.0,
+      68.0
+     ],
+     [
+      36.0,
+      70.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      18.0,
+      95.0
+     ],
+     [
+      5.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   }
+  ],
+  "modificables": [
+   "arco"
+  ],
+  "receta": [
+   {
+    "pieza": "arco",
+    "figura": "poligono de 11 lados"
+   }
+  ]
+ },
+ {
+  "id": "arbol",
+  "categoria": "naturaleza",
+  "es": [
+   "árbol",
+   "arbol",
+   "roble"
+  ],
+  "en": [
+   "tree",
+   "oak"
+  ],
+  "partes": [
+   {
+    "nombre": "tronco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      45.0,
+      95.0
+     ],
+     [
+      47.0,
+      55.0
+     ],
+     [
+      53.0,
+      55.0
+     ],
+     [
+      55.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   },
+   {
+    "nombre": "copa",
+    "tipo": "elipse",
+    "c": [
+     50,
+     38
+    ],
+    "r": [
+     26,
+     22
+    ],
+    "pivote": [
+     50,
+     55
+    ]
+   }
+  ],
+  "modificables": [
+   "tronco",
+   "copa"
+  ],
+  "receta": [
+   {
+    "pieza": "tronco",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "copa",
+    "figura": "elipse"
+   }
+  ]
+ },
+ {
+  "id": "pino",
+  "categoria": "naturaleza",
+  "es": [
+   "pino",
+   "abeto",
+   "conífera"
+  ],
+  "en": [
+   "pine",
+   "fir"
+  ],
+  "partes": [
+   {
+    "nombre": "tronco",
+    "tipo": "poligono",
+    "pts": [
+     [
+      47.0,
+      95.0
+     ],
+     [
+      47.0,
+      80.0
+     ],
+     [
+      53.0,
+      80.0
+     ],
+     [
+      53.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   },
+   {
+    "nombre": "copa",
+    "tipo": "poligono",
+    "pts": [
+     [
+      22.0,
+      82.0
+     ],
+     [
+      50.0,
+      8.0
+     ],
+     [
+      78.0,
+      82.0
+     ]
+    ],
+    "pivote": [
+     50,
+     82
+    ]
+   }
+  ],
+  "modificables": [
+   "tronco",
+   "copa"
+  ],
+  "receta": [
+   {
+    "pieza": "tronco",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "copa",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "roca",
+  "categoria": "naturaleza",
+  "es": [
+   "roca",
+   "piedra",
+   "peña"
+  ],
+  "en": [
+   "rock",
+   "stone",
+   "boulder"
+  ],
+  "partes": [
+   {
+    "nombre": "roca",
+    "tipo": "poligono",
+    "pts": [
+     [
+      15.0,
+      95.0
+     ],
+     [
+      20.0,
+      70.0
+     ],
+     [
+      38.0,
+      55.0
+     ],
+     [
+      62.0,
+      58.0
+     ],
+     [
+      80.0,
+      72.0
+     ],
+     [
+      86.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   }
+  ],
+  "modificables": [
+   "roca"
+  ],
+  "receta": [
+   {
+    "pieza": "roca",
+    "figura": "poligono de 6 lados"
+   }
+  ]
+ },
+ {
+  "id": "montana",
+  "categoria": "naturaleza",
+  "es": [
+   "montaña",
+   "monte",
+   "cerro"
+  ],
+  "en": [
+   "mountain",
+   "hill"
+  ],
+  "partes": [
+   {
+    "nombre": "monte",
+    "tipo": "poligono",
+    "pts": [
+     [
+      2.0,
+      95.0
+     ],
+     [
+      38.0,
+      25.0
+     ],
+     [
+      52.0,
+      45.0
+     ],
+     [
+      66.0,
+      32.0
+     ],
+     [
+      98.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   }
+  ],
+  "modificables": [
+   "monte"
+  ],
+  "receta": [
+   {
+    "pieza": "monte",
+    "figura": "poligono de 5 lados"
+   }
+  ]
+ },
+ {
+  "id": "nube",
+  "categoria": "naturaleza",
+  "es": [
+   "nube",
+   "cielo"
+  ],
+  "en": [
+   "cloud",
+   "sky"
+  ],
+  "partes": [
+   {
+    "nombre": "n1",
+    "tipo": "elipse",
+    "c": [
+     35,
+     50
+    ],
+    "r": [
+     16,
+     11
+    ],
+    "pivote": [
+     50,
+     55
+    ]
+   },
+   {
+    "nombre": "n2",
+    "tipo": "elipse",
+    "c": [
+     52,
+     42
+    ],
+    "r": [
+     18,
+     14
+    ],
+    "pivote": [
+     50,
+     55
+    ]
+   },
+   {
+    "nombre": "n3",
+    "tipo": "elipse",
+    "c": [
+     68,
+     52
+    ],
+    "r": [
+     15,
+     10
+    ],
+    "pivote": [
+     50,
+     55
+    ]
+   },
+   {
+    "nombre": "base",
+    "tipo": "elipse",
+    "c": [
+     52,
+     56
+    ],
+    "r": [
+     30,
+     7
+    ],
+    "pivote": [
+     50,
+     55
+    ]
+   }
+  ],
+  "modificables": [
+   "n1",
+   "n2",
+   "n3",
+   "base"
+  ],
+  "receta": [
+   {
+    "pieza": "n1",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "n2",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "n3",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "base",
+    "figura": "elipse"
+   }
+  ]
+ },
+ {
+  "id": "hongo",
+  "categoria": "naturaleza",
+  "es": [
+   "hongo",
+   "seta",
+   "champiñón"
+  ],
+  "en": [
+   "mushroom",
+   "toadstool"
+  ],
+  "partes": [
+   {
+    "nombre": "tallo",
+    "tipo": "poligono",
+    "pts": [
+     [
+      44.0,
+      95.0
+     ],
+     [
+      45.0,
+      55.0
+     ],
+     [
+      55.0,
+      55.0
+     ],
+     [
+      56.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   },
+   {
+    "nombre": "sombrero",
+    "tipo": "poligono",
+    "pts": [
+     [
+      18.0,
+      58.0
+     ],
+     [
+      30.0,
+      34.0
+     ],
+     [
+      50.0,
+      26.0
+     ],
+     [
+      70.0,
+      34.0
+     ],
+     [
+      82.0,
+      58.0
+     ]
+    ],
+    "pivote": [
+     50,
+     58
+    ]
+   }
+  ],
+  "modificables": [
+   "tallo",
+   "sombrero"
+  ],
+  "receta": [
+   {
+    "pieza": "tallo",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "sombrero",
+    "figura": "poligono de 5 lados"
+   }
+  ]
+ },
+ {
+  "id": "luna",
+  "categoria": "naturaleza",
+  "es": [
+   "luna",
+   "noche"
+  ],
+  "en": [
+   "moon",
+   "night"
+  ],
+  "partes": [
+   {
+    "nombre": "luna",
+    "tipo": "poligono",
+    "pts": [
+     [
+      32.34496648233963,
+      25.745107885412295
+     ],
+     [
+      38.383115796515526,
+      22.340498894541987
+     ],
+     [
+      45.04148551814952,
+      20.412618667187203
+     ],
+     [
+      51.96458817664086,
+      20.064395892245585
+     ],
+     [
+      58.782802324748495,
+      21.314422032589402
+     ],
+     [
+      65.13210646729323,
+      24.09595873492897
+     ],
+     [
+      70.67351401084899,
+      28.260500961539375
+     ],
+     [
+      75.11117161089122,
+      33.58570560979331
+     ],
+     [
+      78.20815465350046,
+      39.78726231394339
+     ],
+     [
+      79.79911655770604,
+      46.5340726521969
+     ],
+     [
+      79.79911655770604,
+      53.4659273478031
+     ],
+     [
+      78.20815465350044,
+      60.21273768605661
+     ],
+     [
+      75.11117161089122,
+      66.41429439020669
+     ],
+     [
+      70.67351401084899,
+      71.73949903846062
+     ],
+     [
+      65.13210646729323,
+      75.90404126507103
+     ],
+     [
+      58.78280232474848,
+      78.68557796741061
+     ],
+     [
+      51.96458817664086,
+      79.93560410775441
+     ],
+     [
+      45.04148551814952,
+      79.5873813328128
+     ],
+     [
+      38.383115796515526,
+      77.659501105458
+     ],
+     [
+      32.34496648233963,
+      74.2548921145877
+     ],
+     [
+      52.89338569880313,
+      68.99060606627522
+     ],
+     [
+      57.327459600767035,
+      70.96371161365764
+     ],
+     [
+      62.08625677396964,
+      71.91660527693153
+     ],
+     [
+      66.9381874350922,
+      71.80291390150101
+     ],
+     [
+      71.64712940250148,
+      70.62817034788586
+     ],
+     [
+      75.98391912704813,
+      68.4495442316706
+     ],
+     [
+      79.73750407674734,
+      65.37305972909625
+     ],
+     [
+      82.72521373770027,
+      61.54843584549186
+     ],
+     [
+      84.80164938669684,
+      57.16180024804764
+     ],
+     [
+      85.86576000926341,
+      52.42663124872675
+     ],
+     [
+      85.86576000926341,
+      47.57336875127324
+     ],
+     [
+      84.80164938669684,
+      42.83819975195236
+     ],
+     [
+      82.72521373770027,
+      38.45156415450814
+     ],
+     [
+      79.73750407674733,
+      34.626940270903745
+     ],
+     [
+      75.98391912704813,
+      31.550455768329392
+     ],
+     [
+      71.64712940250148,
+      29.37182965211414
+     ],
+     [
+      66.9381874350922,
+      28.197086098498982
+     ],
+     [
+      62.08625677396962,
+      28.083394723068473
+     ],
+     [
+      57.32745960076703,
+      29.036288386342367
+     ],
+     [
+      52.89338569880313,
+      31.009393933724777
+     ]
+    ],
+    "pivote": [
+     50,
+     50
+    ]
+   }
+  ],
+  "modificables": [
+   "luna"
+  ],
+  "receta": [
+   {
+    "pieza": "luna",
+    "figura": "poligono de 40 lados"
+   }
+  ]
+ },
+ {
+  "id": "espada",
+  "categoria": "objeto",
+  "es": [
+   "espada",
+   "sable",
+   "arma"
+  ],
+  "en": [
+   "sword",
+   "blade",
+   "weapon"
+  ],
+  "partes": [
+   {
+    "nombre": "hoja",
+    "tipo": "poligono",
+    "pts": [
+     [
+      46.0,
+      70.0
+     ],
+     [
+      46.0,
+      12.0
+     ],
+     [
+      50.0,
+      4.0
+     ],
+     [
+      54.0,
+      12.0
+     ],
+     [
+      54.0,
+      70.0
+     ]
+    ],
+    "pivote": [
+     50,
+     72
+    ]
+   },
+   {
+    "nombre": "guarda",
+    "tipo": "poligono",
+    "pts": [
+     [
+      34.0,
+      70.0
+     ],
+     [
+      66.0,
+      70.0
+     ],
+     [
+      66.0,
+      76.0
+     ],
+     [
+      34.0,
+      76.0
+     ]
+    ],
+    "pivote": [
+     50,
+     73
+    ]
+   },
+   {
+    "nombre": "mango",
+    "tipo": "poligono",
+    "pts": [
+     [
+      47.0,
+      76.0
+     ],
+     [
+      53.0,
+      76.0
+     ],
+     [
+      53.0,
+      92.0
+     ],
+     [
+      47.0,
+      92.0
+     ]
+    ],
+    "pivote": [
+     50,
+     76
+    ]
+   }
+  ],
+  "modificables": [
+   "hoja",
+   "guarda",
+   "mango"
+  ],
+  "receta": [
+   {
+    "pieza": "hoja",
+    "figura": "poligono de 5 lados"
+   },
+   {
+    "pieza": "guarda",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "mango",
+    "figura": "cuadrilatero"
+   }
+  ]
+ },
+ {
+  "id": "escudo",
+  "categoria": "objeto",
+  "es": [
+   "escudo",
+   "blasón",
+   "defensa"
+  ],
+  "en": [
+   "shield",
+   "crest"
+  ],
+  "partes": [
+   {
+    "nombre": "escudo",
+    "tipo": "poligono",
+    "pts": [
+     [
+      22.0,
+      14.0
+     ],
+     [
+      78.0,
+      14.0
+     ],
+     [
+      78.0,
+      50.0
+     ],
+     [
+      50.0,
+      92.0
+     ],
+     [
+      22.0,
+      50.0
+     ]
+    ],
+    "pivote": [
+     50,
+     50
+    ]
+   }
+  ],
+  "modificables": [
+   "escudo"
+  ],
+  "receta": [
+   {
+    "pieza": "escudo",
+    "figura": "poligono de 5 lados"
+   }
+  ]
+ },
+ {
+  "id": "cofre",
+  "categoria": "objeto",
+  "es": [
+   "cofre",
+   "tesoro",
+   "baúl"
+  ],
+  "en": [
+   "chest",
+   "treasure",
+   "trunk"
+  ],
+  "partes": [
+   {
+    "nombre": "caja",
+    "tipo": "poligono",
+    "pts": [
+     [
+      18.0,
+      95.0
+     ],
+     [
+      18.0,
+      58.0
+     ],
+     [
+      82.0,
+      58.0
+     ],
+     [
+      82.0,
+      95.0
+     ]
+    ],
+    "pivote": [
+     50,
+     95
+    ]
+   },
+   {
+    "nombre": "tapa",
+    "tipo": "poligono",
+    "pts": [
+     [
+      18.0,
+      58.0
+     ],
+     [
+      20.0,
+      42.0
+     ],
+     [
+      50.0,
+      36.0
+     ],
+     [
+      80.0,
+      42.0
+     ],
+     [
+      82.0,
+      58.0
+     ]
+    ],
+    "pivote": [
+     50,
+     58
+    ]
+   },
+   {
+    "nombre": "cerradura",
+    "tipo": "poligono",
+    "pts": [
+     [
+      46.0,
+      56.0
+     ],
+     [
+      54.0,
+      56.0
+     ],
+     [
+      54.0,
+      68.0
+     ],
+     [
+      46.0,
+      68.0
+     ]
+    ],
+    "pivote": [
+     50,
+     62
+    ]
+   }
+  ],
+  "modificables": [
+   "caja",
+   "tapa",
+   "cerradura"
+  ],
+  "receta": [
+   {
+    "pieza": "caja",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "tapa",
+    "figura": "poligono de 5 lados"
+   },
+   {
+    "pieza": "cerradura",
+    "figura": "cuadrilatero"
+   }
+  ]
+ },
+ {
+  "id": "pocion",
+  "categoria": "objeto",
+  "es": [
+   "poción",
+   "pocion",
+   "frasco",
+   "botella"
+  ],
+  "en": [
+   "potion",
+   "flask",
+   "bottle"
+  ],
+  "partes": [
+   {
+    "nombre": "frasco",
+    "tipo": "elipse",
+    "c": [
+     50,
+     66
+    ],
+    "r": [
+     20,
+     22
+    ],
+    "pivote": [
+     50,
+     66
+    ]
+   },
+   {
+    "nombre": "cuello",
+    "tipo": "poligono",
+    "pts": [
+     [
+      44.0,
+      46.0
+     ],
+     [
+      44.0,
+      26.0
+     ],
+     [
+      56.0,
+      26.0
+     ],
+     [
+      56.0,
+      46.0
+     ]
+    ],
+    "pivote": [
+     50,
+     46
+    ]
+   },
+   {
+    "nombre": "tapon",
+    "tipo": "poligono",
+    "pts": [
+     [
+      42.0,
+      26.0
+     ],
+     [
+      42.0,
+      18.0
+     ],
+     [
+      58.0,
+      18.0
+     ],
+     [
+      58.0,
+      26.0
+     ]
+    ],
+    "pivote": [
+     50,
+     26
+    ]
+   }
+  ],
+  "modificables": [
+   "frasco",
+   "cuello",
+   "tapon"
+  ],
+  "receta": [
+   {
+    "pieza": "frasco",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "cuello",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "tapon",
+    "figura": "cuadrilatero"
+   }
+  ]
+ },
+ {
+  "id": "llave",
+  "categoria": "objeto",
+  "es": [
+   "llave"
+  ],
+  "en": [
+   "key"
+  ],
+  "partes": [
+   {
+    "nombre": "ojo",
+    "tipo": "elipse",
+    "c": [
+     30,
+     50
+    ],
+    "r": [
+     14,
+     14
+    ],
+    "pivote": [
+     30,
+     50
+    ]
+   },
+   {
+    "nombre": "vara",
+    "tipo": "poligono",
+    "pts": [
+     [
+      42.0,
+      47.0
+     ],
+     [
+      90.0,
+      47.0
+     ],
+     [
+      90.0,
+      53.0
+     ],
+     [
+      42.0,
+      53.0
+     ]
+    ],
+    "pivote": [
+     42,
+     50
+    ]
+   },
+   {
+    "nombre": "dientes",
+    "tipo": "poligono",
+    "pts": [
+     [
+      76.0,
+      53.0
+     ],
+     [
+      76.0,
+      64.0
+     ],
+     [
+      82.0,
+      64.0
+     ],
+     [
+      82.0,
+      53.0
+     ],
+     [
+      86.0,
+      53.0
+     ],
+     [
+      86.0,
+      60.0
+     ],
+     [
+      90.0,
+      60.0
+     ],
+     [
+      90.0,
+      53.0
+     ]
+    ],
+    "pivote": [
+     80,
+     53
+    ]
+   }
+  ],
+  "modificables": [
+   "ojo",
+   "vara",
+   "dientes"
+  ],
+  "receta": [
+   {
+    "pieza": "ojo",
+    "figura": "circulo"
+   },
+   {
+    "pieza": "vara",
+    "figura": "cuadrilatero"
+   },
+   {
+    "pieza": "dientes",
+    "figura": "poligono de 8 lados"
+   }
+  ]
+ },
+ {
+  "id": "hacha",
+  "categoria": "objeto",
+  "es": [
+   "hacha",
+   "arma"
+  ],
+  "en": [
+   "axe",
+   "weapon"
+  ],
+  "partes": [
+   {
+    "nombre": "mango",
+    "tipo": "trazo",
+    "a": [
+     40,
+     92
+    ],
+    "b": [
+     58,
+     12
+    ],
+    "w": 4,
+    "pivote": [
+     40,
+     92
+    ]
+   },
+   {
+    "nombre": "filo",
+    "tipo": "poligono",
+    "pts": [
+     [
+      54.0,
+      16.0
+     ],
+     [
+      82.0,
+      8.0
+     ],
+     [
+      86.0,
+      34.0
+     ],
+     [
+      60.0,
+      34.0
+     ]
+    ],
+    "pivote": [
+     58,
+     20
+    ]
+   }
+  ],
+  "modificables": [
+   "mango",
+   "filo"
+  ],
+  "receta": [
+   {
+    "pieza": "mango",
+    "figura": "rectangulo (linea gruesa)"
+   },
+   {
+    "pieza": "filo",
+    "figura": "cuadrilatero"
+   }
+  ]
+ },
+ {
+  "id": "globo_dialogo",
+  "categoria": "globo",
+  "es": [
+   "globo",
+   "diálogo",
+   "bocadillo",
+   "habla"
+  ],
+  "en": [
+   "speech balloon",
+   "speech bubble"
+  ],
+  "partes": [
+   {
+    "nombre": "globo",
+    "tipo": "elipse",
+    "c": [
+     50,
+     40
+    ],
+    "r": [
+     40,
+     26
+    ],
+    "pivote": [
+     50,
+     40
+    ]
+   },
+   {
+    "nombre": "cola",
+    "tipo": "poligono",
+    "pts": [
+     [
+      36.0,
+      60.0
+     ],
+     [
+      26.0,
+      90.0
+     ],
+     [
+      52.0,
+      64.0
+     ]
+    ],
+    "pivote": [
+     40,
+     62
+    ]
+   }
+  ],
+  "modificables": [
+   "globo",
+   "cola"
+  ],
+  "receta": [
+   {
+    "pieza": "globo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "cola",
+    "figura": "triangulo"
+   }
+  ]
+ },
+ {
+  "id": "globo_pensamiento",
+  "categoria": "globo",
+  "es": [
+   "pensamiento",
+   "nube de pensamiento",
+   "piensa"
+  ],
+  "en": [
+   "thought bubble"
+  ],
+  "partes": [
+   {
+    "nombre": "globo",
+    "tipo": "elipse",
+    "c": [
+     52,
+     36
+    ],
+    "r": [
+     38,
+     24
+    ],
+    "pivote": [
+     52,
+     36
+    ]
+   },
+   {
+    "nombre": "b1",
+    "tipo": "elipse",
+    "c": [
+     30,
+     70
+    ],
+    "r": [
+     7,
+     5
+    ],
+    "pivote": [
+     30,
+     70
+    ]
+   },
+   {
+    "nombre": "b2",
+    "tipo": "elipse",
+    "c": [
+     20,
+     84
+    ],
+    "r": [
+     4,
+     3
+    ],
+    "pivote": [
+     20,
+     84
+    ]
+   }
+  ],
+  "modificables": [
+   "globo",
+   "b1",
+   "b2"
+  ],
+  "receta": [
+   {
+    "pieza": "globo",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "b1",
+    "figura": "elipse"
+   },
+   {
+    "pieza": "b2",
+    "figura": "elipse"
+   }
+  ]
+ },
+ {
+  "id": "globo_grito",
+  "categoria": "globo",
+  "es": [
+   "grito",
+   "exclamación",
+   "explosión"
+  ],
+  "en": [
+   "shout",
+   "burst",
+   "exclamation"
+  ],
+  "partes": [
+   {
+    "nombre": "estallido",
+    "tipo": "poligono",
+    "pts": [
+     [
+      90.0,
+      45.0
+     ],
+     [
+      75.11407148351577,
+      50.17638090205041
+     ],
+     [
+      84.64101615137756,
+      61.0
+     ],
+     [
+      68.38477631085024,
+      59.14213562373095
+     ],
+     [
+      70.0,
+      72.71281292110203
+     ],
+     [
+      56.729295172665545,
+      64.31851652578136
+     ],
+     [
+      50.0,
+      77.0
+     ],
+     [
+      43.27070482733446,
+      64.31851652578136
+     ],
+     [
+      30.000000000000007,
+      72.71281292110204
+     ],
+     [
+      31.615223689149765,
+      59.14213562373095
+     ],
+     [
+      15.358983848622458,
+      61.000000000000014
+     ],
+     [
+      24.885928516484228,
+      50.17638090205042
+     ],
+     [
+      10.0,
+      45.00000000000001
+     ],
+     [
+      24.88592851648422,
+      39.823619097949596
+     ],
+     [
+      15.358983848622444,
+      29.000000000000007
+     ],
+     [
+      31.615223689149754,
+      30.857864376269056
+     ],
+     [
+      29.999999999999982,
+      17.28718707889797
+     ],
+     [
+      43.27070482733444,
+      25.681483474218638
+     ],
+     [
+      49.99999999999999,
+      13.0
+     ],
+     [
+      56.72929517266553,
+      25.68148347421863
+     ],
+     [
+      69.99999999999997,
+      17.28718707889795
+     ],
+     [
+      68.38477631085023,
+      30.857864376269045
+     ],
+     [
+      84.64101615137753,
+      28.999999999999986
+     ],
+     [
+      75.11407148351577,
+      39.82361909794957
+     ]
+    ],
+    "pivote": [
+     50,
+     45
+    ]
+   }
+  ],
+  "modificables": [
+   "estallido"
+  ],
+  "receta": [
+   {
+    "pieza": "estallido",
+    "figura": "poligono de 24 lados"
+   }
+  ]
+ }
+]

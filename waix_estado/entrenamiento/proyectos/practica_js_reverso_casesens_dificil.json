@@ -1,0 +1,82 @@
+{
+ "slug": "practica_js_reverso_casesens_dificil",
+ "nombre": "Práctica difícil (JS): reverso exacto respetando mayúsculas",
+ "estado": "produccion",
+ "prioridad": 8,
+ "tipo": "entrenamiento",
+ "pasos": [
+  {
+   "id": 1,
+   "estado": "ok",
+   "tarea": "Escribe reverso_exacto.js que lea process.argv[2] y imprima el reverso carácter a carácter SIN cambiar mayúsculas/minúsculas. Ejemplo: node reverso_exacto.js Aloh → holA (salida exacta). Prohibido toLowerCase/toUpperCase.",
+   "archivo": "reverso_exacto.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "cmd",
+    "cmd": "node reverso_exacto.js Aloh",
+    "esperado": "holA"
+   },
+   "contexto": "Práctica del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 27,
+   "firma_n": 0,
+   "firma": "esperado='holA",
+   "hist_apr": [
+    {
+     "codigo": "// Revertido exacto de process.argv[2]\nfunction reverso_exacto() {\n    let str = process.argv[2];\n    return str.split('').reverse().join('');\n}\n\nconsole.log(reverso_exact());\n",
+     "firma": "checker desconocido cmd"
+    },
+    {
+     "codigo": "function reverso(str) {\n    return str.split('').reverse().join('');\n}\n\nconsole.log(reverso('waxix')); // Output: 'xizawe'\n",
+     "firma": "checker desconocido cmd"
+    },
+    {
+     "codigo": "console.log(process.argv[2].split('').reverse().join(''))\n",
+     "firma": "checker desconocido cmd"
+    },
+    {
+     "codigo": "function reverso(arr) {\n    return arr.reverse();\n}\n\nconsole.log(reverso([3, 5, -9]));\n",
+     "firma": "[ -N, N, N ]' esperado='holA"
+    },
+    {
+     "codigo": "// Revertido exacto de process.argv[2]\nfunction reverso_exacto() {\n    const argv = process.argv.slice(3);\n    return String.fromCharCode.apply(null, new Array(argv.length).fill(''));\n}\n\nconsole.log(reverso_exacto());\n",
+     "firma": "esperado='holA"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='holA' esperado='holA' error=''",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_hasta": 0,
+   "autopista_pista": "Ese error suele indicar que el script de verificación no está instalado o no está en el `PATH`.",
+   "autopista_ultima": "Ese error suele indicar que el script de verificación no está instalado o no está en el `PATH`.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (nvidia/nemotron-3-ultra-550b-a55b:free)",
+   "reactivado": true,
+   "pistas": [],
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Reverso exacto.js",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Dobles.js",
+     "estado": "ok"
+    }
+   ],
+   "pausa_intentos_dia": "2026-11-22",
+   "autopista_bloqueada_por_tope_dia": true
+  }
+ ],
+ "creado": "2026-11-21T21:34:18-03:00",
+ "pedido": "FitoGF 21/11: sustituir entrenamientos por mayor dificultad",
+ "nota_mentor": "Creado 2026-11-21T21:34:18-03:00 por cursor-waix-1 tras OK dificultad",
+ "saltar": false,
+ "ult_t": 1795404515.520779,
+ "pausa_intentos_dia": "2026-11-22",
+ "aviso_tope_intentos_dia": "2026-11-22",
+ "nota_pausa_intentos": "2026-11-22: 20 intentos; reanuda tras medianoche local.",
+ "completado_t": 1795404577.292939,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

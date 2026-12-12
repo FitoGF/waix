@@ -1,0 +1,290 @@
+{
+ "slug": "neuroevolucion",
+ "nombre": "Neuroevolución: aprender por prueba y error sin internet",
+ "urgente": false,
+ "creado": "2026-11-26T21:35-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2.5,
+ "dir": "~/waix/work/proyecto_neuroevolucion",
+ "chat_claves": [
+  "neuroevolucion",
+  "neuroevolución",
+  "pajaritos",
+  "algoritmo genetico"
+ ],
+ "leccion": "Si algo falla, pruebo muchas variantes chicas, me quedo con la que mejor funcionó, la guardo en mi memoria y sigo desde ahí; no me rindo ni repito el mismo error.",
+ "pedido": "FitoGF 26/11 21:24 (Consejo): integrar la neuroevolución a Waix (video de los pajaritos), probar en forma híbrida con aprender del error.",
+ "nota_mentor": "26/11 GROK: fase 1 = aprender la técnica en Python puro (6 pasos). Fase 2 (después): usarla en su forma de actuar: ante un fallo, probar varias variantes y quedarse con la mejor, guardándola en memoria. No se aplica a los pesos del modelo de texto.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe red.py con decidir(pesos, entradas)->bool: multiplica pesos[i]*entradas[i] para cada entrada y súmalos; suma además el último peso (sesgo); devuelve True si el total es mayor que 0, si no False.",
+   "archivo": "red.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from red import decidir\nok=decidir([1,1,-1.5],[1,1]) is True and decidir([1,1,-1.5],[1,0]) is False and decidir([0.5,-2,0],[2,1]) is False\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Neuroevolución (pedido de FitoGF 26/11): aprender por prueba y error sin internet. Muchas redes chiquitas (listas de números) prueban una tarea; las mejores se quedan y se copian con cambios pequeños; generación tras generación mejoran. La memoria guarda al mejor para no volver a empezar de cero ni repetir errores. Todo en Python puro, sin librerías externas.",
+   "pistas": [
+    "El sesgo es pesos[-1]; las entradas usan pesos[0..n-1].",
+    "Usa un for con zip(pesos, entradas).",
+    "Devuelve total > 0."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "import sys\n\ndef decidir(pesos, entradas):\n    total = sum(entradas[i] * pesos[i] for i in range(len(entradas)))\n    return True if total > 0 else False\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe mutar.py con mutar(pesos, escala, semilla)->list: crea rng = random.Random(semilla) y devuelve una lista NUEVA donde a cada peso se le suma rng.uniform(-escala, escala). No cambies la lista original.",
+   "archivo": "mutar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from mutar import mutar\np=[1.0,2.0,3.0]\na=mutar(p,0.5,7);b=mutar(p,0.5,7)\nok=p==[1.0,2.0,3.0] and a==b and len(a)==3 and a!=p and all(abs(x-y)<=0.5 for x,y in zip(a,p)) and mutar(p,0,1)==p\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Neuroevolución (pedido de FitoGF 26/11): aprender por prueba y error sin internet. Muchas redes chiquitas (listas de números) prueban una tarea; las mejores se quedan y se copian con cambios pequeños; generación tras generación mejoran. La memoria guarda al mejor para no volver a empezar de cero ni repetir errores. Todo en Python puro, sin librerías externas.",
+   "pistas": [
+    "import random al inicio.",
+    "La misma semilla da los mismos números.",
+    "[w + rng.uniform(-escala, escala) for w in pesos]"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "falta mutar en mutar.py; tu archivo define: ['execute_query']; escribe def mutar( arriba del todo, sin clase ni self",
+   "hist_apr": [
+    {
+     "codigo": "import random\n\ndef mutar(pesos, escala):\n    rng = random.Random(1234567890)\n    return [rng.uniform(-escala, escala) for _ in range(len(pesos))]\n",
+     "firma": "TypeError: mutar() takes N positional arguments but N were given"
+    },
+    {
+     "codigo": "def execute_query(query):\n    cursor = connect_to_db()\n    if not cursor:\n        return None, \"No encontró la consulta en mis diccionarios.\"\n    try:\n        cursor.execute(query)\n        conn.commit()\n        return query, None\n    except Exception as e:\n        conn.rollback()\n        return str(e), \"La consulta no se ejecutó porque rompe el banco de datos.\"\n",
+     "firma": "falta mutar en mutar.py; tu archivo define: ['execute_query']; escribe def mutar( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe seleccion.py con mejores(poblacion, puntajes, k)->list: devuelve los k individuos con puntaje más alto, del mejor al peor.",
+   "archivo": "seleccion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from seleccion import mejores\nok=mejores(['a','b','c','d'],[3,9,1,5],2)==['b','d'] and mejores(['x'],[0],1)==['x']\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Neuroevolución (pedido de FitoGF 26/11): aprender por prueba y error sin internet. Muchas redes chiquitas (listas de números) prueban una tarea; las mejores se quedan y se copian con cambios pequeños; generación tras generación mejoran. La memoria guarda al mejor para no volver a empezar de cero ni repetir errores. Todo en Python puro, sin librerías externas.",
+   "pistas": [
+    "Une puntaje e individuo con zip(puntajes, poblacion).",
+    "Ordena por puntaje con reverse=True.",
+    "Toma solo los primeros k."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "NameError: name 'seleccion' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "# seleccion.py con mejores(poblacion, puntajes, k)->list: devuelve los k individuos con puntaje más alto, del mejor al peor.\n\ndef mejores(population, p, k):\n    return sorted([p[0] for p in population])[-k:]\n\n# Prueba el funcionamiento de la función seleccion.py\nprint(seleccion([\"a\", \"b\"], 2, 3))\n",
+     "firma": "NameError: name 'seleccion' is not defined"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  },
+  {
+   "id": 4,
+   "tarea": "Escribe evolucion.py con evolucionar(puntuar, n_pesos, tam=20, gens=30, semilla=1)->(mejor, historial). Población inicial: tam listas de n_pesos números rng.uniform(-1,1). En cada generación: puntúa a todos, guarda el mejor puntaje en historial, conserva a los mejores (élite, al menos 2, usa mejores() de seleccion.py) sin cambios, y completa la población con mutar() de un élite al azar. Devuelve el mejor individuo final y el historial.",
+   "archivo": "evolucion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from evolucion import evolucionar\nfrom red import decidir\ncasos=[([0,0],False),([0,1],False),([1,0],False),([1,1],True)]\npun=lambda w: sum(decidir(w,e)==s for e,s in casos)\nok=False\nfor s in range(1,6):\n    m,h=evolucionar(pun,3,tam=20,gens=40,semilla=s)\n    if len(h)==40 and all(h[i]<=h[i+1] for i in range(len(h)-1)) and pun(m)==4: ok=True;break\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Neuroevolución (pedido de FitoGF 26/11): aprender por prueba y error sin internet. Muchas redes chiquitas (listas de números) prueban una tarea; las mejores se quedan y se copian con cambios pequeños; generación tras generación mejoran. La memoria guarda al mejor para no volver a empezar de cero ni repetir errores. Todo en Python puro, sin librerías externas.",
+   "pistas": [
+    "La élite pasa sin cambios: así el mejor puntaje nunca baja.",
+    "Para mutar usa una semilla distinta cada vez, por ejemplo rng.random().",
+    "historial tiene un número por generación.",
+    "La función se llama `evolucionar` (no evolucion). Dentro: `rng=random.Random(semilla)` y úsalo. Población = tam listas de n_pesos con rng.uniform(-1,1). Cada gen: puntuar, historial.append(mejor), élite=mejores(...) de seleccion (sin mutar), resto=mutar(élite_al_azar). Ver EJEMPLO_MENTOR_evolucionar.py.",
+    "Firma exacta: def evolucionar(puntuar, n_pesos, tam=20, gens=30, semilla=1). No redefinir mutar ni usar solo (semilla). Copiar lógica de EJEMPLO_MENTOR_evolucionar.py.",
+    "COPIAR tal cual EJEMPLO_MENTOR_evolucionar.py. Firma: evolucionar(puntuar, n_pesos, tam=20, gens=30, semilla=1). No inventar variable n; pob es lista de listas."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 7,
+   "intentos": 148,
+   "firma_n": 5,
+   "firma": "NameError: name 'evolucion' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "def mutar(pesos, escala, semilla):\n    # Dividir pasos grandes: si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido en subpasos de pocas líneas y pruebo cada uno.\n    if len(pesos) > 2 * escala:\n        for i in range(len(pesos)):\n            rng = random.Random(semilla)\n            p1, p2 = rng.choice(pesos[:i+1]), rng.choice(pesos[i:])\n            pesos[i] = (p1 + p2)/2\n    return pesos\n\ndef evolucion(puntuar, n_pesos, tam=20, gens=30, semilla=1):\n    # Población inicial: listas de n_pesos números rng.uniform(-1, 1).\n    poblacion = [rng.uniform(-1, 1) for _ in range(tam)]\n    \n    # Uniforme (-1, 1)\n    for i in range(gens):\n        puntaje = sum(puntuar[poblacion[j]] * puntuar[i] for j in range(len(puntos)))\n        if puntaje > max(puntajes.values()):\n            break\n        pesos = mutar(poblacion, len(puntos), semilla)\n    return max(peso for peso in pesos.values()) if gens else None\n\ndef historial():\n    # Guarda el mejor puntaje en una lista y el historial.\n    mejores_puntajes = {}\n    for i in range(len(maxima)):\n        if i not in maximas:\n            maximas[i] = maxima[i]\n            mejores_puntajes[i] = maximas[i]\n    return maximas, len(maximas)\n\n\n# evolucion.py\n\nimport random, sys, os.path\n\ndef maximas(puntajes):\n    return max(puntajes)\n\npuntos = [random.uniform(-1, 1) for _ in range(20)]\nmaxima, longitud_maxima = maximas(puntos)\nprint(maxima, longitud_maxima)\n\n# PUNTJESO PARA LA GENTE: puntuar = random.choice([-1, 0, 1])\npuntajes = [random.uniform(-1, 1) for _ in range(20)]\nk = len(puntajes)\n\nif k <= 3:\n    print(maxima)\nelse:\n    # PUNTJESO PARA LA GENTE: puntas = random.choices([-1, 0, 1], weights=[5, 4, 2])\n    puntas = [random.uniform(-1, 1) for _ in range(k)]\n    \n    if k <= 3:\n        print(maxima)\n    else:\n        # PUNTJESO PARA LA GENTE: puntajes = random.choices([-1, 0, 1], weights=[5, 4, 2])\n        puntajes = [random.uniform(-1, 1) for _ in range(k)]\n        \n        if k <= 3:\n            print(maxima)\n",
+     "firma": "TypeError: cannot unpack non-iterable float object"
+    },
+    {
+     "codigo": "import random\n\npuntos = [random.uniform(-1, 1) for _ in range(20)]\nmaxima, longitud_maxima = evolucion(puntos, n_pesos=50)\n\ndef mutar(pesos, escala, semilla):\n    # Dividir pasos grandes: si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido en subpasos de pocas líneas y pruebo cada uno.\n    if len(pesos) > 2 * escala:\n        for i in range(len(pesos)):\n            rng = random.Random(semilla)\n            p1, p2 = rng.choice(pesos[:i+1]), rng.choice(pesos[i:])\n            pesos[i] = (p1 + p2)/2\n    return pesos\n\ndef evolucion(puntuar, n_pesos, tam=20, gens=30, semilla=1):\n    # Población inicial: listas de n_pesos números rng.uniform(-1, 1).\n    poblacion = [rng.uniform(-1, 1) for _ in range(tam)]\n    \n    # Uniforme (-1, 1)\n    for i in range(gens):\n        puntaje = sum(puntuar[poblacion[j]] * puntuar[i] for j in range(len(puntos)))\n        if puntaje > max(puntajes.values()):\n            break\n        pesos = mutar(poblacion, len(puntos), semilla)\n    return max(peso for peso in pesos.values()) if gens else None\n\ndef historial():\n    # Guarda el mejor puntaje en una lista y el historial.\n    mejores_puntajes = {}\n    for i in range(len(maxima)):\n        if i not in maximas:\n            maximas[i] = maxima[i]\n            mejores_puntajes[i] = maximas[i]\n    return maximas, len(maximas)\n\n\n# leer_archivo: con open('datos.txt', encoding='utf-8') as _f:\nwith open('evolucion.py', 'r+', encoding='utf-8') as f:\n    texto = f.read()\n    \nprint(texto)\n",
+     "firma": "NameError: name 'evolucion' is not defined"
+    },
+    {
+     "codigo": "import random\n\npuntos = [random.uniform(-1, 1) for _ in range(20)]\nmaxima, longitud_maxima = evolucion(puntos, n_pesos=50)\n\ndef mutar(pesos, escala, semilla):\n    # Dividir pasos grandes: si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido en subpasos de pocas líneas y pruebo cada uno.\n    if len(pesos) > 2 * escala:\n        for i in range(len(pesos)):\n            rng = random.Random(semilla)\n            p1, p2 = rng.choice(pesos[:i+1]), rng.choice(pesos[i:])\n            pesos[i] = (p1 + p2)/2\n    return pesos\n\ndef evolucion(puntuar, n_pesos, tam=20, gens=30, semilla=1):\n    # Población inicial: listas de n_pesos números rng.uniform(-1, 1).\n    poblacion = [rng.uniform(-1, 1) for _ in range(tam)]\n    \n    # Uniforme (-1, 1)\n    for i in range(gens):\n        puntaje = sum(puntuar[poblacion[j]] * puntuar[i] for j in range(len(puntos)))\n        if puntaje > max(puntajes.values()):\n            break\n        pesos = mutar(poblacion, len(puntos), semilla)\n    return max(peso for peso in pesos.values()) if gens else None\n\ndef historial():\n    # Guarda el mejor puntaje en una lista y el historial.\n    mejores_puntajes = {}\n    for i in range(len(maxima)):\n        if i not in maximas:\n            maximas[i] = maxima[i]\n            mejores_puntajes[i] = maximas[i]\n    return maximas, len(maximas)\n\n\n# VIEJO/NUEVO/SEMANTICA PARCHE VIEJO\n\ndef leer_archivo(path):\n    with open(path, 'r', encoding='utf-8') as f:\n        return f.read()\n\ndef guardar_archivo(filename, content):\n    with open(filename, 'w', encoding='utf-8') as f:\n        f.write(content)\n\n# LISTA LECTURA GUARDAR\n",
+     "firma": "NameError: name 'evolucion' is not defined"
+    },
+    {
+     "codigo": "import random\n\npuntos = [random.uniform(-1, 1) for _ in range(20)]\nmaxima, longitud_maxima = evolucion(puntos, n_pesos=50)\n\ndef mutar(pesos, escala, semilla):\n    # Dividir pasos grandes: si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido en subpasos de pocas líneas y pruebo cada uno.\n    if len(pesos) > 2 * escala:\n        for i in range(len(pesos)):\n            rng = random.Random(semilla)\n            p1, p2 = rng.choice(pesos[:i+1]), rng.choice(pesos[i:])\n            pesos[i] = (p1 + p2)/2\n    return pesos\n\ndef evolucion(puntuar, n_pesos, tam=20, gens=30, semilla=1):\n    # Población inicial: listas de n_pesos números rng.uniform(-1, 1).\n    poblacion = [rng.uniform(-1, 1) for _ in range(tam)]\n    \n    # Uniforme (-1, 1)\n    for i in range(gens):\n        puntaje = sum(puntuar[poblacion[j]] * puntuar[i] for j in range(len(puntos)))\n        if puntaje > max(puntajes.values()):\n            break\n        pesos = mutar(poblacion, len(puntos), semilla)\n    return max(peso for peso in pesos.values()) if gens else None\n\ndef historial():\n    # Guarda el mejor puntaje en una lista y el historial.\n    mejores_puntajes = {}\n    for i in range(len(maxima)):\n        if i not in maximas:\n            maximas[i] = maxima[i]\n            mejores_puntajes[i] = maximas[i]\n    return maximas, len(maximas)\n\n\n# Caja de bloques: build the code from these tested blocks (caja de bloques)\n\ndef leer_archivo(file_path):\n    with open(file_path, encoding='utf-8') as file:\n        return file.read()\n\ndef guardar_archivo(output_file, content):\n    with open(output_file, 'w', encoding='utf-8') as output:\n        output.write(content)\n\n# Lista: datos = []\n",
+     "firma": "NameError: name 'evolucion' is not defined"
+    },
+    {
+     "codigo": "import random\n\npuntos = [random.uniform(-1, 1) for _ in range(20)]\nmaxima, longitud_maxima = evolucion(puntos, n_pesos=50)\n\ndef mutar(pesos, escala, semilla):\n    # Dividir pasos grandes: si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido en subpasos de pocas líneas y pruebo cada uno.\n    if len(pesos) > 2 * escala:\n        for i in range(len(pesos)):\n            rng = random.Random(semilla)\n            p1, p2 = rng.choice(pesos[:i+1]), rng.choice(pesos[i:])\n            pesos[i] = (p1 + p2)/2\n    return pesos\n\ndef evolucion(puntuar, n_pesos, tam=20, gens=30, semilla=1):\n    # Población inicial: listas de n_pesos números rng.uniform(-1, 1).\n    poblacion = [rng.uniform(-1, 1) for _ in range(tam)]\n    \n    # Uniforme (-1, 1)\n    for i in range(gens):\n        puntaje = sum(puntuar[poblacion[j]] * puntuar[i] for j in range(len(puntos)))\n        if puntaje > max(puntajes.values()):\n            break\n        pesos = mutar(poblacion, len(puntos), semilla)\n    return max(peso for peso in pesos.values()) if gens else None\n\ndef historial():\n    # Guarda el mejor puntaje en una lista y el historial.\n    mejores_puntajes = {}\n    for i in range(len(maxima)):\n        if i not in maximas:\n            maximas[i] = maxima[i]\n            mejores_puntajes[i] = maximas[i]\n    return maximas, len(maximas)\n\n\n# Caja de bloques\n\ndef leer_archivo(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return file.read()\n\ndef guardar_archivo(file_path, content):\n    with open(file_path, 'w', encoding='utf-8') as file:\n        file.write(content)\n\n# Lista de bloques\n\nbloques = [\n    \"Cadena\",\n    (\"Función\", lambda x: x + 1),\n    (\"\"\"Conjuntos y listas\"\"\"), \n    [\"Listas\"],\n]\n\nprint(leer_archivo(bloques[0]))\n",
+     "firma": "NameError: name 'evolucion' is not defined"
+    }
+   ],
+   "ult": "salida='OK' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Escriba evolucion.py con evolucionar(puntuar, n_pesos, tam=20, gens=30, semilla=1)->(mejor, historial).",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Población inicial: tam listas de n_pesos números rng.uniform(-1, 1). En cada generación: puntúa a todos, guarda el mejor puntaje en historial, conserva a los mejores (élite, al menos 2, usa mejores() de seleccion.py) sin cambios, y completa la población con mutar(). Devuelve el mejor individuo final",
+     "estado": "ok"
+    }
+   ],
+   "pausa_hasta": 0,
+   "firma_pedida": "NameError: name 'evolucion' is not defined",
+   "autopista_pista": "Cannot plot datetime64[ns] on hvplot axis ('pandas_datetime_types' is not defined' error): >I am simply trying to plot some values against datetime64[ns] timestamps with holoviews.",
+   "autopista_ultima": "Cannot plot datetime64[ns] on hvplot axis ('pandas_datetime_types' is not defined' error): >I am simply trying to plot some values against datetime64[ns] timestamps with holoviews.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "tope_n": 0,
+   "tope_clave": "AttributeError",
+   "mochila_hecha": "2026-11-27 11:52",
+   "mochila_palabras": "población, evolucionar y historia.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal\naprender.firma(err): a SEPARATE quota of 5 cause questions per day, each firma once; resets daily, keeps used firmas; and repetido(historial e.g. firma(err)",
+   "micro_on": false,
+   "micro_sig": "evolucionar",
+   "micro_hechas": [
+    "evolucionar"
+   ],
+   "micro_vuelta": 66,
+   "nota_destrabe": "composer 2026-11-27T23:50:58-03:00: 3ª restauración; trainer reescribe mal el archivo tras el fix"
+  },
+  {
+   "id": 5,
+   "tarea": "Escribe memoria_evo.py con guardar_mejor(ruta, tarea, pesos, puntaje) y cargar_mejor(ruta, tarea). Guarda en un JSON {tarea: {pesos, puntaje}}; solo reemplaza si el puntaje nuevo es mayor. cargar_mejor devuelve los pesos o None si no hay.",
+   "archivo": "memoria_evo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os\nfrom memoria_evo import guardar_mejor, cargar_mejor\nr='mem_prueba.json'\nif os.path.exists(r): os.remove(r)\nok=cargar_mejor(r,'and') is None\nguardar_mejor(r,'and',[1,2],3);guardar_mejor(r,'and',[9,9],1)\nok=ok and cargar_mejor(r,'and')==[1,2]\nguardar_mejor(r,'and',[5,5],4)\nok=ok and cargar_mejor(r,'and')==[5,5] and cargar_mejor(r,'or') is None\nos.remove(r)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Neuroevolución (pedido de FitoGF 26/11): aprender por prueba y error sin internet. Muchas redes chiquitas (listas de números) prueban una tarea; las mejores se quedan y se copian con cambios pequeños; generación tras generación mejoran. La memoria guarda al mejor para no volver a empezar de cero ni repetir errores. Todo en Python puro, sin librerías externas.",
+   "pistas": [
+    "Si el archivo no existe, empieza con {}.",
+    "Usa json.load y json.dump.",
+    "Compara el puntaje guardado antes de reemplazar."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 87,
+   "pausa_hasta": 0,
+   "mochila_hecha": "2026-11-28 12:00",
+   "mochila_palabras": "python,jdic,ljson",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cuerpo: Mi cuerpo es el Pixel 4 XL: batería, temperatura, RAM y disco. Lo cuido: entreno solo en reposo, con batería y RAM suficientes, y paro si se calienta.\nNORMA lora: No entreno ni activo un LoRA por mi cuenta. lora_local.py solo guarda ejemplos candidatos en lora_local_candidatos.jsonl.\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "micro_on": false,
+   "micro_sig": "guardar_mejor",
+   "micro_hechas": [],
+   "ult": "",
+   "tope_n": 0,
+   "tope_clave": "checker:no se guardó: falta la función guardar_m",
+   "micro_vuelta": 40,
+   "tope_ultimo": "2026-11-29 01:11"
+  },
+  {
+   "id": 6,
+   "tarea": "Escribe pajaro.py con pasar(pesos, huecos)->int: juego del pajarito. Para cada altura de hueco h (de 0 a 1) el pájaro decide con decidir(pesos,[h]) de red.py: True = subir. Pasa la columna si (h > 0.5) == decisión. Cuenta cuántas columnas pasa seguidas hasta el primer choque.",
+   "archivo": "pajaro.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from pajaro import pasar\nfrom evolucion import evolucionar\nhs=[0.9,0.1,0.8,0.2,0.85,0.15,0.75,0.25,0.95,0.05]\nok=pasar([1,-0.5],hs)==10 and pasar([-1,0.5],hs)==0 and pasar([1,-0.5],[0.9,0.1])==2\n# no rendirse: si una semilla se atasca, probar otra\nok=ok and max(pasar(evolucionar(lambda w: pasar(w,hs),2,tam=20,gens=60,semilla=s)[0],hs) for s in range(1,6))==10\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Neuroevolución (pedido de FitoGF 26/11): aprender por prueba y error sin internet. Muchas redes chiquitas (listas de números) prueban una tarea; las mejores se quedan y se copian con cambios pequeños; generación tras generación mejoran. La memoria guarda al mejor para no volver a empezar de cero ni repetir errores. Todo en Python puro, sin librerías externas.",
+   "pistas": [
+    "from red import decidir",
+    "Al primer choque, return del contador.",
+    "Si una corrida se atasca, otra semilla puede salir: no rendirse."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "pausa_hasta": 0,
+   "mochila_hecha": "2026-11-29 01:28",
+   "mochila_palabras": "pajaro.py, red.py, tareas",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod\nracha.modo(rachas, nombre, n=3): Say whether a block is mastered (streak>=n) or still needs blocks. e.g. modo(r,'leer')",
+   "firma_n": 1,
+   "firma": "TypeError: list indices must be integers or slices, not float",
+   "hist_apr": [
+    {
+     "codigo": "# pajaro.py\n\ndef pasar(pesos, huecos):\n    if len(huecos) == 0:\n        return False\n    \n    max_huecos = int(len(huecos)**(1/3))\n    \n    for i in range(max_huecos + 1):\n        h = float(i)\n        \n        if not (h > 0 and h <= len(pesos)):\n            continue\n        \n        pesos[h] += 1\n    \n    return True\n\n# red.py\ndef decidir(pesos, entradas):\n    for i in range(len(entradas)):\n        if not (peso[i] >= 2 or peso[i] < 0):\n            return False\n            \n    for h in range(len(entradas)):\n        if not (h > 0 and h <= len(pesos)):\n            continue\n        \n        pesos[h] -= 1\n    \n    return True\n",
+     "firma": "TypeError: list indices must be integers or slices, not float"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  }
+ ],
+ "ult_t": 1795926498.1951172,
+ "aviso_tope_intentos_dia": false,
+ "rescate_intentos_dia": "2026-11-27",
+ "nota_rescate_intentos": "2026-11-27T02:25-03:00 cursor-waix-1: FitoGF 20:19: proyectos > prácticas; RAM≈458MB; cupo +10 hoy",
+ "nota_pausa_intentos": "",
+ "tipo": "tarea",
+ "autopista_pista": "destrabe memoria_evo API clave/puntaje (.bak). evolucion restaurado.",
+ "autopista_actualizada": "2026-11-29T01:21:57-03:00",
+ "completado_t": 1795926662.7270932,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795926783.5359108,
+  "nota": "6 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1795926783.5466807,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ }
+}

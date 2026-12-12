@@ -1,0 +1,181 @@
+[
+ {
+  "name": "brazo y codo",
+  "module": "anatomia",
+  "args": "hombro, codo, muñeca",
+  "does": "El brazo tiene hombro (gira casi 180° hacia arriba), codo (solo se dobla hacia adelante, de 0° recto a unos 150°; nunca se dobla al revés) y muñeca (se dobla unos 70° hacia abajo y 80° hacia arriba).",
+  "example": "Al saludar: hombro sube ~120°, codo ~90° y la muñeca va y viene.",
+  "keywords": [
+   "brazo",
+   "codo",
+   "hombro",
+   "muñeca",
+   "muneca",
+   "saludo",
+   "saludar",
+   "articulacion",
+   "angulo"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "mano",
+  "module": "anatomia",
+  "args": "dedos",
+  "does": "La mano tiene 5 dedos; cada dedo tiene 3 huesitos (falanges) y el pulgar solo 2. Los dedos se doblan hacia la palma, no hacia atrás.",
+  "example": "Mano abierta para saludar: dedos rectos y un poco separados.",
+  "keywords": [
+   "mano",
+   "dedos",
+   "pulgar",
+   "falange",
+   "palma"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "ojos y mirada",
+  "module": "anatomia",
+  "args": "ojos",
+  "does": "Los dos ojos se mueven juntos hacia lo que miran. Se mueven poco (la pupila no sale del ojo) y parpadean unas 15-20 veces por minuto.",
+  "example": "Para mirar el dedo: mover las pupilas unos pocos píxeles hacia el toque, con un límite.",
+  "keywords": [
+   "ojos",
+   "ojo",
+   "mirada",
+   "mirar",
+   "pupila",
+   "parpadeo",
+   "parpadear"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "músculos de la cara",
+  "module": "anatomia",
+  "args": "expresiones",
+  "does": "La sonrisa la hacen los músculos de las mejillas que suben las comisuras de la boca; la sorpresa sube las cejas y abre los ojos y la boca; la tristeza baja las comisuras y junta las cejas; al pensar se frunce un poco el ceño o se mira a un lado.",
+  "example": "Feliz: comisuras arriba. Triste: comisuras abajo.",
+  "keywords": [
+   "cara",
+   "expresion",
+   "expresiones",
+   "sonrisa",
+   "feliz",
+   "triste",
+   "sorpresa",
+   "sorprendido",
+   "pensando",
+   "cejas",
+   "musculos",
+   "músculos"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "proporciones del cuerpo",
+  "module": "anatomia",
+  "args": "proporciones",
+  "does": "En un adulto la cabeza mide cerca de 1/7 a 1/8 de la altura total; los ojos están a la mitad de la cabeza; los brazos estirados llegan a mitad del muslo.",
+  "example": "Avatar de 180 px de alto: cabeza de unos 25 px si es realista (más grande si es estilo caricatura).",
+  "keywords": [
+   "proporcion",
+   "proporciones",
+   "cuerpo",
+   "cabeza",
+   "altura",
+   "avatar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "aparato de la voz",
+  "module": "anatomia",
+  "args": "voz",
+  "does": "La voz nace así: los pulmones empujan el aire, las cuerdas vocales (en la garganta) vibran y dan el tono, y la boca (lengua, dientes, labios, paladar) le da forma a cada sonido.",
+  "example": "Vocal 'a': cuerdas vibran y boca bien abierta.",
+  "keywords": [
+   "voz",
+   "garganta",
+   "pulmones",
+   "cuerdas",
+   "vocales",
+   "laringe",
+   "fonema",
+   "sonido",
+   "hablar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "punto de articulación",
+  "module": "anatomia",
+  "args": "consonantes",
+  "does": "Dónde se forma cada consonante en español: labios (m, p, b), labios con dientes (f), dientes (t, d), encía de arriba o alvéolos (s, n, l, r), paladar (ñ, ch, y, ll), velo del paladar al fondo (k, g, j). La h no suena.",
+  "example": "'m' se hace con los labios; 'k' con el fondo de la boca.",
+  "keywords": [
+   "articulacion",
+   "articulación",
+   "consonante",
+   "labios",
+   "dientes",
+   "alveolos",
+   "paladar",
+   "velo",
+   "letra"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "sonidos sonoros y sordos",
+  "module": "anatomia",
+  "args": "cuerdas vocales",
+  "does": "Si las cuerdas vocales vibran, el sonido es sonoro: todas las vocales y b, d, g, m, n, l, r, y. Si no vibran, es sordo: p, t, k, f, s, j, ch.",
+  "example": "Toque su garganta: con 'mmm' vibra, con 'sss' no.",
+  "keywords": [
+   "sonora",
+   "sonoro",
+   "sorda",
+   "sordo",
+   "vibran",
+   "cuerdas",
+   "consonante",
+   "voz"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "boca al hablar",
+  "module": "anatomia",
+  "args": "labios y apertura",
+  "does": "Con m, p y b los labios se cierran del todo. La 'a' abre más la boca, 'e' e 'i' menos; con 'o' y 'u' los labios se redondean.",
+  "example": "Boca del avatar: 'a' apertura alta; 'm' cerrada.",
+  "keywords": [
+   "boca",
+   "labios",
+   "apertura",
+   "abrir",
+   "vocal",
+   "redondeado",
+   "hablar",
+   "avatar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "respiración",
+  "module": "anatomia",
+  "args": "respirar",
+  "does": "Un adulto en reposo respira unas 12 a 20 veces por minuto; el pecho y los hombros suben un poco al tomar aire.",
+  "example": "Animación de respirar: un ciclo cada 3-5 segundos.",
+  "keywords": [
+   "respirar",
+   "respiracion",
+   "respiración",
+   "pulmones",
+   "pecho",
+   "reposo"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ }
+]

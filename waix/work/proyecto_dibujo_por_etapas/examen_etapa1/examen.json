@@ -1,0 +1,62 @@
+{
+ "etapa": 1,
+ "nombre": "trazos",
+ "resultado": "APROBADA",
+ "aprobadas": 10,
+ "total": 10,
+ "semilla": 1794323123,
+ "seg": 4.3,
+ "carpeta": "./examen_etapa1",
+ "pruebas": [
+  {
+   "prueba": "línea de 4 px",
+   "ok": true,
+   "detalle": "medido 4.1"
+  },
+  {
+   "prueba": "línea de 8 px",
+   "ok": true,
+   "detalle": "medido 8.0"
+  },
+  {
+   "prueba": "línea de 3 px",
+   "ok": true,
+   "detalle": "medido 3.1"
+  },
+  {
+   "prueba": "línea de 1 px",
+   "ok": true,
+   "detalle": "medido 1.1"
+  },
+  {
+   "prueba": "distingue fino/grueso",
+   "ok": true,
+   "detalle": "fino/grueso"
+  },
+  {
+   "prueba": "curva Bézier continua y abierta",
+   "ok": true,
+   "detalle": "tramos=1 desvío=34px"
+  },
+  {
+   "prueba": "presión variable (crece y decrece)",
+   "ok": true,
+   "detalle": "ini=1.4 medio=10.0 fin=1.4"
+  },
+  {
+   "prueba": "puntas afinadas",
+   "ok": true,
+   "detalle": "puntas 1.4/1.4 px"
+  },
+  {
+   "prueba": "continuo vs cortado",
+   "ok": true,
+   "detalle": "continuo=1 cortado=11 tramos"
+  },
+  {
+   "prueba": "contorno (cerrado) vs línea interna (abierta)",
+   "ok": true,
+   "detalle": "contorno cerrado=True línea cerrada=False interna=0.059"
+  }
+ ]
+}

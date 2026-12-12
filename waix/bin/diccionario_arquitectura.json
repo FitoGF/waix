@@ -1,0 +1,51 @@
+[
+  {
+    "name": "diseno:deslizar_para_citar",
+    "module": "arquitectura",
+    "args": "peticion",
+    "does": "Petición «deslizar un mensaje hacia el costado para citarlo» → proyecto deslizar_para_citar con 4 pasos (local). No reescribir el núcleo; no crear ok_implementar.",
+    "keywords": [
+      "deslizar",
+      "mensaje",
+      "hacia",
+      "costado",
+      "para",
+      "citarlo"
+    ],
+    "probado": "investigar.disenar 10/11; fix pasos 14/11"
+  },
+  {
+    "name": "diseno:contador_lineas_prueba_mentor_devuelva",
+    "module": "arquitectura",
+    "args": "peticion",
+    "does": "Petición «Implementa un contador de lineas de prueba mentor que devuelva 0 si el archivo n» → proyecto contador_lineas_prueba_mentor_devuelva con 2 pasos (local). No reescribir el núcleo; no crear ok_implementar.",
+    "keywords": [
+      "implementa",
+      "contador",
+      "lineas",
+      "prueba",
+      "mentor",
+      "que",
+      "devuelva",
+      "archivo"
+    ],
+    "probado": "investigar.disenar 10/11"
+  },
+  {
+    "name": "diseno:proyectos_propuestos_chat_local_primero",
+    "module": "arquitectura",
+    "args": "peticion",
+    "does": "Petición «Implementa ya los 4 proyectos propuestos: chat_local_primero, reserva_cupo_urgen» → proyecto proyectos_propuestos_chat_local_primero con 2 pasos (local). No reescribir el núcleo; no crear ok_implementar.",
+    "keywords": [
+      "implementa",
+      "los",
+      "proyectos",
+      "propuestos",
+      "chat_local_primero",
+      "reserva_cupo_urgencias",
+      "prioridad_pendientes",
+      "backstage_completo"
+    ],
+    "probado": "investigar.disenar 14/11"
+  }
+]

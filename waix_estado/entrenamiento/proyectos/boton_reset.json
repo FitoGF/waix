@@ -1,0 +1,305 @@
+{
+ "slug": "boton_reset",
+ "prioridad": 9.0,
+ "urgente": true,
+ "pedido": "Un botón de reset de Waix, para que el usuario lo apriete si me ve trabado",
+ "creado": 1793143219.2891307,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribí traba.py con trabado(historial, ahora, n, llama_activa): historial es una lista de (t, step) con la hora y el valor de STEP. Devuelve True si el último STEP no está vacío, quedó IGUAL desde hace más de n segundos y llama_activa es False.",
+   "archivo": "traba.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import traba as t\nh=[(0,'paso 3/12: pensando…'),(100,'paso 3/12: pensando…'),(900,'paso 3/12: pensando…')]\nprint(t.trabado(h,1000,600,False),t.trabado(h,1000,600,True),t.trabado(h,500,600,False),t.trabado([(0,'a'),(950,'b')],1000,600,False),t.trabado([(0,'')],5000,600,False))",
+    "esperado": "True False False False False"
+   },
+   "contexto": "Hoy te trabaste con STEP='paso 3/12: pensando…' durante horas sin que llama-server trabajara, y tu API creía estar ocupada.",
+   "pistas": [
+    "¿Desde cuándo vale el STEP actual? Buscá hacia atrás el primer registro con el mismo valor.",
+    "Si STEP está vacío, no estás trabado.",
+    "Compará ahora - t_desde > n y además que llama no esté activa."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 104,
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True False False False False' error=''",
+   "pausa_hasta": 0,
+   "resumen": "Aprendí a darme cuenta de cuándo estoy trabado",
+   "meta": "detectar cuándo Waix está trabado"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribí reset.py con reset_estado(estado): estado es un dict con 'STEP' (lista de 1 string), 'COLMENA_JOBS' (lista de 1 int), 'trabajos' (lista de dicts con 'estado'), 'historial' y 'boveda'. Deja STEP en [''], COLMENA_JOBS en [0], marca como 'cancelado' los trabajos con estado 'corriendo', NO toca historial ni boveda, y devuelve cuántos trabajos liberó.",
+   "archivo": "reset.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import reset\ne=dict(STEP=['paso 3/12: pensando…'],COLMENA_JOBS=[2],trabajos=[{'estado':'corriendo'},{'estado':'ok'},{'estado':'corriendo'}],historial=['h1'],boveda={'k':'v'})\nn=reset.reset_estado(e)\nprint(n,e['STEP'],e['COLMENA_JOBS'],[x['estado'] for x in e['trabajos']],e['historial'],e['boveda'])",
+    "esperado": "2 [''] [0] ['cancelado', 'ok', 'cancelado'] ['h1'] {'k': 'v'}"
+   },
+   "contexto": "STEP y COLMENA_JOBS son listas de un elemento en tu API (STEP = [\"\"], COLMENA_JOBS = [0]): cambiá el contenido, no reemplaces la lista.",
+   "pistas": [
+    "¿Modificás estado['STEP'][0] en vez de crear una lista nueva?",
+    "Recorré estado['trabajos'] y contá los que estaban 'corriendo'.",
+    "Las claves historial y boveda ni las leas."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"2 [''] [0] ['cancelado', 'ok', 'cancelado'] ['h1'] {'k': 'v'}\" error=''",
+   "resumen": "Aprendí a limpiar mi estado cuando me trabo",
+   "meta": "limpiar el estado cuando se traba"
+  },
+  {
+   "id": 3,
+   "tarea": "Escribí reset_http.py: un servidor mínimo con http.server. Definí ESTADO (dict como el del paso 2) y una clase Handler con do_POST: si self.path == '/api/reset' llama reset.reset_estado(ESTADO) y responde JSON {\"ok\": true, \"liberados\": n}; si no, 404. Con if __name__ == '__main__' arrancá en el puerto de sys.argv[1].",
+   "archivo": "reset_http.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess,sys,time,json,urllib.request as u\np=subprocess.Popen([sys.executable,'reset_http.py','8799'])\ntry:\n    r=None\n    for _ in range(30):\n        try: r=json.loads(u.urlopen(u.Request('http://127.0.0.1:8799/api/reset',data=b'{}',method='POST'),timeout=2).read()); break\n        except Exception: time.sleep(0.3)\n    print(r and r.get('ok'))\nfinally:\n    p.kill()",
+    "esperado": "True"
+   },
+   "contexto": "Es una prueba en otro puerto (8799), nunca en tu API real (8787). Importá reset del paso 2.",
+   "pistas": [
+    "¿Mandás Content-Type y el cuerpo con json.dumps(...).encode()?",
+    "send_response(200), send_header, end_headers y después wfile.write.",
+    "HTTPServer(('127.0.0.1', int(sys.argv[1])), Handler).serve_forever().",
+    "Casi la solución. Estructura de reset_http.py: import json, sys, reset; from http.server import HTTPServer, BaseHTTPRequestHandler; ESTADO = {'STEP':[''], 'COLMENA_JOBS':[0], 'trabajos':[], 'historial':[], 'boveda':{}}; class Handler(BaseHTTPRequestHandler) con def do_POST(self): si self.path == '/api/reset': n = reset.reset_estado(ESTADO); cuerpo = json.dumps({'ok': True, 'liberados': n}).encode(); self.send_response(200); self.send_header('Content-Type','application/json'); self.end_headers(); self.wfile.write(cuerpo); si no: self.send_response(404); self.end_headers(). Al final: if __name__ == '__main__': HTTPServer(('127.0.0.1', int(sys.argv[1])), Handler).serve_forever(). Ejemplo: POST /api/reset -> {\"ok\": true, \"liberados\": 0}.",
+    "OJO con tus errores repetidos: escribí SOLO código Python/HTML válido dentro del bloque, sin «…», sin '...' de relleno, sin explicaciones ni texto en español fuera de comentarios #; contá que cada '(' tenga su ')' antes de terminar; y pasá los argumentos en el orden y la cantidad exacta de la firma (si la firma es f(a, b, c), llamala con 3 valores). Leé el contenido del POST solo si lo necesitás; no hace falta para este paso."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 7,
+   "ult": "[nube qwen/qwen3.8-27b] salida='True' error='127.0.0.1 - - [01/Nov/2026 10:48:17] \"POST /api/reset HTTP/1.1\" 200 -'",
+   "resumen": "Armé un pequeño servicio para reiniciarme",
+   "meta": "armar un pequeño servicio para reiniciarse",
+   "firma_n": 1,
+   "firma": "ImportError: attempted relative import with no known parent package"
+  },
+  {
+   "id": 4,
+   "tarea": "En la COPIA de waix-api.py, dentro de do_POST, agregá la ruta /api/reset: vacía STEP, pone COLMENA_JOBS en 0 (con _CL) y responde {\"ok\": true}. No borres ninguna otra ruta y que compile.",
+   "archivo": "waix-api.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "regex",
+    "compilar": "py",
+    "si": [
+     "def do_POST[\\s\\S]*?/api/reset",
+     "/api/reset[\\s\\S]{0,800}STEP\\[0\\]\\s*=\\s*[\\\"']{2}",
+     "/api/reset[\\s\\S]{0,800}COLMENA_JOBS\\[0\\]\\s*=\\s*0",
+     "/api/vault/status",
+     "/api/status"
+    ],
+    "no": []
+   },
+   "contexto": "Mirá cómo responden las otras rutas POST de tu API y copiá ese estilo.",
+   "pistas": [
+    "¿Pusiste la ruta dentro de do_POST, después de leer el body?",
+    "Usá 'with _CL:' para tocar COLMENA_JOBS.",
+    "Devolvé con la misma función que usan las otras rutas para mandar JSON."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 6,
+   "resumen": "Agregué la orden de reinicio a mi app",
+   "meta": "agregar la orden de reinicio a la app",
+   "firma_n": 4,
+   "firma": "sobra: []; falta: ['def do_POST[\\\\s\\\\S]*?/api/reset', '/api/reset[\\\\s\\\\S]{N,N}STEP\\\\[N\\\\]\\\\s*=\\\\s*[\\\"']{N}', '/api/reset",
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []",
+   "firma_pedida": "sobra: []; falta: ['def do_POST[\\\\s\\\\S]*?/api/reset', '/api/reset[\\\\s\\\\S]{N,N}STEP\\\\[N\\\\]\\\\s*=\\\\s*[\\\"']{N}', '/api/reset",
+   "hist_apr": [
+    {
+     "codigo": "# Archivo nuevo: el anterior no compilaba. Empezá desde cero con funciones cortas.\n",
+     "firma": "sobra: []; falta: ['def do_POST[\\\\s\\\\S]*?/api/reset', '/api/reset[\\\\s\\\\S]{N,N}STEP\\\\[N\\\\]\\\\s*=\\\\s*[\\\"']{N}', '/api/reset[\\\\s\\\\S]{N,N}COLMENA_JOBS\\\\[N\\\\]\\\\s*"
+    }
+   ],
+   "nube_pistas": 1
+  },
+  {
+   "id": 5,
+   "tarea": "En la COPIA de index.html agregá en el panel Backstage (div id=backstage, junto a las pestañas) un botón '🔄 Reiniciar Waix' que pida confirm('¿Reiniciar Waix?') y solo si aceptan haga fetch('/api/reset', {method:'POST'}) y muestre el resultado. No borres nada.",
+   "archivo": "index.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "id=\\\"backstage\\\"[\\s\\S]{0,1500}Reiniciar Waix",
+     "confirm\\(",
+     "fetch\\(\\s*['\\\"]/api/reset['\\\"][\\s\\S]{0,80}POST",
+     "bsTabLog",
+     "Bóveda"
+    ],
+    "no": []
+   },
+   "contexto": "Backstage actual:\n<div id=\"backstage\">\n  <div style=\"display:flex; background:var(--card); border-bottom:1px solid var(--border); padding:8px; gap:8px;\">\n    <button class=\"chip active\" id=\"bsTabLog\" onclick=\"switchBsTab('log')\">📋 Eventos</button>\n    <button class=\"chip\" id=\"bsTabCode\" onclick=\"switchBsTab('code')\">💻 Código</button>\n  </div>\n  <div id=\"bs-log\" style=\"flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:6px;\"></div>\n",
+   "pistas": [
+    "¿Está el botón dentro del div de Backstage?",
+    "if (!confirm(...)) return; antes del fetch.",
+    "Copiá la clase 'chip' de los botones vecinos.",
+    "Primera línea del archivo = código real (no { ni plan JSON). Si el archivo ya es grande, mandá solo parche <<<<<<< VIEJO / ======= / >>>>>>> NUEVO.",
+    "No reescriba index.html entero: inserte solo el botón 🔄 Reiniciar Waix en #backstage con confirm + fetch /api/reset POST."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 16,
+   "intentos": 171,
+   "resumen": "Agregué un botón de reinicio en el Backstage",
+   "meta": "agregar un botón de reinicio en el Backstage",
+   "firma_n": 1,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"/>\n<title>Waix</title>\n<style>\n:root {\n  --bg: #0f172a;\n  --card: #1e293b;\n  --text: #f8fafc;\n  --muted: #94a3b8;\n  --accent: #3b82f6;\n  --ok: #22c55e;\n  --warn: #eab308;\n  --bad: #ef4444;\n  --border: #334155;\n}\n* { box-sizing: border-box; margin: 0; padding: 0; }\nbody { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }\nheader { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--border); }\nheader h1 { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }\n.state-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); transition: background 0.3s; }\n.top-actions { display: flex; gap: 8px; }\n.btn-top { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }\n.btn-top.active { background: var(--accent); }\n\n/* Backstage overlay */\n#backstage { display: none; flex-direction: column; flex: 1; background: var(--bg); overflow: hidden; }\n#backstage.on { display: flex; }\n#bs-log { flex: 1; overflow-y: auto; padding: 12px; font-family: monospace; font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; }\n.bs-line { background: var(--card); padding: 6px 8px; border-radius: 4px; border-left: 3px solid var(--border); word-break: break-all; }\n.bs-line.start { border-left-color: var(--accent); }\n.bs-line.model { border-left-color: var(--ok); }\n.bs-line.tool { border-left-color: var(--warn); }\n.bs-line.exec, .bs-line.code { border-left-color: #a855f7; }\n.bs-line.diff { border-left-color: #06b6d4; }\n.bs-line.error { border-left-color: var(--bad); }\n.bs-line.fondo, .bs-line.sesion, .bs-line.prioridad { border-left-color: #f59e0b; }\n.bs-line.ejercicio_ok { border-left-color: #22c55e; }\n.bs-line.ejercicio_fallo { border-left-color: #ef4444; }\n.bs-line.proyecto, .bs-line.watchdog { border-left-color: #3b82f6; }\n.bs-body { margin-top: 4px; background: #090d16; padding: 6px; border-radius: 4px; white-space: pre-wrap; font-size: 0.75rem; color: #cbd5e1; max-height: 200px; overflow-y: auto; }\n.diff-add { color: var(--ok); }\n.diff-del { color: var(--bad); }\n\n/* Chat UI */\n#chat-view { display: flex; flex-direction: column; flex: 1; overflow: hidden; }\n#chat-view.off { display: none; }\n#log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }\n.msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.4; word-break: break-word; font-size: 0.95rem; }\n.msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }\n.msg .msg-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:8px; width:100%; clear:both; }\n.msg .spk { background:none; border:none; color:#4da6ff; font-size:15px; cursor:pointer; padding:2px 0 0; display:inline-block; }\n.msg.bot { background: var(--card); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid var(--border); }\n.msg pre { background: #090d16; padding: 8px; border-radius: 6px; overflow-x: auto; margin-top: 6px; font-family: monospace; font-size: 0.85rem; }\n.msg code { font-family: monospace; }\n\n/* Input & Toolbar */\n.toolbar { display: flex; gap: 8px; padding: 8px 16px; background: var(--card); border-top: 1px solid var(--border); overflow-x: auto; }\n.chip { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 16px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }\n.chip.active { background: var(--accent); }\n.input-bar { display: flex; padding: 12px 16px; background: var(--card); gap: 8",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"/>\n<title>Waix</title>\n<style>\n:root {\n  --bg: #0f172a;\n  --card: #1e293b;\n  --text: #f8fafc;\n  --muted: #94a3b8;\n  --accent: #3b82f6;\n  --ok: #22c55e;\n  --warn: #eab308;\n  --bad: #ef4444;\n  --border: #334155;\n}\n* { box-sizing: border-box; margin: 0; padding: 0; }\nbody { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }\nheader { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--border); }\nheader h1 { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }\n.state-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); transition: background 0.3s; }\n.top-actions { display: flex; gap: 8px; }\n.btn-top { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }\n.btn-top.active { background: var(--accent); }\n\n/* Backstage overlay */\n#backstage { display: none; flex-direction: column; flex: 1; background: var(--bg); overflow: hidden; }\n#backstage.on { display: flex; }\n#bs-log { flex: 1; overflow-y: auto; padding: 12px; font-family: monospace; font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; }\n.bs-line { background: var(--card); padding: 6px 8px; border-radius: 4px; border-left: 3px solid var(--border); word-break: break-all; }\n.bs-line.start { border-left-color: var(--accent); }\n.bs-line.model { border-left-color: var(--ok); }\n.bs-line.tool { border-left-color: var(--warn); }\n.bs-line.exec, .bs-line.code { border-left-color: #a855f7; }\n.bs-line.diff { border-left-color: #06b6d4; }\n.bs-line.error { border-left-color: var(--bad); }\n.bs-line.fondo, .bs-line.sesion, .bs-line.prioridad { border-left-color: #f59e0b; }\n.bs-line.ejercicio_ok { border-left-color: #22c55e; }\n.bs-line.ejercicio_fallo { border-left-color: #ef4444; }\n.bs-line.proyecto, .bs-line.watchdog { border-left-color: #3b82f6; }\n.bs-body { margin-top: 4px; background: #090d16; padding: 6px; border-radius: 4px; white-space: pre-wrap; font-size: 0.75rem; color: #cbd5e1; max-height: 200px; overflow-y: auto; }\n.diff-add { color: var(--ok); }\n.diff-del { color: var(--bad); }\n\n/* Chat UI */\n#chat-view { display: flex; flex-direction: column; flex: 1; overflow: hidden; }\n#chat-view.off { display: none; }\n#log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }\n.msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.4; word-break: break-word; font-size: 0.95rem; }\n.msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }\n.msg .msg-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:8px; width:100%; clear:both; }\n.msg .spk { background:none; border:none; color:#4da6ff; font-size:15px; cursor:pointer; padding:2px 0 0; display:inline-block; }\n.msg.bot { background: var(--card); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid var(--border); }\n.msg pre { background: #090d16; padding: 8px; border-radius: 6px; overflow-x: auto; margin-top: 6px; font-family: monospace; font-size: 0.85rem; }\n.msg code { font-family: monospace; }\n\n/* Input & Toolbar */\n.toolbar { display: flex; gap: 8px; padding: 8px 16px; background: var(--card); border-top: 1px solid var(--border); overflow-x: auto; }\n.chip { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 16px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }\n.chip.active { background: var(--accent); }\n.input-bar { display: flex; padding: 12px 16px; background: var(--card); gap: 8",
+     "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"/>\n<title>Waix</title>\n<style>\n:root {\n  --bg: #0f172a;\n  --card: #1e293b;\n  --text: #f8fafc;\n  --muted: #94a3b8;\n  --accent: #3b82f6;\n  --ok: #22c55e;\n  --warn: #eab308;\n  --bad: #ef4444;\n  --border: #334155;\n}\n* { box-sizing: border-box; margin: 0; padding: 0; }\nbody { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }\nheader { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--border); }\nheader h1 { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }\n.state-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); transition: background 0.3s; }\n.top-actions { display: flex; gap: 8px; }\n.btn-top { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }\n.btn-top.active { background: var(--accent); }\n\n/* Backstage overlay */\n#backstage { display: none; flex-direction: column; flex: 1; background: var(--bg); overflow: hidden; }\n#backstage.on { display: flex; }\n#bs-log { flex: 1; overflow-y: auto; padding: 12px; font-family: monospace; font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; }\n.bs-line { background: var(--card); padding: 6px 8px; border-radius: 4px; border-left: 3px solid var(--border); word-break: break-all; }\n.bs-line.start { border-left-color: var(--accent); }\n.bs-line.model { border-left-color: var(--ok); }\n.bs-line.tool { border-left-color: var(--warn); }\n.bs-line.exec, .bs-line.code { border-left-color: #a855f7; }\n.bs-line.diff { border-left-color: #06b6d4; }\n.bs-line.error { border-left-color: var(--bad); }\n.bs-line.fondo, .bs-line.sesion, .bs-line.prioridad { border-left-color: #f59e0b; }\n.bs-line.ejercicio_ok { border-left-color: #22c55e; }\n.bs-line.ejercicio_fallo { border-left-color: #ef4444; }\n.bs-line.proyecto, .bs-line.watchdog { border-left-color: #3b82f6; }\n.bs-body { margin-top: 4px; background: #090d16; padding: 6px; border-radius: 4px; white-space: pre-wrap; font-size: 0.75rem; color: #cbd5e1; max-height: 200px; overflow-y: auto; }\n.diff-add { color: var(--ok); }\n.diff-del { color: var(--bad); }\n\n/* Chat UI */\n#chat-view { display: flex; flex-direction: column; flex: 1; overflow: hidden; }\n#chat-view.off { display: none; }\n#log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }\n.msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.4; word-break: break-word; font-size: 0.95rem; }\n.msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }\n.msg .msg-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:8px; width:100%; clear:both; }\n.msg .spk { background:none; border:none; color:#4da6ff; font-size:15px; cursor:pointer; padding:2px 0 0; display:inline-block; }\n.msg.bot { background: var(--card); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid var(--border); }\n.msg pre { background: #090d16; padding: 8px; border-radius: 6px; overflow-x: auto; margin-top: 6px; font-family: monospace; font-size: 0.85rem; }\n.msg code { font-family: monospace; }\n\n/* Input & Toolbar */\n.toolbar { display: flex; gap: 8px; padding: 8px 16px; background: var(--card); border-top: 1px solid var(--border); overflow-x: auto; }\n.chip { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 16px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }\n.chip.active { background: var(--accent); }\n.input-bar { display: flex; padding: 12px 16px; background: var(--card); gap: 8",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "<script>\n    // Copia exacta del archivo actual y copia exactamente la línea donde se agrega el botón.\n</script>\n",
+     "firma": "sobra: []; falta: ['id=\\\"backstage\\\"[\\\\s\\\\S]{N,N}Reiniciar Waix', 'confirm\\\\(', 'fetch\\\\(\\\\s*['\\\"]/api/reset['\\\"][\\\\s\\\\S]{N,N}POST', 'bsTabLog', 'Bóveda']"
+    },
+    {
+     "codigo": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"/>\n<title>Waix</title>\n<style>\n:root {\n  --bg: #0f172a;\n  --card: #1e293b;\n  --text: #f8fafc;\n  --muted: #94a3b8;\n  --accent: #3b82f6;\n  --ok: #22c55e;\n  --warn: #eab308;\n  --bad: #ef4444;\n  --border: #334155;\n}\n* { box-sizing: border-box; margin: 0; padding: 0; }\nbody { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }\nheader { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--border); }\nheader h1 { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }\n.state-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); transition: background 0.3s; }\n.top-actions { display: flex; gap: 8px; }\n.btn-top { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }\n.btn-top.active { background: var(--accent); }\n\n/* Backstage overlay */\n#backstage { display: none; flex-direction: column; flex: 1; background: var(--bg); overflow: hidden; }\n#backstage.on { display: flex; }\n#bs-log { flex: 1; overflow-y: auto; padding: 12px; font-family: monospace; font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; }\n.bs-line { background: var(--card); padding: 6px 8px; border-radius: 4px; border-left: 3px solid var(--border); word-break: break-all; }\n.bs-line.start { border-left-color: var(--accent); }\n.bs-line.model { border-left-color: var(--ok); }\n.bs-line.tool { border-left-color: var(--warn); }\n.bs-line.exec, .bs-line.code { border-left-color: #a855f7; }\n.bs-line.diff { border-left-color: #06b6d4; }\n.bs-line.error { border-left-color: var(--bad); }\n.bs-line.fondo, .bs-line.sesion, .bs-line.prioridad { border-left-color: #f59e0b; }\n.bs-line.ejercicio_ok { border-left-color: #22c55e; }\n.bs-line.ejercicio_fallo { border-left-color: #ef4444; }\n.bs-line.proyecto, .bs-line.watchdog { border-left-color: #3b82f6; }\n.bs-body { margin-top: 4px; background: #090d16; padding: 6px; border-radius: 4px; white-space: pre-wrap; font-size: 0.75rem; color: #cbd5e1; max-height: 200px; overflow-y: auto; }\n.diff-add { color: var(--ok); }\n.diff-del { color: var(--bad); }\n\n/* Chat UI */\n#chat-view { display: flex; flex-direction: column; flex: 1; overflow: hidden; }\n#chat-view.off { display: none; }\n#log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }\n.msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.4; word-break: break-word; font-size: 0.95rem; }\n.msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }\n.msg .msg-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:8px; width:100%; clear:both; }\n.msg .spk { background:none; border:none; color:#4da6ff; font-size:15px; cursor:pointer; padding:2px 0 0; display:inline-block; }\n.msg.bot { background: var(--card); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid var(--border); }\n.msg pre { background: #090d16; padding: 8px; border-radius: 6px; overflow-x: auto; margin-top: 6px; font-family: monospace; font-size: 0.85rem; }\n.msg code { font-family: monospace; }\n\n/* Input & Toolbar */\n.toolbar { display: flex; gap: 8px; padding: 8px 16px; background: var(--card); border-top: 1px solid var(--border); overflow-x: auto; }\n.chip { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 16px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }\n.chip.active { background: var(--accent); }\n.input-bar { display: flex; padding: 12px 16px; background: var(--card); gap: 8",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] sobra: []; falta: []",
+   "firma_pedida": "sobra: []; falta: ['id=\\\"backstage\\\"[\\\\s\\\\S]{N,N}Reiniciar Waix', 'confirm\\\\(', 'fetch\\\\(\\\\s*['\\\"]/api/reset['\\\"][\\\\s\\\\S",
+   "autopista_pista": "Verifica que el nombre del archivo en tu sistema operativo coincida exactamente con la extensión `.",
+   "autopista_ultima": "Verifica que el nombre del archivo en tu sistema operativo coincida exactamente con la extensión `.",
+   "autopista_activa": false,
+   "autopista_fuente": "autopista nube (qwen/qwen3.8-27b)",
+   "reactivado": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Crear estructura base de index.html con panel Backstage y botones de pestañas",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Agregar botón '🔄 Reiniciar Waix' junto a las pestañas",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "Implementar función resetWaix() con confirm y fetch",
+     "estado": "ok"
+    },
+    {
+     "id": 4,
+     "tarea": "Conectar el botón al evento onclick",
+     "estado": "ok"
+    }
+   ],
+   "nube_pistas": 10,
+   "pausa_hasta": 0,
+   "nube_mentor_dia": "2026-11-17",
+   "aviso_tope_intentos_dia": false
+  },
+  {
+   "id": 6,
+   "tarea": "Opcional: en la COPIA de telegram.py hacé que /reset (solo si uid == c['chat_id'], el dueño) haga POST a http://127.0.0.1:8787/api/reset y conteste el resultado.",
+   "archivo": "telegram.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "regex",
+    "compilar": "py",
+    "si": [
+     "/reset",
+     "/api/reset",
+     "chat_id"
+    ],
+    "no": []
+   },
+   "contexto": "Los comandos de admin ya pasan por admin_cmd solo para el chat del dueño.",
+   "pistas": [
+    "¿Compila?",
+    "Mirá cómo admin_cmd maneja otro comando.",
+    "urllib.request con method='POST'."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 4,
+   "resumen": "Hice que puedas reiniciarme desde Telegram",
+   "meta": "poder reiniciar a Waix desde Telegram",
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "hist_apr": [
+    {
+     "codigo": "#!/usr/bin/env python3\n\"\"\"Waix <-> Telegram (Bot API oficial, long polling). Admin = chat vinculado (todo); otros = modo invitado (sólo charla).\nConfig: ~/.waix/telegram.json (600): token, chat_id, code, offset, voz.\nUso: telegram.py [--dry-run | --nuevo-codigo | --enviar TEXTO]\"\"\"\nimport re, json, os, sys, time, secrets, subprocess, urllib.request, urllib.parse, uuid\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n\nCFG = os.path.expanduser(\"~/.waix/telegram.json\")\nNOTIFY = os.path.expanduser(\"~/.waix/notify.jsonl\")\nINBOX = os.path.expanduser(\"~/waix/inbox/telegram\")\nAPI_LOCAL = \"http://127.0.0.1:8787\"\nALERTAS = (\"ayuda\", \"alerta\", \"tarea\")\nMIN_GAP = 1.5  # anti-spam entre envíos\n\ndef load_cfg():\n    try: c = json.load(open(CFG))\n    except Exception: return {}\n    if c.get(\"token\"): c[\"token\"] = re.sub(r\"[^A-Za-z0-9:_-]\", \"\", c[\"token\"])\n    return c\n\ndef save_cfg(c):\n    os.makedirs(os.path.dirname(CFG), exist_ok=True)\n    tmp = CFG + \".tmp\"\n    with open(tmp, \"w\") as f: json.dump(c, f)\n    os.chmod(tmp, 0o600); os.replace(tmp, CFG)\n\ndef log(msg):\n    print(time.strftime(\"%H:%M:%S\"), msg, flush=True)\n\n_last = [0.0]\ndef api(c, method, _to=40, **params):\n    url = f\"https://api.telegram.org/bot{c['token']}/{method}\"\n    data = urllib.parse.urlencode({k: (json.dumps(v) if isinstance(v, (dict, list)) else v) for k, v in params.items()}).encode()\n    try:\n        with urllib.request.urlopen(url, data=data, timeout=_to) as r: return json.load(r)\n    except urllib.error.HTTPError as e:\n        try: return json.load(e)\n        except Exception: return {\"ok\": False, \"description\": f\"HTTP {e.code}\"}\n    except Exception as e:\n        return {\"ok\": False, \"description\": type(e).__name__}\n\ndef send_text(c, text, chat=None, reply_to=None):\n    gap = time.time() - _last[0]\n    if gap < MIN_GAP: time.sleep(MIN_GAP - gap)\n    _last[0] = time.time()\n    for i in range(0, max(len(text), 1), 4000):\n        kw = {\"reply_to_message_id\": reply_to} if reply_to else {}\n        api(c, \"sendMessage\", chat_id=chat or c[\"chat_id\"], text=text[i:i+4000] or \"…\", **kw)\n\ndef send_file(c, method, field, path, caption=\"\", chat=None):\n    # multipart con curl (stdlib-friendly); el token va por argv sólo en este proceso local\n    url = f\"https://api.telegram.org/bot{c['token']}/{method}\"\n    r = subprocess.run([\"curl\", \"-s\", \"-m\", \"120\", \"-F\", f\"chat_id={chat or c['chat_id']}\", \"-F\", f\"{field}=@{path}\",\n                    \"-F\", f\"caption={caption[:900]}\", url], capture_output=True, text=True)\n    try: return json.loads(r.stdout or \"{}\").get(\"ok\", False)\n    except Exception: return False\n\nIMG_EXT = (\".png\", \".jpg\", \".jpeg\", \".gif\", \".webp\")\nVOZ_EXT = (\".ogg\", \".opus\", \".mp3\", \".m4a\", \".wav\")\nWWW = os.path.expanduser(\"~/waix/www\")\ndef _resolve(p):\n    p = p.strip().strip(\"`'\\\"\")\n    if p.startswith(\"~\"): p = os.path.expanduser(p)\n    elif p.startswith(\"/\") and not p.startswith(\"/data/\") and not os.path.exists(p): p = os.path.join(WWW, p.lstrip(\"/\"))\n    return p if os.path.isfile(p) else None\n\ndef send_reply(c, reply, chat=None):\n    \"\"\"Imágenes/archivos/audios del texto se mandan como adjunto, no como ruta ni markdown.\"\"\"\n    files = []\n    def md(mt):\n        f = _resolve(mt.group(2))\n        if f: files.append((f, mt.group(1))); return \"\"\n        return mt.group(0)\n    txt = re.sub(r\"!\\[([^\\]]*)\\]\\(([^)\\s]+)\\)\", md, reply)\n    for mt in re.finditer(r\"(?:`)?((?:~|/data/data/com\\.termux)[^\\s`'\\\"]+\\.(?:png|jpe?g|gif|webp|pdf|zip|txt|csv|ogg|opus|mp3|m4a|wav|apk|mp4))(?:`)?\", txt):\n        f = _resolve(mt.group(1))\n        if f and f not in [x[0] for x in files]: files.append((f, \"\"))\n    for f, cap in files:\n        ext = os.path.splitext(f)[1].lower()\n        if ext in IMG_EXT: ok = send_file(c, \"sendPhoto\", \"photo\", f, cap, chat)\n        elif ext in (\".ogg\", \".opus\"): ok = send_file(c, \"sendVoice\", \"voice\", f, cap, chat)\n        elif ext in VOZ_EXT: ok = send_file(c, \"sendAudio\", \"audio\", f, cap, chat)\n        elif ext == \".mp4\": ok = send_file",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "#!/usr/bin/env python3\n\"\"\"Waix <-> Telegram (Bot API oficial, long polling). Admin = chat vinculado (todo); otros = modo invitado (sólo charla).\nConfig: ~/.waix/telegram.json (600): token, chat_id, code, offset, voz.\nUso: telegram.py [--dry-run | --nuevo-codigo | --enviar TEXTO]\"\"\"\nimport re, json, os, sys, time, secrets, subprocess, urllib.request, urllib.parse, uuid\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n\nCFG = os.path.expanduser(\"~/.waix/telegram.json\")\nNOTIFY = os.path.expanduser(\"~/.waix/notify.jsonl\")\nINBOX = os.path.expanduser(\"~/waix/inbox/telegram\")\nAPI_LOCAL = \"http://127.0.0.1:8787\"\nALERTAS = (\"ayuda\", \"alerta\", \"tarea\")\nMIN_GAP = 1.5  # anti-spam entre envíos\n\ndef load_cfg():\n    try: c = json.load(open(CFG))\n    except Exception: return {}\n    if c.get(\"token\"): c[\"token\"] = re.sub(r\"[^A-Za-z0-9:_-]\", \"\", c[\"token\"])\n    return c\n\ndef save_cfg(c):\n    os.makedirs(os.path.dirname(CFG), exist_ok=True)\n    tmp = CFG + \".tmp\"\n    with open(tmp, \"w\") as f: json.dump(c, f)\n    os.chmod(tmp, 0o600); os.replace(tmp, CFG)\n\ndef log(msg):\n    print(time.strftime(\"%H:%M:%S\"), msg, flush=True)\n\n_last = [0.0]\ndef api(c, method, _to=40, **params):\n    url = f\"https://api.telegram.org/bot{c['token']}/{method}\"\n    data = urllib.parse.urlencode({k: (json.dumps(v) if isinstance(v, (dict, list)) else v) for k, v in params.items()}).encode()\n    try:\n        with urllib.request.urlopen(url, data=data, timeout=_to) as r: return json.load(r)\n    except urllib.error.HTTPError as e:\n        try: return json.load(e)\n        except Exception: return {\"ok\": False, \"description\": f\"HTTP {e.code}\"}\n    except Exception as e:\n        return {\"ok\": False, \"description\": type(e).__name__}\n\ndef send_text(c, text, chat=None, reply_to=None):\n    gap = time.time() - _last[0]\n    if gap < MIN_GAP: time.sleep(MIN_GAP - gap)\n    _last[0] = time.time()\n    for i in range(0, max(len(text), 1), 4000):\n        kw = {\"reply_to_message_id\": reply_to} if reply_to else {}\n        api(c, \"sendMessage\", chat_id=chat or c[\"chat_id\"], text=text[i:i+4000] or \"…\", **kw)\n\ndef send_file(c, method, field, path, caption=\"\", chat=None):\n    # multipart con curl (stdlib-friendly); el token va por argv sólo en este proceso local\n    url = f\"https://api.telegram.org/bot{c['token']}/{method}\"\n    r = subprocess.run([\"curl\", \"-s\", \"-m\", \"120\", \"-F\", f\"chat_id={chat or c['chat_id']}\", \"-F\", f\"{field}=@{path}\",\n                    \"-F\", f\"caption={caption[:900]}\", url], capture_output=True, text=True)\n    try: return json.loads(r.stdout or \"{}\").get(\"ok\", False)\n    except Exception: return False\n\nIMG_EXT = (\".png\", \".jpg\", \".jpeg\", \".gif\", \".webp\")\nVOZ_EXT = (\".ogg\", \".opus\", \".mp3\", \".m4a\", \".wav\")\nWWW = os.path.expanduser(\"~/waix/www\")\ndef _resolve(p):\n    p = p.strip().strip(\"`'\\\"\")\n    if p.startswith(\"~\"): p = os.path.expanduser(p)\n    elif p.startswith(\"/\") and not p.startswith(\"/data/\") and not os.path.exists(p): p = os.path.join(WWW, p.lstrip(\"/\"))\n    return p if os.path.isfile(p) else None\n\ndef send_reply(c, reply, chat=None):\n    \"\"\"Imágenes/archivos/audios del texto se mandan como adjunto, no como ruta ni markdown.\"\"\"\n    files = []\n    def md(mt):\n        f = _resolve(mt.group(2))\n        if f: files.append((f, mt.group(1))); return \"\"\n        return mt.group(0)\n    txt = re.sub(r\"!\\[([^\\]]*)\\]\\(([^)\\s]+)\\)\", md, reply)\n    for mt in re.finditer(r\"(?:`)?((?:~|/data/data/com\\.termux)[^\\s`'\\\"]+\\.(?:png|jpe?g|gif|webp|pdf|zip|txt|csv|ogg|opus|mp3|m4a|wav|apk|mp4))(?:`)?\", txt):\n        f = _resolve(mt.group(1))\n        if f and f not in [x[0] for x in files]: files.append((f, \"\"))\n    for f, cap in files:\n        ext = os.path.splitext(f)[1].lower()\n        if ext in IMG_EXT: ok = send_file(c, \"sendPhoto\", \"photo\", f, cap, chat)\n        elif ext in (\".ogg\", \".opus\"): ok = send_file(c, \"sendVoice\", \"voice\", f, cap, chat)\n        elif ext in VOZ_EXT: ok = send_file(c, \"sendAudio\", \"audio\", f, cap, chat)\n        elif ext == \".mp4\": ok = send_file",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "#!/usr/bin/env python3\n\"\"\"Waix <-> Telegram (Bot API oficial, long polling). Admin = chat vinculado (todo); otros = modo invitado (sólo charla).\nConfig: ~/.waix/telegram.json (600): token, chat_id, code, offset, voz.\nUso: telegram.py [--dry-run | --nuevo-codigo | --enviar TEXTO]\"\"\"\nimport re, json, os, sys, time, secrets, subprocess, urllib.request, urllib.parse, uuid\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n\nCFG = os.path.expanduser(\"~/.waix/telegram.json\")\nNOTIFY = os.path.expanduser(\"~/.waix/notify.jsonl\")\nINBOX = os.path.expanduser(\"~/waix/inbox/telegram\")\nAPI_LOCAL = \"http://127.0.0.1:8787\"\nALERTAS = (\"ayuda\", \"alerta\", \"tarea\")\nMIN_GAP = 1.5  # anti-spam entre envíos\n\ndef load_cfg():\n    try: c = json.load(open(CFG))\n    except Exception: return {}\n    if c.get(\"token\"): c[\"token\"] = re.sub(r\"[^A-Za-z0-9:_-]\", \"\", c[\"token\"])\n    return c\n\ndef save_cfg(c):\n    os.makedirs(os.path.dirname(CFG), exist_ok=True)\n    tmp = CFG + \".tmp\"\n    with open(tmp, \"w\") as f: json.dump(c, f)\n    os.chmod(tmp, 0o600); os.replace(tmp, CFG)\n\ndef log(msg):\n    print(time.strftime(\"%H:%M:%S\"), msg, flush=True)\n\n_last = [0.0]\ndef api(c, method, _to=40, **params):\n    url = f\"https://api.telegram.org/bot{c['token']}/{method}\"\n    data = urllib.parse.urlencode({k: (json.dumps(v) if isinstance(v, (dict, list)) else v) for k, v in params.items()}).encode()\n    try:\n        with urllib.request.urlopen(url, data=data, timeout=_to) as r: return json.load(r)\n    except urllib.error.HTTPError as e:\n        try: return json.load(e)\n        except Exception: return {\"ok\": False, \"description\": f\"HTTP {e.code}\"}\n    except Exception as e:\n        return {\"ok\": False, \"description\": type(e).__name__}\n\ndef send_text(c, text, chat=None, reply_to=None):\n    gap = time.time() - _last[0]\n    if gap < MIN_GAP: time.sleep(MIN_GAP - gap)\n    _last[0] = time.time()\n    for i in range(0, max(len(text), 1), 4000):\n        kw = {\"reply_to_message_id\": reply_to} if reply_to else {}\n        api(c, \"sendMessage\", chat_id=chat or c[\"chat_id\"], text=text[i:i+4000] or \"…\", **kw)\n\ndef send_file(c, method, field, path, caption=\"\", chat=None):\n    # multipart con curl (stdlib-friendly); el token va por argv sólo en este proceso local\n    url = f\"https://api.telegram.org/bot{c['token']}/{method}\"\n    r = subprocess.run([\"curl\", \"-s\", \"-m\", \"120\", \"-F\", f\"chat_id={chat or c['chat_id']}\", \"-F\", f\"{field}=@{path}\",\n                    \"-F\", f\"caption={caption[:900]}\", url], capture_output=True, text=True)\n    try: return json.loads(r.stdout or \"{}\").get(\"ok\", False)\n    except Exception: return False\n\nIMG_EXT = (\".png\", \".jpg\", \".jpeg\", \".gif\", \".webp\")\nVOZ_EXT = (\".ogg\", \".opus\", \".mp3\", \".m4a\", \".wav\")\nWWW = os.path.expanduser(\"~/waix/www\")\ndef _resolve(p):\n    p = p.strip().strip(\"`'\\\"\")\n    if p.startswith(\"~\"): p = os.path.expanduser(p)\n    elif p.startswith(\"/\") and not p.startswith(\"/data/\") and not os.path.exists(p): p = os.path.join(WWW, p.lstrip(\"/\"))\n    return p if os.path.isfile(p) else None\n\ndef send_reply(c, reply, chat=None):\n    \"\"\"Imágenes/archivos/audios del texto se mandan como adjunto, no como ruta ni markdown.\"\"\"\n    files = []\n    def md(mt):\n        f = _resolve(mt.group(2))\n        if f: files.append((f, mt.group(1))); return \"\"\n        return mt.group(0)\n    txt = re.sub(r\"!\\[([^\\]]*)\\]\\(([^)\\s]+)\\)\", md, reply)\n    for mt in re.finditer(r\"(?:`)?((?:~|/data/data/com\\.termux)[^\\s`'\\\"]+\\.(?:png|jpe?g|gif|webp|pdf|zip|txt|csv|ogg|opus|mp3|m4a|wav|apk|mp4))(?:`)?\", txt):\n        f = _resolve(mt.group(1))\n        if f and f not in [x[0] for x in files]: files.append((f, \"\"))\n    for f, cap in files:\n        ext = os.path.splitext(f)[1].lower()\n        if ext in IMG_EXT: ok = send_file(c, \"sendPhoto\", \"photo\", f, cap, chat)\n        elif ext in (\".ogg\", \".opus\"): ok = send_file(c, \"sendVoice\", \"voice\", f, cap, chat)\n        elif ext in VOZ_EXT: ok = send_file(c, \"sendAudio\", \"audio\", f, cap, chat)\n        elif ext == \".mp4\": ok = send_file",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    }
+   ],
+   "ult": "sobra: []; falta: []"
+  }
+ ],
+ "copiar": [
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py",
+  "/data/data/com.termux/files/home/waix/www/index.html",
+  "/data/data/com.termux/files/home/waix/bin/telegram.py"
+ ],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py",
+  "/data/data/com.termux/files/home/waix/www/index.html",
+  "/data/data/com.termux/files/home/waix/bin/telegram.py"
+ ],
+ "ult_t": 1794973693.189538,
+ "saltar": false,
+ "nombre": "Botón de reinicio",
+ "estado_prev_opt": "activo",
+ "nota_pausa": "2026-11-14T16:47-03:00 OK FitoGF opt: pausado (zombie plan-JSON / muchos intentos); reanudar con tip o a mano",
+ "nota_reactivar": "2026-11-17T11:20-03:00 OK FitoGF (Consejo 11:18): reactivar todos los pausados y pendientes; mentores revisan y aprueban",
+ "nota_pausa_intentos": "2026-11-17: 50 intentos; reanuda tras medianoche local.",
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "rescate_intentos_dia": "2026-11-20",
+ "pausa": false,
+ "pausa_hasta": null,
+ "detenido_manual": false,
+ "mentor_revisado": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-20T23:41:12-03:00",
+  "ok": true,
+  "nota": "Pasos OK; destino/archivos coherentes. Listo para integración cuando corresponda."
+ },
+ "recomendacion_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-20T23:50:56-03:00",
+  "si": true,
+  "como": "modulo",
+  "motivo": "mejora el núcleo o un flujo recurrente; 3 destino(s) hacia rutas vivas; estado propuesto (pendiente integrar)",
+  "prioridad": 5
+ },
+ "auto_implementar": true,
+ "cola_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-21T00:01:43-03:00",
+  "motivo": "OK FitoGF: encolar recomendadas"
+ },
+ "nota_mentor": "Conectado a mano por GROK 25/11 11:27 (botón en Backstage, /api/reset, /reset en Telegram).",
+ "completado_t": 1795618703.336609
+}

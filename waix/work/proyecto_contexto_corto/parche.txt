@@ -1,0 +1,29 @@
+# Parche.txt
+
+import ajuste  # Importación de ajuste.py
+ajuste.ajustar()  # Ajustar la llamada local en L.chat(msgs, maxt=700)
+
+# Proyecto contexto_corto paso 6: 
+
+def intento():
+    txt, _s = L.chat(msgs, maxt=700)
+    
+    if len(_s) > 2048:
+        print("Error: Sobra:", "; falta: ['import ajuste', 'ajuste.ajustar(']")
+
+# Proyecto pedir_ayuda paso 3:
+
+def leer_prompt():
+    prompt = input("Introduce el mensaje que va a L.chat pase antes por tu ajuste:")
+    
+    if len(prompt) > 700:
+        print("Error: HTTP 400 Error:", "llama.cpp request exceeds the available context size, try increasing it (prompt demasiado largo)")
+        
+# Proyecto pedir_ayuda paso 3:
+
+def main():
+    intento()
+    leer_prompt()
+
+if __name__ == "__main__":
+    main()

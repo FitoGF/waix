@@ -1,0 +1,188 @@
+[
+ {
+  "name": "Write-Output",
+  "module": "powershell",
+  "args": "valor",
+  "does": "Print to output (echo is an alias).",
+  "example": "Write-Output 'hola'",
+  "keywords": [
+   "print",
+   "echo"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "Write-Host",
+  "module": "powershell",
+  "args": "texto",
+  "does": "Print directly to console (not capturable).",
+  "example": "Write-Host \"hola\"",
+  "keywords": [
+   "print"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "variable",
+  "module": "powershell",
+  "args": "$x = valor",
+  "does": "Variables start with $.",
+  "example": "$x = 3; Write-Output $x",
+  "keywords": [
+   "var"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "if",
+  "module": "powershell",
+  "args": "(cond) { } else { }",
+  "does": "Comparisons use -eq -ne -gt -lt, not == or >.",
+  "example": "if (2 -gt 1) { 'si' }",
+  "keywords": [
+   "condicion"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "foreach",
+  "module": "powershell",
+  "args": "($x in $lista) { }",
+  "does": "Loop over a collection.",
+  "example": "foreach ($i in 1..3) { $i }",
+  "keywords": [
+   "loop",
+   "bucle"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "ForEach-Object",
+  "module": "powershell",
+  "args": "{ $_ }",
+  "does": "Pipeline loop; $_ is the item.",
+  "example": "1..3 | ForEach-Object { $_ * 2 }",
+  "keywords": [
+   "map",
+   "pipeline"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "Where-Object",
+  "module": "powershell",
+  "args": "{ $_ -gt 1 }",
+  "does": "Filter pipeline items.",
+  "example": "1..5 | Where-Object { $_ % 2 -eq 0 }",
+  "keywords": [
+   "filter"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "function",
+  "module": "powershell",
+  "args": "Nombre { param($a) }",
+  "does": "Define a function; call without parentheses: Nombre 3.",
+  "example": "function Doble { param($n) $n * 2 }; Doble 4",
+  "keywords": [
+   "def"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "Get-Content",
+  "module": "powershell",
+  "args": "-Path ruta",
+  "does": "Read file lines.",
+  "example": "Get-Content -Path .\\a.txt",
+  "keywords": [
+   "leer",
+   "file",
+   "cat"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "Set-Content",
+  "module": "powershell",
+  "args": "-Path ruta -Value v",
+  "does": "Write file (Add-Content appends).",
+  "example": "Set-Content -Path a.txt -Value 'ok'",
+  "keywords": [
+   "write",
+   "file"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "Test-Path",
+  "module": "powershell",
+  "args": "ruta",
+  "does": "True if path exists.",
+  "example": "if (Test-Path a.txt) { 'existe' }",
+  "keywords": [
+   "exists"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "Get-ChildItem",
+  "module": "powershell",
+  "args": "-Path dir",
+  "does": "List files (ls/dir alias).",
+  "example": "Get-ChildItem -Path . -Filter *.txt",
+  "keywords": [
+   "ls",
+   "dir"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "string interp",
+  "module": "powershell",
+  "args": "\"Hola $x\"",
+  "does": "Double quotes expand $var; single quotes do not.",
+  "example": "$n='Ana'; \"Hola $n\"",
+  "keywords": [
+   "format",
+   "string"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "array/hashtable",
+  "module": "powershell",
+  "args": "@(1,2) / @{a=1}",
+  "does": "Array and dictionary literals.",
+  "example": "$h = @{a=1}; $h['a']",
+  "keywords": [
+   "dict",
+   "list"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "try/catch",
+  "module": "powershell",
+  "args": "{ } catch { $_ }",
+  "does": "Error handling; -ErrorAction Stop makes errors catchable.",
+  "example": "try { Get-Item nope -ErrorAction Stop } catch { 'error' }",
+  "keywords": [
+   "exception"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "ejecutar script",
+  "module": "powershell",
+  "args": "powershell -File a.ps1",
+  "does": "Run a script; may need -ExecutionPolicy Bypass.",
+  "example": "pwsh -File .\\a.ps1",
+  "keywords": [
+   "run",
+   "ps1"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ }
+]

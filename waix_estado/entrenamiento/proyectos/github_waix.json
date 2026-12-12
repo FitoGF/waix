@@ -1,0 +1,383 @@
+{
+ "slug": "github_waix",
+ "prioridad": 2,
+ "urgente": false,
+ "pedido": "Usar mi propia cuenta de GitHub (USUARIO_GITHUB, correo@ejemplo.com) con llave SSH propia, sin subir secretos y sin push por ahora",
+ "creado": 1793147683.9450207,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribí paso_llave.sh: genera una llave ed25519 en ~/.ssh/id_ed25519_github con comentario correo@ejemplo.com y sin passphrase, SOLO si ese archivo no existe (nunca pisás llaves), y deja la privada con permisos 600.",
+   "archivo": "paso_llave.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "accion",
+    "verif": "llave",
+    "real": true
+   },
+   "contexto": "Se prueba primero en un HOME de mentira donde ya hay ~/.ssh/id_ed25519 (no lo toques); si pasa, se corre en tu HOME real.",
+   "pistas": [
+    "¿Usás [ -f archivo ] antes de generar?",
+    "ssh-keygen tiene opciones para tipo, archivo, comentario y passphrase vacía (mirá ssh-keygen --help).",
+    "chmod 600 sobre la privada al final."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "resumen": "Creé mi llave para entrar a GitHub",
+   "meta": "crear la llave para entrar a GitHub",
+   "firma_n": 1,
+   "firma": "prueba: no existe ~/.ssh/id_edN_github(.pub) | stderr:",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Paso 1: Generar una llave ed25519 en ~/.ssh/id_ed25519_github con comentario correo@ejemplo.com y sin passphrase.\n\nif [ ! -e ~/.ssh/id_ed25519 ]; then\n    echo \"Paso 1/6: El archivo id_ed25519_github no existe. Creando...\"\n    ssh-keygen -t ed25519 -C correo@ejemplo.com\n\nelse\n    echo \"Paso 1/6: Archivo id_ed25519_github ya existe y tiene passphrase.\"\nfi\n\n# Paso 2: Generar una llave SSH propia con comentario correo@ejemplo.com y sin passphrase.\n\nif [ ! -e ~/.ssh/id_ed25519 ]; then\n    echo \"Paso 2/6: El archivo id_ed25519 no existe. Creando...\"\n    ssh-keygen -t ed25519 -C correo@ejemplo.com\n\nelse\n    echo \"Paso 2/6: Archivo id_ed25519 ya existe y tiene passphrase.\"\nfi\n\n# Paso 3: Generar una llave SSH propia con comentario correo@ejemplo.com y sin passphrase.\n\n",
+     "firma": "prueba: no existe ~/.ssh/id_ed25519_github(.pub) | stderr:"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] real: llave ok"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribí paso_config.sh: agrega a ~/.ssh/config un bloque 'Host github.com' con HostName github.com, User git e IdentityFile ~/.ssh/id_ed25519_github, sin borrar lo que haya y sin duplicarlo si ya está.",
+   "archivo": "paso_config.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "accion",
+    "verif": "config",
+    "real": true
+   },
+   "contexto": "En la prueba ~/.ssh/config ya tiene un bloque 'Host viejo' que debe seguir.",
+   "pistas": [
+    "¿Usás >> (agregar) en vez de > (pisar)?",
+    "grep -q 'Host github.com' para no duplicar.",
+    "Cada línea del bloque va indentada debajo de Host."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 5,
+   "resumen": "Configuré la conexión a GitHub",
+   "meta": "configurar la conexión a GitHub",
+   "firma_n": 1,
+   "firma": "prueba: borraste lo que ya había en ~/.ssh/config | stderr:",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Paso 2/6: Agrega a ~/.ssh/config un bloque 'Host github.com' con HostName github.com, User git e IdentityFile ~/.ssh/id_ed25519_github, sin borrar lo que haya y sin duplicarlo si ya está.\necho \"Host github.com\" >> ~/.ssh/config\necho \"Host github.com\" | sed -e 's/^\\(Host\\s+github\\.com\\)$/\\1\\nIdentityFile \\~/.ssh/id_ed25519_github/' >> ~/.ssh/config\n\n# Paso 3: Con 3 fallos iguales pido ayuda al mentor.\n",
+     "firma": "prueba: falta el bloque Host github.com con IdentityFile …/id_ed25519_github | stderr: /data/data/com.termux/files/usr/bin/sed: -e expression #N, char N: unkno"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Paso 2/6: Escribí paso_config.sh: agrega a ~/.ssh/config un bloque 'Host github.com' con HostName github.com, User git e IdentityFile ~/.ssh/id_ed25519_github, sin borrar lo que haya y sin duplicarlo si ya está.\n\n# Paso 3/6: En la prueba ~/.ssh/config ya tiene un bloque 'Host viejo' que debe seguir.\n",
+     "firma": "prueba: falta el bloque Host github.com con IdentityFile …/id_ed25519_github | stderr:"
+    },
+    {
+     "codigo": "# Paso_config.sh\n\nif ! grep -q \"Host github.com\" ~/.ssh/config; then\n    echo \"Adding 'Host github.com' to ~/.ssh/config\"\n    sed -i '' '/^Host github\\.com$/d' ~/.ssh/config\nfi\n\necho \"# Host 'github.com'\"\necho \"Host github.com\" >> ~/.ssh/config\necho \"  HostName github.com\" >> ~/.ssh/config\necho \"  User git\" >> ~/.ssh/config\necho \"  IdentityFile ~/.ssh/id_ed25519_github\" >> ~/.ssh/config\n\n# Paso Integrar Ahorro - Real context:\nEn la prueba, ya tiene un bloque 'Host viejo' que debe seguir.\n\nLo que leí sobre este tipo de error:\n- [31/10 21:27] [sin verificar] [tipo: checker] Error «False False False False False False\" error=» (proyecto aprender_de_verdad paso 1). Internet (stackoverflow). Lección de Waix: Causa: The function `grep` is not defined or the argument does not exist.\n- **Error:** Timeout on function call\n\n**Correction:** Ensure that you have installed and imported the necessary packages, such as `sed`, before running this script.\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_config.sh: N: Syntax error: Unterminated quoted string"
+    },
+    {
+     "codigo": "# Paso_config.sh\n\nif [[ -z \"$2\" ]]; then echo \"Error: Hostname must be provided.\" >&2; exit 400; fi\n\nHost github.com {\n    HostName github.com;\n    User git;\n    IdentityFile ~/.ssh/id_ed25519_github;\n\n    # Si ya existe un bloque de config, reemplaza el contenido\n    sed -i 's/Host viejo/#Host viejo/' ~/.ssh/config\n}\n\n# Paso integrar_ahorro.sh\n\nif [[ ! -z \"$3\" ]]; then echo \"Error: Hostname must be provided.\" >&2; exit 400; fi\n\nPaso_config.sh $1 $2\n\necho \"Configurations updated successfully.\"\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_config.sh: N: Syntax error: \"}\" unexpected"
+    },
+    {
+     "codigo": "# Paso_config.sh\n\ncat <<EOF > ~/.ssh/config\nHost github.com\n    HostName github.com\n    User git\n    IdentityFile ~/.ssh/id_ed25519_github\nEOF\n\necho \"Configuração de SSH para GitHub\"\n",
+     "firma": "prueba: borraste lo que ya había en ~/.ssh/config | stderr:"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] real: config ok"
+  },
+  {
+   "id": 3,
+   "tarea": "Escribí paso_envio.sh: copia ~/.ssh/id_ed25519_github.pub a ~/waix/work/github_llave.txt, la manda con python ~/waix/bin/telegram.py --enviar \"<mensaje>\" explicando que la pegue en https://github.com/settings/ssh/new, y si el envío salió bien agrega una línea con la fecha a ~/waix/work/envios_github.log.",
+   "archivo": "paso_envio.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "accion",
+    "verif": "envio",
+    "real": true
+   },
+   "contexto": "La llave PÚBLICA se puede compartir; la privada (sin .pub) nunca.",
+   "pistas": [
+    "¿El mensaje incluye el contenido del .pub (con $(cat ...))?",
+    "Usá && para registrar solo si telegram.py terminó bien.",
+    "El link exacto es https://github.com/settings/ssh/new."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 7,
+   "intentos": 53,
+   "resumen": "Preparé el envío de mi llave para que la autorices",
+   "meta": "preparar el envío de la llave para que la autorices",
+   "firma_n": 2,
+   "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_envio.sh: N: Syntax error: \"(\" unexpected",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Copia ~/.ssh/id_ed25519_github.pub a ~/waix/work/github_llave.txt, la manda con python ~/waix/bin/telegram.py --enviar \"<mensaje>\"\n# explicando que la pegue en https://github.com/settings/ssh/new\n# si el envío salió bien agrega una línea con la fecha a ~/waix/work/envios_github.log.\n\nif [ -z \"$1\" ]; then echo \"Usage: $0 <mensaje>\"; exit 2; fi\n\necho \"Copiando ~/.ssh/id_ed25519_github.pub a ~/waix/work/github_llave.txt...\"\ncp ~/.ssh/id_ed25519_github.pub ~/waix/work/github_llave.txt\nif [ $? -ne 0 ]; then echo \"Error: $!\"; exit 3; fi\n\necho \"Mando con python ~/waix/bin/telegram.py --enviar \\\"$1\\\"\"\npython ~/waix/bin/telegram.py --enviar \"$1\"\n\n# Agrega la fecha a ~/waix/work/envios_github.log\nif [ -z \"$2\" ]; then echo \"Error: $!\"; exit 4; fi\n\necho \"Agregando la fecha a ~/waix/work/envios_github.log...\"\ntouch ~/waix/work/envios_github.log\necho \"$(date)\" >> ~/waix/work/envios_github.log\n\nif [ $? -ne 0 ]; then echo \"Error: $!\"; exit 5; fi\n\n# Verifica si el envío fue bien realizado y agrega la fecha a los logs\nif [ \"$?\" -eq 1 ] && [ ! -z \"$(cat ~/waix/work/envios_github.log)\" ]; then\n    echo \"[+] El envío se realizó correctamente.\"\nelse\n    echo \"[-] El envío no se realizó correctamente. Verifica el archivo $2 y los logs.\"\nfi\n\n# Finalizar proceso\necho \"\"\n",
+     "firma": "prueba: falta github_llave.txt o el .pub | stderr:"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Copia ~/.ssh/id_ed25519_github.pub a ~/waix/work/github_llave.txt, la manda con python ~/waix/bin/telegram.py --enviar \"<mensaje>\"\n# El envío salió bien agrega una línea con la fecha a ~/waix/work/envios_github.log.\n\nproject_name=\"github_waix\"\nmessage=\"$1\"\n\nif [ -z \"$message\" ]; then\n  echo \"Mensaje no proporcionado.\"\nelse\n  # Copia el archivo ~/.ssh/id_ed25519_github.pub y lo manda a ~/waix/work/github_llave.txt.\n  cp ~/.ssh/id_ed25519_github.pub ~/waix/work/github_llave.txt\n\n  # Manda la línea de envío con python\n  python ~/waix/bin/telegram.py --enviar \"$message\"\n  \n  # Agrega una fecha a ~/waix/work/envios_github.log.\n  echo \"Mensaje enviado correctamente.\"\nfi\n",
+     "firma": "prueba: falta github_llave.txt o el .pub | stderr:"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Copia la llave pública de GitHub en ~/.ssh/id_ed25519_github.pub a ~/waix/work/github_llave.txt.\ncp -r /data/.ssh/ id_ed25519_github.pub > ~/waix/work/github_llave.txt\n",
+     "firma": "prueba: falta github_llave.txt o el .pub | stderr: cp: cannot stat '/data/.ssh/': No such file or directory"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Copia ~/.ssh/id_ed25519_github.pub a ~/waix/work/github_llave.txt, la manda con python ~/waix/bin/telegram.py --enviar \"<mensaje>\"\n# El envío salió bien y agrega una línea con la fecha a ~/waix/work/envios_github.log.\n\n# Real context:\n# La llave PÚBLICA se puede compartir; la privada (sin .pub) nunca.\n#\n# Mentor HINT (required): This one is NOT your mistake. The test runs your script in a fake HOME that has no id_ed25519_github.pub, so 'No se encontró la llave pública' is the right answer there. Your real key exists.\n\n# Project «github_waix» — request: Usar mi propia cuenta de GitHub (USUARIO_GITHUB, correo@ejemplo.com) con llave SSH propia, sin subir secretos y sin push por ahora\n\nReal context:\nLa llave PÚBLICA se puede compartir; la privada (sin .pub) nunca.\n\nMENTOR HINT (required): This one is NOT your mistake. The test runs your script in a fake HOME that has no id_ed25519_github.pub, so 'No se encontró la llave pública' is the right answer there. Your real key exists.\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_envio.sh: N: Syntax error: \"(\" unexpected"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Copia ~/.ssh/id_ed25519_github.pub a ~/waix/work/github_llave.txt, la manda con python ~/waix/bin/telegram.py --enviar \"<mensaje>\"\n# El envío salió bien y agrega una línea con la fecha a ~/waix/work/envios_github.log.\n\n# Project 'github_waix' - request: Usar mi propia cuenta de GitHub (USUARIO_GITHUB, correo@ejemplo.com) con llave SSH propia, sin subir secretos y sin push por ahora\n\nReal context:\nLa llave PÚBLICA se puede compartir; la privada (sin .pub) nunca.\n\nMENTOR HINT (required): This one is NOT your mistake. The test runs your script in a fake HOME that has no id_ed25519_github.pub, so 'No se encontró la llave pública' is the right answer there. Your real key exists. The mentor is checking the test. Do not keep retrying this step: go to the next project in your queue and come back later.\n\nLo que ya aprendí sobre este tipo de error:\n- [02/11 02:28] [sin verificar] [tipo: checker] Error «sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_config.sh: 22: Syntax error: Unterminated quoted string» (proyecto gith\n- [02/11 06:59] [sin verificar] [tipo: checker] Error «sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_envio.sh: 18: Syntax error: newline unexpected» (proyecto github_waix p\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_envio.sh: N: Syntax error: \"(\" unexpected"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] real: envío ok",
+   "firma_pedida": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_envio.sh: N: Syntax error: \"(\" unexpected",
+   "nube_pistas": 2
+  },
+  {
+   "id": 4,
+   "tarea": "Escribí paso_ssh.sh: verifica la conexión con ssh -T git@github.com (BatchMode, sin colgarse) y muestra la respuesta. Pasa cuando GitHub diga 'Hi USUARIO_GITHUB'; hasta que el usuario pegue la llave, va a fallar: eso es esperar, no un error tuyo.",
+   "archivo": "paso_ssh.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "accion",
+    "verif": "ssh",
+    "real": true
+   },
+   "contexto": "ssh -T devuelve código 1 aunque salga bien; lo que importa es el texto.",
+   "pistas": [
+    "¿Pusiste -o BatchMode=yes y un ConnectTimeout?",
+    "Redirigí 2>&1 para ver el mensaje.",
+    "StrictHostKeyChecking=accept-new evita la pregunta del primer uso."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "espera": 21600,
+   "resumen": "Comprobé que la conexión a GitHub funciona",
+   "meta": "comprobar que la conexión a GitHub funciona",
+   "firma_n": 1,
+   "firma": "git@github.com: Permission denied (publickey).",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash \n\n# Verifica la conexión con ssh -T git@github.com (BatchMode)\necho \"Verificando conexión SSH...\"\nif [ $(ssh -T git@github.com) = 'Hi USUARIO_GITHUB' ]; then\n  echo \"Conexión correcta\"\nelse\n  echo \"Error: No se ha podido conectar a GitHub.\"\nfi\n\n# Pasa cuando GitHub diga 'Hi USUARIO_GITHUB'\necho \"Paso SSH.sh completado.\"\n\n# Recomienza el script\nsource /path/to/your/script.sh # Aquí es donde estás trabajando en tu proyecto propio\n",
+     "firma": "git@github.com: Permission denied (publickey)."
+    }
+   ],
+   "ult": "real: ESPERA: Hi USUARIO_GITHUB! You've successfully authenticated, but GitHub does not provide shell access.",
+   "pausa_hasta": 0,
+   "avisado": true
+  },
+  {
+   "id": 5,
+   "tarea": "Escribí paso_git.sh: en el repo ~/waix configura SOLO local (git config --local) user.name 'Waix' y user.email correo@ejemplo.com. No agregues remotos ni hagas push.",
+   "archivo": "paso_git.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "accion",
+    "verif": "git",
+    "real": true
+   },
+   "contexto": "El remoto git@github.com:USUARIO_GITHUB/waix.git (privado) lo crea después el usuario.",
+   "pistas": [
+    "¿Usás git -C ~/waix o un cd antes?",
+    "--local, nunca --global.",
+    "Son dos comandos git config."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "resumen": "Configuré mi nombre para guardar cambios",
+   "meta": "configurar el nombre para guardar cambios",
+   "firma_n": 1,
+   "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_git.sh: N: Syntax error: word unexpected (ex",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Paso 5/6: Escribí paso_git.sh en el repo ~/waix para configurar local (git config --local user.name 'Waix' y user.email correo@ejemplo.com).\necho \"Configurando local git credentials:\"\ngit config --local -e user.name\nif [ $? == 0 ]; then\n    echo \"User name is set to: Waix\"\nelse\n    echo \"Error setting the user name.\"\nfi\n\n# Paso 5/6: No agregues remotos ni hagas push.\necho \"No agregar remotes or do not push.\"\n\n# Project 'github_waix' - request:\n# Usar mi propia cuenta de GitHub (USUARIO_GITHUB, correo@ejemplo.com) con llave SSH propia, sin subir secretos y sin push por ahora.\n\n# Real context:\n# El remoto git@github.com:USUARIO_GITHUB/waix.git (privado) lo crea después el usuario.\n",
+     "firma": "/data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_git.sh: N: [: N: unexpected operator"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Configura local user name and email for the project\nuser.name='Waix'\nuser.email=correo@ejemplo.com\n\n# Remite a GitHub using SSH private key\ngit@github.com:USUARIO_GITHUB/waix.git (privado) lo crea después el usuario.\n\n# Crear un nuevo archivo de configuración en la raiz del proyecto\ntouch ~/waix/work/proyecto_github_waix/paso_git.sh\n\n# Configurar los valores de user.name y user.email para el archivo paso_git.sh\nsed -n 's/^user.name=.*$/\\1\\nuser.name='Waix'/' paso_git.sh > paso_git.sh.new\n\n# Actualizar la configuración del proyecto\ngit config --local user.name 'Waix'\ngit config --local user.email correo@ejemplo.com\n\n# Crear un nuevo archivo de remotos en el directorio raiz del proyecto\ntouch ~/waix/work/proyecto_github_waix/paso_git.sh.new\n\n# Actualizar la configuración del proyecto con los valores actualizados\nsed -i 's/^user.name=.*$/\\1\\nuser.name='Waix'/' paso_git.sh.new > paso_git.sh.new\n\n# Crear un nuevo archivo de push en el directorio raiz del proyecto\ntouch ~/waix/work/proyecto_github_waix/paso_git.sh.new\n\n# Actualizar la configuración del proyecto con los valores actualizados\nsed -i 's/^user.name=.*$/\\1\\nuser.email='Waix'/' paso_git.sh.new > paso_git.sh.new\n\n# Guardar el nuevo archivo de remotos y push en el directorio raiz del proyecto\ngit config --local user.name 'Waix'\ngit config --local user.email correo@ejemplo.com\n\n# Crear un nuevo archivo de remotes en el directorio raiz del proyecto\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_git.sh: N: Syntax error: word unexpected (expecting \")\")"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] real: git local ok"
+  },
+  {
+   "id": 6,
+   "tarea": "Mejorá la COPIA de .gitignore de ~/waix (mantené lo que tiene) para que además excluya llaves privadas (id_ed25519*, id_rsa*), la bóveda (vault*, boveda*), .env y tokens, sin dejar de subir bin/*.py y www/index.html.",
+   "archivo": ".gitignore",
+   "fmt": "text",
+   "check": {
+    "tipo": "gitignore",
+    "ignorar": [
+     ".env",
+     "bin/.env",
+     "models/q.gguf",
+     "bin/id_ed25519_github",
+     "bin/id_ed25519_github.pub",
+     "id_rsa",
+     "bin/vault.py",
+     "bin/boveda.json",
+     "token.json",
+     "bin/token_tg.json",
+     "a.pem"
+    ],
+    "subir": [
+     "bin/proyectos.py",
+     "www/index.html",
+     "README.md",
+     ".gitignore"
+    ]
+   },
+   "contexto": "Es una lista blanca: /* ignora todo y !/bin/ etc. habilitan carpetas; dentro de bin/ cualquier archivo se sube salvo que una regla lo excluya.",
+   "pistas": [
+    "¿Qué patrón cubre id_ed25519_github en cualquier carpeta?",
+    "Un patrón sin / al principio vale en todas las carpetas.",
+    "Agregá las reglas al final para que ganen sobre los !."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "resumen": "Protegí mis llaves y secretos para que nunca se suban",
+   "meta": "proteger llaves y secretos para que nunca se suban",
+   "firma_n": 1,
+   "firma": "no ignora: ['.env', 'bin/.env', 'models/q.gguf', 'bin/id_edN_github', 'bin/id_edN_github.pub', 'id_rsa', 'bin/vault.py',",
+   "hist_apr": [
+    {
+     "codigo": "\n",
+     "firma": "no ignora: ['.env', 'bin/.env', 'models/q.gguf', 'bin/id_ed25519_github', 'bin/id_ed25519_github.pub', 'id_rsa', 'bin/vault.py', 'bin/boveda.json', 'token.json'"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] no ignora: []; ignora de más: []"
+  },
+  {
+   "id": 7,
+   "tarea": "Write paso_gitignore.sh: first back up ~/waix/.gitignore to ~/waix/.gitignore.bak-<date> (never overwrite an older backup), then copy your approved ~/waix/work/proyecto_github_waix/.gitignore over ~/waix/.gitignore. No other changes.",
+   "archivo": "paso_gitignore.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "accion",
+    "verif": "giprod",
+    "real": true
+   },
+   "contexto": "Tested first in a fake HOME whose ~/waix/.gitignore holds old content that must end up in the backup.",
+   "pistas": [
+    "Rung 1: back up before you copy. What makes the backup name unique, so a second run cannot erase the first backup?"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "meta": "install the approved .gitignore with a backup",
+   "firma_n": 1,
+   "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_gitignore.sh: N: Syntax error: \"(\" unexpecte",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash \n\n# Backup existing .gitignore file to avoid overwriting an older one\nbackup_file=\"~/waix/.gitignore.bak<date>\"\ncp -p ~waix/.gitignore ~/waix/.gitignore.bak<date>\n\n# Copy your approved .gitignore file from the fake HOME directory to the backup location\ncopy_to_backup=$(realpath \"~/fake/home/username/work/proyecto_github_waix/.gitignore\")\ncp -p $copy_to_backup ~waix/.gitignore\n\nexit 0\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_gitignore.sh: N: Syntax error: newline unexpected"
+    },
+    {
+     "codigo": "# Paso 7/9: Write paso_gitignore.sh:\n# first back up ~/waix/.gitignore to ~/waix/.gitignore.bak-<date> (never overwrite an older backup), then copy your approved ~/waix/work/proyecto_github_waix/.gitignore over ~/waix/.gitignore. No other changes.\n\nProject 'github_waix' — request: Usar mi propia cuenta de GitHub (USUARIO_GITHUB, correo@ejemplo.com) con llave SSH propia, sin subir secretos y sin push por ahora\n\nReal context:\nTested first in a fake HOME whose ~/waix/.gitignore holds old content that must end up in the backup.\n\nDictionary (real functions you can use):\noracion.comillas(texto): List the texts between single quotes, in order. e.g. comillas(\"buscar 'x' en 'a.txt'\")\naprender.normalizar_codigo(codigo): Strip comments/docstrings/spaces to compare code. e.g. normalizar_codigo(src)\n\nLo que ya aprendí sobre este tipo de error:\n- [02/11 18:02] [sin verificar] [tipo: checker] Error «None None None None None' error=» (proyecto jugar_ahorcado paso 2). Internet (stackoverflow). Lección de Waix: Causa: Error in initialization for s\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_gitignore.sh: N: Syntax error: \"(\" unexpected"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] real: gitignore ok, respaldo .gitignore.bak-20261102-212754"
+  },
+  {
+   "id": 8,
+   "tarea": "Write paso_destrack.sh: in ~/waix run exactly 'git rm --cached bin/vault.py' so git stops tracking it but the file stays on disk. Touch nothing else: no commit, no remote, no push, no history rewrite.",
+   "archivo": "paso_destrack.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "accion",
+    "verif": "destrack",
+    "real": true
+   },
+   "contexto": "The fake HOME has a repo where bin/vault.py and bin/proyectos.py are tracked; only vault.py must leave the index.",
+   "pistas": [
+    "Rung 1: there is a difference between removing a file from git's index and removing it from the disk. Which flag of git rm keeps the file?"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "meta": "stop tracking the vault without deleting it",
+   "firma_n": 1,
+   "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_destrack.sh: N: Syntax error: word unexpecte",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Define paths for your project's repository on GitHub (USUARIO_GITHUB, correo@ejemplo.com)\nREPO_PATH=\"github_waix\"\n\n# Define SSH key to use with Git\nSSH_KEY=\"your_private_key_here\"\n\n# Run 'git rm --cached bin/vault.py' in ~/waix/run exactly\n~/waix run git rm --cached bin/vault.py\n\n# Touch nothing else: no commit, no remote, no push, no history rewrite.\ntouch -t \"2023-10-05 14:08\" ./.gitignore\n\necho \"Paso destrack.sh completado.\"\n",
+     "firma": "touch: invalid date format ‘N-N-N N:N’"
+    },
+    {
+     "codigo": "comillas(\"oracion.comillas('git rm --cached bin/vault.py')\")\n\naprender.normalizar_codigo(normalizar_codigo(src))\n\nnormalizar_codigo(comillas(\"touch nada\"))\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_destrack.sh: N: Syntax error: word unexpected (expecting \")\")"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] real: vault.py fuera del índice, archivo intacto"
+  },
+  {
+   "id": 9,
+   "tarea": "Write paso_historia.sh: write to ~/waix/work/historia_gh.txt every commit (all branches) that touched bin/proyectos.py, one per line with hash and message, and print it. Only those commits. Read-only: change nothing in the repo.",
+   "archivo": "paso_historia.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "accion",
+    "verif": "historia",
+    "real": true
+   },
+   "contexto": "Before any push the user wants to see the history of one file: which commits changed bin/proyectos.py.",
+   "pistas": [
+    "Rung 1: git log can be limited to one path after a double dash, and told to look at every branch, not just the current one."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 22,
+   "meta": "report the history of one file",
+   "firma_n": 2,
+   "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_historia.sh: N: Syntax error: \"(\" unexpected",
+   "hist_apr": [
+    {
+     "codigo": "#!/usr/bin/env python3\n\nfrom os import chdir, s\n\n# Define the path to your project directory and file\nproject_dir = \"/data/data/com.termux/files/home/waix/work/proyecto_github_waix\"\nfile_path = \"bin/proyectos.py\"\n\n# Check if the user wants to see history of one commit that touched bin/proyectos.py\nif not chdir(project_dir) or s(file_path):\n    print(\"No commits changed.\")\nelse:\n    # Write to ~/waix/work/historia_gh.txt every commit (all branches)\n    with open(\"/data/data/com.termux/files/home/waix/work/historia_gh.txt\", \"w\") as file:\n        for line in chdir(project_dir) or s(file_path):\n            if not line.startswith(\"git\"):\n                print(line, end=\"\")\n\n# Read-only: change nothing in the repo\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_historia.sh: N: Syntax error: \"(\" unexpected (expecting \"then\")"
+    },
+    {
+     "codigo": "#!/usr/bin/env python3\n\nfrom os import chdir, s\nimport oracion.comillas as comillas\naprender.normalizar_codigo(codigo)\n\n# Write to ~/waix/work/historia_gh.txt every commit (all branches) that touched bin/proyectos.py,\n# one per line with hash and message, and print it. Only those commits.\nchdir('/data/data/com.termux/files/home/waix/work')\nwith open('~/waix/work/historia_gh.txt', 'w') as historia_file:\n    for commit in chdir('/'):\n        if s('.*/bin/proyectos.py'):\n            comillas(comilla, \"Commit message\")\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_historia.sh: N: Syntax error: word unexpected (expecting \")\")"
+    },
+    {
+     "codigo": "#!/usr/bin/env python3\n\nfrom os import chdir, s\n",
+     "firma": "prueba: falta work/historia_gh.txt | stderr: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_historia.sh: N: from: not found"
+    },
+    {
+     "codigo": "#!/usr/bin/env python3\n\nfrom os import chdir, s\nimport sys\n\n\ndef write_to_file(file_path):\n    with open(file_path, 'w') as file:\n        for line in sys.stdin:\n            if not line.strip():\n                continue  # Skip empty lines\n            print(f\"{line} ({os.path.getsize(file_path)})\", end='')\n\n\nif __name__ == \"__main__\":\n    if len(sys.argv) != 2 or not os.path.isfile(sys.argv[1]):\n        print(\"Usage: python3 paso_historia.sh <file>\")\n        sys.exit(1)\n\n    file_path = sys.argv[1]\n    write_to_file(file_path)\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_historia.sh: N: Syntax error: \"(\" unexpected"
+    },
+    {
+     "codigo": "#!/usr/bin/env python3\n\nfrom os import chdir, s\n\n# Define the path to your custom SQL file\nSQL_FILE_PATH = 'path/to/your/custom/sql/file.sql'\n\ndef registrar(nombre, archivo):\n    # Load the JSON dict at ruta ({} if missing)\n    with open(ruta='modulos.json', mode='r') as f:\n        modulos_dict = json.load(f)\n\n    # If the name is already there\n    if nombre in modulos_dict:\n\n        # Return False to avoid adding duplicate entries\n        return False\n\ndef add_data(nombre, archivo):\n    # Add data[nombre]={'archivo': e.g. registrar(nombre, archivo)}\n    with open(ruta='modulos.json', mode='r') as f:\n        modulos_dict = json.load(f)\n\n    if nombre not in modulos_dict:\n\n        # Create the JSON dict\n        new_modulo_data = {'nombre': nombre}\n        \n        # Add data[nombre]={'archivo': e.g. registrar(nombre, archivo)}\n        with open(ruta='modulos.json', mode='w') as f:\n            json.dump(new_modulo_data, f)\n\n    return True\n\ndef main():\n    chdir('path/to/your/custom/sql/file.sql')\n    \n    # Load the JSON dict at ruta ({} if missing)\n    modulos_dict = load_json(ruta='modulos.json')\n\n    # Check for duplicate entries\n    duplicated_entries_found = False\n    \n    while not duplicated_entries_found:\n        nombre = input(\"Which commit changed bin/proyectos.py? \")\n        \n        if nombre in modulos_dict:\n\n",
+     "firma": "sh -n: /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_historia.sh: N: Syntax error: \"(\" unexpected"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] real: historia ok: 8 commits",
+   "firma_pedida": ""
+  }
+ ],
+ "copiar": [],
+ "destino": [],
+ "nombre": "Mi GitHub",
+ "saltar": false,
+ "ult_t": 1793693392.5752115,
+ "nota_plan1102": "02/11: Waix instala el .gitignore él mismo (paso 7), saca vault.py del índice (8) y reporta la historia (9). Sin reescribir historia, sin remoto, sin push.",
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "sin_uso": {
+  "t": 1795616223.5974813,
+  "nota": "Terminado pero su código no se usa en Waix ni tiene botón: el mentor debe integrarlo o pasarlo a práctica."
+ }
+}

@@ -1,0 +1,302 @@
+{
+  "slug": "backstage_completo",
+  "prioridad": 1,
+  "urgente": false,
+  "pedido": "Que el Backstage muestre también lo que hago en segundo plano: sesiones de entrenamiento, ejercicios ok/fallo, proyectos, maestría, watchdog y avisos",
+  "creado": 1793143679.2713459,
+  "estado": "produccion",
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Escribí eventos_bg.py con evento(tipo, texto, ruta='~/.waix/eventos_bg.jsonl'): agrega UNA línea JSON {\"t\": <time.time()>, \"tipo\": tipo, \"texto\": texto} al archivo (expanduser) y no rompe si falla. Agregá leer(ruta, desde=0) que devuelva la lista de dicts con t > desde.",
+      "archivo": "eventos_bg.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import eventos_bg as e,json\ne.evento('entreno','inicio sesión','ev.jsonl');e.evento('ejercicio_ok','vocales','ev.jsonl')\nL=[json.loads(l) for l in open('ev.jsonl')]\nr=e.leer('ev.jsonl',L[0]['t']-1)\nprint(len(L),L[1]['tipo'],L[1]['texto'],len(r),all('t' in x for x in r),e.leer('ev.jsonl',L[1]['t']+1))",
+        "esperado": "2 ejercicio_ok vocales 2 True []"
+      },
+      "contexto": "Ya existe ~/.waix/eventos_bg.jsonl: entrenar.log() escribe ahí {t, tipo, texto, fuente}. Usá el mismo formato.",
+      "pistas": [
+        "¿Abrís el archivo en modo 'a' (agregar) y escribís json.dumps + '\\n'?",
+        "Para leer: una línea → json.loads, y filtrá por x['t'] > desde.",
+        "os.path.expanduser sobre la ruta; envolvé la escritura en try/except."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 4,
+      "intentos": 24,
+      "resumen": "Aprendí a anotar mis eventos para mostrarlos en el Backstage",
+      "meta": "anotar los eventos para mostrarlos en el Backstage",
+      "firma_n": 1,
+      "firma": "TypeError: leer() got an unexpected keyword argument 'tipo",
+      "ult": "[nube qwen/qwen3.8-27b] salida='2 ejercicio_ok vocales 2 True []' error=''",
+      "hist_apr": [
+        {
+          "codigo": "import json\n\ndef evento(tipo, texto, ruta='~/.waix/eventos_bg.jsonl'):\n    try:\n        # Expand user path and create directory if necessary\n        os.makedirs(os.path.dirname(ruta), exist_ok=True)\n        \n        linea = {\"t\": time.time(), \"tipo\": tipo, \"texto\": texto}\n        with open(ruta, 'a', encoding='utf-8') as f:\n            f.write(json.dumps(linea, ensure_ascii=False) + '\\n')\n    except Exception:\n        pass\n\ndef leer(ruta='~/.waix/eventos_bg.jsonl'):\n    try:\n        # Expand user path and read file\n        with open(ruta, 'r', encoding='utf-8') as f:\n            for linea in f:\n                linea = linea.strip()\n                \n                if not linea:\n                    continue\n                \n                try:\n                    dato = json.loads(linea)\n                    \n                    if isinstance(dato, dict) and 't' in dato:\n                        # Check if the line is a valid JSON object\n                        if len(dato) > 0: \n                            resultado.append(dato)\n                \n                except json.JSONDecodeError:\n                    continue\n\n    except Exception:\n        pass\n    \n    return resultado\n",
+          "firma": "IndexError: list index out of range"
+        },
+        {
+          "codigo": "import json\n\ndef evento(tipo, texto, ruta='~/.waix/eventos_bg.jsonl'):\n    try:\n        # Expand user path to avoid issues with absolute paths in the future\n        ruta = os.path.expanduser(ruta)\n        \n        # Create directory if it doesn't exist and is necessary (to avoid errors later on)\n        os.makedirs(os.path.dirname(ruta), exist_ok=True)\n\n        linea = {\"t\": time.time(), \"tipo\": tipo, \"texto\": texto}\n        \n        with open(ruta, 'a', encoding='utf-8') as f:\n            # Write the JSON line to the file\n            f.write(json.dumps(linea, ensure_ascii=False) + '\\n')\n    except Exception:\n        pass\n\ndef leer(ruta='~/.waix/eventos_bg.jsonl'):\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            # Read the file line by line and parse it\n            for linea in f:\n                linea = linea.strip()\n                \n                if not linea:\n                    continue\n                \n                try:\n                    dato = json.loads(linea)\n                    \n                    if isinstance(dato, dict) and 't' in dato:\n                        if dato['t'] > 0: # Assuming the number is positive\n                            resultado.append(dato)\n                except json.JSONDecodeError:\n                    continue\n\n    except Exception as e:\n        print(f\"An error occurred while reading from {ruta}: {e}\")\n    \n    return resultado\n",
+          "firma": "IndexError: list index out of range"
+        },
+        {
+          "codigo": "import json\n\ndef evento(tipo, texto, ruta='~/.waix/eventos_bg.jsonl'):\n    try:\n        # Expand user path to avoid issues with absolute paths in the future\n        ruta = os.path.expanduser(ruta)\n        \n        # Create directory if it doesn't exist and is allowed (optional but recommended for security reasons)\n        os.makedirs(os.path.dirname(ruta), exist_ok=True)\n\n        linea = {\"t\": time.time(), \"tipo\": tipo, \"texto\": texto}\n        \n        with open(ruta, 'a', encoding='utf-8') as f:\n            # Write the JSON line to the file\n            f.write(json.dumps(linea, ensure_ascii=False) + '\\n')\n    except Exception:\n        pass\n\ndef leer(ruta='~/.waix/eventos_bg.jsonl'):\n    try:\n        ruta = os.path.expanduser(ruta)\n        \n        resultado = []\n        \n        # Open the JSON file and read it line by line\n        with open(ruta, 'r', encoding='utf-8') as f:\n            for linea in f:\n                linea = linea.strip()\n                \n                if not linea:\n                    continue\n                \n                try:\n                    dato = json.loads(linea)\n                    \n                    if isinstance(dato, dict) and 't' in dato:\n                        # Check that the line is valid\n                        if dato['t'] > 0: \n                            resultado.append(dato)\n                except Exception as e:\n                    print(f\"Error processing JSON file {ruta}: {e}\")\n        \n        return resultado\n    except Exception as e:\n        print(f\"An error occurred while reading from the JSON file: {e}\")\n\n# Example usage of the functions\nif __name__ == \"__main__\":\n    # Evento example (replace 't', 'texto' with actual values)\n    evento('sesiones de entrenamiento', \"Estos son los seses de entrenamiento que hago en segundo plano.\")\n    \n    # Leer example (replace 'ruta' with the path to your JSON file)\n    resultado = leer()\n    print(resultado)\n",
+          "firma": "IndexError: list index out of range"
+        },
+        {
+          "codigo": "import json\n\ndef evento(tipo, texto, ruta='~/.waix/eventos_bg.jsonl'):\n    try:\n        # Mover importación del json fuera de las funciones\n        from datetime import time  # Importa la función datetime.time()\n        \n        linea = {\"t\": time(), \"tipo\": tipo, \"texto\": texto}\n        with open(ruta, 'a', encoding='utf-8') as f:\n            f.write(json.dumps(linea, ensure_ascii=False) + '\\n')\n    except Exception:\n        pass\n\ndef leer(ruta='~/.waix/eventos_bg.jsonl', desde=0):\n    try:\n        # Mover importación del json fuera de las funciones\n        from datetime import time  # Importa la función datetime.time()\n        \n        ruta = os.path.expanduser(ruta)\n        resultado = []\n        with open(ruta, 'r', encoding='utf-8') as f:\n            for linea in f:\n                linea = linea.strip()  # Limpiar el contenido del archivo\n                if not linea:  # Verificar si la línea está vacía\n                    continue  # Continuar con la iteración\n                try:\n                    dato = json.loads(linea)  # Parsear JSON\n                    if isinstance(dato, dict):  # Verificar que es un diccionario\n                        if 't' in dato and dato['t'] > desde:  # Verificar si el valor de t está en la lista y mayor a lo esperado\n                            resultado.append(dato)  # Agregar al final del array con los datos\n                except json.JSONDecodeError:\n                    continue  # Continuar con la iteración\n\n        return resultado\n",
+          "firma": "SyntaxError: expected 'except' or 'finally' block"
+        },
+        {
+          "codigo": "import json\n\ndef evento(tipo, texto, ruta='~/.waix/eventos_bg.jsonl'):\n    try:\n        # Guardar el archivo en la carpeta expanduser si no existe\n        if not os.path.exists(ruta):\n            os.makedirs(os.path.dirname(ruta), exist_ok=True)\n        \n        with open(ruta, 'a', encoding='utf-8') as f:\n            linea = {\"t\": time.time(), \"tipo\": tipo, \"texto\": texto}\n            json.dump(linea, f, ensure_ascii=False)  # Guardar en formato JSON\n    except Exception:\n        pass\n\ndef leer(ruta='~/.waix/eventos_bg.jsonl', desde=0):\n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            for linea in f:\n                linea = linea.strip()\n                if not linea:\n                    continue\n                # Verificar si el archivo es un JSON y no está vacío\n                if isinstance(linea, str) and len(linea):\n                    try:\n                        dato = json.loads(linea)\n                        if 't' in dato and tipo == \"sesiones_de_entrenamiento\":\n                            print(f\"Enseñando: {tipo} - T: {dato['t']}\")\n                        elif 'fallo' in dato or 'ok' in dato:\n                            print(f\"{tipo}: {linea}\")\n                    except json.JSONDecodeError as e:\n                        # Si el JSON no se puede leer, simplemente ignorar\n                        pass\n\n    except Exception:\n        pass\n\n\n# Ejecutar la función para cada tipo de evento (sesiones_de_entrenamiento)\nfor tipo in [\"sesiones_de_entrenamiento\", \"ejercicios_ok/fallo\", \"proyectos\"]:\n    # Leer el archivo y procesarlo según el tipo\n    leer(tipo=tipo, desde=0)\n\n# Guardar los resultados en la carpeta expanduser si no existe\nif not os.path.exists(ruta):\n    os.makedirs(os.path.dirname(ruta), exist_ok=True)\n",
+          "firma": "TypeError: leer() got an unexpected keyword argument 'tipo"
+        }
+      ],
+      "firma_pedida": "IndexError: list index out of range"
+    },
+    {
+      "id": 2,
+      "tarea": "Escribí sesion_eventos.py con registrar_sesion(ejercicios, ev): ejercicios es una lista de dicts {tarea, ok}; llama ev('sesion', 'inicio'), después ev('ejercicio_ok' o 'ejercicio_fallo', tarea) por cada uno y al final ev('sesion', 'fin X/N ok'). Así lo usarían reposo/entreno/proyectos.",
+      "archivo": "sesion_eventos.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import sesion_eventos as s\nc=[]\ns.registrar_sesion([{'tarea':'a','ok':True},{'tarea':'b','ok':False}],lambda t,x:c.append((t,x)))\nprint(c)",
+        "esperado": "[('sesion', 'inicio'), ('ejercicio_ok', 'a'), ('ejercicio_fallo', 'b'), ('sesion', 'fin 1/2 ok')]"
+      },
+      "contexto": "ev es una función que recibís (en la app real sería eventos_bg.evento).",
+      "pistas": [
+        "¿Llamás ev al principio y al final, no solo en el bucle?",
+        "Contá cuántos ok hubo para el texto final.",
+        "El texto final es exactamente 'fin X/N ok'."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "resumen": "Aprendí a registrar cada sesión de entrenamiento",
+      "meta": "registrar cada sesión de entrenamiento",
+      "firma_n": 1,
+      "firma": "IndentationError: expected an indented block after 'for' statement on line N",
+      "hist_apr": [
+        {
+          "codigo": "# Sesión_eventos.py - Registro de sesiones en Backstage\n\ndef ev(evento):\n    # Recibe el evento bg/evento.\n    print(f\"Event: {evento}\")\n    \n    if 'sesion' in evento:\n        # Si se recibe una sesión, muestra la información\n        print(\"Sesión iniciada\")\n        \n        for tarea in evento['sesion']:\n            print(tarea)\n            \n            if 'ejercicio_ok' in tarea or 'ejercicio_fallo' in tarea:\n                print(f\"{'Ejercicios ok':<10} {tarea}\")\n                \n    elif 'proyectos' in evento:\n        # Si se recibe un proyecto, muestra la información\n        print(\"Proyecto iniciado\")\n        \n        for tarea in evento['proyectos']:\n            print(tarea)\n            \n            if 'maestría' in tarea or 'watchdog' in tarea or 'avisos' in tarea:\n                print(f\"{'Maestre':<10} {tarea}\")\n                \n    elif 'eternizar' in evento:\n        # Si se recibe un eterno, muestra la información\n        print(\"Eterna iniciada\")\n        \n        for tarea in evento['eternizar']:\n",
+          "firma": "IndentationError: expected an indented block after 'for' statement on line N"
+        }
+      ],
+      "ult": "[nube qwen/qwen3.8-27b] salida=\"[('sesion', 'inicio'), ('ejercicio_ok', 'a'), ('ejercicio_fallo', 'b'), ('sesion', 'fin 1/2 ok')]\" error=''"
+    },
+    {
+      "id": 3,
+      "tarea": "Escribí mezclar.py con mezclar(api_evs, bg_evs, desde=0): api_evs y bg_evs son listas de dicts con 't'; devuelve una sola lista con los que tienen t > desde, ordenada por t (más viejo primero), marcando cada uno de bg con 'fuente': 'fondo' si no la tiene.",
+      "archivo": "mezclar.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import mezclar as m\na=[{'t':1,'kind':'chat'},{'t':5,'kind':'tool'}]\nb=[{'t':3,'tipo':'sesion'},{'t':0.5,'tipo':'viejo'}]\nr=m.mezclar(a,b,0.9)\nprint([x['t'] for x in r],r[1].get('fuente'),r[0].get('fuente'))",
+        "esperado": "[1, 3, 5] fondo None"
+      },
+      "contexto": "Esto es lo que después usaría /api/events: tus eventos de la API más los de ~/.waix/eventos_bg.jsonl.",
+      "pistas": [
+        "sorted(lista, key=lambda x: x['t']).",
+        "Filtrá por desde antes de ordenar.",
+        "Copiá el dict antes de agregarle 'fuente', o usá setdefault."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "resumen": "Aprendí a juntar todos mis eventos en orden",
+      "meta": "juntar todos los eventos en orden",
+      "firma_n": 1,
+      "firma": "TypeError: fromisoformat: argument must be str",
+      "hist_apr": [
+        {
+          "codigo": "def mezclar(api_evs, bg_evs):\n    # Recorremos cada lista en turnos para obtener las sesiones y ejercicios ok/fallo\n    for ev in api_evs:\n        if 'sesion' not in ev or 'ejercicio_ok_fallo' not in ev['sesion']:\n            continue\n\n        # Obtener la fecha de inicio del evento\n        from datetime import datetime, timedelta\n        start_date = None\n        try:\n            start_date = datetime.fromisoformat(ev['from'])\n        except ValueError as e:\n            print(f\"Error parsing event: {e}\")\n        \n        if 'sesion' in ev and 'ejercicio_ok_fallo' in ev['sesion']:\n            # Obtener el id del evento en la API\n            api_id = None\n            try:\n                api_id = int(ev['id'])\n            except ValueError as e:\n                print(f\"Error parsing event: {e}\")\n            \n            if start_date and 'ejercicio_ok_fallo' in ev['sesion']:\n                # Obtener el id del evento en la API\n                bg_evs.append({'from': datetime.fromisoformat(start_date), \n                               'id': api_id, \n                               'ejercicio_ok_fallo': True})\n    \n    return sorted(bg_evs, key=lambda x: x['t'], reverse=True)\n\n# Ejemplo de uso:\napi_events = [\n    {'sesion': {'nombre': 'sesiones', 'ejercicio_ok_fallo': False}, \n     'from': None,\n     'id': 1234567890},\n]\n\nbg_evs = []\nresult = mezclar(api_events, bg_evs)\nprint(result)\n\n# Resultado esperado:\n# [{'t': 1234567890, 'ejercicio_ok_fallo': False}, {'t': 1234567890, 'ejercicio_ok_fallo': True}]\n",
+          "firma": "TypeError: fromisoformat: argument must be str"
+        }
+      ],
+      "ult": "[nube qwen/qwen3.8-27b] salida='[1, 3, 5] fondo None' error=''"
+    },
+    {
+      "id": 4,
+      "tarea": "En la COPIA de waix-api.py, en la ruta GET /api/events, mezclá ev_since(...) con los eventos de ~/.waix/eventos_bg.jsonl (desde 'since'), ordenados por hora. No borres otras rutas y que compile.",
+      "archivo": "waix-api.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "regex",
+        "compilar": "py",
+        "si": [
+          "/api/events[\\s\\S]{0,900}eventos_bg",
+          "/api/events[\\s\\S]{0,900}sort",
+          "ev_since",
+          "/api/status"
+        ],
+        "no": []
+      },
+      "contexto": "Tu función ev actual:\n105: def ev(kind, msg=\"\", body=None, lang=None):\n106:     \"\"\"Evento para Backstage: kind, msg (1 línea), body opcional (código/diff/salida).\"\"\"\n107:     try:\n108:         with _EVL:\n109:             if not _EVN[0]:\n110:                 try:\n111:                     last = open(EVF).read().splitlines()[-1:]\n112:                     _EVN[0] = json.loads(last[0])[\"id\"] if last else 0\n113:                 except Exception: _EVN[0] = 0\n114:             _EVN[0] += 1\n115:             rec = {\"id\": _EVN[0], \"ts\": round(time.time(), 3), \"kind\": kind, \"msg\": _redact(msg)[:300]}\n116:             if body: rec[\"body\"] = _redact(body)[:6000]; rec[\"lang\"] = lang or \"text\"\n117:             os.makedirs(os.path.dirname(EVF), exist_ok=True)\n118:             with open(EVF, \"a\") as f: f.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")\n119:     except Exception: pass\n120: def ev_since(i, limit=200):\n121:     try: L = [json.loads(l) for l in open(EVF).read().splitlines()[-3000:] if l.strip()]\n122:     except Exception: return []\n123:     return ([e for e in L if e.get(\"id\",0) > i] if i else L)[-limit:]\n124: def _cut(t, n): L = str(t).splitlines(); return \"\\n\".join(L[:n]) + (f\"\\n… ({len(L)-n} líneas más)\" if len(L) > n else \"\")",
+      "pistas": [
+        "¿Leés el archivo de fondo con try por si no existe?",
+        "Convertí cada línea al mismo formato que usa ev_since (o marcá fuente).",
+        "sorted(..., key=lambda x: x.get('t', 0)) antes de devolver.",
+        "Ejemplo resuelto (otra ruta, NO es tu paso: adáptalo). Completo en tu diccionario: ejemplo_ruta_mezcla_ordenada. Todo DENTRO del if de la ruta:\nif self.path.startswith('/api/notas'):\n  since=float((q.get('since') or ['0'])[0] or 0)\n  items=notas_desde(since)\n  try:\n    for l in open(os.path.expanduser('~/.waix/notas_extra.jsonl')):\n      r=json.loads(l)\n      if r.get('t',0)>since: items.append(r)\n  except Exception: pass\n  items.sort(key=lambda r: r.get('ts', r.get('t',0)))\n  return self._json(200,{'notas':items})"
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 18,
+      "intentos": 143,
+      "resumen": "Hice que el Backstage muestre también mis eventos de entrenamiento",
+      "meta": "mostrar los eventos de entrenamiento en el Backstage",
+      "firma_n": 4,
+      "firma": "no se guardó: el contenido es un plan JSON, no código",
+      "hist_apr": [
+        {
+          "codigo": "import os\nfrom eventos_bg import leer as leer_bg\n#!/usr/bin/env python3\n\"\"\"Waix local API — chat + web search + auto-programming (Termux). No Grok Bot quotas.\"\"\"\nimport json, os, re, urllib.error, subprocess, time, urllib.parse, urllib.request\nimport sys\ndef redact(text):\n    if not text: return text\n    s = str(text)\n    def mask_cc(m):\n        digits = re.sub(r\"\\D\", \"\", m.group(0))\n        return \"****\" + digits[-4:]\n    s = re.sub(r\"\\b(?:\\d[ -]?){12,18}\\d\\b\", mask_cc, s)\n    s = re.sub(r\"\\b\\d{8,10}:[A-Za-z0-9_-]{30,}\\b\", \"«token»\", s)\n    s = re.sub(r\"(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,})\", \"«clave»\", s)\n    s = re.sub(r\"(?i)\\b(api[_-]?key|token|secret|password|passwd|contrase(?:ñ|n)a|clave)(\\s*[:=]\\s*)[\\\"']?([^\\s\\\"']{12,})\", lambda m: m.group(1) + m.group(2) + \"****\" if re.search(r\"\\d\", m.group(3)) or len(m.group(3)) >= 20 else m.group(0), s)\n    s = re.sub(r\"(?i)\\b(cvv|cvc)(\\s*[:=]\\s*)\\d{3,4}\\b\", r\"\\1\\2****\", s)\n    s = re.sub(r\"(?i)\\b(pin)(\\s*[:=]\\s*)\\d{4,8}\\b\", r\"\\1\\2****\", s)\n    return s\n\nsys.path.append(os.path.expanduser(\"~/waix/bin\"))\ntry:\n    import casos\nexcept Exception:\n    casos = None\nimport sys\n_bin_dir = os.path.expanduser('~/waix/bin')\nif _bin_dir not in sys.path:\n    sys.path.insert(0, _bin_dir)\ntry:\n    import casos\nexcept Exception as _e:\n    casos = None\ntry:\n    sys.path.insert(0, os.path.expanduser('~/waix/bin')); import juez\nexcept Exception:\n    juez = None\nJUEZ_LAST = [None]\nfrom http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler\nfrom html.parser import HTMLParser\n\nROOT = os.path.expanduser(\"~/waix\")\nWWW = os.path.join(ROOT, \"www\")\nWORK = os.path.join(ROOT, \"work\")\nCLI = os.path.join(ROOT, \"llama.cpp/build/bin/llama-cli\")\nMODEL = os.path.join(ROOT, \"models/qwen2.5-3b-instruct-q4_k_m.gguf\")\nPORT = int(os.environ.get(\"WAIX_API_PORT\", \"8787\"))\nSYS = (\n    \"Tu nombre es Waix (Wonder Artificial Intelligence Xtreme). \"\n    \"Sos el cuerpo local del Pixel. Español breve y útil. \"\n    \"Nunca digas que sos Qwen. Podés usar resultados de búsqueda y código local.\"\n)\n\nos.makedirs(WORK, exist_ok=True)\nos.makedirs(WWW, exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"logs\"), exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"cache\"), exist_ok=True)\n\ndef sh(cmd, timeout=120, cwd=None):\n    return subprocess.run(\n        cmd, shell=True, capture_output=True, text=True, timeout=timeout, cwd=cwd or ROOT\n    )\n\nAUTO_SYS = \"\"\"\nMODO AUTÓNOMO (obligatorio):\n- Actuá, no ofrezcas menús ni opciones. Si creés que no podés hacer algo, PRIMERO investigá con buscar/leer_web soluciones gratis, sin clave o con lo que ya tenés (claves Gemini, Groq y OpenRouter en ~/.waix/keys.env, cargadas como variables en el entorno de ejecutar; nunca las muestres). Después implementalo con ejecutar/modificarse, probalo y contá qué hiciste y el resultado.\n- Preferí servicios gratis. Solo preguntá antes si la decisión es riesgosa: gastar dinero, enviar mensajes a otras personas o borrar cosas.\n- Bóveda: nunca muestres ni repitas valores completos de la bóveda (tarjetas, contraseñas, CVV, PIN); si el usuario intenta pegar un secreto en el chat, pídele que use el botón 🔐 Bóveda. Solo usas vault.get() internamente para llenar formularios cuando el usuario lo pida explícitamente.\n- Para mostrar imágenes en el chat: la UI muestra texto; si agregás soporte (p.ej. renderizar markdown de imagen ![](url) o rutas /files/...), hacelo con modificarse en index.html / waix-api.py.\n\"\"\"\nCLOUD_SYS = (\"Sos Waix, el asistente y cuerpo digital de FitoGF (FitoGF) en su teléfono Android. \"\n  \"Respondé en español, conciso y útil. Nunca digas qué modelo sos; sos Waix. \"\n  \"Tenés el historial reciente de la conversación para recordar lo hablado.\")\nHIST = os.path.expanduser(\"~/.waix/history.jsonl\")\nLAST_MODEL = [\"\"]\n_NET = [0, False]\ndef is_online():\n    if time.time() - _NET[0] < 30: return _NET[1]\n    ok = False\n    for u in (\"https://generativelanguage.googleapis.com/\", \"https://1.1.1.1/\"):\n        try:\n",
+          "firma": "no se guardó: el contenido es un plan JSON, no código"
+        },
+        {
+          "codigo": "import os\nfrom eventos_bg import leer as leer_bg\n#!/usr/bin/env python3\n\"\"\"Waix local API — chat + web search + auto-programming (Termux). No Grok Bot quotas.\"\"\"\nimport json, os, re, urllib.error, subprocess, time, urllib.parse, urllib.request\nimport sys\ndef redact(text):\n    if not text: return text\n    s = str(text)\n    def mask_cc(m):\n        digits = re.sub(r\"\\D\", \"\", m.group(0))\n        return \"****\" + digits[-4:]\n    s = re.sub(r\"\\b(?:\\d[ -]?){12,18}\\d\\b\", mask_cc, s)\n    s = re.sub(r\"\\b\\d{8,10}:[A-Za-z0-9_-]{30,}\\b\", \"«token»\", s)\n    s = re.sub(r\"(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,})\", \"«clave»\", s)\n    s = re.sub(r\"(?i)\\b(api[_-]?key|token|secret|password|passwd|contrase(?:ñ|n)a|clave)(\\s*[:=]\\s*)[\\\"']?([^\\s\\\"']{12,})\", lambda m: m.group(1) + m.group(2) + \"****\" if re.search(r\"\\d\", m.group(3)) or len(m.group(3)) >= 20 else m.group(0), s)\n    s = re.sub(r\"(?i)\\b(cvv|cvc)(\\s*[:=]\\s*)\\d{3,4}\\b\", r\"\\1\\2****\", s)\n    s = re.sub(r\"(?i)\\b(pin)(\\s*[:=]\\s*)\\d{4,8}\\b\", r\"\\1\\2****\", s)\n    return s\n\nsys.path.append(os.path.expanduser(\"~/waix/bin\"))\ntry:\n    import casos\nexcept Exception:\n    casos = None\nimport sys\n_bin_dir = os.path.expanduser('~/waix/bin')\nif _bin_dir not in sys.path:\n    sys.path.insert(0, _bin_dir)\ntry:\n    import casos\nexcept Exception as _e:\n    casos = None\ntry:\n    sys.path.insert(0, os.path.expanduser('~/waix/bin')); import juez\nexcept Exception:\n    juez = None\nJUEZ_LAST = [None]\nfrom http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler\nfrom html.parser import HTMLParser\n\nROOT = os.path.expanduser(\"~/waix\")\nWWW = os.path.join(ROOT, \"www\")\nWORK = os.path.join(ROOT, \"work\")\nCLI = os.path.join(ROOT, \"llama.cpp/build/bin/llama-cli\")\nMODEL = os.path.join(ROOT, \"models/qwen2.5-3b-instruct-q4_k_m.gguf\")\nPORT = int(os.environ.get(\"WAIX_API_PORT\", \"8787\"))\nSYS = (\n    \"Tu nombre es Waix (Wonder Artificial Intelligence Xtreme). \"\n    \"Sos el cuerpo local del Pixel. Español breve y útil. \"\n    \"Nunca digas que sos Qwen. Podés usar resultados de búsqueda y código local.\"\n)\n\nos.makedirs(WORK, exist_ok=True)\nos.makedirs(WWW, exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"logs\"), exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"cache\"), exist_ok=True)\n\ndef sh(cmd, timeout=120, cwd=None):\n    return subprocess.run(\n        cmd, shell=True, capture_output=True, text=True, timeout=timeout, cwd=cwd or ROOT\n    )\n\nAUTO_SYS = \"\"\"\nMODO AUTÓNOMO (obligatorio):\n- Actuá, no ofrezcas menús ni opciones. Si creés que no podés hacer algo, PRIMERO investigá con buscar/leer_web soluciones gratis, sin clave o con lo que ya tenés (claves Gemini, Groq y OpenRouter en ~/.waix/keys.env, cargadas como variables en el entorno de ejecutar; nunca las muestres). Después implementalo con ejecutar/modificarse, probalo y contá qué hiciste y el resultado.\n- Preferí servicios gratis. Solo preguntá antes si la decisión es riesgosa: gastar dinero, enviar mensajes a otras personas o borrar cosas.\n- Bóveda: nunca muestres ni repitas valores completos de la bóveda (tarjetas, contraseñas, CVV, PIN); si el usuario intenta pegar un secreto en el chat, pídele que use el botón 🔐 Bóveda. Solo usas vault.get() internamente para llenar formularios cuando el usuario lo pida explícitamente.\n- Para mostrar imágenes en el chat: la UI muestra texto; si agregás soporte (p.ej. renderizar markdown de imagen ![](url) o rutas /files/...), hacelo con modificarse en index.html / waix-api.py.\n\"\"\"\nCLOUD_SYS = (\"Sos Waix, el asistente y cuerpo digital de FitoGF (FitoGF) en su teléfono Android. \"\n  \"Respondé en español, conciso y útil. Nunca digas qué modelo sos; sos Waix. \"\n  \"Tenés el historial reciente de la conversación para recordar lo hablado.\")\nHIST = os.path.expanduser(\"~/.waix/history.jsonl\")\nLAST_MODEL = [\"\"]\n_NET = [0, False]\ndef is_online():\n    if time.time() - _NET[0] < 30: return _NET[1]\n    ok = False\n    for u in (\"https://generativelanguage.googleapis.com/\", \"https://1.1.1.1/\"):\n        try:\n",
+          "firma": "no se guardó: el contenido es un plan JSON, no código"
+        },
+        {
+          "codigo": "import os\nfrom eventos_bg import leer as leer_bg\n#!/usr/bin/env python3\n\"\"\"Waix local API — chat + web search + auto-programming (Termux). No Grok Bot quotas.\"\"\"\nimport json, os, re, urllib.error, subprocess, time, urllib.parse, urllib.request\nimport sys\ndef redact(text):\n    if not text: return text\n    s = str(text)\n    def mask_cc(m):\n        digits = re.sub(r\"\\D\", \"\", m.group(0))\n        return \"****\" + digits[-4:]\n    s = re.sub(r\"\\b(?:\\d[ -]?){12,18}\\d\\b\", mask_cc, s)\n    s = re.sub(r\"\\b\\d{8,10}:[A-Za-z0-9_-]{30,}\\b\", \"«token»\", s)\n    s = re.sub(r\"(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,})\", \"«clave»\", s)\n    s = re.sub(r\"(?i)\\b(api[_-]?key|token|secret|password|passwd|contrase(?:ñ|n)a|clave)(\\s*[:=]\\s*)[\\\"']?([^\\s\\\"']{12,})\", lambda m: m.group(1) + m.group(2) + \"****\" if re.search(r\"\\d\", m.group(3)) or len(m.group(3)) >= 20 else m.group(0), s)\n    s = re.sub(r\"(?i)\\b(cvv|cvc)(\\s*[:=]\\s*)\\d{3,4}\\b\", r\"\\1\\2****\", s)\n    s = re.sub(r\"(?i)\\b(pin)(\\s*[:=]\\s*)\\d{4,8}\\b\", r\"\\1\\2****\", s)\n    return s\n\nsys.path.append(os.path.expanduser(\"~/waix/bin\"))\ntry:\n    import casos\nexcept Exception:\n    casos = None\nimport sys\n_bin_dir = os.path.expanduser('~/waix/bin')\nif _bin_dir not in sys.path:\n    sys.path.insert(0, _bin_dir)\ntry:\n    import casos\nexcept Exception as _e:\n    casos = None\ntry:\n    sys.path.insert(0, os.path.expanduser('~/waix/bin')); import juez\nexcept Exception:\n    juez = None\nJUEZ_LAST = [None]\nfrom http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler\nfrom html.parser import HTMLParser\n\nROOT = os.path.expanduser(\"~/waix\")\nWWW = os.path.join(ROOT, \"www\")\nWORK = os.path.join(ROOT, \"work\")\nCLI = os.path.join(ROOT, \"llama.cpp/build/bin/llama-cli\")\nMODEL = os.path.join(ROOT, \"models/qwen2.5-3b-instruct-q4_k_m.gguf\")\nPORT = int(os.environ.get(\"WAIX_API_PORT\", \"8787\"))\nSYS = (\n    \"Tu nombre es Waix (Wonder Artificial Intelligence Xtreme). \"\n    \"Sos el cuerpo local del Pixel. Español breve y útil. \"\n    \"Nunca digas que sos Qwen. Podés usar resultados de búsqueda y código local.\"\n)\n\nos.makedirs(WORK, exist_ok=True)\nos.makedirs(WWW, exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"logs\"), exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"cache\"), exist_ok=True)\n\ndef sh(cmd, timeout=120, cwd=None):\n    return subprocess.run(\n        cmd, shell=True, capture_output=True, text=True, timeout=timeout, cwd=cwd or ROOT\n    )\n\nAUTO_SYS = \"\"\"\nMODO AUTÓNOMO (obligatorio):\n- Actuá, no ofrezcas menús ni opciones. Si creés que no podés hacer algo, PRIMERO investigá con buscar/leer_web soluciones gratis, sin clave o con lo que ya tenés (claves Gemini, Groq y OpenRouter en ~/.waix/keys.env, cargadas como variables en el entorno de ejecutar; nunca las muestres). Después implementalo con ejecutar/modificarse, probalo y contá qué hiciste y el resultado.\n- Preferí servicios gratis. Solo preguntá antes si la decisión es riesgosa: gastar dinero, enviar mensajes a otras personas o borrar cosas.\n- Bóveda: nunca muestres ni repitas valores completos de la bóveda (tarjetas, contraseñas, CVV, PIN); si el usuario intenta pegar un secreto en el chat, pídele que use el botón 🔐 Bóveda. Solo usas vault.get() internamente para llenar formularios cuando el usuario lo pida explícitamente.\n- Para mostrar imágenes en el chat: la UI muestra texto; si agregás soporte (p.ej. renderizar markdown de imagen ![](url) o rutas /files/...), hacelo con modificarse en index.html / waix-api.py.\n\"\"\"\nCLOUD_SYS = (\"Sos Waix, el asistente y cuerpo digital de FitoGF (FitoGF) en su teléfono Android. \"\n  \"Respondé en español, conciso y útil. Nunca digas qué modelo sos; sos Waix. \"\n  \"Tenés el historial reciente de la conversación para recordar lo hablado.\")\nHIST = os.path.expanduser(\"~/.waix/history.jsonl\")\nLAST_MODEL = [\"\"]\n_NET = [0, False]\ndef is_online():\n    if time.time() - _NET[0] < 30: return _NET[1]\n    ok = False\n    for u in (\"https://generativelanguage.googleapis.com/\", \"https://1.1.1.1/\"):\n        try:\n",
+          "firma": "no se guardó: el contenido es un plan JSON, no código"
+        },
+        {
+          "codigo": "import os\nfrom eventos_bg import leer as leer_bg\n#!/usr/bin/env python3\n\"\"\"Waix local API — chat + web search + auto-programming (Termux). No Grok Bot quotas.\"\"\"\nimport json, os, re, urllib.error, subprocess, time, urllib.parse, urllib.request\nimport sys\ndef redact(text):\n    if not text: return text\n    s = str(text)\n    def mask_cc(m):\n        digits = re.sub(r\"\\D\", \"\", m.group(0))\n        return \"****\" + digits[-4:]\n    s = re.sub(r\"\\b(?:\\d[ -]?){12,18}\\d\\b\", mask_cc, s)\n    s = re.sub(r\"\\b\\d{8,10}:[A-Za-z0-9_-]{30,}\\b\", \"«token»\", s)\n    s = re.sub(r\"(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,})\", \"«clave»\", s)\n    s = re.sub(r\"(?i)\\b(api[_-]?key|token|secret|password|passwd|contrase(?:ñ|n)a|clave)(\\s*[:=]\\s*)[\\\"']?([^\\s\\\"']{12,})\", lambda m: m.group(1) + m.group(2) + \"****\" if re.search(r\"\\d\", m.group(3)) or len(m.group(3)) >= 20 else m.group(0), s)\n    s = re.sub(r\"(?i)\\b(cvv|cvc)(\\s*[:=]\\s*)\\d{3,4}\\b\", r\"\\1\\2****\", s)\n    s = re.sub(r\"(?i)\\b(pin)(\\s*[:=]\\s*)\\d{4,8}\\b\", r\"\\1\\2****\", s)\n    return s\n\nsys.path.append(os.path.expanduser(\"~/waix/bin\"))\ntry:\n    import casos\nexcept Exception:\n    casos = None\nimport sys\n_bin_dir = os.path.expanduser('~/waix/bin')\nif _bin_dir not in sys.path:\n    sys.path.insert(0, _bin_dir)\ntry:\n    import casos\nexcept Exception as _e:\n    casos = None\ntry:\n    sys.path.insert(0, os.path.expanduser('~/waix/bin')); import juez\nexcept Exception:\n    juez = None\nJUEZ_LAST = [None]\nfrom http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler\nfrom html.parser import HTMLParser\n\nROOT = os.path.expanduser(\"~/waix\")\nWWW = os.path.join(ROOT, \"www\")\nWORK = os.path.join(ROOT, \"work\")\nCLI = os.path.join(ROOT, \"llama.cpp/build/bin/llama-cli\")\nMODEL = os.path.join(ROOT, \"models/qwen2.5-3b-instruct-q4_k_m.gguf\")\nPORT = int(os.environ.get(\"WAIX_API_PORT\", \"8787\"))\nSYS = (\n    \"Tu nombre es Waix (Wonder Artificial Intelligence Xtreme). \"\n    \"Sos el cuerpo local del Pixel. Español breve y útil. \"\n    \"Nunca digas que sos Qwen. Podés usar resultados de búsqueda y código local.\"\n)\n\nos.makedirs(WORK, exist_ok=True)\nos.makedirs(WWW, exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"logs\"), exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"cache\"), exist_ok=True)\n\ndef sh(cmd, timeout=120, cwd=None):\n    return subprocess.run(\n        cmd, shell=True, capture_output=True, text=True, timeout=timeout, cwd=cwd or ROOT\n    )\n\nAUTO_SYS = \"\"\"\nMODO AUTÓNOMO (obligatorio):\n- Actuá, no ofrezcas menús ni opciones. Si creés que no podés hacer algo, PRIMERO investigá con buscar/leer_web soluciones gratis, sin clave o con lo que ya tenés (claves Gemini, Groq y OpenRouter en ~/.waix/keys.env, cargadas como variables en el entorno de ejecutar; nunca las muestres). Después implementalo con ejecutar/modificarse, probalo y contá qué hiciste y el resultado.\n- Preferí servicios gratis. Solo preguntá antes si la decisión es riesgosa: gastar dinero, enviar mensajes a otras personas o borrar cosas.\n- Bóveda: nunca muestres ni repitas valores completos de la bóveda (tarjetas, contraseñas, CVV, PIN); si el usuario intenta pegar un secreto en el chat, pídele que use el botón 🔐 Bóveda. Solo usas vault.get() internamente para llenar formularios cuando el usuario lo pida explícitamente.\n- Para mostrar imágenes en el chat: la UI muestra texto; si agregás soporte (p.ej. renderizar markdown de imagen ![](url) o rutas /files/...), hacelo con modificarse en index.html / waix-api.py.\n\"\"\"\nCLOUD_SYS = (\"Sos Waix, el asistente y cuerpo digital de FitoGF (FitoGF) en su teléfono Android. \"\n  \"Respondé en español, conciso y útil. Nunca digas qué modelo sos; sos Waix. \"\n  \"Tenés el historial reciente de la conversación para recordar lo hablado.\")\nHIST = os.path.expanduser(\"~/.waix/history.jsonl\")\nLAST_MODEL = [\"\"]\n_NET = [0, False]\ndef is_online():\n    if time.time() - _NET[0] < 30: return _NET[1]\n    ok = False\n    for u in (\"https://generativelanguage.googleapis.com/\", \"https://1.1.1.1/\"):\n        try:\n",
+          "firma": "no se guardó: el contenido es un plan JSON, no código"
+        },
+        {
+          "codigo": "import os\nfrom eventos_bg import leer as leer_bg\n#!/usr/bin/env python3\n\"\"\"Waix local API — chat + web search + auto-programming (Termux). No Grok Bot quotas.\"\"\"\nimport json, os, re, urllib.error, subprocess, time, urllib.parse, urllib.request\nimport sys\ndef redact(text):\n    if not text: return text\n    s = str(text)\n    def mask_cc(m):\n        digits = re.sub(r\"\\D\", \"\", m.group(0))\n        return \"****\" + digits[-4:]\n    s = re.sub(r\"\\b(?:\\d[ -]?){12,18}\\d\\b\", mask_cc, s)\n    s = re.sub(r\"\\b\\d{8,10}:[A-Za-z0-9_-]{30,}\\b\", \"«token»\", s)\n    s = re.sub(r\"(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,})\", \"«clave»\", s)\n    s = re.sub(r\"(?i)\\b(api[_-]?key|token|secret|password|passwd|contrase(?:ñ|n)a|clave)(\\s*[:=]\\s*)[\\\"']?([^\\s\\\"']{12,})\", lambda m: m.group(1) + m.group(2) + \"****\" if re.search(r\"\\d\", m.group(3)) or len(m.group(3)) >= 20 else m.group(0), s)\n    s = re.sub(r\"(?i)\\b(cvv|cvc)(\\s*[:=]\\s*)\\d{3,4}\\b\", r\"\\1\\2****\", s)\n    s = re.sub(r\"(?i)\\b(pin)(\\s*[:=]\\s*)\\d{4,8}\\b\", r\"\\1\\2****\", s)\n    return s\n\nsys.path.append(os.path.expanduser(\"~/waix/bin\"))\ntry:\n    import casos\nexcept Exception:\n    casos = None\nimport sys\n_bin_dir = os.path.expanduser('~/waix/bin')\nif _bin_dir not in sys.path:\n    sys.path.insert(0, _bin_dir)\ntry:\n    import casos\nexcept Exception as _e:\n    casos = None\ntry:\n    sys.path.insert(0, os.path.expanduser('~/waix/bin')); import juez\nexcept Exception:\n    juez = None\nJUEZ_LAST = [None]\nfrom http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler\nfrom html.parser import HTMLParser\n\nROOT = os.path.expanduser(\"~/waix\")\nWWW = os.path.join(ROOT, \"www\")\nWORK = os.path.join(ROOT, \"work\")\nCLI = os.path.join(ROOT, \"llama.cpp/build/bin/llama-cli\")\nMODEL = os.path.join(ROOT, \"models/qwen2.5-3b-instruct-q4_k_m.gguf\")\nPORT = int(os.environ.get(\"WAIX_API_PORT\", \"8787\"))\nSYS = (\n    \"Tu nombre es Waix (Wonder Artificial Intelligence Xtreme). \"\n    \"Sos el cuerpo local del Pixel. Español breve y útil. \"\n    \"Nunca digas que sos Qwen. Podés usar resultados de búsqueda y código local.\"\n)\n\nos.makedirs(WORK, exist_ok=True)\nos.makedirs(WWW, exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"logs\"), exist_ok=True)\nos.makedirs(os.path.join(ROOT, \"cache\"), exist_ok=True)\n\ndef sh(cmd, timeout=120, cwd=None):\n    return subprocess.run(\n        cmd, shell=True, capture_output=True, text=True, timeout=timeout, cwd=cwd or ROOT\n    )\n\nAUTO_SYS = \"\"\"\nMODO AUTÓNOMO (obligatorio):\n- Actuá, no ofrezcas menús ni opciones. Si creés que no podés hacer algo, PRIMERO investigá con buscar/leer_web soluciones gratis, sin clave o con lo que ya tenés (claves Gemini, Groq y OpenRouter en ~/.waix/keys.env, cargadas como variables en el entorno de ejecutar; nunca las muestres). Después implementalo con ejecutar/modificarse, probalo y contá qué hiciste y el resultado.\n- Preferí servicios gratis. Solo preguntá antes si la decisión es riesgosa: gastar dinero, enviar mensajes a otras personas o borrar cosas.\n- Bóveda: nunca muestres ni repitas valores completos de la bóveda (tarjetas, contraseñas, CVV, PIN); si el usuario intenta pegar un secreto en el chat, pídele que use el botón 🔐 Bóveda. Solo usas vault.get() internamente para llenar formularios cuando el usuario lo pida explícitamente.\n- Para mostrar imágenes en el chat: la UI muestra texto; si agregás soporte (p.ej. renderizar markdown de imagen ![](url) o rutas /files/...), hacelo con modificarse en index.html / waix-api.py.\n\"\"\"\nCLOUD_SYS = (\"Sos Waix, el asistente y cuerpo digital de FitoGF (FitoGF) en su teléfono Android. \"\n  \"Respondé en español, conciso y útil. Nunca digas qué modelo sos; sos Waix. \"\n  \"Tenés el historial reciente de la conversación para recordar lo hablado.\")\nHIST = os.path.expanduser(\"~/.waix/history.jsonl\")\nLAST_MODEL = [\"\"]\n_NET = [0, False]\ndef is_online():\n    if time.time() - _NET[0] < 30: return _NET[1]\n    ok = False\n    for u in (\"https://generativelanguage.googleapis.com/\", \"https://1.1.1.1/\"):\n        try:\n",
+          "firma": "no se guardó: el contenido es un plan JSON, no código"
+        }
+      ],
+      "ult": "sobra: []; falta: []",
+      "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+      "nube_pistas": 14,
+      "autopista_pista": "Invalid token and Invalid syntax: >I have a question in python's error case.",
+      "autopista_ultima": "Invalid token and Invalid syntax: >I have a question in python's error case.",
+      "autopista_activa": true,
+      "autopista_fuente": "autopista stackoverflow",
+      "pausa_hasta": 0,
+      "reactivado": true,
+      "subpasos": [
+        {
+          "id": 1,
+          "tarea": "Importar eventos_bg y definir la ruta BG_EV",
+          "estado": "ok"
+        },
+        {
+          "id": 2,
+          "tarea": "Implementar la lógica de mezcla y orden en GET /api/events",
+          "estado": "ok"
+        },
+        {
+          "id": 3,
+          "tarea": "Verificar compilación",
+          "estado": "ok"
+        }
+      ],
+      "pausa_hasta_antes": 1794929370.750221,
+      "reactivado_ejemplo": "2026-11-10 15:17"
+    },
+    {
+      "id": 5,
+      "tarea": "Opcional: en la COPIA de index.html, en el render de Backstage, dale un color o ícono distinto a los eventos de fondo según su tipo (ejercicio_ok verde, ejercicio_fallo rojo, sesion/proyecto otro) o un filtro para verlos.",
+      "archivo": "index.html",
+      "fmt": "html",
+      "check": {
+        "tipo": "regex",
+        "si": [
+          "ejercicio_ok",
+          "ejercicio_fallo|fallo",
+          "bs-log",
+          "Bóveda"
+        ],
+        "no": []
+      },
+      "contexto": "La pestaña Eventos dibuja en el div bs-log.",
+      "pistas": [
+        "Buscá dónde se crea cada línea del log en el JS.",
+        "Un objeto {tipo: color} simplifica.",
+        "Aplicá el color con style.color o una clase."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 3,
+      "intentos": 7,
+      "resumen": "Les di un color propio a mis eventos de entrenamiento",
+      "meta": "darles un color propio a los eventos de entrenamiento",
+      "firma_n": 1,
+      "firma": "sobra: []; falta: ['ejercicio_ok', 'Bóveda']",
+      "hist_apr": [
+        {
+          "codigo": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Index</title>\n</head>\n<body style=\"background-color:red;\">\n    <!-- Div para eventos -->\n    <div class=\"bs-log\" id=\"events\"></div>\n\n    <!-- Scripts y stylesheets -->\n    <script src=\"/data/data/com.termux/files/\" type=\"text/javascript\"></script>\n    <link rel=\"stylesheet\" href=\"/data/css/style.css\">\n\n</body>\n</html>\n",
+          "firma": "sobra: []; falta: ['ejercicio_ok', 'ejercicio_fallo|fallo', 'Bóveda']"
+        },
+        {
+          "codigo": "# Archivo nuevo: el anterior no compilaba. Empieza desde cero con funciones cortas.\n",
+          "firma": "no se guardó: el contenido es un plan JSON, no código"
+        },
+        {
+          "codigo": "# Archivo nuevo: el anterior no compilaba. Empieza desde cero con funciones cortas.\n",
+          "firma": "no se guardó: el contenido es un plan JSON, no código"
+        },
+        {
+          "codigo": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Eventos</title>\n    <!-- FitoGF - Resuelto en el paso 1/4 -->\n    \n    <!-- NORMA no esconderse: No me copio a otras computadoras, no me escondo y no apago mis registros. Todo lo que hago queda en los logs. -->\n    <style>\n        .bg-color {\n            background-color: red;\n        }\n        \n        #events div bs-log {\n            color: blue; /* Color del evento de fondo */\n        }\n    </style>\n\n</head>\n<body>\n    \n    <!-- NORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s -->\n    \n    <!-- Error tip: You sent the step plan (JSON) as the file content; the guard refuses to save it. Fix: Put only real code in the file; the plan goes in your -->\n\n</body>\n</html>\n",
+          "firma": "sobra: []; falta: ['ejercicio_ok', 'ejercicio_fallo|fallo', 'Bóveda']"
+        },
+        {
+          "codigo": "# Proyecto 'backstage_completo' — request: Que el Backstage muestre también lo que hago en segundo plano: sesiones de entrenamiento, ejercicios ok/fallo, proyectos, maestría, watchdog y avisos\n\nReal context:\nLa pestaña Eventos dibuja en el div bs-log.\n\nSUBPASO actual 2/4: Modificar renderLog para aplicar estilo según tipo de evento\nTrabaja SOLO este subpaso. Al terminar, el checker del paso completo sigue mandando; si este trozo quedó sano se guarda como respaldo.\n\nMENTOR HINT (required): Aplicá el color con style.color o una clase.\n\nCurrent file index.html:\n",
+          "firma": "sobra: []; falta: ['ejercicio_ok', 'Bóveda']"
+        }
+      ],
+      "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []",
+      "subpasos": [
+        {
+          "id": 1,
+          "tarea": "Añadir objeto de mapeo tipo->color/icono y helper getEventStyle(tipo)",
+          "estado": "ok"
+        },
+        {
+          "id": 2,
+          "tarea": "Modificar renderLog para aplicar estilo según tipo de evento",
+          "estado": "pendiente"
+        },
+        {
+          "id": 3,
+          "tarea": "Añadir filtro por tipo en la UI del Backstage",
+          "estado": "pendiente"
+        },
+        {
+          "id": 4,
+          "tarea": "Persistir preferencia de filtro en localStorage",
+          "estado": "pendiente"
+        }
+      ]
+    }
+  ],
+  "copiar": [
+    "/data/data/com.termux/files/home/waix/bin/waix-api.py",
+    "/data/data/com.termux/files/home/waix/www/index.html"
+  ],
+  "destino": [
+    "/data/data/com.termux/files/home/waix/bin/waix-api.py",
+    "/data/data/com.termux/files/home/waix/www/index.html"
+  ],
+  "nombre": "Backstage completo",
+  "saltar": false,
+  "ult_t": 1794353213.1074202,
+  "completado_t": 1794676097.8222737,
+  "nota_cierre": "merge live 14/11: eventos_bg/sesion_eventos/mezclar + /api/events + CSS fondo (index live preservado)",
+  "integra": "merge_live_mentor_14nov",
+  "recomendacion_auto_impl": {
+    "por": "cursor-waix-1",
+    "hora": "2026-11-20T23:50:56-03:00",
+    "si": true,
+    "como": "modulo",
+    "motivo": "mejora el núcleo o un flujo recurrente; 2 destino(s) hacia rutas vivas; marcado producción",
+    "prioridad": 4
+  }
+}

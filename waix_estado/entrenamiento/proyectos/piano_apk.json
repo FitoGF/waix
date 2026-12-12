@@ -1,0 +1,494 @@
+{
+ "slug": "piano_apk",
+ "nombre": "Piano APK externo (🎹 teclado, fuera de Waix)",
+ "pedido": "Cuando dibujo_por_etapas esté en producción (ya lo está): hacer un 🎹 teclado piano como aplicación Android EXTERNA a Waix (no meterlo en com.waix.body / ~/waix/apk-src). applicationId/paquete distinto (com.waix.piano). Compilar .apk. No instalar en el teléfono sin OK de FitoGF.",
+ "creado": 1794679500.7974863,
+ "estado": "produccion",
+ "prioridad": 1.9,
+ "urgente": false,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe plan.md: parte el pedido en al menos 5 pasos concretos con '-'. Debe mencionar: (1) applicationId com.waix.piano distinto de com.waix.body, (2) árbol ~/waix/piano-apk-src separado de apk-src, (3) teclado + sonido, (4) compilar .apk, (5) no instalar sin OK.",
+   "archivo": "plan.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "plan"
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "Cada línea del plan empieza con '-'.",
+    "Incluí el applicationId com.waix.piano explícito.",
+    "Separá 'compilar' de 'instalar': instalar queda para después del OK."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "titulo": "Plan del APK externo",
+   "ult": "pasos en el plan: 3 (mínimo 3)"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe frecuencias.py con hz(n: int) -> float: frecuencia en Hz de la nota MIDI n (A4 = MIDI 69 = 440 Hz). Fórmula: 440 * 2**((n-69)/12). Sin internet.",
+   "archivo": "frecuencias.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import frecuencias as F; print(round(F.hz(69),1), round(F.hz(60),2), round(F.hz(81),2))",
+    "esperado": "440.0 261.63 880.0"
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "MIDI 69 es La 440.",
+    "Usá 2**((n-69)/12), no tablas fijas.",
+    "El check redondea: 60→261.63, 81→880.0."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "titulo": "Frecuencias MIDI",
+   "firma_n": 1,
+   "firma": "NameError: name 'SOLO' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "def frecuencia(n):\n    return 440 * 2 ** ((n - 69) / 12)\n\n# Test cases:\nprint(frecuencia(69)) # A4 = MIDI:69, Hz:440.0\n\nprint(frecuencia(78)) # B3 = MIDI:78, Hz:440.5\n",
+     "firma": "AttributeError: module 'frecuencias' has no attribute 'hz"
+    },
+    {
+     "codigo": "def frecuencia(n):\n    return 440 * 2 ** ((n - 69) / 12)\n\n# Test cases:\nprint(frecuencia(8))   # Should print the frequency of A4 (C4)\nprint(frecuencia(7))   # Should print the frequency of B3 (D3)\n",
+     "firma": "AttributeError: module 'frecuencias' has no attribute 'hz"
+    },
+    {
+     "codigo": "SOLO\n",
+     "firma": "NameError: name 'SOLO' is not defined"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='440.0 261.63 880.0' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe reglas.md con exactamente estas ideas (en tus palabras, pero deben aparecer las cadenas): com.waix.piano, com.waix.body, piano-apk-src, apk-src, y la frase 'no instalar sin OK'. Explicá que el piano es externo a la app Waix.",
+   "archivo": "reglas.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "com\\.waix\\.piano",
+     "com\\.waix\\.body",
+     "piano-apk-src",
+     "apk-src",
+     "no instalar sin OK"
+    ],
+    "no": []
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "Las cinco cadenas del check tienen que aparecer literales.",
+    "Dejá claro: no tocar el APK de Waix.",
+    "Instalar ≠ compilar."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "titulo": "Reglas de aislamiento",
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['com\\\\.waix\\\\.piano', 'piano-apk-src', 'apk-src', 'no instalar sin OK']",
+   "hist_apr": [
+    {
+     "codigo": "Com.Waix.piano := \"Teclado piano como aplicación Android EXTERNA a Waix\";\ncom.waix.body := \"\";\npiano_apk_src := \"/path/to/piano.apk\"; // Replace with the actual path to your apk file\n\nfrase_instalar_sin_ok := \"no instalo sin OK\";\n\nreglas.md = \"\"\"\n# Reglas.md\n\nCom.Waix.piano: Teclado piano como aplicación Android EXTERNA a Waix.\n\npiano_apk_src: /path/to/piano.apk; // Replace with the actual path to your apk file\n\"\"\"\n",
+     "firma": "sobra: []; falta: ['com\\\\.waix\\\\.piano', 'piano-apk-src', 'apk-src', 'no instalar sin OK']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []"
+  },
+  {
+   "id": 4,
+   "tarea": "Escribe esqueleto.py con crear(destino) que cree el árbol Android mínimo en destino: settings.gradle con rootProject.name = 'WaixPiano'; app/build.gradle con namespace 'com.waix.piano' y applicationId \"com.waix.piano\" (compileSdk 34, minSdk 28). No copies ni modifiques ~/waix/apk-src. Al final del archivo, si __name__ == '__main__': crear(os.path.expanduser('~/waix/piano-apk-src')).",
+   "archivo": "esqueleto.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,tempfile,esqueleto as E;d=tempfile.mkdtemp(prefix='piano_');E.crear(d);g=open(os.path.join(d,'app','build.gradle')).read();s=open(os.path.join(d,'settings.gradle')).read();print(('com.waix.piano' in g and 'applicationId' in g and \"com.waix.body\" not in g and 'WaixPiano' in s and os.path.isdir(os.path.join(d,'app'))))",
+    "esperado": "True"
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "os.makedirs(..., exist_ok=True) para app/.",
+    "applicationId con comillas dobles como en Gradle.",
+    "Prohibido importar o leer apk-src de Waix."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "titulo": "Esqueleto Gradle com.waix.piano",
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "ult": "[nube qwen/qwen3.8-27b] salida='True' error=''"
+  },
+  {
+   "id": 5,
+   "tarea": "Escribe materializar.py que: (1) importe esqueleto; (2) llame esqueleto.crear(os.path.expanduser('~/waix/piano-apk-src')); (3) verifique que app/build.gradle contiene applicationId \"com.waix.piano\" y NO contiene com.waix.body; (4) imprima exactamente OK. No ejecutes gradle ni adb.",
+   "archivo": "materializar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import runpy; runpy.run_path('materializar.py'); import os; g=open(os.path.expanduser('~/waix/piano-apk-src/app/build.gradle')).read(); print('com.waix.piano' in g and 'com.waix.body' not in g)",
+    "esperado": "True"
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "El script debe imprimir OK al terminar bien.",
+    "Releé el build.gradle después de crear().",
+    "Si com.waix.body aparece, fallaste el aislamiento."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 5,
+   "intentos": 17,
+   "titulo": "Materializar esqueleto real",
+   "firma_n": 1,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "import os\nimport esqueleto\n\ndef main():\n    destino = os.path.expanduser('~/waix/piano-apk-src')\n    esqueleto.crear(destino)\n    ruta_gradle = os.path.join(destino, 'app', 'build.gradle')\n    with open(ruta_gradle, 'r', encoding='utf-8') as f:\n        contenido = f.read()\n    if 'applicationId \"com.waix.piano\"' not in contenido:\n        raise ValueError(\"Falta applicationId com.waix.piano\")\n    if 'com.waix.body' in contenido:\n        raise ValueError(\"Contiene com.waix.body prohibido\")\n    print(\"OK\")\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\nimport esqueleto\n\ndef main():\n    destino = os.path.expanduser('~/waix/piano-apk-src')\n    esqueleto.crear(destino)\n    ruta_gradle = os.path.join(destino, 'app', 'build.gradle')\n    with open(ruta_gradle, 'r', encoding='utf-8') as f:\n        contenido = f.read()\n    if 'applicationId \"com.waix.piano\"' not in contenido:\n        raise ValueError(\"Falta applicationId com.waix.piano\")\n    if 'com.waix.body' in contenido:\n        raise ValueError(\"Contiene com.waix.body prohibido\")\n    print(\"OK\")\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\nimport esqueleto\n\ndef main():\n    destino = os.path.expanduser('~/waix/piano-apk-src')\n    esqueleto.crear(destino)\n    ruta_gradle = os.path.join(destino, 'app', 'build.gradle')\n    with open(ruta_gradle, 'r', encoding='utf-8') as f:\n        contenido = f.read()\n    if 'applicationId \"com.waix.piano\"' not in contenido:\n        raise ValueError(\"Falta applicationId com.waix.piano\")\n    if 'com.waix.body' in contenido:\n        raise ValueError(\"Contiene com.waix.body prohibido\")\n    print(\"OK\")\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\nimport esqueleto\n\ndef main():\n    destino = os.path.expanduser('~/waix/piano-apk-src')\n    esqueleto.crear(destino)\n    ruta_gradle = os.path.join(destino, 'app', 'build.gradle')\n    with open(ruta_gradle, 'r', encoding='utf-8') as f:\n        contenido = f.read()\n    if 'applicationId \"com.waix.piano\"' not in contenido:\n        raise ValueError(\"Falta applicationId com.waix.piano\")\n    if 'com.waix.body' in contenido:\n        raise ValueError(\"Contiene com.waix.body prohibido\")\n    print(\"OK\")\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "import os\nimport esqueleto\n\ndef main():\n    destino = os.path.expanduser('~/waix/piano-apk-src')\n    esqueleto.crear(destino)\n    ruta_gradle = os.path.join(destino, 'app', 'build.gradle')\n    with open(ruta_gradle, 'r', encoding='utf-8') as f:\n        contenido = f.read()\n    if 'applicationId \"com.waix.piano\"' not in contenido:\n        raise ValueError(\"Falta applicationId com.waix.piano\")\n    if 'com.waix.body' in contenido:\n        raise ValueError(\"Contiene com.waix.body prohibido\")\n    print(\"OK\")\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "salida='True' error=''",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "nube_pistas": 2
+  },
+  {
+   "id": 6,
+   "tarea": "Escribe PianoActivity.java (texto Java completo en este workdir): Activity con teclado de al menos 8 teclas blancas (C4..C5). Al tocar una tecla, generar tono con AudioTrack (onda seno usando frecuencia tipo 440*2^((midi-69)/12)). Debe contener las cadenas: class PianoActivity, AudioTrack, com.waix.piano, y al menos onTouch o setOnClickListener. Sin WebView de Waix ni localhost:8787.",
+   "archivo": "PianoActivity.java",
+   "fmt": "java",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "class\\s+PianoActivity",
+     "AudioTrack",
+     "com\\.waix\\.piano",
+     "onTouch|setOnClickListener",
+     "440|Math\\.pow|midi"
+    ],
+    "no": [
+     "com\\.waix\\.body",
+     "localhost:8787",
+     "WebView"
+    ]
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "Una Activity basta; las teclas pueden ser Button en un LinearLayout horizontal.",
+    "AudioTrack en modo stream o static con samples cortos.",
+    "Package com.waix.piano al tope del archivo."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "titulo": "Teclado + AudioTrack (Java)",
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['onTouch|setOnClickListener']",
+   "hist_apr": [
+    {
+     "codigo": "package com.waix.piano;\n\nimport android.os.Bundle;\nimport androidx.appcompat.app.AppCompatActivity;\n\npublic class PianoActivity extends AppCompatActivity {\n\n    private AudioTrack audioTrack = new AudioTrack(AudioManager.STREAM_MUSIC);\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        setContentView(R.layout.activity_piano);\n\n        // Set the default key repeat rate to 120 Hz.\n        setDefaultKeyRepeatRate(120f, true);\n\n        // Start playing a tone with a frequency of 440Hz * (2^((midi-69)/12)).\n        startTone();\n    }\n\n    private void startTone() {\n        if (!audioTrack.isPlaying()) {\n            audioTrack.play();\n        }\n    }\n\n    @Override\n    protected void onDestroy() {\n        super.onDestroy();\n        // Stop playing the tone when the activity is destroyed.\n        stopTone();\n    }\n\n    private void setDefaultKeyRepeatRate(float rate, boolean repeat) {\n        if (rate == 0f || repeat) return;\n\n        int keyCount = audioTrack.getSampleSize(1);\n        float[] sample = new float[keyCount];\n\n        // Generate a sine wave with the specified frequency.\n        for (int i = 0; i < keyCount; ++i) {\n            double freq = Math.pow(440, ((double)i / 12));\n            sample[i] = (freq * Math.sin(freq * Double.PI)) / 69;\n        }\n\n        // Set the default repeat rate.\n        audioTrack.setSampleSize(1);\n        audioTrack.setRepeatMode(repeat ? AudioTrack.REPEAT_MODE_ONE_TIME : AudioTrack.REPEAT_MODE_NONE);\n        audioTrack.setSample(sample, keyCount);\n\n    }\n}\n",
+     "firma": "sobra: []; falta: ['onTouch|setOnClickListener']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []"
+  },
+  {
+   "id": 7,
+   "tarea": "Escribe AndroidManifest.xml para el piano: package/activity PianoActivity como launcher. Debe mencionar com.waix.piano y PianoActivity y MAIN/LAUNCHER. No menciones com.waix.body ni waix-api.",
+   "archivo": "AndroidManifest.xml",
+   "fmt": "xml",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "com\\.waix\\.piano",
+     "PianoActivity",
+     "MAIN",
+     "LAUNCHER"
+    ],
+    "no": [
+     "com\\.waix\\.body",
+     "waix-api"
+    ]
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "activity android:name=\".PianoActivity\" o nombre completo.",
+    "intent-filter con MAIN y LAUNCHER.",
+    "Sin permisos de cámara/mic si no hacen falta."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "titulo": "Manifest del piano",
+   "firma_n": 1,
+   "firma": "sobra: ['com\\\\.waix\\\\.body', 'waix-api']; falta: ['MAIN', 'LAUNCHER']",
+   "hist_apr": [
+    {
+     "codigo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<manifest xmlns:android=\"http://schemas.android.com/apk/deliverables\"\n    package=\".activity.PianoActivity\">\n    <application android:name=\".MainActivity\">\n        <intent-filter>\n            <action android:name=\".IntentAction\"/>\n            <category android:name=\".IntentCategory\"/>\n        </intent-filter>\n\n        <!-- Menciona com.waix.piano y PianoActivity -->\n        <meta-data\n            android:name=\"com.waix.piano\"\n            android:value=\".MainActivity\"/>\n\n        <!-- Main/Launcher -->\n        <activity android:name=\".MainActivity\">\n            <intent-filter>\n                <action android:name=\".IntentAction\"/>\n                <category android:name=\".IntentCategory\"/>\n            </intent-filter>\n\n            <!-- Menciona com.waix.body y waix-api -->\n            <meta-data\n                android:name=\"com.waix.body\"\n                android:value=\".MainActivity\"/>\n\n        </activity>\n\n    </application>\n</manifest>\n",
+     "firma": "sobra: ['com\\\\.waix\\\\.body', 'waix-api']; falta: ['MAIN', 'LAUNCHER']"
+    }
+   ],
+   "ult": "sobra: []; falta: []"
+  },
+  {
+   "id": 8,
+   "tarea": "Escribe instalar_fuentes.py: copia PianoActivity.java a ~/waix/piano-apk-src/app/src/main/java/com/waix/piano/PianoActivity.java y AndroidManifest.xml a ~/waix/piano-apk-src/app/src/main/AndroidManifest.xml (creá directorios). Verificá que el build.gradle siga con com.waix.piano y sin com.waix.body. Imprimí OK. No toques ~/waix/apk-src.",
+   "archivo": "instalar_fuentes.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import runpy,os; runpy.run_path('instalar_fuentes.py'); root=os.path.expanduser('~/waix/piano-apk-src'); j=os.path.join(root,'app/src/main/java/com/waix/piano/PianoActivity.java'); m=os.path.join(root,'app/src/main/AndroidManifest.xml'); g=open(os.path.join(root,'app/build.gradle')).read(); print(os.path.isfile(j) and os.path.isfile(m) and 'com.waix.piano' in g and 'com.waix.body' not in g and 'PianoActivity' in open(j).read())",
+    "esperado": "OK\nTrue"
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "os.makedirs(..., exist_ok=True) antes de copiar.",
+    "shutil.copy2 desde el workdir actual.",
+    "No uses rutas de apk-src."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 25,
+   "intentos": 410,
+   "titulo": "Instalar fuentes en piano-apk-src",
+   "firma_n": 0,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef insert_fuentes():\n    # Copia PianoActivity.java a ~/waix/piano-apk-src/app/src/main/java/com/waix/piano/PianoActivity.java y AndroidManifest.xml a ~/waix/piano-apk-src/app/src/main/AndroidManifest.xml (creá directorios).\n    if __name__ == \"__main__\":\n        instalar_fuentes()\n\n\nimport os\nimport shutil\n\ndef instalar_fuentes():\n    # Directorios destino\n    dest_java_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main/java/com/waix/piano\")\n    dest_manifest_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main\")\n    \n    # Crear directorios si no existen\n    os.makedirs(dest_java_dir, exist_ok=True)\n    os.makedirs(dest_manifest_dir, exist_ok=True)\n    \n    # Rutas de origen (asumimos que están en el directorio actual o una ruta relativa conocida del proyecto)\n    # Basado en el contexto, las fuentes deben estar disponibles para copiar.\n    # Asumo que PianoActivity.java y AndroidManifest.xml están en el directorio actual o en una carpeta 'src'\n    # Para robustez, busco en el directorio actual y en subdirectorios comunes.\n    \n    # Intento 1: Directorio actual\n    src_java = \"PianoActivity.java\"\n    src_manifest = \"AndroidManifest.xml\"\n    \n    # Si no están en el actual, quizás estén en una carpeta de fuentes del proyecto\n    if not os.path.exists(src_java):\n        # Buscar en ~/waix/piano-apk-src/src o similar\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"PianoActivity.java\")):\n                src_java = os.path.join(d, \"PianoActivity.java\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró PianoActivity.java\")\n            return False\n            \n    if not os.path.exists(src_manifest):\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"AndroidManifest.xml\")):\n                src_manifest = os.path.join(d, \"AndroidManifest.xml\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró AndroidManifest.xml\")\n            return False\n\n    # Copiar archivos\n    dest_java_path = os.path.join(dest_java_dir, \"PianoActivity.java\")\n    dest_manifest_path = os.path.join(dest_manifest_dir, \"AndroidManifest.xml\")\n    \n    try:\n        shutil.copy2(src_java, dest_java_path)\n        shutil.copy2(src_manifest, dest_manifest_path)\n    except Exception as e:\n        print(f\"Error al copiar archivos: {e}\")\n        return False\n\n    # Verificar build.gradle\n    build_gradle_path = os.path.expanduser(\"~/waix/piano-apk-src/app/build.gradle\")\n    if not os.path.exists(build_gradle_path):\n        print(\"Error: build.gradle no encontrado en el destino\")\n        return False\n\n    with open(build_gradle_path, 'r', encoding='utf-8') as f:\n        content = f.read()\n        \n    # Verificar que tenga com.waix.piano\n    if \"com.waix.piano\" not in content:\n        print(\"Error: build.gradle no contiene com.waix.piano\")\n        return False\n        \n    # Verificar que NO tenga com.waix.body\n    if \"com.waix.body\" in content:\n        print(\"Error: build.gradle contiene com.waix.body\")\n        return False\n\n    print(\"OK\")\n    return True\n\nif __name__ == \"__main__\":\n    instalar_fuentes()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import re\n\ndef insert_fuentes():\n    # Copia PianoActivity.java a ~/waix/piano-apk-src/app/src/main/java/com/waix/piano/PianoActivity.java y AndroidManifest.xml a ~/waix/piano-apk-src/app/src/main/AndroidManifest.xml (creá directorios).\n    if __name__ == \"__main__\":\n        instalar_fuentes()\n\n\nimport os\nimport shutil\n\ndef instalar_fuentes():\n    # Directorios destino\n    dest_java_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main/java/com/waix/piano\")\n    dest_manifest_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main\")\n    \n    # Crear directorios si no existen\n    os.makedirs(dest_java_dir, exist_ok=True)\n    os.makedirs(dest_manifest_dir, exist_ok=True)\n    \n    # Rutas de origen (asumimos que están en el directorio actual o una ruta relativa conocida del proyecto)\n    # Basado en el contexto, las fuentes deben estar disponibles para copiar.\n    # Asumo que PianoActivity.java y AndroidManifest.xml están en el directorio actual o en una carpeta 'src'\n    # Para robustez, busco en el directorio actual y en subdirectorios comunes.\n    \n    # Intento 1: Directorio actual\n    src_java = \"PianoActivity.java\"\n    src_manifest = \"AndroidManifest.xml\"\n    \n    # Si no están en el actual, quizás estén en una carpeta de fuentes del proyecto\n    if not os.path.exists(src_java):\n        # Buscar en ~/waix/piano-apk-src/src o similar\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"PianoActivity.java\")):\n                src_java = os.path.join(d, \"PianoActivity.java\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró PianoActivity.java\")\n            return False\n            \n    if not os.path.exists(src_manifest):\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"AndroidManifest.xml\")):\n                src_manifest = os.path.join(d, \"AndroidManifest.xml\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró AndroidManifest.xml\")\n            return False\n\n    # Copiar archivos\n    dest_java_path = os.path.join(dest_java_dir, \"PianoActivity.java\")\n    dest_manifest_path = os.path.join(dest_manifest_dir, \"AndroidManifest.xml\")\n    \n    try:\n        shutil.copy2(src_java, dest_java_path)\n        shutil.copy2(src_manifest, dest_manifest_path)\n    except Exception as e:\n        print(f\"Error al copiar archivos: {e}\")\n        return False\n\n    # Verificar build.gradle\n    build_gradle_path = os.path.expanduser(\"~/waix/piano-apk-src/app/build.gradle\")\n    if not os.path.exists(build_gradle_path):\n        print(\"Error: build.gradle no encontrado en el destino\")\n        return False\n\n    with open(build_gradle_path, 'r', encoding='utf-8') as f:\n        content = f.read()\n        \n    # Verificar que tenga com.waix.piano\n    if \"com.waix.piano\" not in content:\n        print(\"Error: build.gradle no contiene com.waix.piano\")\n        return False\n        \n    # Verificar que NO tenga com.waix.body\n    if \"com.waix.body\" in content:\n        print(\"Error: build.gradle contiene com.waix.body\")\n        return False\n\n    print(\"OK\")\n    return True\n\nif __name__ == \"__main__\":\n    instalar_fuentes()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import re\n\ndef insert_fuentes():\n    # Copia PianoActivity.java a ~/waix/piano-apk-src/app/src/main/java/com/waix/piano/PianoActivity.java y AndroidManifest.xml a ~/waix/piano-apk-src/app/src/main/AndroidManifest.xml (creá directorios).\n    if __name__ == \"__main__\":\n        instalar_fuentes()\n\n\nimport os\nimport shutil\n\ndef instalar_fuentes():\n    # Directorios destino\n    dest_java_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main/java/com/waix/piano\")\n    dest_manifest_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main\")\n    \n    # Crear directorios si no existen\n    os.makedirs(dest_java_dir, exist_ok=True)\n    os.makedirs(dest_manifest_dir, exist_ok=True)\n    \n    # Rutas de origen (asumimos que están en el directorio actual o una ruta relativa conocida del proyecto)\n    # Basado en el contexto, las fuentes deben estar disponibles para copiar.\n    # Asumo que PianoActivity.java y AndroidManifest.xml están en el directorio actual o en una carpeta 'src'\n    # Para robustez, busco en el directorio actual y en subdirectorios comunes.\n    \n    # Intento 1: Directorio actual\n    src_java = \"PianoActivity.java\"\n    src_manifest = \"AndroidManifest.xml\"\n    \n    # Si no están en el actual, quizás estén en una carpeta de fuentes del proyecto\n    if not os.path.exists(src_java):\n        # Buscar en ~/waix/piano-apk-src/src o similar\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"PianoActivity.java\")):\n                src_java = os.path.join(d, \"PianoActivity.java\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró PianoActivity.java\")\n            return False\n            \n    if not os.path.exists(src_manifest):\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"AndroidManifest.xml\")):\n                src_manifest = os.path.join(d, \"AndroidManifest.xml\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró AndroidManifest.xml\")\n            return False\n\n    # Copiar archivos\n    dest_java_path = os.path.join(dest_java_dir, \"PianoActivity.java\")\n    dest_manifest_path = os.path.join(dest_manifest_dir, \"AndroidManifest.xml\")\n    \n    try:\n        shutil.copy2(src_java, dest_java_path)\n        shutil.copy2(src_manifest, dest_manifest_path)\n    except Exception as e:\n        print(f\"Error al copiar archivos: {e}\")\n        return False\n\n    # Verificar build.gradle\n    build_gradle_path = os.path.expanduser(\"~/waix/piano-apk-src/app/build.gradle\")\n    if not os.path.exists(build_gradle_path):\n        print(\"Error: build.gradle no encontrado en el destino\")\n        return False\n\n    with open(build_gradle_path, 'r', encoding='utf-8') as f:\n        content = f.read()\n        \n    # Verificar que tenga com.waix.piano\n    if \"com.waix.piano\" not in content:\n        print(\"Error: build.gradle no contiene com.waix.piano\")\n        return False\n        \n    # Verificar que NO tenga com.waix.body\n    if \"com.waix.body\" in content:\n        print(\"Error: build.gradle contiene com.waix.body\")\n        return False\n\n    print(\"OK\")\n    return True\n\nif __name__ == \"__main__\":\n    instalar_fuentes()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import re\n\ndef insert_fuentes():\n    # Copia PianoActivity.java a ~/waix/piano-apk-src/app/src/main/java/com/waix/piano/PianoActivity.java y AndroidManifest.xml a ~/waix/piano-apk-src/app/src/main/AndroidManifest.xml (creá directorios).\n    if __name__ == \"__main__\":\n        instalar_fuentes()\n\n\nimport os\nimport shutil\n\ndef instalar_fuentes():\n    # Directorios destino\n    dest_java_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main/java/com/waix/piano\")\n    dest_manifest_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main\")\n    \n    # Crear directorios si no existen\n    os.makedirs(dest_java_dir, exist_ok=True)\n    os.makedirs(dest_manifest_dir, exist_ok=True)\n    \n    # Rutas de origen (asumimos que están en el directorio actual o una ruta relativa conocida del proyecto)\n    # Basado en el contexto, las fuentes deben estar disponibles para copiar.\n    # Asumo que PianoActivity.java y AndroidManifest.xml están en el directorio actual o en una carpeta 'src'\n    # Para robustez, busco en el directorio actual y en subdirectorios comunes.\n    \n    # Intento 1: Directorio actual\n    src_java = \"PianoActivity.java\"\n    src_manifest = \"AndroidManifest.xml\"\n    \n    # Si no están en el actual, quizás estén en una carpeta de fuentes del proyecto\n    if not os.path.exists(src_java):\n        # Buscar en ~/waix/piano-apk-src/src o similar\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"PianoActivity.java\")):\n                src_java = os.path.join(d, \"PianoActivity.java\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró PianoActivity.java\")\n            return False\n            \n    if not os.path.exists(src_manifest):\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"AndroidManifest.xml\")):\n                src_manifest = os.path.join(d, \"AndroidManifest.xml\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró AndroidManifest.xml\")\n            return False\n\n    # Copiar archivos\n    dest_java_path = os.path.join(dest_java_dir, \"PianoActivity.java\")\n    dest_manifest_path = os.path.join(dest_manifest_dir, \"AndroidManifest.xml\")\n    \n    try:\n        shutil.copy2(src_java, dest_java_path)\n        shutil.copy2(src_manifest, dest_manifest_path)\n    except Exception as e:\n        print(f\"Error al copiar archivos: {e}\")\n        return False\n\n    # Verificar build.gradle\n    build_gradle_path = os.path.expanduser(\"~/waix/piano-apk-src/app/build.gradle\")\n    if not os.path.exists(build_gradle_path):\n        print(\"Error: build.gradle no encontrado en el destino\")\n        return False\n\n    with open(build_gradle_path, 'r', encoding='utf-8') as f:\n        content = f.read()\n        \n    # Verificar que tenga com.waix.piano\n    if \"com.waix.piano\" not in content:\n        print(\"Error: build.gradle no contiene com.waix.piano\")\n        return False\n        \n    # Verificar que NO tenga com.waix.body\n    if \"com.waix.body\" in content:\n        print(\"Error: build.gradle contiene com.waix.body\")\n        return False\n\n    print(\"OK\")\n    return True\n\nif __name__ == \"__main__\":\n    instalar_fuentes()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import re\n\ndef insert_fuentes():\n    # Copia PianoActivity.java a ~/waix/piano-apk-src/app/src/main/java/com/waix/piano/PianoActivity.java y AndroidManifest.xml a ~/waix/piano-apk-src/app/src/main/AndroidManifest.xml (creá directorios).\n    if __name__ == \"__main__\":\n        instalar_fuentes()\n\n\nimport os\nimport shutil\n\ndef instalar_fuentes():\n    # Directorios destino\n    dest_java_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main/java/com/waix/piano\")\n    dest_manifest_dir = os.path.expanduser(\"~/waix/piano-apk-src/app/src/main\")\n    \n    # Crear directorios si no existen\n    os.makedirs(dest_java_dir, exist_ok=True)\n    os.makedirs(dest_manifest_dir, exist_ok=True)\n    \n    # Rutas de origen (asumimos que están en el directorio actual o una ruta relativa conocida del proyecto)\n    # Basado en el contexto, las fuentes deben estar disponibles para copiar.\n    # Asumo que PianoActivity.java y AndroidManifest.xml están en el directorio actual o en una carpeta 'src'\n    # Para robustez, busco en el directorio actual y en subdirectorios comunes.\n    \n    # Intento 1: Directorio actual\n    src_java = \"PianoActivity.java\"\n    src_manifest = \"AndroidManifest.xml\"\n    \n    # Si no están en el actual, quizás estén en una carpeta de fuentes del proyecto\n    if not os.path.exists(src_java):\n        # Buscar en ~/waix/piano-apk-src/src o similar\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"PianoActivity.java\")):\n                src_java = os.path.join(d, \"PianoActivity.java\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró PianoActivity.java\")\n            return False\n            \n    if not os.path.exists(src_manifest):\n        possible_src_dirs = [\n            os.path.expanduser(\"~/waix/piano-apk-src/src\"),\n            os.path.expanduser(\"~/waix/piano-apk-src\"),\n            \".\"\n        ]\n        found = False\n        for d in possible_src_dirs:\n            if os.path.exists(os.path.join(d, \"AndroidManifest.xml\")):\n                src_manifest = os.path.join(d, \"AndroidManifest.xml\")\n                found = True\n                break\n        if not found:\n            print(\"Error: No se encontró AndroidManifest.xml\")\n            return False\n\n    # Copiar archivos\n    dest_java_path = os.path.join(dest_java_dir, \"PianoActivity.java\")\n    dest_manifest_path = os.path.join(dest_manifest_dir, \"AndroidManifest.xml\")\n    \n    try:\n        shutil.copy2(src_java, dest_java_path)\n        shutil.copy2(src_manifest, dest_manifest_path)\n    except Exception as e:\n        print(f\"Error al copiar archivos: {e}\")\n        return False\n\n    # Verificar build.gradle\n    build_gradle_path = os.path.expanduser(\"~/waix/piano-apk-src/app/build.gradle\")\n    if not os.path.exists(build_gradle_path):\n        print(\"Error: build.gradle no encontrado en el destino\")\n        return False\n\n    with open(build_gradle_path, 'r', encoding='utf-8') as f:\n        content = f.read()\n        \n    # Verificar que tenga com.waix.piano\n    if \"com.waix.piano\" not in content:\n        print(\"Error: build.gradle no contiene com.waix.piano\")\n        return False\n        \n    # Verificar que NO tenga com.waix.body\n    if \"com.waix.body\" in content:\n        print(\"Error: build.gradle contiene com.waix.body\")\n        return False\n\n    print(\"OK\")\n    return True\n\nif __name__ == \"__main__\":\n    instalar_fuentes()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "mentor 2026-11-17T09:05-03:00: regla 17/11 sin if __name__; esperado alineado a OK+True; checker ok",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "nube_pistas": 22,
+   "nube_mentor_dia": "2026-11-15",
+   "autopista_pista": "Parsing boolean values with argparse: >I would like to use argparse to parse boolean command-line arguments written as \"--foo True\" or \"--foo False\".",
+   "autopista_ultima": "Parsing boolean values with argparse: >I would like to use argparse to parse boolean command-line arguments written as \"--foo True\" or \"--foo False\".",
+   "autopista_activa": false,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Instalar_fuentes.py",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Copia_PianoActivity.java",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "AndroidManifest.xml",
+     "estado": "ok"
+    },
+    {
+     "id": 4,
+     "tarea": "XML_a_AndroidManifest",
+     "estado": "ok"
+    },
+    {
+     "id": 5,
+     "tarea": "Verificar_build.gradle",
+     "estado": "ok"
+    },
+    {
+     "id": 6,
+     "tarea": "Actualizar_applicationId",
+     "estado": "ok"
+    },
+    {
+     "id": 7,
+     "tarea": "Compilar_apk",
+     "estado": "ok"
+    }
+   ],
+   "pausa_intentos_dia": false,
+   "autopista_bloqueada_por_tope_dia": false,
+   "resumen": "Aprendí a instalar las fuentes del piano (copia java/manifest y verifica applicationId)",
+   "pausa_hasta": 0
+  },
+  {
+   "id": 9,
+   "tarea": "Escribe build-piano-apk.sh: entra a ~/waix/piano-apk-src, corre gradle assembleRelease (o ./gradlew si existe), y copia el APK a ~/waix/creaciones/WaixPiano.apk si el build ok. NO debe instalar (prohibido: adb install, --install). Si alguien pasa --install, el script debe imprimir 'hace falta OK de FitoGF' y salir 2 sin instalar. echo BUILD_OK al éxito.",
+   "archivo": "build-piano-apk.sh",
+   "fmt": "bash",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "piano-apk-src",
+     "assembleRelease",
+     "WaixPiano\\.apk",
+     "hace falta OK de FitoGF",
+     "BUILD_OK"
+    ],
+    "no": [
+     "waix/apk-src",
+     "com\\.waix\\.body",
+     "\\badb\\s+install\\b"
+    ]
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "Detectá --install y salí 2 antes de cualquier adb.",
+    "Podés reutilizar el SDK de local.properties como en Waix, pero el proyecto es piano-apk-src.",
+    "set -euo pipefail ayuda."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 21,
+   "titulo": "Script de build sin install",
+   "pausa_hasta": 0,
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['piano-apk-src', 'assembleRelease', 'WaixPiano\\\\.apk', 'hace falta OK de FitoGF', 'BUILD_OK']",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Define la ruta del proyecto piano_apk.\nPIANO_APK_SRC=$(realpath ~/waix/piano-apk-src)\n\n# Corre gradle assembleRelease y copia el APK a ~/.waix/creaciones/WaixPiano.apk si el build ok.\ngradle assembleRelease && cp ~/waix/assemble-release.log .waix/\n",
+     "firma": "sobra: []; falta: ['hace falta OK de FitoGF', 'BUILD_OK']"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Define la ruta del proyecto en donde se ejecuta el programa.\nPROJETO_RUTA=\"~/waix/piano-apk-src\"\n\n# Guardo un registro de los errores que se van a generar.\nEFFECTOS_GENERADOS=0\n\n# Escribe el archivo pb.py con las funciones necesarias para el programa.\necho \"Escribo pb.py: guardo la ruta del proyecto en PROJETO_RUTA.\"\n\nwhile true; do\n    if [ -e \"$PROJETO_RUTA\" ]; then\n        echo \"El archivo $PROJETO_RUTA existe.\"\n        break\n    else\n        sleep 1 # Espera un segundo antes de revisar el archivo.\n    fi\ndone\n\n# Guardo el registro de los errores generados.\necho \"$EFFECTOS_GENERADOS\"\n",
+     "firma": "sobra: []; falta: ['assembleRelease', 'WaixPiano\\\\.apk', 'hace falta OK de FitoGF', 'BUILD_OK']"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Escribe build-piano-apk.sh:\necho BUILD_OK al éxito.\n\n# Entrada a ~/waix/piano-apk-src, corre gradle assembleRelease (o ./gradlew si existe), y copia el APK a ~/waix/creaciones/WaixPiano.\npushd ~/waix/piano-apk-src\nrm -rf ~/.gradle/caches/$USER/cache/\nmkdir ~/.gradle/caches/\n\n# Corre gradle assembleRelease o ./gradlew si existe, y la copia del APK se guarda en ~/.waix/creaciones/WaixPiano.\n./assembleRelease.sh || cp ~/waix/apk-src/*.apk ~/.waix/creaciones/WaixPiano/\n",
+     "firma": "sobra: ['waix/apk-src']; falta: ['WaixPiano\\\\.apk', 'hace falta OK de FitoGF']"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Define la ruta del proyecto piano_apk_src.\nPIANO_APK_SRC=\"/path/to/piano/apk/src\"\n\n# Corre gradle assembleRelease y copia el resultado a ~/waix/creaciones/WaixPiano.apk.\ngradle assembleRelease -d ~/waix/creaciones/WaixPiano.apk\n\necho \"BUILD_OK\"\n",
+     "firma": "sobra: []; falta: ['piano-apk-src', 'hace falta OK de FitoGF']"
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Define la ruta a la imagen de fondo en el archivo compos.html.\nIMAGE_FLOOR=$HOME/waix/compos.jpg\n\n# Si la imagen de fondo no está disponible, muestra un mensaje de error y termina.\nif [ -z \"$IMAGE_FLOOR\" ]; then echo \"La imagen de fondo no esta disponible. Prueba con una.\"; exit 1; fi\n",
+     "firma": "sobra: []; falta: ['piano-apk-src', 'assembleRelease', 'WaixPiano\\\\.apk', 'hace falta OK de FitoGF', 'BUILD_OK']"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] sobra: []; falta: []",
+   "reactivado": true
+  },
+  {
+   "id": 10,
+   "tarea": "Escribe verificar_apk.py que: (1) ejecute bash build-piano-apk.sh (sin --install) con subprocess; (2) compruebe que existe ~/waix/creaciones/WaixPiano.apk con tamaño > 10000; (3) lea ~/waix/piano-apk-src/app/build.gradle y asegure com.waix.piano y no com.waix.body; (4) imprima OK. Si el build falla, imprimí el stderr resumido y no digas OK.",
+   "archivo": "verificar_apk.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import runpy,os; runpy.run_path('verificar_apk.py'); p=os.path.expanduser('~/waix/creaciones/WaixPiano.apk'); g=open(os.path.expanduser('~/waix/piano-apk-src/app/build.gradle')).read(); print(os.path.isfile(p) and os.path.getsize(p)>10000 and 'com.waix.piano' in g and 'com.waix.body' not in g)",
+    "esperado": "True"
+   },
+   "contexto": "Proyecto piano_apk (pedido FitoGF 14/11): APK de piano externo a la app Waix. Árbol propio ~/waix/piano-apk-src/. Prohibido modificar ~/waix/apk-src ni applicationId com.waix.body. Prohibido adb install / build-apk.sh --install sin OK explícito.",
+   "pistas": [
+    "Timeout largo: gradle puede tardar (subprocess timeout=900).",
+    "Si falta gradle wrapper, usá el gradle del sistema como build-apk.sh de Waix.",
+    "Nunca llames adb."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 15,
+   "intentos": 27,
+   "titulo": "Compilar el .apk (sin instalar)",
+   "pausa_hasta": 0,
+   "firma_n": 1,
+   "reactivado": true,
+   "firma": "SyntaxError: invalid syntax)",
+   "hist_apr": [
+    {
+     "codigo": "import os, subprocess, sys\n\nscript = os.path.expanduser(\"~/waix/work/proyecto_piano_apk/build-piano-apk.sh\")\napk = os.path.expanduser(\"~/waix/creaciones/WaixPiano.apk\")\n\ngradle = os.path.expanduser(\"~/waix/piano-apk-src/app/build.gradle\")\nr = subprocess.run([\"bash\", script], capture_output=True, text=True, timeout=900)\n\nif r.returncode != 0:\n    err = (r.stderr or r.stdout or \"\")[-800:]\n    print(err)\n    sys.exit(1)\n\ng = open(gradle, encoding=\"utf-8\", errors=\"replace\").read()\nif \"com.waix.piano\" not in g or \"com.waix.body\" in g:\n    print(\"applicationId incorrecto\")\n    sys.exit(1)\n\nprint(\"OK\")\n",
+     "firma": "BUILD FAILED in 4s\" error="
+    },
+    {
+     "codigo": "import os, subprocess, sys\n\nscript = os.path.expanduser(\"~/waix/work/proyecto_piano_apk/build-piano-apk.sh\")\napk = os.path.expanduser(\"~/waix/creaciones/WaixPiano.apk\")\n\ngradle = os.path.expanduser(\"~/waix/piano-apk-src/app/build.gradle\")\nr = subprocess.run([\"bash\", script], capture_output=True, text=True, timeout=900)\n\nif r.returncode != 0:\n    err = (r.stderr or r.stdout or \"\")[-800:]\n    print(err)\n    sys.exit(1)\n\ng = open(gradle, encoding=\"utf-8\", errors=\"replace\").read()\nif \"com.waix.piano\" not in g or \"com.waix.body\" in g:\n    print(\"applicationId incorrecto\")\n    sys.exit(1)\n\nprint(\"OK\")\n",
+     "firma": "BUILD FAILED in 3s\" error="
+    },
+    {
+     "codigo": "import os, subprocess, sys\nscript = os.path.expanduser(\"~/waix/work/proyecto_piano_apk/build-piano-apk.sh\")\napk = os.path.expanduser(\"~/waix/creaciones/WaixPiano.apk\")\ngradle = os.path.expanduser(\"~/waix/piano-apk-src/app/build.gradle\")\nr = subprocess.run([\"bash\", script], capture_output=True, text=True, timeout=900)\nif r.returncode != 0:\n    err = (r.stderr or r.stdout or \"\")[-800:]\n    print(err)\n    sys.exit(1)\nif not (os.path.isfile(apk) and os.path.getsize(apk) > 10000):\n    print(\"APK ausente o chico\")\n    sys.exit(1)\ng = open(gradle, encoding=\"utf-8\", errors=\"replace\").read()\nif \"com.waix.piano\" not in g or \"com.waix.body\" in g:\n    print(\"applicationId incorrecto\")\n    sys.exit(1)\nprint(\"OK\")\n",
+     "firma": "SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?)"
+    },
+    {
+     "codigo": "import os.path\n\ndef build_piano_apk():\n    if not os.path.exists(\"WaixPiano.apk\"):\n        print(\"APK ausente o chico\")\n        sys.exit(1)\n    \n    g = open(gradle, encoding=\"utf-8\", errors=\"replace\").read()\n    if \"com.waix.piano\" not in g or \"com.waix.body\" in g:\n        print(\"applicationId incorrecto\")\n        sys.exit(1)\n\n    print(\"OK\")\n\nif __name__ == \"__main__\":\n    build_piano_apk()\n",
+     "firma": "False"
+    },
+    {
+     "codigo": "import os, subprocess, sys\nscript = os.path.expanduser(\"~/waix/work/proyecto_piano_apk/build-piano-apk.sh\")\napk = os.path.expanduser(\"~/waix/creaciones/WaixPiano.apk\")\ngradle = os.path.expanduser(\"~/waix/piano-apk-src/app/build.gradle\")\nr = subprocess.run([\"bash\", script], capture_output=True, text=True, timeout=900)\nif r.returncode != 0:\n    err = (r.stderr or r.stdout or \"\")[-800:]\n    print(err)\n    sys.exit(1)\nif not (os.path.isfile(apk) and os.path.getsize(apk) > 10000):\n    print(\"APK ausente o chico\")\n    sys.exit(1)\ng = open(gradle, encoding=\"utf-8\", errors=\"replace\").read()\nif \"com.waix.piano\" not in g or \"com.waix.body\" in g:\n    print(\"applicationId incorrecto\")\n    sys.exit(1)\nprint(\"OK\")\n",
+     "firma": "SyntaxError: invalid syntax)"
+    }
+   ],
+   "ult": "salida='True' error=''",
+   "firma_pedida": "False",
+   "nube_pistas": 10,
+   "aviso_tope_intentos_dia": false,
+   "ult_pista": "Esc.10 piano_apk paso10: el build cae en build.gradle:2 — plugin com.android.application:8.2.2 NO se resuelve porque settings.gradle no declara repositorios de plugins (solo mira Gradle Central). Agregue pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } } al inicio de ~/waix/piano-apk-src/settings.gradle, exporte ANDROID_HOME=~/android-sdk, y vuelva a correr build-piano-apk.sh. Sin eso no aparece el APK.",
+   "autopista_bloqueada_por_tope_dia": true,
+   "pausa_intentos_dia": "2026-11-21",
+   "nube_mentor_dia": "2026-11-21"
+  }
+ ],
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1795274026.3046284,
+ "nota_mentor": "Creado por cursor-waix-1 2026-11-14T15:04-03:00 a pedido de FitoGF (dibujo ya en producción). App externa com.waix.piano; no instalar sin OK.\n2026-11-17T21:35-03:00 cursor-waix-1: paso8 ya OK; limpie frenos.",
+ "estado_antes_pausa": "activo",
+ "nota_pausa": "",
+ "pausa": false,
+ "nota_empujon": "2026-11-18T23:38-03:00 cursor-waix-1 Consejo: rescate empujón Consejo (tope día); priorizar pistas locales",
+ "aviso_tope_intentos_dia": null,
+ "rescate_intentos_dia": "2026-11-21",
+ "nota_rescate_intentos": "2026-11-21T09:46-03:00 cursor-waix-1: FitoGF 20:19: proyectos > prácticas; RAM≈794MB; cupo +10 hoy",
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "nota_pausa_intentos": "2026-11-21: 20 intentos; reanuda tras medianoche local.",
+ "pausa_intentos_dia": null,
+ "autopista_bloqueada_por_tope_dia": null,
+ "intentos": 0,
+ "racha": 0,
+ "completado_t": 1795274271.2867074,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

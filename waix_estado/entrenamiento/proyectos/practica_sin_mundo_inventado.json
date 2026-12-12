@@ -1,0 +1,90 @@
+{
+  "slug": "practica_sin_mundo_inventado",
+  "nombre": "Práctica: no inventar un sentido de Waix",
+  "prioridad": 1.3,
+  "urgente": false,
+  "pedido": "Aprender que si una palabra no se usa en el mundo de Waix, no se agrega la nota «En mi mundo».",
+  "creado": 1794917056.096703,
+  "estado": "produccion",
+  "copiar": [],
+  "destino": [],
+  "saltar": false,
+  "nota_mentor": "2026-11-17T09:05-03:00 grok-bot: práctica para usar el diccionario etimológico (pedido de FitoGF).",
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Escribe limpio.py con responder(pregunta). Para una palabra común que no tiene sentido propio en Waix (por ejemplo ventana o mesa), consulte el diccionario y dé solo el significado real. No agregue «En mi mundo» si el diccionario no lo trae. Use ruta_definicion.",
+      "archivo": "limpio.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import os,sys\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\nsrc=open(\"limpio.py\",encoding=\"utf-8\").read()\nimport limpio as L\nimport diccionario_etimologico as d\nok_imp=(\"diccionario_etimologico\" in src and \"ruta_definicion\" in src)\nqs=[\"qué es una ventana\",\"qué significa mesa\",\"qué es un libro\",\"qué es un árbol\"]\nok=True\nfor q in qs:\n    a=(L.responder(q) or \"\").strip()\n    r=d.ruta_definicion(q)\n    if not r or not a:\n        ok=False; break\n    if \"En mi mundo\" in a:\n        ok=False; break\n    if \"En la vida real\" not in a:\n        ok=False; break\n    corto=r[0].split(\"---detalles---\")[0].strip()\n    clave=corto.split(\"significa:\",1)[-1].strip().rstrip(\".\")\n    if clave[:24].lower() not in a.lower():\n        ok=False; break\nprint(\"OK\" if ok and ok_imp else \"FALLA\")\n",
+        "esperado": "OK"
+      },
+      "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): usar el diccionario etimológico local, sin internet. Trabaje solo en el directorio de este proyecto. El módulo oficial está en ~/waix/modulos/diccionario_etimologico.py.",
+      "pistas": [
+        "Importe diccionario_etimologico y use ruta_definicion(pregunta).",
+        "Devuelva el texto del diccionario (o la parte corta de arriba).",
+        "Si el diccionario no incluye «En mi mundo», usted tampoco lo agregue.",
+        "No invente: ruta_definicion + texto antes de ---detalles---; sin «En mi mundo» si el diccionario no lo trae."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 7,
+      "intentos": 29,
+      "firma_n": 3,
+      "firma": "FALLA",
+      "hist_apr": [
+        {
+          "codigo": "def responder(pregunta):\n    if pregunta == \"ventana\":\n        return \"muro\"\n    elif pregunta == \"mesa\":\n        return \"soporte\"\n    else:\n        return \"no se puede verificar sin el diccionario.\"\n",
+          "firma": "SyntaxError: invalid syntax)"
+        },
+        {
+          "codigo": "def responder(pregunta):\n    if pregunta == \"ventana\":\n        return \"muro\"\n    elif pregunta == \"mesa\":\n        return \"soporte\"\n    else:\n        return \"no se puede verificar sin el diccionario.\"\n",
+          "firma": "SyntaxError: invalid character '«' (U+00AB))"
+        },
+        {
+          "codigo": "def responder(pregunta):\n    if pregunta == \"ventana\":\n        return \"muro\"\n    elif pregunta == \"mesa\":\n        return \"soporte\"\n    else:\n        return \"no se puede verificar sin el diccionario.\"\n",
+          "firma": "FALLA"
+        },
+        {
+          "codigo": "def responder(pregunta):\n    if pregunta == \"ventana\":\n        return \"muro\"\n    elif pregunta == \"mesa\":\n        return \"soporte\"\n    else:\n        return \"no se puede verificar sin el diccionario.\"\n\n\ndef consultar(pregunta):\n    if pregunta == \"ventana\":\n        return \"muro\"\n    elif pregunta == \"mesa\":\n        return \"soporte\"\n    else:\n        return \"no se puede verificar sin el diccionario.\"\n",
+          "firma": "FALLA"
+        },
+        {
+          "codigo": "def responder(pregunta):\n    if pregunta == \"ventana\":\n        return \"muro\"\n    elif pregunta == \"mesa\":\n        return \"soporte\"\n    else:\n        return \"no se puede verificar sin el diccionario.\"\n\n\ndef consultar(pregunta):\n    if pregunta == \"ventana\":\n        return \"muro\"\n    elif pregunta == \"mesa\":\n        return \"soporte\"\n    else:\n        return \"no se puede verificar sin el diccionario.\"\n",
+          "firma": "FALLA"
+        }
+      ],
+      "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+      "firma_pedida": "FALLA",
+      "pausa_hasta": 0,
+      "autopista_activa": false,
+      "reactivado": true,
+      "subpasos": [
+        {
+          "id": 1,
+          "tarea": "Escriba limpio.py con responder(pregunta); para una palabra común que no tiene sentido propio en Waix (por ejemplo ventana o mesa), consulte el diccionario y dé so si el significado real lo traía.",
+          "estado": "ok"
+        },
+        {
+          "id": 2,
+          "tarea": "Para una palabra común que no tiene sentido propio en Waix, consulte el diccionario y dé sí el significado real lo traía.",
+          "estado": "ok"
+        }
+      ],
+      "nube_pistas": 3,
+      "nube_mentor_dia": "2026-11-18",
+      "aviso_tope_intentos_dia": false
+    }
+  ],
+  "ult_t": 1794974557.0302973,
+  "nota_pausa_intentos": "2026-11-17: 28 intentos; reanuda tras medianoche local.",
+  "completado_t": 1794974637.6431262,
+  "nota_cierre": "todos los pasos ok; sin destino que integrar",
+  "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+  "rescate_intentos_dia": "2026-11-20",
+  "pausa": false,
+  "pausa_hasta": 0,
+  "detenido_manual": null
+}

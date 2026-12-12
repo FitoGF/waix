@@ -1,0 +1,406 @@
+{
+ "1": [
+  {
+   "tipo": "porque",
+   "pregunta": "Texto: «Lucía cerró la ventana porque hacía frío.» ¿Por qué Lucía cerró la ventana?",
+   "regla": {
+    "all": [
+     "frio"
+    ],
+    "none": [
+     "soy waix",
+     "fitogf",
+     "FitoGF"
+    ],
+    "max_palabras": 20,
+    "max_oraciones": 1
+   },
+   "modelo": "Porque hacía frío.",
+   "etapa": 1
+  },
+  {
+   "tipo": "concepto",
+   "pregunta": "¿Qué es un termómetro?",
+   "regla": {
+    "all": [
+     "mide|medir",
+     "temperatura"
+    ],
+    "none": [
+     "soy waix",
+     "fitogf",
+     "FitoGF"
+    ],
+    "max_palabras": 35,
+    "max_oraciones": 2
+   },
+   "modelo": "Un termómetro es un instrumento que mide la temperatura.",
+   "etapa": 1
+  },
+  {
+   "tipo": "cual",
+   "pregunta": "Entre 98, 23 y 49, ¿cuál es el mayor?",
+   "regla": {
+    "all": [
+     "\\b98\\b"
+    ],
+    "none": [
+     "\\b23\\b",
+     "\\b49\\b"
+    ],
+    "max_palabras": 12,
+    "max_oraciones": 1
+   },
+   "modelo": "El mayor es 98.",
+   "etapa": 1
+  },
+  {
+   "tipo": "concepto",
+   "pregunta": "¿Qué es un diccionario de Python?",
+   "regla": {
+    "all": [
+     "clave",
+     "valor"
+    ],
+    "none": [
+     "soy waix",
+     "fitogf",
+     "FitoGF"
+    ],
+    "max_palabras": 35,
+    "max_oraciones": 2
+   },
+   "modelo": "Un diccionario de Python guarda pares de clave y valor.",
+   "etapa": 1
+  },
+  {
+   "tipo": "dequien",
+   "pregunta": "Texto: «Ana cocina la cena de Sofía.» ¿De quién es la cena?",
+   "regla": {
+    "all": [
+     "\\bsofia\\b"
+    ],
+    "none": [
+     "\\bana\\b"
+    ],
+    "max_palabras": 15,
+    "max_oraciones": 1
+   },
+   "modelo": "La cena es de Sofía.",
+   "etapa": 1
+  },
+  {
+   "tipo": "porque",
+   "pregunta": "Texto: «Lucía estudió toda la tarde porque tenía un examen.» ¿Por qué Lucía estudió toda la tarde?",
+   "regla": {
+    "all": [
+     "examen"
+    ],
+    "none": [
+     "soy waix",
+     "fitogf",
+     "FitoGF"
+    ],
+    "max_palabras": 20,
+    "max_oraciones": 1
+   },
+   "modelo": "Porque tenía un examen.",
+   "etapa": 1
+  }
+ ],
+ "2": [
+  {
+   "tipo": "adjetivo",
+   "pregunta": "Completa con la forma correcta de «nuevo»: «Las casas son ___.» Escribe la oración completa.",
+   "regla": {
+    "all": [
+     "\\blas casas son nuevas\\b"
+    ],
+    "none": [
+     "\\bnuevo\\b",
+     "\\bnueva\\b",
+     "\\bnuevos\\b"
+    ],
+    "max_palabras": 12
+   },
+   "modelo": "Las casas son nuevas.",
+   "etapa": 2
+  },
+  {
+   "tipo": "adjetivo",
+   "pregunta": "Completa con la forma correcta de «rojo»: «Las puertas son ___.» Escribe la oración completa.",
+   "regla": {
+    "all": [
+     "\\blas puertas son rojas\\b"
+    ],
+    "none": [
+     "\\brojo\\b",
+     "\\brojos\\b",
+     "\\broja\\b"
+    ],
+    "max_palabras": 12
+   },
+   "modelo": "Las puertas son rojas.",
+   "etapa": 2
+  },
+  {
+   "tipo": "adjetivo",
+   "pregunta": "Completa con la forma correcta de «verde»: «La puerta es ___.» Escribe la oración completa.",
+   "regla": {
+    "all": [
+     "\\bla puerta es verde\\b"
+    ],
+    "none": [
+     "\\bverdes\\b"
+    ],
+    "max_palabras": 12
+   },
+   "modelo": "La puerta es verde.",
+   "etapa": 2
+  },
+  {
+   "tipo": "plural",
+   "pregunta": "Pasa a plural toda la oración: «El lápiz es grande.»",
+   "regla": {
+    "all": [
+     "^los lapices son grandes$"
+    ]
+   },
+   "modelo": "Los lápices son grandes.",
+   "etapa": 2
+  },
+  {
+   "tipo": "sujeto",
+   "pregunta": "Dato: Carla abre la puerta cada mañana. Pregunta: ¿Qué hace Carla cada mañana? Responde con una oración que empiece por el sujeto.",
+   "regla": {
+    "all": [
+     "^carla\\b",
+     "\\babre\\b"
+    ],
+    "none": [
+     "\\babren\\b"
+    ],
+    "max_palabras": 14,
+    "max_oraciones": 1
+   },
+   "modelo": "Carla abre la puerta cada mañana.",
+   "etapa": 2
+  },
+  {
+   "tipo": "adjetivo",
+   "pregunta": "Completa con la forma correcta de «blanco»: «El perro es ___.» Escribe la oración completa.",
+   "regla": {
+    "all": [
+     "\\bel perro es blanco\\b"
+    ],
+    "none": [
+     "\\bblancas\\b",
+     "\\bblanca\\b",
+     "\\bblancos\\b"
+    ],
+    "max_palabras": 12
+   },
+   "modelo": "El perro es blanco.",
+   "etapa": 2
+  }
+ ],
+ "3": [
+  {
+   "tipo": "modus_ponens",
+   "pregunta": "Si el agua llega a 100 °C, el agua hierve. El agua llegó a 100 °C. ¿Hirvió el agua? Responde sí o no y explica en una frase.",
+   "regla": {
+    "all": [
+     "^(si|no)\\b",
+     "^(si|verdadero)\\b"
+    ],
+    "max_palabras": 30,
+    "max_oraciones": 2,
+    "min_palabras": 4
+   },
+   "modelo": "Sí. Si el agua llega a 100 °C, el agua hierve, y eso pasó.",
+   "etapa": 3
+  },
+  {
+   "tipo": "contradiccion",
+   "pregunta": "¿Estas dos frases se contradicen? 1) «Ningún alumno faltó hoy.» 2) «Julián, que es alumno, faltó hoy.» Responde sí o no y explica en una frase.",
+   "regla": {
+    "all": [
+     "^(si|verdadero)\\b"
+    ],
+    "max_palabras": 30,
+    "max_oraciones": 2,
+    "min_palabras": 4
+   },
+   "modelo": "Sí, se contradicen: si Julián faltó, no es cierto que ningún alumno faltó.",
+   "etapa": 3
+  },
+  {
+   "tipo": "consecuente",
+   "pregunta": "Si llueve, el piso se moja. El piso está mojado. ¿Se puede asegurar la respuesta a «¿Llovió?»? Responde sí o no y explica en una frase.",
+   "regla": {
+    "all": [
+     "^(no|falso)\\b"
+    ],
+    "any": [
+     "necesariamente|otra causa|otra razon|otro motivo|no se puede asegurar|no es seguro|pudo"
+    ],
+    "max_palabras": 30,
+    "max_oraciones": 2,
+    "min_palabras": 4
+   },
+   "modelo": "No. Pudo pasar por otra causa; el resultado no asegura la condición.",
+   "etapa": 3
+  },
+  {
+   "tipo": "consecuente",
+   "pregunta": "Si el agua llega a 100 °C, el agua hierve. El agua hierve. ¿Se puede asegurar la respuesta a «¿Llegó el agua a 100 °C?»? Responde sí o no y explica en una frase.",
+   "regla": {
+    "all": [
+     "^(no|falso)\\b"
+    ],
+    "any": [
+     "necesariamente|otra causa|otra razon|otro motivo|no se puede asegurar|no es seguro|pudo"
+    ],
+    "max_palabras": 30,
+    "max_oraciones": 2,
+    "min_palabras": 4
+   },
+   "modelo": "No. Pudo pasar por otra causa; el resultado no asegura la condición.",
+   "etapa": 3
+  },
+  {
+   "tipo": "modus_tollens",
+   "pregunta": "Si el teléfono no tiene batería, el teléfono se apaga. El teléfono no se apagó. ¿Se quedó sin batería? Responde sí o no y explica en una frase.",
+   "regla": {
+    "all": [
+     "^(no|falso)\\b"
+    ],
+    "max_palabras": 30,
+    "max_oraciones": 2,
+    "min_palabras": 4
+   },
+   "modelo": "No. Si fuera así, el teléfono se apaga; como eso no pasó, la condición tampoco.",
+   "etapa": 3
+  },
+  {
+   "tipo": "vf",
+   "pregunta": "¿Verdadero o falso? «19 + 29 = 47». Responde verdadero o falso y explica en una frase.",
+   "regla": {
+    "all": [
+     "^falso"
+    ],
+    "max_palabras": 25,
+    "max_oraciones": 2,
+    "min_palabras": 4
+   },
+   "modelo": "Falso. 19 + 29 es 48.",
+   "etapa": 3
+  }
+ ],
+ "4": [
+  {
+   "tipo": "comparar",
+   "pregunta": "La opción A cuesta 10 y tarda 2 días; la opción B cuesta 60 y tarda 1 día. Si lo importante es que llegue antes, ¿cuál eliges y por qué? Responde en una o dos frases.",
+   "regla": {
+    "all": [
+     "(\\bopcion b\\b|\\belijo (la )?b\\b|^b\\b)",
+     "porque|ya que|pues|debido"
+    ],
+    "none": [
+     "elijo (la )?(opcion )?a\\b"
+    ],
+    "max_palabras": 35,
+    "max_oraciones": 2
+   },
+   "modelo": "Elijo la opción B porque tarda menos (1 día contra 2).",
+   "etapa": 4
+  },
+  {
+   "tipo": "comparar",
+   "pregunta": "La opción A cuesta 10 y tarda 6 días; la opción B cuesta 55 y tarda 1 día. Si lo importante es gastar menos, ¿cuál eliges y por qué? Responde en una o dos frases.",
+   "regla": {
+    "all": [
+     "(\\bopcion a\\b|\\belijo (la )?a\\b|^a\\b)",
+     "porque|ya que|pues|debido"
+    ],
+    "none": [
+     "elijo (la )?(opcion )?b\\b"
+    ],
+    "max_palabras": 35,
+    "max_oraciones": 2
+   },
+   "modelo": "Elijo la opción A porque cuesta menos (10 contra 55).",
+   "etapa": 4
+  },
+  {
+   "tipo": "total",
+   "pregunta": "Julián compra 2 cosas que cuestan 21 y 8 pesos. ¿Cuánto gasta en total? Muestra la cuenta en una línea.",
+   "regla": {
+    "all": [
+     "\\b29\\b",
+     "\\+|suma|mas"
+    ],
+    "max_palabras": 25
+   },
+   "modelo": "21 + 8 = 29. Gasta 29 pesos.",
+   "etapa": 4
+  },
+  {
+   "tipo": "comparar",
+   "pregunta": "La opción A cuesta 75 y tarda 4 días; la opción B cuesta 15 y tarda 6 días. Si lo importante es que llegue antes, ¿cuál eliges y por qué? Responde en una o dos frases.",
+   "regla": {
+    "all": [
+     "(\\bopcion a\\b|\\belijo (la )?a\\b|^a\\b)",
+     "porque|ya que|pues|debido"
+    ],
+    "none": [
+     "elijo (la )?(opcion )?b\\b"
+    ],
+    "max_palabras": 35,
+    "max_oraciones": 2
+   },
+   "modelo": "Elijo la opción A porque tarda menos (4 días contra 6).",
+   "etapa": 4
+  },
+  {
+   "tipo": "comparar",
+   "pregunta": "La opción A cuesta 15 y tarda 4 días; la opción B cuesta 60 y tarda 1 día. Si lo importante es gastar menos, ¿cuál eliges y por qué? Responde en una o dos frases.",
+   "regla": {
+    "all": [
+     "(\\bopcion a\\b|\\belijo (la )?a\\b|^a\\b)",
+     "porque|ya que|pues|debido"
+    ],
+    "none": [
+     "elijo (la )?(opcion )?b\\b"
+    ],
+    "max_palabras": 35,
+    "max_oraciones": 2
+   },
+   "modelo": "Elijo la opción A porque cuesta menos (15 contra 60).",
+   "etapa": 4
+  },
+  {
+   "tipo": "partes",
+   "pregunta": "Divide en pasos numerados (entre 3 y 6) cómo hacer una copia de seguridad de una carpeta. Un paso por línea, sin explicaciones extra.",
+   "regla": {
+    "min_lineas": 3,
+    "max_lineas": 7,
+    "any_set": [
+     "carpeta",
+     "copi",
+     "destino|disco|lugar|memoria",
+     "verific|comprob|revis"
+    ],
+    "any_min": 3,
+    "max_palabras": 80,
+    "none": [
+     "soy waix",
+     "fitogf",
+     "FitoGF"
+    ]
+   },
+   "modelo": "1. Elegir la carpeta.\n2. Elegir un destino con espacio, como otro disco.\n3. Copiar la carpeta al destino.\n4. Comprobar que la copia abre bien.",
+   "etapa": 4
+  }
+ ]
+}

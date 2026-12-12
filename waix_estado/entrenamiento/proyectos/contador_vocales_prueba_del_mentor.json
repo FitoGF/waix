@@ -1,0 +1,73 @@
+{
+ "slug": "contador_vocales_prueba_del_mentor",
+ "pedido": "Pedido del usuario 10/11 00:00: Implementa un contador de vocales de prueba del mentor",
+ "creado": 1794279642.7077355,
+ "estado": "archivado",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe plan.md: parte el pedido en al menos 3 pasos chicos y concretos (lista con '-'), cada uno verificable.",
+   "archivo": "plan.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "plan"
+   },
+   "contexto": "Pedido del usuario: Implementa un contador de vocales de prueba del mentor",
+   "pistas": [
+    "¿Cada paso es una acción concreta?",
+    "Usa una línea por paso, empezando con '-'.",
+    "Piensa: entrada → proceso → salida."
+   ],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe solucion.py con el núcleo del primer paso de tu plan (que compile y tenga una función).",
+   "archivo": "solucion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "compila"
+   },
+   "contexto": "Pedido del usuario: Implementa un contador de vocales de prueba del mentor",
+   "pistas": [
+    "¿Compila con py_compile?",
+    "Empieza con una sola función pequeña.",
+    "Mira el primer paso de plan.md."
+   ],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe prueba.py que importe solucion y verifique con assert lo que hace, imprimiendo OK.",
+   "archivo": "prueba.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import runpy;runpy.run_path('prueba.py')",
+    "esperado": "OK"
+   },
+   "contexto": "Pedido del usuario: Implementa un contador de vocales de prueba del mentor",
+   "pistas": [
+    "¿Imprimes exactamente OK?",
+    "¿El assert usa una función de solucion?",
+    "Ejecuta mentalmente: import, assert, print."
+   ],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  }
+ ],
+ "copiar": [],
+ "destino": [],
+ "cancelado": true,
+ "nota_mentor": "10/11 00:00: proyecto de PRUEBA del mentor (ruta implementa→proyecto). Cancelado: no trabajar.",
+ "saltar": true,
+ "pausa": true
+}

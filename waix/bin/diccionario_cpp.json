@@ -1,0 +1,225 @@
+[
+ {
+  "name": "main",
+  "module": "cpp",
+  "args": "int main() { ... return 0; }",
+  "does": "Program entry point.",
+  "example": "#include <iostream>\nint main() { std::cout << \"hola\\n\"; return 0; }",
+  "keywords": [
+   "entrada",
+   "inicio"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "std::cout",
+  "module": "cpp",
+  "args": "<< valor",
+  "does": "Print to stdout; std::endl or '\\n' ends line.",
+  "example": "#include <iostream>\nint main() { std::cout << 2 << \" \" << 3 << std::endl; }",
+  "keywords": [
+   "print",
+   "imprimir",
+   "salida"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "std::cin",
+  "module": "cpp",
+  "args": ">> var",
+  "does": "Read from stdin.",
+  "example": "#include <iostream>\nint main() { int x = 0; std::cin >> x; std::cout << x * 2 << '\\n'; }",
+  "keywords": [
+   "input",
+   "leer"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "std::string",
+  "module": "cpp",
+  "args": "s.size(), s + t",
+  "does": "Text type from <string>.",
+  "example": "#include <iostream>\n#include <string>\nint main() { std::string s = \"ab\"; s += \"c\"; std::cout << s << s.size() << '\\n'; }",
+  "keywords": [
+   "string",
+   "texto"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "std::vector",
+  "module": "cpp",
+  "args": "push_back, size, []",
+  "does": "Dynamic array from <vector>.",
+  "example": "#include <iostream>\n#include <vector>\nint main() { std::vector<int> v{1, 2}; v.push_back(3); std::cout << v.size() << '\\n'; }",
+  "keywords": [
+   "lista",
+   "array",
+   "list"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "for rango",
+  "module": "cpp",
+  "args": "(auto x : v)",
+  "does": "Range loop.",
+  "example": "#include <iostream>\n#include <vector>\nint main() { std::vector<int> v{1, 2, 3}; int s = 0; for (auto x : v) s += x; std::cout << s << '\\n'; }",
+  "keywords": [
+   "loop",
+   "bucle"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "if/else",
+  "module": "cpp",
+  "args": "(cond) {...}",
+  "does": "Conditional.",
+  "example": "#include <iostream>\nint main() { int a = 5; if (a > 3) std::cout << \"si\\n\"; else std::cout << \"no\\n\"; }",
+  "keywords": [
+   "condicion"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "funcion",
+  "module": "cpp",
+  "args": "tipo nombre(params)",
+  "does": "Declare before use (or prototype).",
+  "example": "#include <iostream>\nint suma(int a, int b) { return a + b; }\nint main() { std::cout << suma(2, 3) << '\\n'; }",
+  "keywords": [
+   "def",
+   "function"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "std::map",
+  "module": "cpp",
+  "args": "m[k] = v",
+  "does": "Sorted key-value map from <map>.",
+  "example": "#include <iostream>\n#include <map>\nint main() { std::map<std::string, int> m; m[\"a\"] = 1; std::cout << m.size() << '\\n'; }",
+  "keywords": [
+   "dict",
+   "diccionario"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "std::sort",
+  "module": "cpp",
+  "args": "(v.begin(), v.end())",
+  "does": "Sort range, from <algorithm>.",
+  "example": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main() { std::vector<int> v{3, 1, 2}; std::sort(v.begin(), v.end()); std::cout << v[0] << '\\n'; }",
+  "keywords": [
+   "ordenar",
+   "order"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "std::to_string/stoi",
+  "module": "cpp",
+  "args": "valor",
+  "does": "Number to text / text to int.",
+  "example": "#include <iostream>\n#include <string>\nint main() { std::cout << std::stoi(\"41\") + 1 << std::to_string(7) << '\\n'; }",
+  "keywords": [
+   "convert",
+   "int"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "class/struct",
+  "module": "cpp",
+  "args": "struct P { int x; };",
+  "does": "User type; struct members public by default.",
+  "example": "#include <iostream>\nstruct P { int x; int doble() { return x * 2; } };\nint main() { P p{4}; std::cout << p.doble() << '\\n'; }",
+  "keywords": [
+   "clase",
+   "object"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "referencia",
+  "module": "cpp",
+  "args": "tipo& r",
+  "does": "Pass by reference to modify the original.",
+  "example": "#include <iostream>\nvoid inc(int& x) { x++; }\nint main() { int a = 1; inc(a); std::cout << a << '\\n'; }",
+  "keywords": [
+   "puntero",
+   "ref"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "std::ifstream/ofstream",
+  "module": "cpp",
+  "args": "(ruta)",
+  "does": "File read/write from <fstream>.",
+  "example": "#include <fstream>\n#include <iostream>\nint main() { { std::ofstream o(\"_c1\"); o << \"ok\"; } std::ifstream i(\"_c1\"); std::string s; i >> s; std::cout << s << '\\n'; }",
+  "keywords": [
+   "file",
+   "archivo"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "compilar",
+  "module": "cpp",
+  "args": "g++ -std=c++17 -Wall a.cpp -o a",
+  "does": "Compile then run ./a (clang++ same flags).",
+  "example": "#include <iostream>\nint main() { std::cout << __cplusplus / 100 << '\\n'; }",
+  "keywords": [
+   "compile",
+   "g++",
+   "clang"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "try/catch",
+  "module": "cpp",
+  "args": "throw / catch (const std::exception& e)",
+  "does": "Exceptions.",
+  "example": "#include <iostream>\n#include <stdexcept>\nint main() { try { throw std::runtime_error(\"x\"); } catch (const std::exception& e) { std::cout << e.what() << '\\n'; } }",
+  "keywords": [
+   "exception",
+   "error"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "auto/lambda",
+  "module": "cpp",
+  "args": "[](int x){ return x; }",
+  "does": "Type inference and lambdas.",
+  "example": "#include <iostream>\nint main() { auto f = [](int x) { return x * 3; }; std::cout << f(3) << '\\n'; }",
+  "keywords": [
+   "lambda",
+   "arrow"
+  ],
+  "probado": "pixel: ok"
+ },
+ {
+  "name": "#include",
+  "module": "cpp",
+  "args": "#include <cabecera>",
+  "does": "First line of a C++ program file. If the file starts with 'cpp' or another word, it is the code-block label, not code.",
+  "example": "#include <iostream>",
+  "keywords": [
+   "include",
+   "#include",
+   "etiqueta",
+   "label",
+   "salida",
+   "vacia",
+   "inicio"
+  ],
+  "probado": "mentor 04/11 (pista activa)"
+ }
+]

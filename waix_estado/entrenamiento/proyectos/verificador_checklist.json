@@ -1,0 +1,209 @@
+{
+ "slug": "verificador_checklist",
+ "nombre": "Verificador de mi checklist (ordenado, certero)",
+ "urgente": false,
+ "creado": "2026-12-07T17:40-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 3.0,
+ "dir": "~/waix/work/proyecto_verificador_checklist",
+ "chat_claves": [
+  "checklist",
+  "verificador",
+  "orden",
+  "antes de entregar"
+ ],
+ "leccion": "No entrego si falta un punto de mi checklist; hago los pasos en orden y sé cuál sigue.",
+ "pedido": "FitoGF 07/12 17:22-17:33: herramienta guía tipo checklist y optimizarla para que Waix sea más ordenado, inteligente y certero.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "grok-bot",
+ "nota_mentor": "2026-12-07T17:40-03:00 GROK: 4 piezas chicas en carpeta aparte; pruebas validadas con solución de referencia (no guardada). Siguiente desafío: usarlo en su ciclo de práctica antes de dar un paso por bueno, con respaldo y prueba fija.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "faltantes(marcados:dict, lista:list)->list: devuelve, en el orden de lista, los puntos que no están marcados True en marcados. faltantes({'a':True},['a','b','c']) -> ['b','c']. Todo marcado -> [].",
+   "archivo": "checklist.py",
+   "fmt": "python",
+   "estado": "ok",
+   "intentos": 123,
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from checklist import faltantes as f\nok=(f({'a':True},['a','b','c'])==['b','c'] and f({'a':True,'b':True},['a','b'])==[] and f({},['x'])==['x'] and f({'a':False},['a'])==['a'])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "racha": 0,
+   "pistas_dadas": 0,
+   "pausa_hasta": 0,
+   "mochila_hecha": "2026-12-07 17:37",
+   "mochila_palabras": "python,jdict,marcados",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA checklist antes de actuar: Orden: 1) Releo tarea y prueba. 2) Busco en mis diccionarios. 3) Conservo lo que ya pasó. 4) Nombres exactos. 5) py_compile. 6) Corro la prueba. 7) Mismo error\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "NameError: name 'marcos' is not defined. Did you mean: 'marcados'?",
+   "hist_apr": [
+    {
+     "codigo": "def faltantes(marcados:dict, lista:list):\n    for item in lista:\n        if not marcado(item):\n            return [item]\n    return []\n\ndef ordenar_lista(lista):\n    return sorted(lista)\n\ndef promedio(prom=0.0, *args):\n    return sum(args) / len(args) if args else 0\n\ndef unicos(sin_repetir:list):\n    for item in sin_repetir:\n        if item not in unicoes_sin_repit:\n            unicoes_sin_repit.add(item)\n    return list(unicoes_sin_repit)\n\nmarcado = lambda x: True\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def faltantes(marcados:dict, lista:list):\n    return [item for item in lista if marcado(item)]\n\n# Guardo el archivo completo pedido en COMPLETO pedido para la próxima vez.\n",
+     "firma": "NameError: name 'marcado' is not defined. Did you mean: 'marcados'?"
+    },
+    {
+     "codigo": "def faltantes(marcados:dict, lista:list):\n    for item in lista:\n        if not marcado(item):\n            return [item]\n    return []\n\n# Guardo el resultado en un listas único sin repetir.\ndef promedio():\n    datos = []\n    for i in range(len(lista)):\n        if len(datos) == 0 or lista[i] != datos[-1]:\n            datos.append(lista[i])\n    return sum(datos) / len(datos)\n\ndef unicos(marcado):\n    return set(map(lambda x: str(x), map(int, marcado.values()))).pop()\n\n# Guardo el resultado en un dict sin repetir.\ndef ordenar_lista():\n    lista = []\n    for i in range(len(lista)):\n        if len(lista) == 0 or lista[i] != int(marcado):\n            lista.append(i)\n    return list(dict.fromkeys(map(int, marcado)))\n\ndef promedio():\n    datos = []\n    for i in range(len(lista)):\n        if len(datos) == 0 or lista[i] != int(marcado):\n            datos.append(i)\n    return sum(datos) / len(datos)\n\ndef unicos(marcado):\n    return set(map(lambda x: str(x), map(int, marcado.values()))).pop()\n\n# Guardo el resultado en un dict sin repetir.\ndef ordenar_lista():\n    lista = []\n    for i in range(len(lista)):\n        if len(lista) == 0 or lista[i] != int(marcado):\n            lista.append(i)\n    return list(dict.fromkeys(map(int, marcado)))\n",
+     "firma": "NameError: name 'marcado' is not defined. Did you mean: 'marcados'?"
+    },
+    {
+     "codigo": "def faltantes(marcados:dict, lista:list):\n    marcos = marcados.copy()\n    \n    for item in lista:\n        if not isinstance(item, bool) or 'marcado' not in marcos:\n            return []\n        \n        if item == True:\n            marcos['marcado'] = False\n    \n    return list(marcos.keys())\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def faltantes(marcados, lista):\n    marcado = False\n    \n    for item in lista:\n        if not marcado:\n            if 'marcado' in marcos and isinstance(marcos['marcado'], bool) and marcos['marcado']:\n                continue  # Skip items that are already marked\n            else:\n                return ['']  # Return an empty list for all unmarked items\n    \n    return lista[:]\n",
+     "firma": "NameError: name 'marcos' is not defined. Did you mean: 'marcados'?"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-super-vl:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "NameError",
+   "micro_on": false,
+   "pistas": [],
+   "micro_sig": "faltantes",
+   "micro_hechas": [
+    "faltantes"
+   ],
+   "micro_vuelta": 83,
+   "micro_div_vuelta": 81,
+   "firma_pedida": "NameError: name 'marcado' is not defined. Did you mean: 'marcados'?",
+   "web_firma": "SyntaxError: unexpected character after line continuation character)"
+  },
+  {
+   "id": 2,
+   "tarea": "puede_entregar(marcados:dict, lista:list)->bool: True solo si no falta ningún punto (usa faltantes). Mantén faltantes.",
+   "archivo": "checklist.py",
+   "fmt": "python",
+   "estado": "ok",
+   "intentos": 83,
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from checklist import puede_entregar as f, faltantes as g\nok=(f({'a':True,'b':True},['a','b'])==True and f({'a':True},['a','b'])==False and f({},[])==True and g({},['z'])==['z'])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "racha": 0,
+   "pistas_dadas": 0,
+   "pausa_hasta": 0,
+   "mochila_hecha": "2026-12-08 07:52",
+   "mochila_palabras": "dict, lista, faltantes",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA checklist antes de actuar: Orden: 1) Releo tarea y prueba. 2) Busco en mis diccionarios. 3) Conservo lo que ya pasó. 4) Nombres exactos. 5) py_compile. 6) Corro la prueba. 7) Mismo error\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])",
+   "micro_on": false,
+   "micro_sig": "faltantes",
+   "micro_hechas": [
+    "puede_entregar",
+    "faltantes"
+   ],
+   "web_firma": "TypeError: faltantes() takes N positional argument but N were given",
+   "ult": "[nube nvidia/nemotron-3.5-super-vl:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "pistas": [],
+   "micro_vuelta": 28,
+   "micro_div_vuelta": 27,
+   "firma_n": 1,
+   "firma": "NameError: name 'marcado_in_marcado_for_puntos' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "def faltantes(marcados):\n    return len(set(marcados.values())) == len(marcados)\n\n\ndef puede_entregar(marcado, lista):\n    # Returns True if no points are missing and faltante() returns False for all lists.\n    return not marcado_falta(lista)\n",
+     "firma": "NameError: name 'marcado_falta' is not defined"
+    },
+    {
+     "codigo": "def faltantes(puntos):\n    if len(puntos) == 0:\n        return True\n\n    for i, punto in enumerate(puntos):\n        if not punto.strip():\n            return False\n\n    return True\n\n\ndef puede_entregar(marcados:dict, lista:list):\n    # Returns True if no points are missing and faltantes() returns False for all lists\n    return not marcado_falta(lista)\n",
+     "firma": "NameError: name 'marcado_falta' is not defined"
+    },
+    {
+     "codigo": "def faltantes(marcado):\n    if marcado:\n        return False\n    else:\n        raise ValueError(\"No se encontró ningún punto en el archivo.\")\n\ndef puede_entregar(marcado, lista):\n    marca = set(marcado)\n    \n    for punto in lista:\n        if punto not in marca:\n            return False\n    \n    return True\n\n# Lista de puntos que no están registrados\nlista_puntos_no_registradas = [\"punto_01\", \"punto_02\"]\n\ndef filtrar_vacios(lista):\n    return [x.strip() for x in lista if str(x).strip()]\n\nprint(filtrar_vacios(lista_puntos_no_registradas))\n",
+     "firma": "TypeError: faltantes() takes N positional argument but N were given"
+    },
+    {
+     "codigo": "def faltantes(marcados):\n    if not marcaado:\n        raise ValueError(\"No se encontró el marcado para este punto.\")\n    \n    return True\n\n\ndef puede_entregar(marcados:dict, lista:list):\n    if not marcaado:\n        return False\n\n    for punto in marcado.values():\n        if punto not in lista:\n            return False\n    \n    return True\n",
+     "firma": "NameError: name 'marcaado' is not defined. Did you mean: 'marcados'?"
+    },
+    {
+     "codigo": "def faltantes(marcados, lista):\n    marcado_for_puntos = {m: p for m, p in zip(marcados, lista)}\n\n    return any(marcado_in_marcado_for_puntos.values()) and len(set(marcado_in_marcado_for_puntos.keys())) == len(lista)\n\n\ndef puede_entregar(marcados:dict, lista:list):\n    # Define las marcasamiento_validas y otras variables necesarias\n    marcasamiento_validos = [True for _ in range(len(lista))]\n\n    # Verifica si cada punto de la lista está marcado en los marcadores.jsonl\n    return any(marcado_in_marcado_for_puntos.values()) and len(set(marcado_in_marcado_for_puntos.keys())) == len(lista)\n\n\ndef filtrar_vacios(datos):\n    return [x for x in datos if str(x).strip()]\n\n\ndef repetir_for(x):\n    print(x)\n",
+     "firma": "NameError: name 'marcado_in_marcado_for_puntos' is not defined"
+    }
+   ],
+   "firma_pedida": "NameError: name 'marcado' is not defined. Did you mean: 'marcados'?"
+  },
+  {
+   "id": 3,
+   "tarea": "siguiente_paso(marcados:dict, lista:list)->str: el primer punto sin marcar, respetando el orden; '' si todo está marcado. Mantén las funciones anteriores.",
+   "archivo": "checklist.py",
+   "fmt": "python",
+   "estado": "ok",
+   "intentos": 2,
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from checklist import siguiente_paso as f, puede_entregar as p\nok=(f({'a':True},['a','b','c'])=='b' and f({'b':True},['a','b'])=='a' and f({'a':True},['a'])=='' and p({},['q'])==False)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "racha": 0,
+   "pistas_dadas": 0,
+   "pausa_hasta": 0,
+   "mochila_hecha": "2026-12-09 01:25",
+   "mochila_palabras": "lista, dict, next Paso",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA checklist antes de actuar: Orden: 1) Releo tarea y prueba. 2) Busco en mis diccionarios. 3) Conservo lo que ya pasó. 4) Nombres exactos. 5) py_compile. 6) Corro la prueba. 7) Mismo error\nmodulos.listar(ruta='modulos.json'): ruta='modulos.json') -> sorted list of names ([] if missing). e.g. listar(ruta='modulos.json')\nDICCIONARIO: checklist.faltantes(marcados:dict, lista:list): dict, lista:list)->list: devuelve, en el orden de lista, los puntos que no están marcados True en marcados. faltantes({'",
+   "micro_on": false,
+   "micro_sig": "siguiente_paso",
+   "ult": "[nube nvidia/nemotron-3.5-lightning:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:sin motivo (local): modelo sin respuesta",
+   "micro_hechas": [
+    "siguiente_paso"
+   ],
+   "web_firma": "NameError: name 'marcas' is not defined. Did you mean: 'marcados'?"
+  },
+  {
+   "id": 4,
+   "tarea": "resumen(marcados:dict, lista:list)->str: texto 'N/T listos' y, si falta algo, ' · falta: ' + el siguiente paso. Ej: resumen({'a':True},['a','b']) -> '1/2 listos · falta: b'; todo listo -> '2/2 listos'. Mantén las funciones anteriores.",
+   "archivo": "checklist.py",
+   "fmt": "python",
+   "estado": "ok",
+   "intentos": 1,
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from checklist import resumen as f, siguiente_paso as s\nok=(f({'a':True},['a','b'])=='1/2 listos · falta: b' and f({'a':True,'b':True},['a','b'])=='2/2 listos' and f({},['x','y'])=='0/2 listos · falta: x' and s({},['k'])=='k')\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "racha": 0,
+   "pistas_dadas": 0,
+   "pausa_hasta": 0,
+   "mochila_hecha": "2026-12-09 01:28",
+   "mochila_palabras": "python,jobs,listos",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA checklist antes de actuar: Orden: 1) Releo tarea y prueba. 2) Busco en mis diccionarios. 3) Conservo lo que ya pasó. 4) Nombres exactos. 5) py_compile. 6) Corro la prueba. 7) Mismo error\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)\nDICCIONARIO: checklist.faltantes(marcados:dict, lista:list): dict, lista:list)->list: devuelve, en el orden de lista, los puntos que no están marcados True en marcados. faltantes({'",
+   "micro_on": false,
+   "micro_sig": "resumen",
+   "micro_hechas": [
+    "resumen"
+   ],
+   "web_firma": "TypeError: resumen() takes N positional argument but N were given",
+   "ult": "[nube nvidia/nemotron-3.5-super-vl:free] salida='OK' error=''",
+   "tope_n": 0
+  }
+ ],
+ "ult_t": 1796790525.5697927,
+ "completado_t": 1796790583.2212954,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1796790703.8632445,
+  "nota": "4 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1796790703.8930106,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ }
+}

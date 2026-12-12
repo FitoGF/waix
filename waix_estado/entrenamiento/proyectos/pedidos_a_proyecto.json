@@ -1,0 +1,159 @@
+{
+ "slug": "pedidos_a_proyecto",
+ "pedido": "Cuando te piden una tarea, partila en un proyecto local de micro-pasos y respondé honestamente, en vez de mandarla a la nube",
+ "creado": 1793133213.4968033,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribí tareas.py con es_tarea(texto) -> bool: True si el texto es un pedido de trabajo (crear, programar, arreglar, instalar...), False si es una pregunta o charla. Las preguntas que terminan en '?' NO son tareas.",
+   "archivo": "tareas.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import tareas as t;print([t.es_tarea(x) for x in ['crea un script de backup','tenes tareas pendientes?','hola','arregla el boton de audio']])",
+    "esperado": "[True, False, False, True]"
+   },
+   "contexto": "Tu regex actual de pedidos de trabajo:\nBUILD_RE = re.compile(r\"implement|program|investig|agreg|cre[aá]|hac[eé]|constru|instal|arregl|modific|autoprogram|script|herramienta|función|funcion|ejecut|pendient|tarea|segu[ií]|termin|repar|averigu|revis|monitor\", re.I)",
+   "pistas": [
+    "¿Qué pasa con 'tenes tareas pendientes?' en tu regex?",
+    "Mirá primero si termina en '?'.",
+    "re.search con re.I, después el chequeo del '?'."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 5,
+   "ult": "[nube qwen/qwen3.8-27b] salida='[True, False, False, True]' error=''",
+   "resumen": "Aprendí a reconocer cuándo me piden un trabajo",
+   "meta": "reconocer cuándo le piden un trabajo",
+   "firma_n": 1,
+   "firma": "SyntaxError: expected '(",
+   "hist_apr": [
+    {
+     "codigo": "def tareas.py:\n    import re\n\n    es_tarea = lambda text: bool(re.compile(r\"implement|program|investig|agreg|cre[aá]|hac[eé]|constru|instal|arregl|modific|autoprogram|script|herramienta|función|funcion|ejecut|pendient|tarea?\".split()), re.I).match(text))\n\n    return es_tarea\n",
+     "firma": "SyntaxError: unmatched ')"
+    },
+    {
+     "codigo": "def tareas.py:\n    \"\"\"\n    Escribir un programa que solicite a los usuarios una tarea y luego partilice en un proyecto local de micro-pasos.\n\n    El formato del texto debe ser el siguiente:\n\n        BUILD_RE = re.compile(r\"implement|program|investig|agreg|cre[aá]|hac[eé]|constru|instal|arregl|modific|autoprogram|script|herramienta|función|funcion|ejecut|pendient|tarea\", re.I)\n\n    La pregunta que terminan en '?' NO son tareas.\n\n    \"\"\"\n    \n    # Solicitar la tarea\n    text = input(\"Introduce una tarea: \")\n    \n    # Validar si es un pedido de trabajo (crear, programar, arreglar)\n    if BUILD_RE.match(text):\n        print(f\"¡Tu solicitud de trabajo '{text}' está lista!\")\n        \n    else:\n        print(f\"No tienes la opción {BUILD_RE.pattern} para tu solicitud.\")\n\n# Ejecutar el programa\ntareas.py()\n",
+     "firma": "SyntaxError: expected '("
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "Escribí respuesta.py con mensaje(n) -> str: la respuesta honesta al usuario cuando partís su pedido en n pasos locales. Tiene que decir que no podés hacerlo de una con tu modelo local, cuántos pasos son y que avisás por Telegram.",
+   "archivo": "respuesta.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import respuesta as r,re;m=r.mensaje(4);print(bool(re.search('(?i)no puedo hacerlo de una',m)) and '4' in m and 'Telegram' in m)",
+    "esperado": "True"
+   },
+   "contexto": "Ejemplo del tono: 'No puedo hacerlo de una con mi modelo local; lo partí en N pasos y lo voy haciendo en mis entrenamientos, te aviso por Telegram'.",
+   "pistas": [
+    "¿Usás n dentro del texto (f-string)?",
+    "¿Está la palabra Telegram con T mayúscula?",
+    "Copiá la frase del contexto y reemplazá N."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "resumen": "Aprendí a explicarte en cuántos pasos parto tu pedido",
+   "meta": "explicar en cuántos pasos divide un pedido",
+   "firma_n": 2,
+   "firma": "AttributeError: module 'respuesta' has no attribute 'mensaje",
+   "hist_apr": [
+    {
+     "codigo": "def respuesta(n):\n    # Si el número de pasos es 0, simplemente devolvemos un mensaje no respondido.\n    if n == 0:\n        return \"No puedo hacerlo de una con mi modelo local; lo partí en N pasos y lo voy haciendo en mis entrenamientos.\"\n\n    # Devolviendo la respuesta honesta al usuario\n    return f\"Partiendo en {n} micro-pasos, aquí tienes el proyecto: {' '.join([f\"{i+1}. \" if i < n-1 else \"\" for i in range(n)])}\"\n\n# Ejemplo de uso:\nprint(respuesta(3))  # Partimos en 3 pasos y lo voy haciendo\n",
+     "firma": "AttributeError: module 'respuesta' has no attribute 'mensaje"
+    },
+    {
+     "codigo": "def respuesta(n):\n    if n <= 5:\n        return \"No puedo hacerlo de una con mi modelo local; lo partí en N pasos y lo voy haciendo en mis entrenamientos.\"\n    else:\n        return f\"No puedo hacerlo de una con tu modelo local; lo partí en {n} pasos.\"\n\n# Ejemplo: \nprint(respuesta(3))  # \"No puedo hacerlo de una con mi modelo local; lo partí en N pasos y lo voy haciendo en mis entrenamientos.\"\n",
+     "firma": "AttributeError: module 'respuesta' has no attribute 'mensaje"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "Escribí hook.py: fragmento que va DENTRO de agent() antes de 'if wants_code(text) and is_online():'. Si NO es colmena: si es_tarea(text) -> devolvé {'reply': proyectos.respuesta_pedido(text), 'tools': notes}; si no, respondé con local_chat. Si es colmena, no hagas nada.",
+   "archivo": "hook.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "hook",
+    "casos": [
+     [
+      "crea un script que cuente archivos en una carpeta",
+      "PROYECTO 0"
+     ],
+     [
+      "tenes tareas pendientes?",
+      "LOCAL 0"
+     ],
+     [
+      "contame un chiste",
+      "LOCAL 0"
+     ],
+     [
+      "preguntale a la colmena si llueve",
+      "NUBE 1"
+     ]
+    ]
+   },
+   "contexto": "Disponibles: text, ctx, notes, low. Importá 'import proyectos', 'from tareas import es_tarea' y, si querés, 'from localfirst import es_local_first' (o chequeá 'colmena' vos).\n714: def agent(text: str) -> dict:\n715:     \"\"\"Versatile local agent: search + program + chat.\"\"\"\n716:     ev(\"start\", \"trabajo: \" + text[:150].replace(\"\\n\", \" \"))\n717:     hist_add(\"user\", text)\n718:     notes = []\n719:     ctx = \"\"\n720:     low = text.strip().lower()\n721:     # Fast path: no model load for tiny talk (Pixel RAM)\n722:     if not is_online() and low in {\"hola\", \"hola!\", \"buenas\", \"buenos dias\", \"buenos días\", \"hey\", \"hi\", \"hello\", \"qué tal\", \"que tal\", \"ola\"}:\n723:         return {\"reply\": \"Hola, soy Waix en el Pixel (sin cupos). Pedime tasas, buscar en la web, o programar algo.\", \"tools\": [\"fast\"]}\n724: \n725:     if wants_search(text):\n726:         notes.append(\"web_search\")\n727:         ctx += \"RESULTADOS WEB:\\n\" + web_search(text) + \"\\n\\n\"\n728:     reply = \"\"\n729:     if wants_code(text) and is_online():\n730:         notes.append(\"auto_program\")\n731:         r = cloud_chat(text + \"\\n(Programá esto: escribí el código en un archivo con la herramienta ejecutar, ejecutalo y mostrame código y salida.)\", ctx, notes)\n732:         if r:\n733:             hist_add(\"waix\", r)\n734:             return {\"reply\": r, \"tools\": notes + [\"nube:\" + LAST_MODEL[0]]}\n735:     if wants_code(text):\n736:         notes.append(\"auto_program\")\n737:         prompt = (\n738:             f\"### Instrucción\\n{SYS}\\nEscribí SOLO un bloque de código (python preferido) \"\n739:             f\"que resuelva el pedido. Sin explicación fuera del fence.\\n\\n\"\n740:             f\"### Usuario\\n{text}\\n\\n### Waix\\n\"\n741:         )\n742:         raw = llm(prompt, n=220)\n743:         code = extract_code_block(raw) or raw\n744:         # strip leftover fences\n745:         code = re.sub(r\"^```\\w*\\n?\", \"\", code.strip())\n746:         code = re.sub(r\"\\n?```$\", \"\", code)\n747:         fname = f\"job_{int(time.time())}.py\"\n748:         if \"bash\" in text.lower() or code.strip().startswith(\"#!\"):\n749:             fname = f\"job_{int(time.time())}.sh\"\n750:         wmsg = write_code(fname, code if not fname.endswith(\".sh\") else code)\n751:         run_out = run_code(rel=fname)\n752:         reply = f\"{wmsg}\\n\\nSalida:\\n{run_out}\\n\\nCódigo ({fname}):\\n```\\n{code[:2500]}\\n```\"\n753:         if ctx:\n754:             reply = ctx + \"\\n\" + reply\n755:         return {\"reply\": reply, \"tools\": notes, \"file\": fname}\n756:     # normal / search-augmented chat\n757:     reply = None\n758:     if is_online():\n759:         reply = cloud_chat(text, ctx, notes)\n760:         if reply: notes.append(\"nube:\" + LAST_MODEL[0])\n761:     if not reply:\n762:         reply = local_chat(text)\n763:         if reply: notes.append(\"modelo local\")\n764:     if not reply:\n765:         if os.path.isfile(CLI) and os.path.isfile(MODEL):\n766:             prompt = f\"### Instrucción\\n{SYS}\\n\\n\" + (ctx or \"\") + f\"### Usuario\\n{text}\\n\\n### Waix\\n\"\n767:             reply = llm(prompt, n=160)\n768:         else:\n769:             reply = \"Sin internet y sin modelo local en este teléfono: no puedo responder ahora. Revisá la conexión (Wi-Fi/datos/Tailscale).\"\n770:     hist_add(\"waix\", reply)\n771:     if ctx and not notes:\n772:         notes.append(\"web_search\")\n773:     return {\"reply\": reply, \"tools\": notes}",
+   "pistas": [
+    "¿Chequeás la colmena ANTES que la tarea?",
+    "proyectos.respuesta_pedido ya crea el proyecto y arma el texto.",
+    "Mantené la indentación de 4 espacios del cuerpo de agent()."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 15,
+   "intentos": 182,
+   "resumen": "Preparé el cambio para convertir pedidos en proyectos",
+   "meta": "convertir pedidos en proyectos",
+   "firma_n": 0,
+   "firma": null,
+   "hist_apr": [],
+   "ult": "mentor cursor-waix-1 20261117214221",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "nube_pistas": 10,
+   "autopista_pista": "How do I check whether a file exists without exceptions?",
+   "autopista_ultima": "How do I check whether a file exists without exceptions?",
+   "autopista_activa": false,
+   "autopista_fuente": "autopista stackoverflow",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "search text",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "code text",
+     "estado": "ok"
+    }
+   ],
+   "pausa_intentos_dia": false,
+   "autopista_bloqueada_por_tope_dia": false
+  }
+ ],
+ "copiar": [
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py"
+ ],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py"
+ ],
+ "ult_t": 1794917103.758578,
+ "nombre": "Pedidos a proyecto",
+ "saltar": false,
+ "nota_pausa_intentos": "2026-11-17: 50 intentos; reanuda tras medianoche local.",
+ "nota_mentor": "\n2026-11-17T21:35-03:00 cursor-waix-1: hook.py: colmena primero; tarea->proyecto; si no->local_chat",
+ "completado_t": 1795032027.5559733,
+ "nota_cierre": "2026-11-18T17:00-03:00 cursor-waix-1: todos los pasos ok; cerrado a producción para liberar cola (Waix sin elegibles).",
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón"
+}

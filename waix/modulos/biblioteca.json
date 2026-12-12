@@ -1,0 +1,356 @@
+{
+ "descripcion": "Biblioteca de Waix: lugar unico para ubicar, modificar, agregar y quitar sus conocimientos externos (manuales y diccionarios).",
+ "niveles": {
+  "indispensable": "se consulta siempre; sin esto Waix no funciona bien",
+  "indispensable_por_lenguaje": "indispensable solo cuando trabaja en ese lenguaje",
+  "complementario": "se consulta solo si el tema lo pide"
+ },
+ "estado": "aprobada por FitoGF 24/11 13:18; el enrutador la usa por niveles",
+ "estantes": [
+  {
+   "ruta": "bin/diccionario_normas.json",
+   "tipo": "normas",
+   "tema": "identidad y normas",
+   "nivel": "indispensable",
+   "activo": true,
+   "entradas": 18
+  },
+  {
+   "ruta": "bin/diccionario_manual.json",
+   "tipo": "manual",
+   "tema": "capacidades: cuando y como usarlas",
+   "nivel": "indispensable",
+   "activo": true,
+   "entradas": 18
+  },
+  {
+   "ruta": "bin/diccionario.json",
+   "tipo": "diccionario",
+   "tema": "funciones y herramientas propias",
+   "nivel": "indispensable",
+   "activo": true,
+   "entradas": 224
+  },
+  {
+   "ruta": "bin/errores.json",
+   "tipo": "errores",
+   "tema": "errores generales",
+   "nivel": "indispensable",
+   "activo": true,
+   "entradas": 306
+  },
+  {
+   "ruta": "conocimiento/lecciones.md",
+   "tipo": "lecciones",
+   "tema": "lecciones aprendidas",
+   "nivel": "indispensable",
+   "activo": true,
+   "entradas": 3
+  },
+  {
+   "ruta": "modulos/razonamiento",
+   "tipo": "manual",
+   "tema": "logica, interiorizacion, concordancia, analitica",
+   "nivel": "indispensable",
+   "activo": true,
+   "entradas": 9
+  },
+  {
+   "ruta": "bin/biblioteca_anatomia.json",
+   "tipo": "tema",
+   "tema": "anatomia",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 10
+  },
+  {
+   "ruta": "bin/biblioteca_fisica.json",
+   "tipo": "tema",
+   "tema": "fisica",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 16
+  },
+  {
+   "ruta": "bin/biblioteca_medicina.json",
+   "tipo": "tema",
+   "tema": "medicina",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 7
+  },
+  {
+   "ruta": "bin/biblioteca_tecnologia.json",
+   "tipo": "tema",
+   "tema": "tecnologia",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 14
+  },
+  {
+   "ruta": "bin/buenas_practicas_android.json",
+   "tipo": "buenas_practicas",
+   "tema": "lenguaje android",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 1
+  },
+  {
+   "ruta": "bin/buenas_practicas_bash.json",
+   "tipo": "buenas_practicas",
+   "tema": "lenguaje bash",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 9
+  },
+  {
+   "ruta": "bin/buenas_practicas_cpp.json",
+   "tipo": "buenas_practicas",
+   "tema": "lenguaje cpp",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 4
+  },
+  {
+   "ruta": "bin/buenas_practicas_html.json",
+   "tipo": "buenas_practicas",
+   "tema": "lenguaje html",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 5
+  },
+  {
+   "ruta": "bin/buenas_practicas_javascript.json",
+   "tipo": "buenas_practicas",
+   "tema": "lenguaje javascript",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 7
+  },
+  {
+   "ruta": "bin/buenas_practicas_json.json",
+   "tipo": "buenas_practicas",
+   "tema": "lenguaje json",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 3
+  },
+  {
+   "ruta": "bin/buenas_practicas_powershell.json",
+   "tipo": "buenas_practicas",
+   "tema": "lenguaje powershell",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 3
+  },
+  {
+   "ruta": "bin/buenas_practicas_python.json",
+   "tipo": "buenas_practicas",
+   "tema": "lenguaje python",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 12
+  },
+  {
+   "ruta": "bin/buenas_practicas_zsh.json",
+   "tipo": "buenas_practicas",
+   "tema": "lenguaje zsh",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 3
+  },
+  {
+   "ruta": "bin/diccionario_arquitectura.json",
+   "tipo": "diccionario",
+   "tema": "arquitectura de proyectos",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 3
+  },
+  {
+   "ruta": "bin/diccionario_bash.json",
+   "tipo": "diccionario",
+   "tema": "lenguaje bash",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 30
+  },
+  {
+   "ruta": "bin/diccionario_cpp.json",
+   "tipo": "diccionario",
+   "tema": "lenguaje cpp",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 18
+  },
+  {
+   "ruta": "bin/diccionario_javascript.json",
+   "tipo": "diccionario",
+   "tema": "lenguaje javascript",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 48
+  },
+  {
+   "ruta": "bin/diccionario_powershell.json",
+   "tipo": "diccionario",
+   "tema": "lenguaje powershell",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 16
+  },
+  {
+   "ruta": "bin/diccionario_zsh.json",
+   "tipo": "diccionario",
+   "tema": "lenguaje zsh",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 18
+  },
+  {
+   "ruta": "bin/errores_bash.json",
+   "tipo": "errores",
+   "tema": "lenguaje bash",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 27
+  },
+  {
+   "ruta": "bin/errores_cpp.json",
+   "tipo": "errores",
+   "tema": "lenguaje cpp",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 36
+  },
+  {
+   "ruta": "bin/errores_javascript.json",
+   "tipo": "errores",
+   "tema": "lenguaje javascript",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 45
+  },
+  {
+   "ruta": "bin/errores_powershell.json",
+   "tipo": "errores",
+   "tema": "lenguaje powershell",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 13
+  },
+  {
+   "ruta": "bin/errores_zsh.json",
+   "tipo": "errores",
+   "tema": "lenguaje zsh",
+   "nivel": "indispensable_por_lenguaje",
+   "activo": true,
+   "entradas": 20
+  },
+  {
+   "ruta": "modulos/arquitectura_proyectos.md",
+   "tipo": "manual",
+   "tema": "arquitectura de proyectos",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 11
+  },
+  {
+   "ruta": "modulos/bases_3d",
+   "tipo": "manual",
+   "tema": "3D: proyeccion, luz, textura, animacion",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 11
+  },
+  {
+   "ruta": "modulos/guia_dibujo_capas.md",
+   "tipo": "manual",
+   "tema": "dibujo por capas",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 5
+  },
+  {
+   "ruta": "modulos/siluetas",
+   "tipo": "diccionario",
+   "tema": "siluetas de referencia",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 7
+  },
+  {
+   "ruta": "modulos/dibujo",
+   "tipo": "manual",
+   "tema": "dibujo",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 11
+  },
+  {
+   "ruta": "bin/biblioteca_medicamentos_basicos.json",
+   "tipo": "tema",
+   "tema": "medicamentos basicos",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 14
+  },
+  {
+   "ruta": "bin/biblioteca_medicina_natural.json",
+   "tipo": "tema",
+   "tema": "medicina natural",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 12
+  },
+  {
+   "ruta": "bin/biblioteca_quimica.json",
+   "tipo": "tema",
+   "tema": "quimica",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 14
+  },
+  {
+   "ruta": "bin/biblioteca_cocina.json",
+   "tipo": "tema",
+   "tema": "cocina",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 12
+  },
+  {
+   "ruta": "bin/conectores_grok.json",
+   "tipo": "manual",
+   "tema": "conectores del mentor GROK",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 23
+  },
+  {
+   "ruta": "bin/biblioteca_programacion.json",
+   "tipo": "tema",
+   "tema": "programacion (nutrido con IAs gratis)",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 6
+  },
+  {
+   "ruta": "bin/biblioteca_matematica.json",
+   "tipo": "tema",
+   "tema": "matematica (nutrido con IAs gratis)",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 6
+  },
+  {
+   "ruta": "bin/biblioteca_cultura_general.json",
+   "tipo": "tema",
+   "tema": "cultura general (nutrido con IAs gratis)",
+   "nivel": "complementario",
+   "activo": true,
+   "entradas": 6
+  }
+ ],
+ "actualizado": "2026-11-27T13:12"
+}

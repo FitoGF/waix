@@ -1,0 +1,136 @@
+{
+  "slug": "aprender_del_error",
+  "prioridad": 9.0,
+  "urgente": true,
+  "pedido": "Pedido del usuario 29/10 ('Armale el desafío a Waix con pistas'): si Waix repite los mismos errores igual, no está aprendiendo. Que el 400 pase por internet+lección+colmena, que mida el pedido, que use la colmena para entender la causa y que anote cuando se salta la nube.",
+  "creado": 1793289701.8294659,
+  "estado": "archivado",
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Creá aprender.py con def tras_fallo_local(ex, error_de, buscar_error, leccion_verificada) -> dict. Arma det = ('local trabado: ' + str(ex))[:200]; err = error_de(det); después llama buscar_error(err) (si tira excepción, cuenta como ('','')); si hay texto llama leccion_verificada(err, texto) y si no, deja leccion='' y ok=None. Devuelve {'det','err','fuente','leccion','ok'}. Nunca corta: no hay break ni raise. Tiene que compilar. REGLA: si el mismo error se repite igual 3 veces, antes de reintentar escribí en un comentario '# CAMBIO: ...' qué vas a hacer distinto.",
+      "archivo": "aprender.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nimport aprender as a\nc=[]\ned=lambda d:(c.append('e'),'HTTPError 400')[1]\ndef bu(e):\n    c.append('b'); return ('texto web','duckduckgo')\ndef le(e,t):\n    c.append('l'); return ('Causa: x','OK')\ndef bmal(e): raise OSError('sin red')\nr=a.tras_fallo_local(Exception('HTTP Error 400: Bad Request'),ed,bu,le)\nr2=a.tras_fallo_local(Exception('400'),ed,bmal,le)\nprint(r['det'].startswith('local trabado: HTTP Error 400'),r['err'],r['fuente'],r['leccion'],r['ok'],c,repr(r2['leccion']),r2['ok'])",
+        "esperado": "True HTTPError 400 duckduckgo Causa: x OK ['e', 'b', 'l', 'e'] '' None"
+      },
+      "contexto": "Diagnóstico 29/10: en intento() de proyectos.py, cuando L.chat da HTTP 400 cae en except → det='local trabado...'; break. Ese break se salta _error_de, _buscar_error y _leccion_verificada: con este error nunca busca en internet, no escribe lección ni consulta a la colmena. Por eso repitió el mismo intento ~150 veces.",
+      "pistas": [
+        "¿Por qué pasaba? Un 'break' en el except trata el error como fin de la historia, cuando justamente es lo que hay que estudiar. Un error del modelo también es un error para aprender.",
+        "Recibir las 3 funciones como parámetros te deja probar sin red ni modelo: el revisor te pasa funciones falsas. Llamalas en orden: error_de → buscar_error → leccion_verificada.",
+        "Envolvé buscar_error en try/except; si falla o no trae texto, no llames a leccion_verificada y devolvé leccion='' y ok=None. Usá str(ex) dentro de det."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 5,
+      "intentos": 178,
+      "ult": "Resuelto por el mentor 29/10 23:30: el 400 ya no corta en proyectos.py (ver para_mentor.md)",
+      "resumen": "Aprendí a anotar y estudiar un error en vez de rendirme",
+      "meta": "anotar y estudiar cada error en vez de rendirse"
+    },
+    {
+      "id": 2,
+      "tarea": "En aprender.py agregá def tokens(s) -> int (estimado: len(s)//4) y def ajustar_pedido(usuario, lecciones, err, max_tok=1800) -> str. Si tokens de usuario + '\\n\\n' + todas las lecciones unidas por '\\n' cabe en max_tok, devolvé eso. Si no, elegí UNA lección, la más útil (la que comparte más palabras con err, sin distinguir mayúsculas), y armá usuario + '\\n\\n' + esa lección; si todavía no entra, recortá primero la lección y después el final de usuario hasta que tokens(...) <= max_tok. Siempre empieza con usuario. Tiene que compilar. REGLA: si el mismo error se repite igual 3 veces, antes de reintentar escribí en un comentario '# CAMBIO: ...' qué vas a hacer distinto.",
+      "archivo": "aprender.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nimport aprender as a\nL=['[tipo: HTTPError] tokens contexto largo recortar '+'x'*900,'[tipo: SyntaxError] parentesis '+'y'*900,'[tipo: HTTPError] 400 bad request contexto '+'z'*3000]\nu='Paso: '+'w'*5000\ncorto=a.ajustar_pedido('hola',L[:1],'HTTPError 400 contexto')\nlargo=a.ajustar_pedido(u,L,'HTTPError 400 contexto largo tokens')\nprint(a.tokens('abcdefgh'),corto==('hola\\n\\n'+L[0]),a.tokens(largo)<=1800,largo.count('[tipo:'),'tokens contexto largo' in largo,'SyntaxError' in largo,largo.startswith('Paso: '))",
+        "esperado": "2 True True 1 True False True"
+      },
+      "contexto": "llama-server corre con -c 2048: pedidos de 2149 y 2541 tokens dieron HTTP 400. Cada intento le sumaba lecciones y pistas, así que cuanto más aprendía, más largo era el pedido y peor fallaba.",
+      "pistas": [
+        "¿Por qué pasaba? Sumar todo lo aprendido al pedido sin medirlo hace que no entre en el modelo; medir antes de mandar es más barato que fallar.",
+        "Para elegir la lección más útil contá palabras en común: set(err.lower().split()) & set(leccion.lower().split()). Ganá con max(..., key=...).",
+        "Recortar es cortar strings: texto[:n]. Calculá cuánto sobra en caracteres (tokens*4) y sacalo de la lección primero; usá un while por si queda justo."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "[nube qwen/qwen3.8-27b] salida='2 True True 1 True False True' error=''",
+      "resumen": "Aprendí a medir el largo de mis pedidos para que no se pasen del límite",
+      "meta": "medir el largo de los pedidos para no pasarse del límite"
+    },
+    {
+      "id": 3,
+      "tarea": "En aprender.py agregá def firma(err) -> str (normaliza: quita nombres de archivo entre comillas y números, minúsculas, sin espacios dobles) y def puede_preguntar_causa(estado, firma, dia, tope=5) -> bool: cupo SEPARADO de 5 consultas por día para preguntarle a la colmena la CAUSA de un error; cada firma una sola vez (si ya se preguntó, False). Guarda en el dict estado el día, el contador y las firmas usadas; al cambiar el día el contador vuelve a 0 (las firmas ya preguntadas siguen guardadas). Además def repetido(historial, err) -> bool: True si los últimos 3 errores son exactamente err. Tiene que compilar. REGLA: si el mismo error se repite igual 3 veces, antes de reintentar escribí en un comentario '# CAMBIO: ...' qué vas a hacer distinto.",
+      "archivo": "aprender.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nimport aprender as a\ne={}\nf1=a.firma('File \"x.py\", line 12: SyntaxError: invalid syntax');f2=a.firma('File \"y.py\", line 99: SyntaxError: invalid syntax')\nr=[a.puede_preguntar_causa(e,f1,'d1'),a.puede_preguntar_causa(e,f2,'d1')]\nfor i in range(6): r.append(a.puede_preguntar_causa(e,a.firma('Error%c distinto'%(65+i)),'d1'))\nr.append(a.puede_preguntar_causa(e,a.firma('ErrorG distinto'),'d2'))\nprint(f1==f2,r,a.repetido(['A','B','B','B'],'B'),a.repetido(['B','A','B'],'B'))",
+        "esperado": "True [True, False, True, True, True, True, False, False, True] True False"
+      },
+      "contexto": "El cupo de nube para proyectos (~/waix/work/nube_proyectos.json, tope 30/día) se agotó a las 00:13 en reintentos a ciegas pidiéndole a la nube que resolviera el paso. Nunca le preguntó a la colmena qué causaba el error. La idea: 5 de las 30 reservadas solo para entender errores nuevos.",
+      "pistas": [
+        "¿Por qué pasaba? Gastar la nube en 'resolvémelo' no enseña nada; preguntar la causa una vez por error enseña para siempre. Dos errores iguales en distinta línea son el mismo error: por eso la firma.",
+        "re.sub te sirve para la firma: primero sacá lo que está entre comillas, después los dígitos. Guardá las firmas en una lista dentro de estado.",
+        "Orden de chequeos: ¿cambió el día? reiniciá contador. ¿firma ya usada? False. ¿contador >= tope? False. Si no: sumá y guardá la firma, True. Para repetido: historial[-3:] == [err]*3."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "[nube qwen/qwen3.8-27b] salida='True [True, False, True, True, True, True, False, False, True] True False' error=''",
+      "resumen": "Aprendí a reconocer cuándo un error es el mismo que ya tuve",
+      "meta": "reconocer cuándo un error ya ocurrió antes"
+    },
+    {
+      "id": 4,
+      "tarea": "En aprender.py agregá def nube_o_anota(msgs, disponible, chat, log_path, proyecto, paso): si disponible() es True devuelve chat(msgs). Si es False NO llama a chat, agrega una línea JSON a log_path con {'evento':'nube_saltada','motivo':'sin cupo','proyecto','paso','t'} y devuelve None. Tiene que compilar. REGLA: si el mismo error se repite igual 3 veces, antes de reintentar escribí en un comentario '# CAMBIO: ...' qué vas a hacer distinto.",
+      "archivo": "aprender.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nimport aprender as a,json\nllamadas=[]\ndef chat(m): llamadas.append(1); return ('ok','groq')\nr1=a.nube_o_anota(['m'],lambda:True,chat,'r.jsonl','proy',1)\nr2=a.nube_o_anota(['m'],lambda:False,chat,'r.jsonl','proy',2)\nL=[json.loads(l) for l in open('r.jsonl')]\nprint(r1,r2,len(llamadas),len(L),L[0]['evento'],L[0]['motivo'],L[0]['proyecto'],L[0]['paso'],'t' in L[0])",
+        "esperado": "('ok', 'groq') None 1 1 nube_saltada sin cupo proy 2 True"
+      },
+      "contexto": "_nube_chat devuelve None en silencio cuando no hay cupo: desde las 00:13 del 29/10 la nube quedó saltada sin dejar rastro, y ni Waix ni el mentor podían ver por qué no la usaba.",
+      "pistas": [
+        "¿Por qué pasaba? Un None sin anotar es un error invisible: lo que no queda registrado no se puede corregir ni aprender.",
+        "Abrí el archivo en modo 'a' y escribí json.dumps(dict) + '\\n'. Usá time.time() para 't'.",
+        "Recibir disponible y chat como funciones te deja probar sin gastar cupo: el revisor te pasa falsas. Si no hay cupo, chat no se tiene que llamar."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "[nube qwen/qwen3.8-27b] salida=\"('ok', 'groq') None 1 1 nube_saltada sin cupo proy 2 True\" error=''",
+      "resumen": "Aprendí a pedir ayuda a la nube o dejarlo anotado si no hay cupo",
+      "meta": "pedir ayuda a la nube, o dejarlo anotado si no hay cupo"
+    }
+  ],
+  "copiar": [],
+  "destino": [
+    "/data/data/com.termux/files/home/waix/bin/aprender.py"
+  ],
+  "leccion": "Por qué pasaba: el error 400 cortaba el ciclo con break antes de buscar, escribir la lección y consultar a la colmena; y el cupo de nube se gastaba en reintentos a ciegas sin dejar rastro. Un error que no se estudia se repite. Regla: si el mismo error sale igual 3 veces, antes de reintentar escribí qué vas a cambiar; repetir lo mismo esperando otro resultado no es aprender.",
+  "regla_repeticion": "Si el mismo error se repite igual 3 veces, antes de reintentar escribir '# CAMBIO: ...' con qué va a cambiar.",
+  "mentor": true,
+  "saltar": false,
+  "ult_t": 1793329917.6538033,
+  "nombre": "Aprender del error",
+  "nota_plan1102": "02/11: se rehace como sección de bin/aprender.py en el proyecto aprender_seccion. Archivar (reversible) cuando aprender_seccion quede propuesto.",
+  "nota_archivo1102": "Folded into aprender_seccion as a section; not installed because work aprender.py (2342 B) would overwrite bin/aprender.py (9803 B).",
+  "recomendacion_auto_impl": {
+    "por": "cursor-waix-1",
+    "hora": "2026-11-20T23:50:56-03:00",
+    "si": true,
+    "como": "modulo",
+    "motivo": "mejora el núcleo o un flujo recurrente; 1 destino(s) hacia rutas vivas",
+    "prioridad": 4
+  },
+  "pausa": false,
+  "detenido_manual": false,
+  "auto_implementar": true,
+  "cola_auto_impl": {
+    "por": "cursor-waix-1",
+    "hora": "2026-11-21T00:01:43-03:00",
+    "motivo": "OK FitoGF: encolar recomendadas"
+  },
+  "nota_mentor": "\n[2026-11-21T00:01:43-03:00] En cola de auto-implementación (mentor). Usar .ultimo_aprobado → destino.\n[2026-11-21T10:37:50-03:00] cursor-waix-1: FitoGF 10:32 — ya revisada; estado→archivado (salir de En revisión).",
+  "archivado_en": "2026-11-21T10:37:50-03:00"
+}

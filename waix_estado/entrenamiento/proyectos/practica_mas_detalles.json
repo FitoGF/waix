@@ -1,0 +1,78 @@
+{
+ "slug": "practica_mas_detalles",
+ "nombre": "Práctica: más detalles con origen y «En mi mundo»",
+ "prioridad": 1.31,
+ "urgente": false,
+ "pedido": "Aprender el formato completo: significado real arriba; en Más detalles, la etimología y, si aplica, «En mi mundo».",
+ "creado": 1794917056.096703,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T09:05-03:00 grok-bot: práctica para usar el diccionario etimológico (pedido de FitoGF).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe detalles.py con responder(pregunta). Debe devolver el formato completo del diccionario etimológico: arriba el significado de la vida real; luego la línea exacta ---detalles---; debajo la etimología; y «En mi mundo» solo si esa palabra también se usa en Waix. Use ruta_definicion y no invente el texto.",
+   "archivo": "detalles.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\nsrc=open(\"detalles.py\",encoding=\"utf-8\").read()\nimport detalles as t\nimport diccionario_etimologico as d\nok_imp=(\"diccionario_etimologico\" in src and \"ruta_definicion\" in src)\nqs=[\"qué es una colmena\",\"qué significa hormiga\",\"qué es una ventana\",\"qué es la etimología\"]\nok=True\nfor q in qs:\n    a=(t.responder(q) or \"\").strip()\n    r=d.ruta_definicion(q)\n    if not r or not a or \"---detalles---\" not in a:\n        ok=False; break\n    cab,sep,det=a.partition(\"---detalles---\")\n    if \"En la vida real\" not in cab:\n        ok=False; break\n    if \"Etimología:\" not in det:\n        ok=False; break\n    off=r[0]\n    if \"En mi mundo\" in off:\n        if \"En mi mundo\" not in det:\n            ok=False; break\n        if \"En mi mundo\" in cab:\n            ok=False; break\n    else:\n        if \"En mi mundo\" in a:\n            ok=False; break\nprint(\"OK\" if ok and ok_imp else \"FALLA\")\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): usar el diccionario etimológico local, sin internet. Trabaje solo en el directorio de este proyecto. El módulo oficial está en ~/waix/modulos/diccionario_etimologico.py.",
+   "pistas": [
+    "Importe diccionario_etimologico y devuelva tal cual el texto de ruta_definicion(pregunta)[0].",
+    "Tiene que aparecer ---detalles--- y una línea «Etimología:».",
+    "«En mi mundo» solo si el diccionario lo incluye (colmena, hormiga, mentor); no en ventana."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 27,
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "def responder(pregunta):\n    if pregunta == \"Significado real\":\n        return \"El significado de la vida real viene del mundo por dentro: el hecho de que exista.\"\n    elif pregunta == \"---detalles---\":\n        return \"La etimología exacta es rara y no lo encontrro en mi diccionario. Si me lo pido, lo averiguuo con búsqueda.\"\n    else:\n        return \"En mi mundo solo si esa palabra también se usa en Waix.\"\n\ndef detalles():\n    return responder(\"Significado real\")\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def responder(pregunta):\n    if pregunta == \"Significado real\":\n        return \"El significado de la vida real viene del mundo por dentro: el hecho de que exista.\"\n    elif pregunta == \"---detalles---\":\n        return \"La etimología exacta es rara y no lo encontrro en mi diccionario. Si me lo pido, lo averiguuo con búsqueda.\"\n    else:\n        return \"En mi mundo solo si esa palabra también se usa en Waix.\"\n\ndef detalles():\n    return responder(\"Significado real\")\n\nprint(detalles())\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def responder(pregunta):\n    if pregunta == \"Significado real\":\n        return \"El significado de la vida real viene del mundo por dentro: el hecho de que exista.\"\n    elif pregunta == \"---detalles---\":\n        return \"La etimología exacta es rara y no lo encontrro en mi diccionario. Si me lo pido, lo averiguuo con búsqueda.\"\n    else:\n        return \"En mi mundo solo si esa palabra también se usa en Waix.\"\n\ndef detalles():\n    return responder(\"Significado real\")\n\nprint(detalles())\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "import sqlite3\n\ndef conectar():\n    return sqlite3.connect('waix.db')\n\ndef crear_tabla():\n    with conectar().execute('''\n        CREATE TABLE IF NOT EXISTS diccionario (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            significado TEXT NOT NULL,\n            etimologia TEXT NOT NULL,\n            mi_waix BOOLEAN DEFAULT 0\n        )\n    '''):\n        return True\n\nconectar()\ncrear_tabla()\n\ndef agregar_diccionario(significado, etimologia):\n    con = conectar().cursor()\n    con.execute('INSERT INTO diccionario (significado, etimologia) VALUES (?, ?)', (significado, etimologia))\n    con.commit()\n    return 'Significado real'\n\nconectar()\netimologia_real = agregar_diccionario(\"El significado de la vida real viene del mundo por dentro: el hecho de que exista.\", \"Etimología exacta es rara y no lo encontrro en mi diccionario. Si me lo pido, lo averiguo con búsqueda.\")\nprint(etimologia_real)\n",
+     "firma": "TypeError: 'sqlite3.Cursor' object does not support the context manager protocol"
+    },
+    {
+     "codigo": "def responder(pregunta):\n    if pregunta == \"Significado real\":\n        return \"El significado de la vida real viene del mundo por dentro: el hecho de que exista.\"\n    elif pregunta == \"---detalles---\":\n        return \"La etimología exacta es rara y no lo encontrro en mi diccionario. Si me lo pido, lo averiguo con búsqueda.\"\n    else:\n        return \"En mi mundo solo si esa palabra también se usa en Waix.\"\n\ndef detalles():\n    return responder(\"Significado real\")\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "firma_pedida": "FALLA",
+   "pausa_hasta": 0,
+   "autopista_pista": "Is there a pandas function that can help me to turn a column values in new rows?",
+   "autopista_ultima": "Is there a pandas function that can help me to turn a column values in new rows?",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "aviso_tope_intentos_dia": false
+  }
+ ],
+ "ult_t": 1795060907.5630996,
+ "nota_pausa_intentos": "",
+ "completado_t": 1795060958.4888403,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "pausa": false,
+ "rescate_intentos_dia": "2026-11-20",
+ "pausa_hasta": 0,
+ "detenido_manual": false
+}

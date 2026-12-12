@@ -1,0 +1,51 @@
+{
+ "slug": "practica_cambiar_de_forma",
+ "nombre": "Práctica: después de 3 fallos iguales, cambiar de forma",
+ "prioridad": 1.21,
+ "urgente": false,
+ "pedido": "Aprender la regla: 3 fallos iguales → cambiar de forma; 10 → pedir ayuda una vez.",
+ "creado": 1794876145.7920697,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-16T21:45-03:00 grok-bot: práctica de una lección de lecciones.md (pedido de FitoGF).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe decidir.py con que_hago(fallos_iguales): devuelve 'repetir' si son menos de 3, 'cambiar' si son de 3 a 9, y 'pedir_ayuda' si son 10 o más.",
+   "archivo": "decidir.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import decidir as d;print(*[d.que_hago(n) for n in (0,2,3,9,10,50)])",
+    "esperado": "repetir repetir cambiar cambiar pedir_ayuda pedir_ayuda"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, Consejo 16/11 21:40): aprender una de las dificultades de hoy. Trabaje solo en el directorio de este proyecto.",
+   "pistas": [
+    "¿Qué devuelve con 3? ¿Y con 10?",
+    "Usa if n < 3 ... elif n < 10 ... else ...",
+    "El 3 ya es 'cambiar' y el 10 ya es 'pedir_ayuda'."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'decidir' has no attribute 'que_hago",
+   "hist_apr": [
+    {
+     "codigo": "def decide(fallos_iguales):\n    if fallos_iguales < 3:\n        return 'repetir'\n    elif fallos_iguales >= 3 and fallos_iguales <= 9:\n        return 'cambiar'\n    else:\n        return 'pedir_ayuda'\n\n# Request: Aprender la regla: 3 fallos iguales → cambiar de forma; 10 → pedir ayuda una vez.\nprint(decide(3))\n",
+     "firma": "AttributeError: module 'decidir' has no attribute 'que_hago"
+    }
+   ],
+   "ult": "salida='repetir repetir cambiar cambiar pedir_ayuda pedir_ayuda' error=''"
+  }
+ ],
+ "ult_t": 1794876548.6150868,
+ "completado_t": 1794876565.948488,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

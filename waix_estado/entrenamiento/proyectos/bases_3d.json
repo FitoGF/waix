@@ -1,0 +1,370 @@
+{
+ "slug": "bases_3d",
+ "nombre": "Bases 3D por etapas (antes del avatar 3D)",
+ "prioridad": 2,
+ "urgente": false,
+ "pedido": "Pedido del usuario 11/11 07:09: avatar_3d es para más adelante; primero aprender a dibujar en 3D, proyección de luz y sombra en objetos, texturizar, anatomía, física de partículas y fluidos, gravedad y animación. Una etapa por paso, en orden, con manual y corrector offline (numpy/Pillow, RAM ≤ 200 MB).",
+ "creado": 1794392559.8677602,
+ "estado": "produccion",
+ "etapa_activa": 1,
+ "desbloquea": "avatar_3d",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "plan": "~/waix/modulos/bases_3d/plan.md",
+ "dir": "~/waix/work/proyecto_bases_3d",
+ "chat_claves": [
+  "bases 3d",
+  "bases_3d",
+  "dibujo 3d"
+ ],
+ "pasos": [
+  {
+   "id": 1,
+   "etapa": 1,
+   "titulo": "Etapa 1: Dibujo 3D: proyección y primitivas",
+   "tarea": "[Etapa 1] Escribe b1_cubo.py: define TU función proyectar(p, f=100, cx=80, cy=80) que convierte puntos N×3 en N×2 con u = cx + f*x/z y v = cy - f*y/z. Toma el cubo de lado 2 (b3d.cubo(2)), rótalo con R = b3d.rot_x(20) @ b3d.rot_y(30), muévelo a z = 5 (b3d.transformar(V, R, (0, 0, 5))), proyéctalo y dibuja sus 12 aristas con grosor 2 en un lienzo de 160×160. Guarda b1_cubo.png y b1_cubo.json con {'puntos2d': [[u, v] x 8]}. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n",
+   "archivo": "b1_cubo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/bases_3d'));import ejercicios as X;print(X.etapa(1,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 1 (resumen):\n# Etapa 1 — Dibujo 3D: proyección y primitivas\nUn punto 3D (x, y, z) se ve en la pantalla dividiendo por la distancia z (perspectiva): lo lejano se ve más chico.\n- Cámara en el origen mirando hacia +z; y hacia arriba. Fórmula: u = cx + f·x/z ; v = cy − f·y/z (el signo menos porque en la imagen v crece hacia abajo).\n- Primitiva: `b3d.cubo(2)` devuelve (vértices 8×3, aristas 12, caras 12 triángulos).\n- Rotar: `b3d.rot_x(grados)`, `rot_y`, `rot_z` (matrices 3×3). Combinar: `R = b3d.rot_x(20) @ b3d.rot_y(30)` (primero Y, después X).\n- Mover delante de la cámara: `b3d.transformar(V, R, (0, 0, 5))`.\n- Dibujar: `img = b3d.lienzo(160, 160)`; `b3d.linea(img, a, b, 2)`; `b3d.guardar(img, 'x.png')`.\nEjercicio: escribe TU función `proyectar(p, f=100, cx=80, cy=80)` (p es N×3, devuelve N×2) y úsala.\n",
+   "pistas": [
+    "P = proyectar(b3d.transformar(V, b3d.rot_x(20) @ b3d.rot_y(30), (0, 0, 5)))",
+    "for i, j in A: b3d.linea(img, P[i], P[j], 2)",
+    "json.dump({'puntos2d': P.tolist()}, open('b1_cubo.json', 'w'))"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida=\"FALLA: FileNotFoundError: [Errno N] No such file or directory: './bN_cubo.json'\" error=",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n\n\ndef proyectar(p, f=100, cx=80, cy=80):\n    u = cx + f * p[2] / (p[2]**2 + p[1]**2)\n    v = cy - f * p[1] / (p[2]**2 + p[1]**2)\n\n    return np.array([u, v])\n\n\ndef cubo(lado):\n    V = b3d.lienzo(160, 160)\n    \n    for i in range(8):\n        u = cx + f * lado[i] / (lado[i]**2 + lado[i-1]**2)\n        v = cy - f * lado[i+1] / (lado[i]**2 + lado[i-1]**2)\n\n        b3d.linea(V, i*4, j*4, 8) # Aristas con grosor 2\n    return V\n\n\ndef main():\n    p = np.random.rand(8, 3)\n    \n    print(proyectar(p))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+     "firma": "salida=\"FALLA: FileNotFoundError: [Errno N] No such file or directory: './b1_cubo.json'\" error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 2,
+   "etapa": 2,
+   "titulo": "Etapa 2: Luz y sombra sobre objetos",
+   "tarea": "[Etapa 2] Escribe b2_luz.py: con un rayo por píxel (b3d.rayos(160, 160, 100, (80, 80))) dibuja una esfera de centro (0, 0, 4) y radio 1 sobre un piso y = -1. Define TU función lambert(n, L) = max(0, n·L). Luz L = b3d.normalizar((-1, 1, -1)). Valores: fondo 255; esfera 255*(0.1 + 0.9*lambert); piso iluminado 200; piso en SOMBRA 90 (el rayo del punto del piso hacia L choca con la esfera). Guarda b2_luz.png (160×160, gris). Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n",
+   "archivo": "b2_luz.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/bases_3d'));import ejercicios as X;print(X.etapa(2,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 2 (resumen):\n# Etapa 2 — Luz y sombra sobre objetos\nSe lanza un rayo por píxel desde la cámara: `D = b3d.rayos(160, 160, 100, (80, 80))` (alto×ancho×3).\n- Choques: `ts = b3d.choque_esfera(origen, D, centro, r)` y `tp = b3d.choque_plano_y(origen, D, y0)`; np.inf = no choca. Gana el más cercano (t menor).\n- Normal de la esfera en el punto P = D·t: `N = b3d.normalizar(P - centro)` (usa `np.where(esfera, ts, 0)` para no multiplicar por inf).\n- Luz difusa (Lambert): brillo = max(0, N·L), con L la dirección HACIA la luz, normalizada. Ambiente: un mínimo para que la cara oscura no quede negra.\n- Sombra proyectada: desde el punto del piso se lanza un rayo hacia L; si choca con la esfera, ese punto está en sombra.\nEscena del ejercicio: esfera centro (0, 0, 4) r = 1; piso y = −1; L = b3d.normalizar((−1, 1, −1)).\nValores: fondo 255; esfera 255·(0,1 + 0,9·max(0, N·L)); piso con luz 200; piso en sombra 90.\n",
+   "pistas": [
+    "ts = b3d.choque_esfera(np.zeros(3), D, cen, 1.0); tp = b3d.choque_plano_y(np.zeros(3), D, -1.0); esf = np.isfinite(ts) & (ts <= tp)",
+    "N = b3d.normalizar(D * np.where(esf, ts, 0)[..., None] - cen)",
+    "P = D * np.where(pis, tp, 0)[..., None]; som = pis & np.isfinite(b3d.choque_esfera(P, np.broadcast_to(L, P.shape), cen, 1.0))"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "SyntaxError: invalid character '«' (U+NAB))",
+   "hist_apr": [
+    {
+     "codigo": "",
+     "firma": "SyntaxError: invalid character '«' (U+00AB))"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 3,
+   "etapa": 3,
+   "titulo": "Etapa 3: Texturizado (coordenadas UV)",
+   "tarea": "[Etapa 3] Escribe b3_textura.py: la misma esfera (centro (0, 0, 4), r = 1) SIN piso y con fondo 255. Define TU función uv_esfera(n) que devuelve u = 0.5 + atan2(n_x, -n_z)/(2π) y v = 0.5 - asin(n_y)/π. Pega la textura tex = b3d.damero(256, 8) con b3d.muestrear(tex, u, v) y multiplícala por la luz (0.2 + 0.8*max(0, N·L)), L = b3d.normalizar((-1, 1, -1)). Guarda b3_textura.png (160×160). Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n",
+   "archivo": "b3_textura.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/bases_3d'));import ejercicios as X;print(X.etapa(3,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 3 (resumen):\n# Etapa 3 — Texturizado (coordenadas UV)\nTexturizar = pegar una imagen 2D sobre una superficie 3D. Cada punto de la superficie recibe coordenadas (u, v) entre 0 y 1.\n- Esfera (con n = normal unitaria = (P − centro)/r): u = 0,5 + atan2(n_x, −n_z)/(2π) ; v = 0,5 − asin(n_y)/π.\n- Textura: `tex = b3d.damero(256, 8)` (ajedrez 8×8, valores 230 y 40). Leer: `b3d.muestrear(tex, u, v)`.\n- Color final = textura × luz: tex · (0,2 + 0,8·max(0, N·L)), con L = b3d.normalizar((−1, 1, −1)).\n- Calcula u y v solo donde hay esfera (por ejemplo `u[esf]`), así no hay NaN.\nEscena: misma esfera de la etapa 2 (centro (0, 0, 4), r = 1), SIN piso; fondo 255.\n",
+   "pistas": [
+    "u, v = uv_esfera(N); img[esf] = b3d.muestrear(tex, u[esf], v[esf]) * (0.2 + 0.8 * lam[esf])",
+    "np.arctan2(n[..., 0], -n[..., 2]) y np.arcsin(np.clip(n[..., 1], -1, 1))",
+    "Calcula N solo donde hay esfera: np.where(esf, ts, 0)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 48,
+   "firma_n": 1,
+   "firma": "NameError: name 'bNd' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n\ndef uv_esfera(n):\n    u = 0.5 + np.arctan2(n[..., 0], -n[..., 2]) / (2 * math.pi)\n    v = 0.5 - np.arcsin(n[..., 1]) / math.pi\n    return u, v\n\ndef main():\n    W, H = 160, 160\n    img = np.full((H, W, 3), 255, dtype=np.uint8)\n    \n    cx, cy, cz, r = 0, 0, 4, 1\n    f = 100\n    ox, oy = W // 2, H // 2\n    \n    xs, ys = np.meshgrid(np.arange(W), np.arange(H))\n    x = (xs - ox) / f\n    y = (oy - ys) / f\n    z = np.full_like(x, 4.0)\n    \n    dist_sq = x**2 + y**2 + (z - cz)**2\n    esf = dist_sq <= r**2\n    \n    if np.any(esf):\n        px, py, pz = x[esf], y[esf], z[esf]\n        nx = px / r\n        ny = py / r\n        nz = (pz - cz) / r\n        n = np.stack((nx, ny, nz), axis=-1)\n        \n        u, v = uv_esfera(n)\n        \n        tex = b3d.damero(256, 8)\n        col = b3d.muestrear(tex, u, v)\n        \n        L = b3d.normalizar((-1, 1, -1))\n        luz = 0.2 + 0.8 * np.maximum(0, np.sum(n * L, axis=-1))\n        \n        final = col * luz[..., np.newaxis]\n        img[esf] = np.clip(final, 0, 255).astype(np.uint8)\n        \n    from PIL import Image\n    Image.fromarray(img).save('b3_textura.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: expected '(')"
+    },
+    {
+     "codigo": "# Basa_3d/2/bases_3d.py\n\ndef lambert(n, L):\n    return max(0.0, n * L)\n\nif __name__ == '__main__':\n    print(lambert(5, 10))\n",
+     "firma": "FALLA: falta tu propia función def uv_esfera(n) en b3_textura.py"
+    },
+    {
+     "codigo": "# Basa_3D/2/b1_cubo.py\n\ndef proyectar(p, f=100, cx=80, cy=80):\n    return max(0, p * f / 4)\n\nif __name__ == '__main__':\n    print(proyectar([5.769], f=32))\n",
+     "firma": "TypeError: unsupported operand type(s) for /: 'list' and 'int"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np\n\ndef proyectar(p, f=100, cx=80, cy=80):\n    return max(0, p * (f / 256))\n",
+     "firma": "FALLA: falta tu propia función def uv_esfera(n) en b3_textura.py"
+    },
+    {
+     "codigo": "# Basa_3D/2/b1_cubo.py\n\ndef proyectar(p, f=100, cx=80, cy=80):\n    # Proyección de la esfera con n = normal unitaria = (p - centro)/r:\n    u = 0.5 + np.arctan2(cx, -np.sqrt(f))\n    v = 0.5 - np.arcsin(np.sqrt(p.cx) / np.pi)\n    \n    return u, v\n\n# Basa_3D/1/lambert.py\n\ndef lambert(n, L):\n    # Define la textura tex = b3d.damero(256, 8), leída con b3d.muestrear(tex, u, v) y multiplicada por la luz (0.2 + 0.8*max(0, N·L)), L = b3d.normalizar((-1, 1, -1)).\n    return max(0, n * L)\n\n# Basa_3D/7/main.py\n\ndef main():\n    # Pega la textura tex = b3d.damero(256, 8), leída con b3d.muestrear(tex, u, v) y multiplicada por la luz (0.2 + 0.8*max(0, N·L)), L = b3d.normalizar((-1, 1, -1)).\n    tex = b3d.damero(256, 8)\n    \n    # Multiplícala por la luz (0.2 + 0.8*max(0, N·L)), L = b3d.normalizar((-1, 1, -1)).\n    light = lambert(n=4 * np.random.rand(), L=b3d.normalizar((-1, 1, -1)))\n    \n    # Guarda b3_textura.png (160×160).\n    save_b3_textura(tex)\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "NameError: name 'b3d' is not defined"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 4,
+   "etapa": 4,
+   "titulo": "Etapa 4: Anatomía (canon de 8 cabezas)",
+   "tarea": "[Etapa 4] Escribe b4_esqueleto.py: arma un esqueleto humano de frente con el canon de 8 cabezas. Guarda b4_esqueleto.json con {'altura_cabezas': 8, 'articulaciones': {nombre: [x, y]}} en unidades de cabeza (y = 0 arriba de la cabeza, y = 8 en los pies; x = 0 en el eje del cuerpo) para TODOS los nombres de b3d.ARTICULACIONES. Dibuja los huesos de b3d.HUESOS (1 cabeza = 22 px) en un lienzo de 120×200 y guarda b4_esqueleto.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n",
+   "archivo": "b4_esqueleto.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/bases_3d'));import ejercicios as X;print(X.etapa(4,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 4 (resumen):\n# Etapa 4 — Anatomía (canon de 8 cabezas)\nAntes de modelar un cuerpo hay que conocer sus proporciones. Unidad: 1 cabeza; y = 0 arriba de la cabeza, y = 8 en los pies (vista de frente).\n| Punto | Altura y (cabezas) |\n|---|---|\n| centro de la cabeza | 0,5 | \n| mentón | 1 |\n| hombros | 1,5 (ancho total ≈ 2 cabezas) |\n| codos | ≈ 3 (cintura/ombligo) |\n| muñecas y caderas | ≈ 4 (entrepierna = mitad del cuerpo); caderas ≈ 1,5 cabezas de ancho |\n| rodillas | ≈ 6 |\n| tobillos | ≈ 7,8 |\n- Simetría: lado izquierdo y derecho a la misma altura y a la misma distancia del eje (x de la cabeza).\n- Huesos: brazo ≈ 1,3 × antebrazo; muslo ≈ 1,1 × pierna. Lista de huesos: `b3d.HUESOS`; nombres: `b3d.ARTICULACIONES`.\n",
+   "pistas": [
+    "Mentón y = 1; hombros y = 1.5 en x = ±1; codos y ≈ 3; muñecas y caderas y ≈ 4; rodillas y ≈ 6; tobillos y ≈ 7.8.",
+    "Caderas en x = ±0.7; el lado izquierdo es el espejo del derecho (misma y, x con signo opuesto).",
+    "px = lambda k: (60 + A[k][0] * 22, 8 + A[k][1] * 22); for a, b in b3d.HUESOS: b3d.linea(img, px(a), px(b), 3)"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 8,
+   "intentos": 69,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'bNd' has no attribute 'bases_Nd",
+   "hist_apr": [
+    {
+     "codigo": "def armar_esqueleto_hijo(hijo):\n    altura_cabezas = hijo['altura_cabezas']\n    \n    if altura_cabezas == 0:\n        return\n    \n    x, y = [x for x in range(120)] + [-y]\n    \n    img = np.zeros((120 * 22, 4), dtype='uint8')\n    \n    # Dibuja los huesos de b3d.HUESOS (1 cabeza = 22 px) en un lienzo de 120×200 y guarda b4_esqueleto.png\n    for i in range(1):\n        img[x[i]:x[i] + 22, :].fill('white')\n    \n    return img\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n\ndef main():\n    artic = {}\n    artic['cabeza'] = [0, 0.5]\n    artic['menton'] = [0, 1]\n    artic['hombro_izq'] = [-1, 1.5]\n    artic['hombro_der'] = [1, 1.5]\n    artic['codo_izq'] = [-1, 3]\n    artic['codo_der'] = [1, 3]\n    artic['muneca_izq'] = [-1, 4]\n    artic['muneca_der'] = [1, 4]\n    artic['cadera_izq'] = [-0.75, 4]\n    artic['cadera_der'] = [0.75, 4]\n    artic['rodilla_izq'] = [-0.5, 6]\n    artic['rodilla_der'] = [0.5, 6]\n    artic['tobillo_izq'] = [-0.5, 7.8]\n    artic['tobillo_der'] = [0.5, 7.8]\n\n    huesos = [\n        ['cabeza', 'menton'],\n        ['hombro_izq', 'hombro_der'],\n        ['hombro_izq', 'codo_izq'],\n        ['codo_izq', 'muneca_izq'],\n        ['hombro_der', 'codo_der'],\n        ['codo_der', 'muneca_der'],\n        ['menton', 'cadera_izq'],\n        ['menton', 'cadera_der'],\n        ['cadera_izq', 'cadera_der'],\n        ['cadera_izq', 'rodilla_izq'],\n        ['rodilla_izq', 'tobillo_izq'],\n        ['cadera_der', 'rodilla_der'],\n        ['rodilla_der', 'tobillo_der']\n    ]\n\n    data = {'altura_cabezas': 8, 'articulaciones': artic}\n    with open('b4_esqueleto.json', 'w') as f:\n        json.dump(data, f, indent=2)\n\n    try:\n        from PIL import Image, ImageDraw\n        img = Image.new('RGB', (120, 200), 'black')\n        draw = ImageDraw.Draw(img)\n        escala = 22\n        cx, cy = 60, 10\n        for h in huesos:\n            p1 = artic[h[0]]\n            p2 = artic[h[1]]\n            x1 = int(cx + p1[0] * escala)\n            y1 = int(cy + p1[1] * escala)\n            x2 = int(cx + p2[0] * escala)\n            y2 = int(cy + p2[1] * escala)\n            draw.line([(x1, y1), (x2, y2)], fill='white', width=2)\n        img.save('b4_esqueleto.png')\n    except ImportError:\n        pass\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def armar_esqueleto_hijo(hijo):\n    altura_cabezas = hijo['altura_cabezas']\n    \n    if altura_cabezas == 0:\n        return\n    \n    x, y = [x for x in range(120)] + [-y]\n    \n    img = np.zeros((120 * 22, 4), dtype='uint8')\n    \n    # Dibuja los huesos de b3d.HUESOS (1 cabeza = 22 px) en un lienzo de 120×200 y guarda b4_esqueleto.png\n    for i in range(1):\n        img[x[i]:x[i] + 22, :].fill('white')\n    \n    return img\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n\ndef main():\n    artic = {}\n    artic['cabeza'] = [0, 0.5]\n    artic['menton'] = [0, 1]\n    artic['hombro_izq'] = [-1, 1.5]\n    artic['hombro_der'] = [1, 1.5]\n    artic['codo_izq'] = [-1, 3]\n    artic['codo_der'] = [1, 3]\n    artic['muneca_izq'] = [-1, 4]\n    artic['muneca_der'] = [1, 4]\n    artic['cadera_izq'] = [-0.75, 4]\n    artic['cadera_der'] = [0.75, 4]\n    artic['rodilla_izq'] = [-0.5, 6]\n    artic['rodilla_der'] = [0.5, 6]\n    artic['tobillo_izq'] = [-0.5, 7.8]\n    artic['tobillo_der'] = [0.5, 7.8]\n\n    huesos = [\n        ['cabeza', 'menton'],\n        ['hombro_izq', 'hombro_der'],\n        ['hombro_izq', 'codo_izq'],\n        ['codo_izq', 'muneca_izq'],\n        ['hombro_der', 'codo_der'],\n        ['codo_der', 'muneca_der'],\n        ['menton', 'cadera_izq'],\n        ['menton', 'cadera_der'],\n        ['cadera_izq', 'cadera_der'],\n        ['cadera_izq', 'rodilla_izq'],\n        ['rodilla_izq', 'tobillo_izq'],\n        ['cadera_der', 'rodilla_der'],\n        ['rodilla_der', 'tobillo_der']\n    ]\n\n    data = {'altura_cabezas': 8, 'articulaciones': artic}\n    with open('b4_esqueleto.json', 'w') as f:\n        json.dump(data, f, indent=2)\n\n    try:\n        from PIL import Image, ImageDraw\n        img = Image.new('RGB', (120, 200), 'black')\n        draw = ImageDraw.Draw(img)\n        escala = 22\n        cx, cy = 60, 10\n        for h in huesos:\n            p1 = artic[h[0]]\n            p2 = artic[h[1]]\n            x1 = int(cx + p1[0] * escala)\n            y1 = int(cy + p1[1] * escala)\n            x2 = int(cx + p2[0] * escala)\n            y2 = int(cy + p2[1] * escala)\n            draw.line([(x1, y1), (x2, y2)], fill='white', width=2)\n        img.save('b4_esqueleto.png')\n    except ImportError:\n        pass\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: invalid character '—' (U+N))"
+    },
+    {
+     "codigo": "import sys, os\nimport numpy as np, json, math, b3d\n\ndef armar_esqueleto_hijo(hijo):\n    altura_cabezas = hijo['altura_cabezas']\n    \n    if altura_cabezas == 0:\n        return\n    \n    x, y = [x for x in range(120)] + [-y]\n    \n    img = np.zeros((120 * 22, 4), dtype='uint8')\n    \n    # Dibuja los huesos de b3d.HUESOS (1 cabeza = 22 px) en un lienzo de 120×200 y guarda b4_esqueleto.png\n    for i in range(1):\n        img[x[i]:x[i] + 22, :].fill('white')\n    \n    return img\n\ndef main():\n    articulaciones = {\n        'cabeza': [0.0, 0.5],\n        'menton': [0.0, 1.0],\n        'hombro_izq': [-1.0, 1.5],\n        'hombro_der': [1.0, 1.5],\n        'codo_izq': [-1.0, 3.0],\n        'codo_der': [1.0, 3.0],\n        'muneca_izq': [-1.0, 4.0],\n        'muneca_der': [1.0, 4.0],\n        'cadera_izq': [-0.75, 4.0],\n        'cadera_der': [0.75, 4.0],\n        'rodilla_izq': [-0.5, 6.0],\n        'rodilla_der': [0.5, 6.0],\n        'tobillo_izq': [-0.5, 7.8],\n        'tobillo_der': [0.5, 7.8]\n    }\n    \n    data = {'altura_cabezas': 8, 'articulaciones': articulaciones}\n    with open('b4_esqueleto.json', 'w') as f:\n        json.dump(data, f, indent=2)\n        \n    try:\n        from PIL import Image, ImageDraw\n        escala = 22\n        ancho_px = 120\n        alto_px = 200\n        img = Image.new('RGB', (ancho_px, alto_px), 'black')\n        draw = ImageDraw.Draw(img)\n        \n        for hueso in b3d.HUESOS:\n            if isinstance(hueso, tuple) and len(hueso) == 2:\n                n1, n2 = hueso\n                if n1 in articulaciones and n2 in articulaciones:\n                    x1, y1 = articulaciones[n1]\n                    x2, y2 = articulaciones[n2]\n                    px1 = int(ancho_px/2 + x1 * escala)\n                    py1 = int(y1 * escala)\n                    px2 = int(ancho_px/2 + x2 * escala)\n                    py2 = int(y2 * escala)\n                    draw.line([(px1, py1), (px2, py2)], fill='white', width=2)\n        img.save('b4_esqueleto.png')\n    except ImportError:\n        pass\n\n\ndef draw_line(p1, p2):\n    x1, y1 = p1\n    x2, y2 = p2\n    \n    # Calcula la distancia entre los puntos (x1,y1) y (x2,y2)\n    distance = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)\n    \n    return [(x1, y1), (x2, y2)], distance\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "ModuleNotFoundError: No module named 'b3d"
+    },
+    {
+     "codigo": "def armar_esqueleto_hijo(hijo):\n    altura_cabezas = hijo['altura_cabezas']\n    \n    if altura_cabezas == 0:\n        return\n    \n    x, y = [x for x in range(120)] + [-y]\n    \n    img = np.zeros((120 * 22, 4), dtype='uint8')\n    \n    # Dibuja los huesos de b3d.HUESOS (1 cabeza = 22 px) en un lienzo de 120×200 y guarda b4_esqueleto.png\n    for i in range(1):\n        img[x[i]:x[i] + 22, :].fill('white')\n    \n    return img\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n\ndef main():\n    artic = {}\n    artic['cabeza'] = [0, 0.5]\n    artic['menton'] = [0, 1]\n    artic['hombro_izq'] = [-1, 1.5]\n    artic['hombro_der'] = [1, 1.5]\n    artic['codo_izq'] = [-1, 3]\n    artic['codo_der'] = [1, 3]\n    artic['muneca_izq'] = [-1, 4]\n    artic['muneca_der'] = [1, 4]\n    artic['cadera_izq'] = [-0.75, 4]\n    artic['cadera_der'] = [0.75, 4]\n    artic['rodilla_izq'] = [-0.5, 6]\n    artic['rodilla_der'] = [0.5, 6]\n    artic['tobillo_izq'] = [-0.5, 7.8]\n    artic['tobillo_der'] = [0.5, 7.8]\n\n    huesos = [\n        ['cabeza', 'menton'],\n        ['hombro_izq', 'hombro_der'],\n        ['hombro_izq', 'codo_izq'],\n        ['codo_izq', 'muneca_izq'],\n        ['hombro_der', 'codo_der'],\n        ['codo_der', 'muneca_der'],\n        ['menton', 'cadera_izq'],\n        ['menton', 'cadera_der'],\n        ['cadera_izq', 'cadera_der'],\n        ['cadera_izq', 'rodilla_izq'],\n        ['rodilla_izq', 'tobillo_izq'],\n        ['cadera_der', 'rodilla_der'],\n        ['rodilla_der', 'tobillo_der']\n    ]\n\n    data = {'altura_cabezas': 8, 'articulaciones': artic}\n    with open('b4_esqueleto.json', 'w') as f:\n        json.dump(data, f, indent=2)\n\n    try:\n        from PIL import Image, ImageDraw\n        img = Image.new('RGB', (120, 200), 'black')\n        draw = ImageDraw.Draw(img)\n        escala = 22\n        cx, cy = 60, 10\n        for h in huesos:\n            p1 = artic[h[0]]\n            p2 = artic[h[1]]\n            x1 = int(cx + p1[0] * escala)\n            y1 = int(cy + p1[1] * escala)\n            x2 = int(cx + p2[0] * escala)\n            y2 = int(cy + p2[1] * escala)\n            draw.line([(x1, y1), (x2, y2)], fill='white', width=2)\n        img.save('b4_esqueleto.png')\n    except ImportError:\n        pass\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "def main():\n    articulaciones = {\n        'cabeza': [0.0, 0.5],\n        'menton': [0.0, 1.0],\n        'hombro_izq': [-1.0, 1.5],\n        'hombro_der': [1.0, 1.5],\n        'codo_izq': [-1.0, 3.0],\n        'codo_der': [1.0, 3.0],\n        'muneca_izq': [-1.0, 4.0],\n        'muneca_der': [1.0, 4.0],\n        'cadera_izq': [-0.75, 4.0],\n        'cadera_der': [0.75, 4.0],\n        'rodilla_izq': [-0.5, 6.0],\n        'rodilla_der': [0.5, 6.0],\n        'tobillo_izq': [-0.5, 7.8],\n        'tobillo_der': [0.5, 7.8]\n    }\n    \n    data = {'altura_cabezas': 8, 'articulaciones': articulaciones}\n    with open('b4_esqueleto.json', 'w') as f:\n        json.dump(data, f, indent=2)\n        \n    try:\n        from PIL import Image, ImageDraw\n        escala = 22\n        ancho_px = 120\n        alto_px = 200\n        img = Image.new('RGB', (ancho_px, alto_px), 'black')\n        draw = ImageDraw.Draw(img)\n        \n        for hueso in b3d.HUESOS:\n            if isinstance(hueso, tuple) and len(hueso) == 2:\n                n1, n2 = hueso\n                if n1 in articulaciones and n2 in articulaciones:\n                    x1, y1 = articulaciones[n1]\n                    x2, y2 = articulaciones[n2]\n                    px1 = int(ancho_px/2 + x1 * escala)\n                    py1 = int(y1 * escala)\n                    px2 = int(ancho_px/2 + x2 * escala)\n                    py2 = int(y2 * escala)\n                    draw.line([(px1, py1), (px2, py2)], fill='white', width=2)\n        img.save('b4_esqueleto.png')\n    except ImportError:\n        pass\n\n\n# Etoqueo: Armar un esqueleto humano de frente con el canon de 8 cabezas\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\n\nimport numpy as np, json, math, b3d\n\n# Define la altura y (cabezas) en unidades de cabeza\ndef altura_y_cabeza():\n    return 8.0\n\n# Dibuja los huesos de b3d.HUESOS (1 cabeza = 22 px)\ndef dibujar_huesos(huecos):\n    for hueco in huecos:\n        x, y = hueco[0], hueco[1]\n        print(f\"Hueco {x}, {y}\")\n\n# Guarda el resultado en b4_esqueleto.json\ndef guardar_b4_esqueleto(json_file):\n    with open(json_file, 'w') as json_file:\n        json.dump({'altura_cabezas': altura_y_cabeza(), 'articulaciones': {'nombre': [x] for x in range(10)}}, json_file)\n\n# Armar esqueleto_hijo quedó ARRIBA del sys.path.insert y del import, y cada «Reinyecté» la vuelve a poner ahí. Las dos líneas de import deben ser las p r i _ _ _ _ _ (8 letras).\ndef armar_esqueleto_hijo():\n    json_file = 'b4_esqueleto.json'\n    \n    if os.path.exists(json_file):\n        with open(json_file, 'r') as json_file:\n            b3d.bases_3d.load_json(json_file)\n            \n    else:\n        raise FileNotFoundError(f'No existe el archivo {json_file}')\n\nif __name__ == '__main__':\n    armar_esqueleto_hijo()\n",
+     "firma": "AttributeError: module 'b3d' has no attribute 'bases_3d"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Definir articulaciones y huesos",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Calcular posiciones",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "Guardar JSON",
+     "estado": "ok"
+    },
+    {
+     "id": 4,
+     "tarea": "Dibujar PNG",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "ModuleNotFoundError: No module named 'bNd",
+   "nube_pistas": 3
+  },
+  {
+   "id": 5,
+   "etapa": 5,
+   "titulo": "Etapa 5: Física de partículas y fluidos",
+   "tarea": "[Etapa 5] Escribe b5_fisica.py con dos funciones: paso_particulas(pos, vel, dt, arrastre) que PRIMERO frena vel = vel*(1 - arrastre*dt) y DESPUÉS mueve pos = pos + vel*dt, y devuelve (pos, vel); difundir(c, k) que devuelve c + k*(arriba + abajo + izquierda + derecha - 4*c) con bordes cerrados (np.pad(c, 1, mode='edge')), conservando la masa. En if __name__ == '__main__': grilla 64×64 en cero con un cuadrado de 1.0 en [22:42, 22:42], 60 pasos de difundir(c, 0.2) y guarda b5_fluido.png = 255*(1 - c/c.max()). Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n",
+   "archivo": "b5_fisica.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/bases_3d'));import ejercicios as X;print(X.etapa(5,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 5 (resumen):\n# Etapa 5 — Física de partículas y fluidos\nPartículas: cada una tiene posición y velocidad (arrays N×2). Un paso de tiempo dt (Euler semi-implícito):\n1) primero la velocidad: vel = vel · (1 − arrastre·dt) (el aire la frena); 2) después la posición: pos = pos + vel·dt.\nFluido simple (difusión de tinta en una grilla): cada celda se acerca al promedio de sus 4 vecinas.\n- c_nueva = c + k · (arriba + abajo + izquierda + derecha − 4·c), con k ≤ 0,25 para que sea estable.\n- Bordes cerrados (la tinta no se escapa): rellena el borde copiando la celda vecina, `np.pad(c, 1, mode='edge')`. Así la masa total (c.sum()) no cambia.\n- Todo con numpy (sin bucles por celda) y grillas chicas (64×64).\nGuarda el resultado como imagen: 255·(1 − c/c.max()) → tinta oscura donde hay más concentración.\n",
+   "pistas": [
+    "p = np.pad(c, 1, mode='edge'); return c + k * (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:] - 4 * c)",
+    "vel = vel * (1 - arrastre * dt); pos = pos + vel * dt; return pos, vel",
+    "El dibujo va dentro de if __name__ == '__main__': para que importar el archivo no lo ejecute."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 5,
+   "firma_n": 1,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "",
+     "firma": "SyntaxError: invalid character '«' (U+00AB))"
+    },
+    {
+     "codigo": "",
+     "firma": "SyntaxError: invalid character '×' (U+00D7))"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math\n\n# Define the function for particles: frena vel = vel * (1 - arrastre*dt) and moves pos = pos + vel*dt\ndef paso_particulas(pos, vel, dt, arrastre):\n    # Frenar velocity\n    vel = vel * (1 - arrastre*dt)\n    \n    # Move position\n    pos = pos + vel*dt\n    \n    return (pos, vel)\n\n# Define the function for difundir(c, k): c_nueva = c + k*(arriba + abajo + izquierda + derecha − 4*c), with k ≤ 0.25 to preserve mass.\ndef difundir(c, k):\n    # Calculate new value\n    c_nueva = c + k * (np.pad(c, 1, mode='edge'))\n    \n    # Return the result\n    return c_nueva\n\n# Define the function for b5_fisica: pos, vel are arrays of size N×2. A step dt is given.\ndef difundir_c_ks(pos, vel):\n    timesteps = len(dt)\n    \n    # For each timestep in the steps\n    for i in range(timesteps):\n        pos, vel = paso_particulas(pos.copy(), vel.copy(), dt[i], arrastre)\n\n    b5_fluido = 255 * (1 - c.max())\n\n    # Save the result as a png image.\n    np.save('b5_fisica.png', b5_fluido)\n",
+     "firma": "FALLA: ValueError: operands could not be broadcast together with shapes (N,N) (N,N)"
+    },
+    {
+     "codigo": "def paso_particulas(pos, vel, dt, arrastre):\n    # Frena vel = vel * (1 - arrastre*dt)\n    vel[0] *= (1 - arrastre*dt)\n\n    # Mueve pos = pos + vel*dt\n    pos += vel*dt\n\n    return pos, vel\n\ndef difundir(c, k):\n    c_nueva = c + k * ((arriba + abajo + izquierda + derecha) - 4*c)\n    \n    # Bordes cerrados (la tinta no se escapa): rellena el borde copiando la celda vecina\n    np.pad(c, 1, mode='edge')\n\n    return c_nueva\n\nif __name__ == '__main__':\n    grilla = np.zeros([64, 64], dtype=np.float32)\n    \n    # Puntos de partida: [0.5, 0] y [0.5, 1]\n    pos = np.array([[0.5, 0]], dtype=np.float32)\n\n    vel = np.array([[0]], dtype=np.float32) * (1 - arrastre*0.2)\n    \n    # Pasos de tiempo: dt=0.1\n    timesteps = int(60 / dt)\n\n    for i in range(timesteps):\n        pos, vel = paso_particulas(pos.copy(), vel.copy(), dt[i], arrastre)\n\n    b5_fluido = 255 * (1 - c.max())\n\n    # Guardar el resultado\n    np.save('b5_fisica.png', b5_fluido)\n",
+     "firma": "IndentationError: unexpected indent)"
+    },
+    {
+     "codigo": "def paso_particulas(pos, vel, dt, arrastre):\n    # Frena vel = vel * (1 - arrastre*dt)\n    vel[0] *= (1 - arrastre*dt)\n\n    # Mueve pos = pos + vel*dt\n    pos += vel*dt\n\n    return pos, vel\n\ndef difundir(c, k):\n    c_nueva = c + k * ((arriba + abajo + izquierda + derecha) - 4*c)\n    \n    # Bordes cerrados (la tinta no se escapa): rellena el borde copiando la celda vecina\n    np.pad(c, 1, mode='edge')\n\n    return c_nueva\n\nif __name__ == '__main__':\n    grilla = np.zeros([64, 64], dtype=np.float32)\n    \n    # Puntos de partida: [0.5, 0] y [0.5, 1]\n    pos = np.array([[0.5, 0]], dtype=np.float32)\n\n    vel = np.array([[0]], dtype=np.float32) * (1 - arrastre*0.2)\n    \n    # Pasos de tiempo: dt=0.1\n    timesteps = int(60 / dt)\n\n    for i in range(timesteps):\n        pos, vel = paso_particulas(pos.copy(), vel.copy(), dt[i], arrastre)\n\n    b5_fluido = 255 * (1 - c.max())\n\n    # Guardar el resultado\n    np.save('b5_fisica.png', b5_fluido)\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 6,
+   "etapa": 6,
+   "titulo": "Etapa 6: Gravedad",
+   "tarea": "[Etapa 6] Escribe b6_gravedad.py con: caida(y0, v0, g, dt, t_max, e) que simula hasta t_max con v -= g*dt; y += v*dt; t += dt y devuelve la lista de (t, y); si y < 0 agrega (t, 0.0), pone y = 0 y v = -v*e (si e == 0, termina). alcance(v0, angulo_grados, g, dt) que simula un tiro desde (0, 0) y devuelve x cuando y < 0. En if __name__ == '__main__': dibuja la curva de caida(10, 0, 9.8, 0.01, 6, 0.8) en un lienzo de 160×120 y guarda b6_rebote.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n",
+   "archivo": "b6_gravedad.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/bases_3d'));import ejercicios as X;print(X.etapa(6,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 6 (resumen):\n# Etapa 6 — Gravedad\nLa gravedad acelera hacia abajo: g = 9,8 m/s². Simulación por pasos chicos dt (Euler semi-implícito):\nv = v − g·dt ; y = y + v·dt ; t = t + dt.\n- Piso en y = 0: si y < 0, el objeto rebota: y = 0 y v = −v·e (e = coeficiente de restitución entre 0 y 1). Con e = 0 se queda en el piso.\n- La altura después de cada rebote es e² × la anterior (desde 10 m con e = 0,8 → 6,4 m). Nunca gana energía.\n- Tiro oblicuo: vx = v0·cos(a), vy = v0·sin(a); x avanza con vx constante; vy pierde g·dt en cada paso. Alcance teórico = v0²·sin(2a)/g.\n- Comprobación: desde 10 m sin velocidad inicial tarda √(2·10/9,8) ≈ 1,43 s en llegar al piso.\n",
+   "pistas": [
+    "Desde 10 m tiene que tocar el piso en ≈ 1.43 s; con e = 0.8 el primer rebote sube ≈ 6.4 m.",
+    "a = math.radians(ang); vx, vy = v0*math.cos(a), v0*math.sin(a); en el bucle: vy -= g*dt; x += vx*dt; y += vy*dt",
+    "pts = [(10 + t*23, 110 - y*10) for t, y in r]; une los puntos con b3d.linea."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 35,
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os\nimport numpy as np, json, math, b3d\n\ndef dibuja_caida(caída_funcion, t_max=15.0):\n    if not isinstance(t_max, float) or t_max < 0:\n        raise ValueError(\"t_max must be a positive number\")\n    \n    y = [caida(0, v0, g, dt, t_max, e) for _ in range(tmax)]\n    \n    return y\n\ndef alcance(v0, angulo_grados, g, dt):\n    a = math.radians(angulo_grados)\n    vx = v0 * math.cos(a)\n    vy = v0 * math.sin(a)\n    x = 0.0\n    y = 0.0\n    while y >= 0:\n        vy -= g * dt\n        x += vx * dt\n        y += vy * dt\n    return x\n\n\n# Etope 6: Escribe b6_gravedad.py con: caida(y0, v0, g, dt, t_max, e) que simula hasta t_max con v -= g*dt; y += v*dt; t += dt y devuelve la lista de (t, y); si y < 0 agrega (t, 0.0), pone y = 0 y v = -v*e (si e == 0, termina). alcance(v0, angulo_grados, g, dt) que simula un tiro desde (0, 0) y devuelve x cuando y < 0.\n\ndef caida(y0, v0, g, dt, t_max):\n    if y_min > y:\n        return [t_max]\n    \n    while True:\n        t = t + dt\n        y = y + v * dt\n        \n        if y <= 0 and (y - min_y) / max_y < e:\n            break\n\ndef b6_gravedad():\n    # Piso en y = 0: si y < 0, el objeto rebota: \n    if y_min > 0:\n        return [t_max]\n    \n    while True:\n        t = t + dt\n        y = y + v * dt\n        \n        if abs(y) <= max_y and (y - min_y) / max_y < e:\n            break\n    \n    # Piso en y = 0: si y < 0, el objeto rebota: \n    return [t_max]\n\n# Dibujo por etapas chicos\ndef dibuja(x1, py1, x2, py2):\n    if abs(py) <= max_y and (y - min_y) / max_y < e:\n        return\n    \n    while True:\n        t = t + dt\n        y = y + v * dt\n        \n        if abs(y) <= max_y and (y - min_y) / max_y < e:\n            break\n\n# Guardar b6_rebote.png\ndef guardar(img, nombre):\n    img.save(nombre)\n\n# Main function for the project\nif __name__ == '__main__':\n    dibuja(0.5, 1.234, 0.789, -0.1)\n    print(b6_gravedad())\n",
+     "firma": "ModuleNotFoundError: No module named 'b3d"
+    },
+    {
+     "codigo": "def b6_gravedad(tmax=15.0): \n    if not isinstance(tmax, float) or tmax < 0:\n        raise ValueError(\"t_max must be a positive number\")\n    \n    y = [caida(0, v0, g, dt, t_max, e) for _ in range(tmax)]\n    \n    return y\n\ndef dibuja_caida(caída_funcion, t_max=15.0):\n    if not isinstance(t_max, float) or t_max < 0:\n        raise ValueError(\"t_max must be a positive number\")\n    \n    y = [caida(0, v0, g, dt, t_max, e) for _ in range(tmax)]\n    \n    return y\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n\ndef caida(y0, v0, g, dt, t_max):\n    y = y0 - g * dt\n    while y < 0:\n        y += g * dt\n        t += dt\n    \n    return [t, y]\n\ndef alcance(v0, angulo_grados, g, dt):\n    x = (v0 ** 2) / math.sin(math.radians(angulo_grados))\n    \n    if x <= 0:\n        return [0.0]\n    \n    return [x]\n\nif __name__ == '__main__':\n    dibuja_caida(10, 0, 9.8, 0.01, 6, 0.8)\n",
+     "firma": "TypeError: dibuja_caida() takes from N to N positional arguments but N were given"
+    },
+    {
+     "codigo": "import numpy as np, json, math, b3d\n\ndef dibuja_caida(caída_funcion, t_max=15.0):\n    if not isinstance(t_max, float) or t_max < 0:\n        raise ValueError(\"t_max must be a positive number\")\n    \n    y = [caida(0, v0, g, dt, t_max, e) for _ in range(tmax)]\n    \n    return y\n\ndef alcance(v0, angulo_grados, g, dt):\n    a = math.radians(angulo_grados)\n    vx = v0 * math.cos(a)\n    vy = v0 * math.sin(a)\n    x = 0.0\n    y = 0.0\n    while y >= 0:\n        vy -= g * dt\n        x += vx * dt\n        y += vy * dt\n    return x\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math\n\ndef caida(y0, v0, g, dt, t_max):\n    y = y0 + v0 * dt\n    return [y]\n\ndef b6_gravedad():\n    # Piso en y=0: si y < 0, el objeto rebota: y = 0 y v...\n    if __name__ == '__main__':\n        dibuja_caida(10, 0, 9.8, 0.01, 6)\n    \ndef dibujar_caida(x_max, y_min, g=9.8):\n    # Piso en y=0: si y < 0, el objeto rebota: y = 0 y v...\n    if __name__ == '__main__':\n        x = np.linspace(y_min - 1, x_max + 1, int(x_max / 2))\n        return [x]\n\ndef b6_rebote():\n    # Piso en y=0: si y < 0, el objeto rebota: y = 0 y v...\n    if __name__ == '__main__':\n        t_max = 5\n        x_max = np.linspace(-1.2, -3.8, int(t_max / 6))\n        return [x]\n\ndef main():\n    b6_gravedad()\n    \nif __name__ == \"__main__\":\n    main()\n",
+     "firma": "ModuleNotFoundError: No module named 'b3d"
+    },
+    {
+     "codigo": "def b6_gravedad(tmax=15.0): \n    if not isinstance(tmax, float) or tmax < 0:\n        raise ValueError(\"t_max must be a positive number\")\n    \n    y = [caida(0, v0, g, dt, t_max, e) for _ in range(tmax)]\n    \n    return y\n\ndef alcance(v0, angulo_grados, g, dt):\n    a = math.radians(angulo_grados)\n    vx = v0 * math.cos(a)\n    vy = v0 * math.sin(a)\n    x = 0.0\n    y = 0.0\n    while y >= 0:\n        vy -= g * dt\n        x += vx * dt\n        y += vy * dt\n    return x\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n\ndef caida(y0, v0, g, dt, t_max):\n    y = y0 + (v0 - v0*e)*dt\n    return [t for t in range(t_max) if y < 0]\n\ndef dibuja_caida(paso):\n    img = np.zeros((160*120), dtype=np.uint8)\n    \n    def linea(img, x1, py1, x2, py2, color=(255, 0, 0)):\n        b3d.linea(img, x1, py1, x2, py2, color)\n\n    for t in range(paso.t_max()):\n        if paso.y < 0:\n            y = 0\n            v = -v*e\n            linea(img, 0.5*t+160*120/360, np.random.uniform(148, 172), \n                   int(np.random.uniform(98, 124)), np.random.uniform(98, 124),\n                   (255, 0, 0))\n        else:\n            y = paso.y\n            v = -v*e\n            linea(img, t+160*120/360, np.random.uniform(148, 172), \n                   int(np.random.uniform(98, 124)), np.random.uniform(98, 124),\n                   (255, 0, 0))\n    \n    b3d.guardar(img, 'b6_rebote.png')\n\ndef main():\n    paso = caida(10.0, 0.0, 9.8, 0.01, 6)\n    dibuja_cauda(paso)\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "NameError: name 'e' is not defined"
+    },
+    {
+     "codigo": "def b6_gravedad(tmax=15.0): \n    if not isinstance(tmax, float) or tmax < 0:\n        raise ValueError(\"t_max must be a positive number\")\n    \n    y = [caida(0, v0, g, dt, t_max, e) for _ in range(tmax)]\n    \n    return y\n\ndef dibuja_caida(caída_funcion, t_max=15.0):\n    if not isinstance(t_max, float) or t_max < 0:\n        raise ValueError(\"t_max must be a positive number\")\n    \n    y = [caida(0, v0, g, dt, t_max, e) for _ in range(tmax)]\n    \n    return y\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n\ndef caida(y0, v0, g, dt, t_max, e):\n    t = 0.0\n    y = y0\n    v = v0\n    puntos = [(t, y)]\n    while t < t_max:\n        v -= g * dt\n        y += v * dt\n        t += dt\n        if y < 0:\n            puntos.append((t, 0.0))\n            y = 0.0\n            v = -v * e\n            if e == 0:\n                break\n        puntos.append((t, y))\n    return puntos\n\ndef alcance(v0, angulo_grados, g, dt):\n    a = math.radians(angulo_grados)\n    vx = v0 * math.cos(a)\n    vy = v0 * math.sin(a)\n    x = 0.0\n    y = 0.0\n    while y >= 0:\n        vy -= g * dt\n        x += vx * dt\n        y += vy * dt\n    return x\n\nif __name__ == '__main__':\n    puntos = caida(10, 0, 9.8, 0.01, 6, 0.8)\n    W, H = 160, 120\n    img = b3d.lienzo(W, H)\n    if puntos:\n        ys = [p[1] for p in puntos]\n        y_max = max(ys) if ys else 1\n        y_min = min(ys) if ys else 0\n        y_range = y_max - y_min if y_max != y_min else 1\n        for i in range(len(puntos) - 1):\n            t1, y1 = puntos[i]\n            t2, y2 = puntos[i + 1]\n            x1 = int((t1 / 6.0) * (W - 1))\n            x2 = int((t2 / 6.0) * (W - 1))\n            py1 = int(H - 1 - ((y1 - y_min) / y_range) * (H - 1))\n            py2 = int(H - 1 - ((y2 - y_min) / y_range) * (H - 1))\n            b3d.linea(img, x1, py1, x2, py2, (255, 0, 0))\n    b3d.guardar(img, 'b6_rebote.png')\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "...",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "...",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "ModuleNotFoundError: No module named 'bNd",
+   "nube_pistas": 1
+  },
+  {
+   "id": 7,
+   "etapa": 7,
+   "titulo": "Etapa 7: Animación",
+   "tarea": "[Etapa 7] Escribe b7_animacion.py con: interpolar(claves, t) lineal entre claves [(t, valor)] (antes de la primera vale la primera; después de la última, la última) y suavizar(x) = 3x² - 2x³. En if __name__ == '__main__': 24 cuadros (i = 0..23) del cubo de la etapa 1 girando en Y de 0 a 45 grados con ángulo = 45*suavizar(i/23) (y rot_x(20)), proyectado con f = 70 y centro (60, 60) en lienzos de 120×120; guarda cada cuadro APENAS lo dibujas en b7_frames/f_00.png … f_23.png y al final b7_animacion.json con {'angulos': [24 valores]}. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\nimport numpy as np, json, math, b3d\n",
+   "archivo": "b7_animacion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/bases_3d'));import ejercicios as X;print(X.etapa(7,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 7 (resumen):\n# Etapa 7 — Animación\nAnimar = cambiar un valor con el tiempo y guardar un cuadro por instante.\n- Claves (keyframes): lista de (t, valor). Entre dos claves se interpola en línea recta: v0 + (v1 − v0)·(t − t0)/(t1 − t0). Antes de la primera clave vale la primera; después de la última, la última.\n- Suavizado (ease-in-out): s(x) = 3x² − 2x³ para x entre 0 y 1: arranca y frena despacio (s(0) = 0, s(0,5) = 0,5, s(1) = 1).\n- Cuadros: dibuja y guarda UNO por vez (no guardes todos en una lista: memoria modular). Carpeta con `os.makedirs(..., exist_ok=True)`.\n- Reusa lo de la etapa 1: cubo, rotación y proyección (lienzo 120×120, f = 70, centro (60, 60), cubo a z = 5).\n",
+   "pistas": [
+    "os.makedirs('b7_frames', exist_ok=True); guarda con b3d.guardar(img, f'b7_frames/f_{i:02d}.png')",
+    "for (t0, v0), (t1, v1) in zip(c, c[1:]): if t <= t1: return v0 + (v1 - v0) * (t - t0) / (t1 - t0)",
+    "No guardes los 24 lienzos en una lista: dibuja, guarda y pasa al siguiente (memoria modular)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 6,
+   "intentos": 52,
+   "firma_n": 1,
+   "firma": "NameError: name 'np' is not defined",
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "hist_apr": [
+    {
+     "codigo": "def proyectar(p, f=100, cx=80, cy=80):\n    return np.dot(p[2], p)\n\nif __name__ == '__main__':\n    print(proyectar([p] * 3))\n",
+     "firma": "NameError: name 'p' is not defined"
+    },
+    {
+     "codigo": "def proyectar(p, f=100, cx=80, cy=80):\n    return np.dot(np.array([p]), np.array([f])) * (cx / p.shape[0])\n\nif __name__ == '__main__':\n    print(proyectar((60, 60), f=75))\n",
+     "firma": "NameError: name 'np' is not defined. Did you mean: 'p'?"
+    },
+    {
+     "codigo": "def proyectar(p, f=100, cx=80, cy=80):\n    return np.dot(p[2], [f * cx - p[3] / 4])\n\nif __name__ == '__main__':\n    print(proyectar([60, 60]))\n",
+     "firma": "NameError: name 'np' is not defined. Did you mean: 'p'?"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/bases_3d'))\n\nimport numpy as np\n\n# Define la función proyectar(p, f=100, cx=80, cy=80)\ndef proyectar(p, f=100, cx=80, cy=80):\n    return p * (f / 256) + cx\n\n# Lambert function: n = max(0, n·L), where L is a constant\ndef lambert(n, L):\n    return max(0, n * L)\n\n# Main function of the animation\ndef animar(t):\n    # Define the keyframes for t (i=0..23)\n    claves = [(t, 1)] + [((t - i) / (i+1), lambert(i+1, 5)) for i in range(24)]\n    \n    # Interpolate between keys\n    v0 = np.array([claves[i][0] for i in range(len(claves)-1)])\n    t1 = claves[-1][0]\n    interpolar(v0, t)\n    \n    # Define the ease-in-out function s(x) and its inverse\n    def ease_in_out(s):\n        return 3 * s ** 2 - 2 * s ** 3\n    \n    # Generate a sequence of values for i (from 0 to 23)\n    angles = [i / float(24) for i in range(24)]\n    \n    # Save the first frame\n    os.makedirs('f_00', exist_ok=True)\n    b7_frames_f_00.png = 'f_00/frame_%d.png' % (i + 1)\n    \n    # Save the second frame\n    os.makedirs('f_23', exist_ok=True)\n    b7_frames_f_23.png = 'f_23/frame_%d.png' % (i + 1)\n\n# Main function of the animation\ndef main():\n    t0 = np.random.uniform(0, 45) * float(1 / 6.89) # Initial value for i=0\n    animar(t0)\n    \nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: invalid character '−' (U+N))"
+    },
+    {
+     "codigo": "def proyectar(p, f=100, cx=80, cy=80):\n    return np.dot(p - [cx, cy], [f / (p[2] ** 2), -(p[1])])\n\nif __name__ == '__main__':\n    p = np.random.uniform(0.5, 45) * float(1 / 6.89)\n    print(proyectar(p))\n",
+     "firma": "NameError: name 'np' is not defined"
+    }
+   ],
+   "firma_pedida": "salida=\"FALLA: AttributeError: module 'waix_bN_animacion' has no attribute 'interpolar'\" error=",
+   "nube_pistas": 1
+  }
+ ],
+ "ult_t": 1794445862.1099339,
+ "completado_t": 1794445943.0596085,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

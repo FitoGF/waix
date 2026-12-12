@@ -1,0 +1,17 @@
+[
+ {
+  "texto": "Crear bloques.py con traducir(lista): recibe una lista de dicts y devuelve un string con código Python, una línea por bloque, que trabaja sobre la variable t. Bloques: {'b':'leer','ruta':R} -> t = open(R).read(); {'b':'buscar','texto':X} -> print(X in t); {'b':'reemplazar','viejo':V,'nuevo':N} -> reemplaza la primera aparición; {'b':'insertar_despues','ancla':A,'texto':X} -> pone X justo después de la primera A; {'b':'guardar','ruta':R} -> escribe t en R. Usa repr() para meter los textos en el código.",
+  "archivo": "bloques.py",
+  "funcion": "traducir"
+ },
+ {
+  "texto": "Crear parche.py con reemplazar_bloque(ruta, viejo, nuevo): si viejo aparece EXACTAMENTE una vez, lo reemplaza por nuevo, guarda y devuelve True. Si no aparece o aparece más de una vez, devuelve False sin tocar el archivo. El resto del archivo queda idéntico byte por byte (lee y escribe en binario o con newline='').",
+  "archivo": "parche.py",
+  "funcion": "reemplazar_bloque"
+ },
+ {
+  "texto": "Crear registro.py con registrar(bloques, codigo, ok, ruta='pares.jsonl'): agrega UNA línea JSON {\"t\": time.time(), \"bloques\": bloques, \"codigo\": codigo, \"ok\": bool(ok)} al archivo (sin borrar las anteriores). Agregar leer_pares(ruta='pares.jsonl', solo_ok=True) que devuelva la lista de dicts (solo los ok si solo_ok) y [] si el archivo no existe. Estos pares serán ejemplos para LoRA v2.",
+  "archivo": "registro.py",
+  "funcion": "registrar"
+ }
+]

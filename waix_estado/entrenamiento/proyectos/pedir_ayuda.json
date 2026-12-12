@@ -1,0 +1,122 @@
+{
+ "slug": "pedir_ayuda",
+ "prioridad": -4,
+ "urgente": true,
+ "pedido": "Pedido del usuario 29/10: que Waix aprenda a pedirle ayuda al mentor (la nube) cuando se traba, y CADA vez que lo haga le avise al usuario por Telegram.",
+ "creado": 1793309410.7351043,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Creá pedir_ayuda.py con def armar_pedido(tipo, intente, error, necesito, ahora=None) -> dict. Devuelve EXACTAMENTE las claves: hora (ISO, de ahora o time.time()), de='waix', tipo, intente, error (recortado a 500 caracteres como máximo), necesito, id (único, distinto en cada llamada). tipo debe ser uno de 'trabado','pausa','aprobacion','duda'; si no, levantá ValueError. Tiene que compilar.",
+   "archivo": "pedir_ayuda.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,time,json,tempfile,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('pedir_ayuda.py',encoding='utf-8').read(); compile(src,'pedir_ayuda.py','exec')\ng={'__name__':'prueba'}; exec(compile(src,'p','exec'),g)\nf=g['armar_pedido']\na=f('trabado','probé X','E'*900,'una pista',ahora=1793300000)\nb=f('duda','i','e','n',ahora=1793300000)\ntry:\n    f('cualquiera','i','e','n'); bad='acepto'\nexcept ValueError: bad='ValueError'\nprint(a['de'],a['tipo'],len(a['error'])<=500,a['hora'].startswith('20'),a['id']!=b['id'],sorted(a)==sorted(['hora','de','tipo','intente','error','necesito','id']),bad)",
+    "esperado": "waix trabado True True True True ValueError"
+   },
+   "contexto": "29/10: el usuario notó que llevás horas trabado en aprender_del_error (65+ intentos con el mismo error) y nunca le pediste ayuda al mentor. El viejo desafío pedir_ayuda_1 de pide_mentor.jsonl pasa a ser este proyecto.",
+   "pistas": [
+    "¿Por qué un formato fijo? Si cada pedido trae siempre lo mismo (qué intentaste, qué error, qué necesitás), el mentor puede ayudarte sin adivinar.",
+    "Validá primero el tipo contra una lista permitida; después armá el dict. time.strftime con time.localtime(ahora) te da la hora ISO.",
+    "Para un id único podés combinar la hora con un contador global o uuid.uuid4().hex. Recortá con error[:500]."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 260,
+   "ult": "[nube qwen/qwen3.8-27b] salida='waix trabado True True True True ValueError' error=''",
+   "resumen": "Aprendí a armar un pedido de ayuda claro",
+   "meta": "armar un pedido de ayuda claro",
+   "firma_n": 1,
+   "firma": "NameError: name 'now' is not defined. Did you mean: 'pow'?"
+  },
+  {
+   "id": 2,
+   "tarea": "En pedir_ayuda.py agregá def pedir(pedido, ruta_jsonl, enviar=None) -> bool. Si ya hay en ruta_jsonl un pedido con el mismo tipo y error de hace menos de 1 hora (usá la hora del pedido), no hace nada y devuelve False (anti-spam). Si es nuevo: agrega UNA línea JSON al archivo, y si enviar no es None lo llama con un texto corto en español (máx 400 caracteres) para el usuario; devuelve True. Si enviar es None, igual guarda y devuelve True. Guardá también un campo numérico con el time() del pedido para poder comparar. Tiene que compilar.",
+   "archivo": "pedir_ayuda.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,time,json,tempfile,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('pedir_ayuda.py',encoding='utf-8').read(); compile(src,'pedir_ayuda.py','exec')\ng={'__name__':'prueba'}; exec(compile(src,'p','exec'),g)\nd=tempfile.mkdtemp(); r=os.path.join(d,'pm.jsonl'); M=[]\nA=g['armar_pedido']; P=g['pedir']\np1=A('trabado','i','SyntaxError x','pista',ahora=1000)\np2=A('trabado','i2','SyntaxError x','pista',ahora=1600)\np3=A('trabado','i','NameError y','pista',ahora=1700)\np4=A('trabado','i','SyntaxError x','pista',ahora=4700)\nres=[P(p1,r,M.append),P(p2,r,M.append),P(p3,r,M.append),P(p4,r,M.append)]\nL=[json.loads(x) for x in open(r,encoding='utf-8')]\nprint(res,len(L),len(M),all(isinstance(m,str) and 0<len(m)<=400 for m in M),P(A('duda','i','e','n',ahora=9000),r))",
+    "esperado": "[True, False, True, True] 3 3 True True"
+   },
+   "contexto": "En producción enviar será la función de Telegram que ya usás (telegram.py: send_text(load_cfg(), texto)). En pruebas el revisor te pasa un enviar falso. NUNCA mandes Telegram de prueba.",
+   "pistas": [
+    "¿Por qué anti-spam? Si avisás lo mismo cada 8 minutos, el usuario deja de leerte. Un pedido por problema y por hora alcanza.",
+    "Leé el jsonl con try (si no existe, está vacío), recorré línea por línea con json.loads y compará tipo, error y la diferencia de tiempo.",
+    "Guardá en el pedido un campo 'ts' con el número de segundos; la hora ISO es para humanos, el número para comparar."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 12,
+   "intentos": 139,
+   "ult": "salida='[True, False, True, True] 3 3 True True' error=''",
+   "resumen": "Aprendí a mandar mi pedido de ayuda y avisarte sin repetirlo",
+   "meta": "mandar el pedido de ayuda y avisarte sin repetirlo",
+   "firma_n": 1,
+   "firma": "NameError: name 'when_pedir' is not defined",
+   "firma_pedida": "KeyError: 'pedir"
+  },
+  {
+   "id": 3,
+   "tarea": "En pedir_ayuda.py AGREGÁ (sin borrar armar_pedido ni pedir de los pasos 1 y 2) def cuando_pedir(paso) -> bool: True si paso.get('racha',0) >= 3, o si paso.get('pistas_dadas',0) >= 3; si no, False. Tiene que compilar.",
+   "archivo": "pedir_ayuda.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,time,json,tempfile,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('pedir_ayuda.py',encoding='utf-8').read(); compile(src,'pedir_ayuda.py','exec')\ng={'__name__':'prueba'}; exec(compile(src,'p','exec'),g)\nc=g['cuando_pedir']\nprint([c({'racha':3,'pistas_dadas':0,'ult':'x'}),c({'racha':2,'pistas_dadas':0,'ult':'x'}),c({'racha':0,'pistas_dadas':3}),c({'racha':1,'pistas_dadas':2}),c({})])",
+    "esperado": "[True, False, True, False, False]"
+   },
+   "contexto": "La copia de proyectos.py está en tu carpeta de trabajo. Ahí, en intento(), el fallo se registra con pa[\"racha\"] += 1.",
+   "pistas": [
+    "¿Cuándo pedir ayuda? Cuando repetir no funciona: 3 fallos seguidos o todas las pistas usadas. Pedir antes es saludable, pedir nunca es quedarse trabado.",
+    "Importá dentro del try: from pedir_ayuda import cuando_pedir, pedir, armar_pedido. Así un error ahí no rompe el entrenamiento.",
+    "Tu error real no es de nombres de archivo: es que dentro de pedir_ayuda.py quedó el texto «[…salida repetitiva cortada]». Las lecciones de Windows no aplican aquí.",
+    "No escribas «…» ni '...' en el código: si una herramienta te devuelve '[…salida repetitiva cortada]', eso NO es código, bórralo. Antes de guardar, busca el carácter '…' (U+2026) y elimina esa línea entera.",
+    "Tu último error es KeyError 'cuando_pedir': al reescribir el archivo perdiste funciones. Conserva armar_pedido y pedir (pasos 1 y 2) tal cual; solo AGREGA cuando_pedir al final.",
+    "cuando_pedir son 3 líneas: lee racha y pistas_dadas con paso.get(clave, 0) y devuelve True si alguno es >= 3. Pruébala sola con los 5 casos del enunciado."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 486,
+   "resumen": "Aprendí a darme cuenta de cuándo tengo que pedir ayuda",
+   "ult": "salida='[True, False, True, False, False]' error=''",
+   "meta": "darse cuenta de cuándo tiene que pedir ayuda",
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after function definition on line N"
+  },
+  {
+   "id": 4,
+   "tarea": "(Lo revisa y aplica el mentor) Enganchar cuando_pedir/pedir en intento() de proyectos.py, después de pa[\"racha\"] += 1, dentro de try/except.",
+   "archivo": "proyectos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "mentor"
+   },
+   "contexto": "Paso de revisión del mentor; el motor no lo intenta.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "resumen": "El mentor engancha el pedido de ayuda en el motor",
+   "meta": "engancharlo con revisión del mentor"
+  }
+ ],
+ "copiar": [
+  "/data/data/com.termux/files/home/waix/bin/proyectos.py"
+ ],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/pedir_ayuda.py",
+  "/data/data/com.termux/files/home/waix/bin/proyectos.py"
+ ],
+ "leccion": "Por qué pasó: repetí el mismo error decenas de veces sin avisar a nadie. Pedir ayuda a tiempo no es debilidad: es parte de aprender. Si 3 intentos iguales fallan, avisá con qué probaste, qué dice el error y qué necesitás.",
+ "mentor": true,
+ "saltar": false,
+ "ult_t": 1793467094.6335018,
+ "nombre": "Pedir ayuda",
+ "terminado": 1793467837.8171628
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "practica_err_otro",
+ "nombre": "Práctica del error repetido",
+ "tipo": "entrenamiento",
+ "prioridad": 6,
+ "urgente": false,
+ "pedido": "Práctica corta tras 8 intentos con el mismo error en gigu_copiloto paso 2: no se guardó: el contenido es un plan JSON, no código",
+ "creado": 1795784672.2862992,
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "Repetida 29/11 12:05 por tope en boton_copiar_codigo paso 2: salida='' esperado='OK' error=\"[eval]:1",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe solo_codigo.py: SOLO código Python (sin plan JSON ni markdown) con def saludo(n) que devuelve 'hola ' + n.",
+   "archivo": "solo_codigo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from solo_codigo import saludo\nprint(saludo('waix'))",
+    "esperado": "hola waix"
+   },
+   "contexto": "Práctica corta del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "mochila_hecha": "2026-11-29 01:33",
+   "mochila_palabras": "python,diccionario,wilson",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "Hola, waix",
+   "hist_apr": [
+    {
+     "codigo": "# saludo.py (practica_empezar_con_codigo/1): saludar(nombre) — Escribe saludo.py con una función saludar(nombre) que devuelva 'Hola, ' + nombre.\n\ndef saludar(nombre):\n    return f'Hola, {nombre}'\n\nif __name__ == '__main__':\n    print(saludar('World'))\n",
+     "firma": "falta saludo en solo_codigo.py; tu archivo define: ['saludar']; escribe def saludo( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "# saludar.py\n\ndef saludo(nombre):\n    return \"Hola, \" + nombre\n\nif __name__ == \"__main__\":\n    print(saludo(\"World\"))\n",
+     "firma": "Hola, waix"
+    }
+   ],
+   "ult": "",
+   "tope_n": 0,
+   "tope_clave": "checker:respuesta cortada por límite de tokens (",
+   "micro_on": false,
+   "micro_sig": "saludo",
+   "micro_hechas": [
+    "saludo"
+   ],
+   "pausa_hasta": 0
+  }
+ ],
+ "ult_t": 1795950568.4192429,
+ "completado_t": 1795950569.6673062,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": true,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795927212.072801,
+  "nota": "1 pasos vueltos a probar: todos OK"
+ }
+}

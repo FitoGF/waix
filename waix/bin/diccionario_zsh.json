@@ -1,0 +1,219 @@
+[
+ {
+  "name": "echo/print",
+  "module": "zsh",
+  "args": "texto",
+  "does": "Print text; zsh also has print -r.",
+  "example": "print -r -- hola",
+  "keywords": [
+   "print"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "arrays",
+  "module": "zsh",
+  "args": "a=(x y z)",
+  "does": "Arrays are 1-indexed in zsh: $a[1] is x.",
+  "example": "a=(x y z); echo $a[1]",
+  "keywords": [
+   "list",
+   "lista"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "for",
+  "module": "zsh",
+  "args": "x in ...; do ...; done",
+  "does": "Same as bash; also for x (lista) cmd.",
+  "example": "for i in 1 2 3; do echo $i; done",
+  "keywords": [
+   "loop"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "if",
+  "module": "zsh",
+  "args": "[[ cond ]]; then ...; fi",
+  "does": "Prefer [[ ]] in zsh.",
+  "example": "if [[ -f a.txt ]]; then echo si; fi",
+  "keywords": [
+   "condicion"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "funcion",
+  "module": "zsh",
+  "args": "nombre() { ... }",
+  "does": "Define function; args $1 $2.",
+  "example": "f() { echo a$1 }; f 2",
+  "keywords": [
+   "def"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "word splitting",
+  "module": "zsh",
+  "args": "$=var",
+  "does": "zsh does NOT split $var on spaces; use ${=var} to split.",
+  "example": "v='a b'; for w in ${=v}; do echo $w; done",
+  "keywords": [
+   "split"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "glob qualifiers",
+  "module": "zsh",
+  "args": "*(.)",
+  "does": "Glob only regular files (*(/) dirs).",
+  "example": "ls *(.)",
+  "keywords": [
+   "glob",
+   "files"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "open",
+  "module": "zsh",
+  "args": "archivo|URL|-a App",
+  "does": "macOS: open file/URL/app.",
+  "example": "open -a TextEdit a.txt",
+  "keywords": [
+   "mac",
+   "abrir"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "pbcopy/pbpaste",
+  "module": "zsh",
+  "args": "",
+  "does": "macOS clipboard.",
+  "example": "echo hola | pbcopy; pbpaste",
+  "keywords": [
+   "clipboard",
+   "mac"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "say",
+  "module": "zsh",
+  "args": "texto",
+  "does": "macOS text to speech.",
+  "example": "say hola",
+  "keywords": [
+   "voz",
+   "mac"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "sw_vers",
+  "module": "zsh",
+  "args": "",
+  "does": "macOS version info.",
+  "example": "sw_vers -productVersion",
+  "keywords": [
+   "version",
+   "mac"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "brew",
+  "module": "zsh",
+  "args": "install paquete",
+  "does": "Homebrew package manager (only with user OK).",
+  "example": "brew list",
+  "keywords": [
+   "install",
+   "mac"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "defaults",
+  "module": "zsh",
+  "args": "read dominio clave",
+  "does": "Read/write macOS preferences.",
+  "example": "defaults read com.apple.finder",
+  "keywords": [
+   "config",
+   "mac"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "osascript",
+  "module": "zsh",
+  "args": "-e 'script'",
+  "does": "Run AppleScript.",
+  "example": "osascript -e 'display notification \"hola\"'",
+  "keywords": [
+   "applescript",
+   "mac"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "sed -i ''",
+  "module": "zsh",
+  "args": "s/a/b/ archivo",
+  "does": "BSD sed on macOS needs an argument after -i (empty string).",
+  "example": "sed -i '' 's/a/b/' f.txt",
+  "keywords": [
+   "replace",
+   "sed"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "~/.zshrc",
+  "module": "zsh",
+  "args": "",
+  "does": "zsh startup file (default shell since macOS Catalina).",
+  "example": "echo 'alias ll=\"ls -l\"' >> ~/.zshrc",
+  "keywords": [
+   "config",
+   "alias"
+  ],
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "name": "swift func",
+  "module": "swift",
+  "args": "func nombre(param: Tipo) { ... }",
+  "does": "Declare a Swift function: name, then (label: Type). A quoted text is never a parameter. To just print, call print(...) at top level, no func.",
+  "example": "func saluda(nombre: String) { print(nombre) }",
+  "keywords": [
+   "func",
+   "swift",
+   "print",
+   "funcion",
+   "func print",
+   "parametro"
+  ],
+  "probado": "mentor 04/11 (pista activa)"
+ },
+ {
+  "name": "original vs copia",
+  "module": "swift",
+  "args": "work/proyecto_<slug>/ vs plataformas/<slug>/",
+  "does": "Fix the ORIGINAL in work/proyecto_<slug>/; plataformas/ is a copy rewritten before each cloud run, so edits there are lost.",
+  "example": "work/proyecto_apple_basico/hola.swift",
+  "keywords": [
+   "copia",
+   "original",
+   "plataformas",
+   "swift"
+  ],
+  "probado": "mentor 04/11 (pista activa)"
+ }
+]

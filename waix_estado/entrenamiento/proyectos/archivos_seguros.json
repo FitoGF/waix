@@ -1,0 +1,107 @@
+{
+ "slug": "archivos_seguros",
+ "nombre": "Archivos inexistentes y /proc sin fallar",
+ "prioridad": 1.1,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 15:59/16:02: proyectos nuevos para la cola (rotar lenguaje, atacar debilidades, C++/Windows/Apple vía GitHub Actions).",
+ "creado": 1793732736.501958,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1793738258.0482385,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create seguro.py with leer(ruta): returns the file text, or 'NO_EXISTE' if the file does not exist (like f.txt). Never raise.",
+   "archivo": "seguro.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import seguro;open('a.txt','w').write('hola');print(seguro.leer('a.txt'),seguro.leer('f.txt'))",
+    "esperado": "hola NO_EXISTE"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "SyntaxError: invalid syntax",
+   "hist_apr": [
+    {
+     "codigo": "def leer(ruta):\n    try:\n        with open(ruta, 'r') as archivo:\n            return archivo.read()\n    except FileNotFoundError:\n        return \"NO_EXISTE\"\n\n# Ejemplo de uso del método\nprint(leer(\"f.txt\"))  # Imprime el contenido del archivo f.txt si existe.\n",
+     "firma": "hola NO_EXISTE' error="
+    },
+    {
+     "codigo": "SELECT * FROM usuarios WHERE nombre = 'Juan' AND edad > 30;\n",
+     "firma": "SyntaxError: invalid syntax"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='hola NO_EXISTE' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Add to seguro.py contar_lineas(ruta): number of lines, 0 if the file does not exist.",
+   "archivo": "seguro.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import seguro;open('b.txt','w').write('1\\n2\\n3\\n');print(seguro.contar_lineas('b.txt'),seguro.contar_lineas('f.txt'))",
+    "esperado": "3 0"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "N lineas encontradas. NOEXISTE' error=",
+   "hist_apr": [
+    {
+     "codigo": "def leer(ruta):\n    if not os.path.exists(ruta):\n        return \"NO_EXISTE\"\n    try:\n        with open(ruta, 'r') as archivo:\n            return archivo.read()\n    except Exception:\n        return \"NO_EXISTE\"\n\n\nimport os\n\ndef contar_lineas(ruta):  \n    if not os.path.exists(ruta):\n        return \"NOEXISTE\"  # Return a message indicating that the file does not exist.\n    \n    try:   \n        with open(ruta, 'r') as archivo:\n            num_lines = len(archivo.readlines())\n            \n            if num_lines == 0:\n                return \"NOCUENTEXTO\"\n                \n            else:\n                return f\"{num_lines} lineas encontradas.\"\n        \n    except Exception as e:\n        return str(e) + \" No se puede leer el archivo.\"\n\n# Example usage\nruta = 'path/to/your/file.txt'\nprint(contar_lineas(ruta))\n",
+     "firma": "N lineas encontradas. NOEXISTE' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='3 0' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "Add to seguro.py mem_libre_mb(texto): from the TEXT of /proc/meminfo (passed as argument, do not run it as a command) return MemAvailable in MB (kB // 1024); 0 if missing.",
+   "archivo": "seguro.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import seguro;print(seguro.mem_libre_mb('MemTotal: 9 kB\\nMemAvailable: 2048 kB\\n'),seguro.mem_libre_mb(''))",
+    "esperado": "2 0"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'seguro' has no attribute 'mem_libre_mb",
+   "hist_apr": [
+    {
+     "codigo": "def leer(ruta):\n    if not os.path.exists(ruta):\n        return \"NO_EXISTE\"\n    try:\n        with open(ruta, 'r') as archivo:\n            return archivo.read()\n    except Exception:\n        return \"NO_EXISTE\"\n\ndef contar_lineas(ruta):\n    if not os.path.exists(ruta):\n        return 0\n    try:\n        with open(ruta, 'r') as archivo:\n            return sum(1 for _ in archivo)\n    except Exception:\n        return 0\n\n\nimport os\n\ndef leer_ruta(path):\n    if not os.path.exists(path):\n        return \"NO_EXISTE\"\n    \n    try:\n        with open(os.path.join(path, 'meminfo'), 'r') as archivo_meminfo:\n            contenido = archivo_meminfo.read()\n            \n            # Convertir el texto de meminfo a MB (kB / 1024)\n            memoria_mb_kb = int(contenido.replace('MemAvailable', '').replace('\\n', '')[:-3]) * 1024\n            \n            return memoria_mb_kb\n    except Exception:\n        return \"NO_EXISTE\"\n\ndef contar_lineas_ruta(path):\n    if not os.path.exists(os.path.join(path, 'meminfo')):\n        return 0\n    \n    try:\n        with open(os.path.join(path, 'meminfo'), 'r') as archivo_meminfo:\n            contenido = archivo_meminfo.read()\n            \n            # Convertir el texto de meminfo a MB (kB / 1024)\n            memoria_mb_kb = int(contenido.replace('MemAvailable', '').replace('\\n', '')[:-3]) * 1024\n            \n            return sum(1 for _ in open(os.path.join(path, 'meminfo'), 'r')) + 1\n    except Exception:\n        return 0\n\ndef main():\n    ruta = '/proc/meminfo'\n    \n    memoria_mb_kb = leer_ruta(ruta)\n    \n    print(f\"Memoria disponible en MB: {memoria_mb_kb}\")\n    \nif __name__ == \"__main__\":\n    main()\n",
+     "firma": "AttributeError: module 'seguro' has no attribute 'mem_libre_mb"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='2 0' error=''"
+  }
+ ],
+ "completado_t": 1793798151.1271803,
+ "nota_mentor": "04/11: marcado completado por el mentor con OK del usuario (todos los pasos ok).",
+ "tipo": "entrenamiento",
+ "recategorizado": {
+  "t": 1795616223.5597334,
+  "por": "GROK",
+  "de": "proyecto",
+  "a": "entrenamiento",
+  "motivo": "Ejercicio de aprendizaje sin uso real en la app (regla FitoGF 25/11)."
+ }
+}

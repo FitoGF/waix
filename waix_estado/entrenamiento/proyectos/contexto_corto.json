@@ -1,0 +1,179 @@
+{
+  "slug": "contexto_corto",
+  "prioridad": -2,
+  "urgente": true,
+  "pedido": "Pedido del usuario 28/10: aprender a no pasarte del contexto de llama-server (HTTP 400): medir tokens y mandar solo lo relevante; y que un proyecto trabado ceda turnos para que avancen los demás",
+  "creado": 1793224220.7278857,
+  "estado": "produccion",
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Escribí ctx.py con tokens_aprox(texto) que devuelva (len(texto) + 3) // 4 (≈4 caracteres por token), y cabe(mensajes, ctx, reserva): mensajes es una lista de dicts con 'content'; devuelve True si la suma de tokens_aprox de todos los content más reserva es <= ctx.",
+      "archivo": "ctx.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import ctx\nm=[{'role':'s','content':'a'*400},{'role':'u','content':'b'*3600}]\nprint(ctx.tokens_aprox(''),ctx.tokens_aprox('abcde'),ctx.cabe(m,2048,700),ctx.cabe(m,1024,100),ctx.cabe([],10,10))",
+        "esperado": "0 2 True False True"
+      },
+      "contexto": "Hoy llama-server te contesta 'HTTP Error 400: Bad Request' cuando el mensaje (sistema + pedido + archivo + respuesta máxima) no entra en su contexto (-c 2048 tokens). Primero hay que poder MEDIR antes de mandar.",
+      "pistas": [
+        "¿Por qué medir? Un modelo tiene una ventana fija: si lo que mandás más lo que pedís que responda (max_tokens) no entra, el servidor rechaza todo con 400. Contá antes de enviar.",
+        "Un token en español/código es más o menos 4 caracteres: no hace falta exactitud, alcanza una cuenta aproximada y conservadora.",
+        "La reserva es lo que guardás para la respuesta: sumá los tokens de cada content y después la reserva, y compará con <=.",
+        "Casi la solución. Firmas exactas: def tokens_aprox(texto): devuelve un int = (len(texto) + 3) // 4. def cabe(mensajes, ctx, reserva): mensajes es una LISTA de dicts; recorré con 'for m in mensajes' y usá m['content'] (no indexes el string con 'content'). Devuelve True/False. Ejemplo: tokens_aprox('abcde') -> 2; cabe([{'content':'a'*400}], 200, 50) -> True (100+50 <= 200).",
+        "OJO con tus errores repetidos: escribí SOLO código Python/HTML válido dentro del bloque, sin «…», sin '...' de relleno, sin explicaciones ni texto en español fuera de comentarios #; contá que cada '(' tenga su ')' antes de terminar; y pasá los argumentos en el orden y la cantidad exacta de la firma (si la firma es f(a, b, c), llamala con 3 valores). Ejemplo de error tuyo: 'string indices must be integers' = hiciste texto['content'] sobre un string; 'ctx() missing argument' = llamaste a una función con menos argumentos."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 6,
+      "intentos": 150,
+      "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='0 2 True False True' error=''",
+      "resumen": "Aprendí a calcular si un texto entra en mi memoria",
+      "meta": "calcular si un texto entra en la memoria"
+    },
+    {
+      "id": 2,
+      "tarea": "Agregá a ctx.py fragmento(texto, nombre, margen): busca la línea que empieza con 'def nombre(' y devuelve, unidas con '\\n', desde margen líneas antes hasta el final de esa función (la última línea antes de la próxima línea NO vacía que empiece sin sangría), sin las líneas vacías del final. Si no la encuentra devuelve ''.",
+      "archivo": "ctx.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import ctx\ns='def a():\\n    return 1\\n\\ndef b(x):\\n    y = x\\n    return y\\n\\ndef c():\\n    pass\\n'\nprint(repr(ctx.fragmento(s,'b',0)),repr(ctx.fragmento(s,'b',1)),repr(ctx.fragmento(s,'zz',2)),repr(ctx.fragmento(s,'c',0)))",
+        "esperado": "'def b(x):\\n    y = x\\n    return y' '\\ndef b(x):\\n    y = x\\n    return y' '' 'def c():\\n    pass'"
+      },
+      "contexto": "En vez de mandar un archivo de 300 líneas entero, mandá solo la función que tenés que cambiar y un poco de alrededor. Es lo que hace una persona: abre el archivo en el lugar justo.",
+      "pistas": [
+        "¿Por qué un fragmento? El modelo solo necesita ver lo que va a tocar; todo lo demás gasta contexto y además lo distrae.",
+        "Partí el texto con splitlines(), encontrá el índice de la línea de inicio y recorré hacia abajo hasta la primera línea no vacía sin sangría (line[:1] not in ' \\t').",
+        "Ojo con los bordes: max(0, i - margen) para no irte a índices negativos, y sacá las líneas vacías del final antes de unir."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida=\"'def b(x):\\\\n    y = x\\\\n    return y' '\\\\ndef b(x):\\\\n    y = x\\\\n    return y' '' 'def c():\\\\n    pass'\" error=''",
+      "resumen": "Aprendí a sacar solo la parte del código que necesito",
+      "meta": "sacar solo la parte del código que hace falta"
+    },
+    {
+      "id": 3,
+      "tarea": "Agregá a ctx.py recortar(texto, ctx_tokens, nombre): si tokens_aprox(texto) <= ctx_tokens devuelve texto; si no, usa fragmento(texto, nombre, 3); si el fragmento existe y entra lo devuelve; si no, devuelve los primeros ctx_tokens*4 caracteres del fragmento (o del texto si no hubo fragmento).",
+      "archivo": "ctx.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import ctx\ns='def a():\\n    return 1\\n\\ndef b(x):\\n    y = x\\n    return y\\n\\ndef c():\\n    pass\\n'+'x=1\\n'*400\nprint(ctx.recortar('hola',10,'a')=='hola', (lambda r: 'def b(x):' in r and 'x=1' not in r)(ctx.recortar(s,50,'b')), len(ctx.recortar(s,5,'zz')))",
+        "esperado": "True True 20"
+      },
+      "contexto": "Esto junta los pasos 1 y 2: primero medir, después recortar con inteligencia y, solo como último recurso, cortar a lo bruto.",
+      "pistas": [
+        "¿Por qué en ese orden? Si entra, no pierdas información; si no entra, preferí lo relevante antes que lo primero que aparece.",
+        "Reutilizá tokens_aprox y fragmento: no reescribas la lógica.",
+        "El corte final es por caracteres: ctx_tokens * 4, porque usaste 4 caracteres por token."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "[nube qwen/qwen3.8-27b] salida='True True 20' error=''",
+      "resumen": "Aprendí a acortar textos largos sin perder lo importante",
+      "meta": "acortar textos largos sin perder lo importante"
+    },
+    {
+      "id": 4,
+      "tarea": "Escribí rotacion.py con espera(racha) = 0 si racha < 3, si no min(2 ** (racha // 3), 8) sesiones; y elegir(proyectos, n_sesion): proyectos es una lista de dicts {slug, prioridad, racha, ult_sesion}; descarta los que todavía esperan (n_sesion - ult_sesion <= espera(racha)) y devuelve el slug de menor prioridad (a igualdad, menor ult_sesion). Si todos esperan, devuelve el de menor espera restante.",
+      "archivo": "rotacion.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import rotacion as r\nps=[dict(slug='a',prioridad=0,racha=9,ult_sesion=10),dict(slug='b',prioridad=1,racha=0,ult_sesion=8),dict(slug='c',prioridad=1,racha=0,ult_sesion=5)]\nprint(r.espera(2),r.espera(3),r.espera(9),r.espera(40),r.elegir(ps,11),r.elegir(ps,19),r.elegir([dict(slug='x',prioridad=0,racha=6,ult_sesion=10),dict(slug='y',prioridad=0,racha=3,ult_sesion=10)],11))",
+        "esperado": "0 2 8 8 c a y"
+      },
+      "contexto": "Hoy un proyecto trabado (36 intentos en el mismo paso) se lleva casi todas las sesiones y los demás no avanzan. Una espera que crece con los fallos seguidos deja pasar a los otros y vuelve al trabado más tarde, con la cabeza fresca.",
+      "pistas": [
+        "¿Por qué esperar más cuando fallás más? Si repetís lo mismo, vas a fallar igual; darle turno a otro no es rendirse, es usar mejor el tiempo (así funcionan los reintentos con espera exponencial).",
+        "Primero filtrá los que pueden jugar y después ordená con una tupla (prioridad, ult_sesion).",
+        "Si no queda nadie, calculá cuánto le falta a cada uno: espera(racha) - (n_sesion - ult_sesion), y elegí el menor."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "[nube qwen/qwen3.8-27b] salida='0 2 8 8 c a y' error=''",
+      "resumen": "Aprendí a rotar proyectos cuando uno se traba",
+      "meta": "rotar de proyecto cuando uno se traba"
+    },
+    {
+      "id": 5,
+      "tarea": "Escribí ajuste.py con ajustar(msgs, ctx=2048, maxt=700): usa tu ctx.py (import ctx). Si ctx.cabe(msgs, ctx, maxt) devuelve msgs tal cual. Si no, devuelve una lista NUEVA (sin modificar la original) donde solo el contenido del ÚLTIMO mensaje 'user' se recorta con ctx.recortar(texto, disponible, '') y disponible = ctx - maxt - tokens de los demás mensajes. Tiene que compilar.",
+      "archivo": "ajuste.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import ajuste, ctx\nm=[{'role':'system','content':'s'*400},{'role':'user','content':'u'*8000}]\nr=ajuste.ajustar(m,2048,700)\nc=[{'role':'user','content':'hola'}]\nprint([ctx.cabe(r,2048,700), len(m[1]['content'])==8000, r[0]==m[0], ajuste.ajustar(c,2048,700)==c, len(r)==2])",
+        "esperado": "[True, True, True, True, True]"
+      },
+      "contexto": "Tu ctx.py ya tiene tokens_aprox, cabe y recortar (pasos 1-3 aprobados), pero nadie los llama: por eso seguís con HTTP 400. llama-server corre con -c 2048 y pedís max_tokens=700.",
+      "pistas": [
+        "Copiá la lista con [dict(m) for m in msgs] antes de tocar nada.",
+        "Buscá el último 'user' recorriendo la lista de atrás para adelante.",
+        "disponible se calcula con tokens_aprox de todos los mensajes MENOS el que vas a recortar."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 6,
+      "intentos": 39,
+      "ult": "[nube qwen/qwen3.8-27b] salida='[True, True, True, True, True]' error=''",
+      "resumen": "Aprendí a acomodar mis pedidos para que siempre entren",
+      "meta": "acomodar los pedidos para que siempre entren"
+    },
+    {
+      "id": 6,
+      "tarea": "Escribí parche.txt: las líneas mínimas que hay que agregar a intento() de proyectos.py para que el mensaje que va a L.chat pase antes por tu ajuste.ajustar(msgs, 2048, 700). Solo esas líneas (el import y la llamada), sin el archivo entero.",
+      "archivo": "parche.txt",
+      "fmt": "python",
+      "check": {
+        "tipo": "regex",
+        "si": [
+          "import ajuste",
+          "ajuste\\.ajustar\\("
+        ],
+        "no": [
+          "shell=True"
+        ]
+      },
+      "contexto": "En intento() la llamada al modelo local hoy es:  txt, _s = L.chat(msgs, maxt=700)  (dentro de 'for i in range(2):'). El mentor aplica tu parche sobre una copia cuando el proyecto quede completo.",
+      "pistas": [
+        "No hace falta tocar msgs: alcanza con cambiar qué se le pasa a L.chat.",
+        "Un import adentro de la función también vale."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 3,
+      "resumen": "Preparé el cambio para usar pedidos más cortos",
+      "ult": "sobra: []; falta: []",
+      "meta": "usar pedidos más cortos"
+    }
+  ],
+  "copiar": [
+    "/data/data/com.termux/files/home/waix/bin/proyectos.py"
+  ],
+  "destino": [
+    "/data/data/com.termux/files/home/waix/bin/proyectos.py"
+  ],
+  "mentor": true,
+  "saltar": false,
+  "ult_t": 1793333952.5475755,
+  "nombre": "Contexto corto",
+  "aplicado": "2026-10-30 mentor: ajuste.py+ctx.py en ~/waix/bin, enganchado en intento() con reserva 1000",
+  "recomendacion_auto_impl": {
+    "por": "cursor-waix-1",
+    "hora": "2026-11-20T23:50:56-03:00",
+    "si": true,
+    "como": "modulo",
+    "motivo": "mejora el núcleo o un flujo recurrente; 1 destino(s) hacia rutas vivas; marcado producción",
+    "prioridad": 4
+  }
+}

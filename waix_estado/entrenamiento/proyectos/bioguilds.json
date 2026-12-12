@@ -1,0 +1,525 @@
+{
+ "slug": "bioguilds",
+ "nombre": "BioGuilds: juego HTML5 (Hogar, mapa, combate, captura)",
+ "prioridad": 1.8,
+ "urgente": false,
+ "pedido": "Pedido del usuario 04/11-05/11: un juego gráfico que mezcla Pokémon, Los Sims y World of Warcraft (BioGuilds), en HTML5/canvas para el navegador del teléfono, sin instalar nada.",
+ "creado": 1793879687.8830645,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1796527985.4699502,
+ "dir": "~/waix/work/proyecto_bioguilds",
+ "url": "http://127.0.0.1:8787/work/bioguilds/index.html",
+ "chat_claves": [
+  "bioguilds",
+  "bio guilds"
+ ],
+ "pasos": [
+  {
+   "id": 1,
+   "titulo": "index.html con canvas",
+   "tarea": "Crea index.html: <meta name=viewport>, un <canvas id=\"juego\"> que ocupe la pantalla y los <script src> en este orden: hogar.js, guardar.js, mapa.js, encuentro.js, combate.js, captura.js y game.js al final. Sin CDN.",
+   "archivo": "index.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "<canvas[^>]*id=[\\\"']juego[\\\"']",
+     "name=[\\\"']viewport[\\\"']",
+     "hogar\\.js[\\s\\S]*guardar\\.js[\\s\\S]*mapa\\.js[\\s\\S]*encuentro\\.js[\\s\\S]*combate\\.js[\\s\\S]*captura\\.js[\\s\\S]*game\\.js"
+    ],
+    "no": [
+     "https?://",
+     "firebase|phaser|import "
+    ]
+   },
+   "contexto": "Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin Firebase, sin npm. Un archivo por paso, en ~/waix/work/bioguilds/. Se abre en http://127.0.0.1:8787/work/bioguilds/index.html (pantalla táctil vertical). Guía: ~/waix/work/bioguilds/bioguilds_guia.md. Paso 1: index.html con canvas.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['<canvas[^>]*id=[\\\"']juego[\\\"']', 'name=[\\\"']viewport[\\\"']', 'hogar\\\\.js[\\\\s\\\\S]*guardar\\\\.js[\\\\s\\\\S]",
+   "hist_apr": [
+    {
+     "codigo": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Bioguilds - Juego Pokémon + Sims + World of Warcraft</title>\n    <!-- Archivos de dependencias y configuración -->\n    <script src=\"hogar.js\" defer></script>\n    <script src=\"guardar.js\"></script>\n    <script src=\"mapa.js\"></script>\n    <script src=\"encuentro.js\"></script>\n    <script src=\"combate.js\"></script>\n    <script src=\"captura.js\"></script>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body onload=\"topDropdownContent.open()\">\n    <!-- Archivo principal -->\n    <div id=\"juego\">Bienvenido al Bioguilds!</div>\n\n    <!-- Código del juego en HTML5/JS puro con canvas, sin CDN, sin Firebase, sin npm. -->\n    <!DOCTYPE html>\n    <html lang=\"es\">\n        <head>\n            <meta charset=\"UTF-8\">\n            <title>Bioguilds - Juego Pokémon + Sims + World of Warcraft</title>\n            <!-- Archivos de dependencias y configuración -->\n            <script src=\"hogar.js\" defer></script>\n            <script src=\"guardar.js\"></script>\n            <script src=\"mapa.js\"></script>\n            <script src=\"encuentro.js\"></script>\n            <script src=\"combate.js\"></script>\n            <script src=\"captura.js\"></script>\n        </head>\n        <body onload=\"topDropdownContent.open()\">\n            <!-- Código del juego en HTML5/JS puro con canvas, sin CDN, sin Firebase, sin npm. -->\n",
+     "firma": "sobra: []; falta: ['<canvas[^>]*id=[\\\"']juego[\\\"']', 'name=[\\\"']viewport[\\\"']', 'hogar\\\\.js[\\\\s\\\\S]*guardar\\\\.js[\\\\s\\\\S]*mapa\\\\.js[\\\\s\\\\S]*encuentro\\\\.js[\\\\s\\\\S"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []"
+  },
+  {
+   "id": 2,
+   "titulo": "Bucle de juego",
+   "tarea": "Crea game.js: obtiene el canvas #juego y ctx = getContext('2d'); ajusta tamaño a la ventana; variable global escena ('hogar'|'mapa'|'combate'); function bucle(t) limpia y dibuja según escena (llama dibujarHogar/dibujarMapa/dibujarCombate solo si typeof === 'function') y se vuelve a pedir con requestAnimationFrame(bucle).",
+   "archivo": "game.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "getContext\\(\\s*['\\\"]2d['\\\"]\\s*\\)",
+     "requestAnimationFrame",
+     "function\\s+bucle",
+     "escena"
+    ]
+   },
+   "contexto": "Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin Firebase, sin npm. Un archivo por paso, en ~/waix/work/bioguilds/. Se abre en http://127.0.0.1:8787/work/bioguilds/index.html (pantalla táctil vertical). Guía: ~/waix/work/bioguilds/bioguilds_guia.md. Paso 2: Bucle de juego.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "node --check=ok; falta: ['requestAnimationFrame', 'function\\\\s+bucle', 'escena']",
+   "hist_apr": [
+    {
+     "codigo": "// Step 2/8: Crea game.js\n\nconst canvas = document.getElementById('juego');\nconst ctx = getContext('2d');\n\nfunction setup() {\n    // Ajusta tamaño a la ventana\n    window.addEventListener(\"resize\", () => {\n        const w = window.innerWidth;\n        const h = window.innerHeight;\n        canvas.width = w;\n        canvas.height = h;\n\n        // Crea el contexto 2D\n        ctx = getContext('2d');\n    });\n}\n\nfunction drawHogar() {\n    // Pinta Pokémon en la pantalla vertical\n    ctx.fillStyle = 'blue';\n    ctx.fillRect(0, 0, canvas.width, canvas.height);\n}\n\nfunction drawMapa() {\n    // Pinta Los Sims en la pantalla horizontal\n    const w = window.innerWidth;\n    const h = window.innerHeight / 2;\n\n    let x = (canvas.width - w) / 3;\n    let y = (h + canvas.height * 0.5) / 4;\n\n    while (x < canvas.width && y >= 0) {\n        ctx.fillStyle = 'yellow';\n        ctx.fillRect(x, y, w, h);\n        x += w;\n    }\n}\n\nfunction drawCombate() {\n    // Pinta WoW en la pantalla horizontal\n    const w = window.innerWidth / 2;\n\n    let x = (canvas.width - w) / 3;\n    let y = canvas.height * 0.5;\n\n    while (x < canvas.width && y >= 0) {\n        ctx.fillStyle = 'green';\n        ctx.fillRect(x, y, w, h);\n        x += w;\n    }\n}\n\nsetup();\n",
+     "firma": "node --check=ok; falta: ['requestAnimationFrame', 'function\\\\s+bucle', 'escena']"
+    }
+   ],
+   "ult": "node --check=ok; falta: []"
+  },
+  {
+   "id": 3,
+   "titulo": "Escena Hogar: 3 barras y botones",
+   "tarea": "Crea hogar.js: objeto companero {nombre, hambre, energia, afecto} (0-100); funciones alimentar(), descansar(), jugar() que suben su barra (tope 100); dibujarHogar(ctx) dibuja 3 barras con fillRect y 3 botones; tocarHogar(x,y) detecta qué botón se tocó. No uses el DOM fuera de las funciones de dibujo.",
+   "archivo": "hogar.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run(['node','-e',\"const vm=require('vm'),fs=require('fs');const c={};vm.createContext(c);vm.runInContext(fs.readFileSync('hogar.js','utf8')+';this.__c=companero;',c);const k=c.__c;k.hambre=50;k.energia=50;k.afecto=50;c.alimentar();c.descansar();c.jugar();console.log(k.hambre>50&&k.energia>50&&k.afecto>50&&typeof c.dibujarHogar==='function'&&typeof c.tocarHogar==='function')\"],capture_output=True,text=True).stdout.strip())",
+    "esperado": "true"
+   },
+   "contexto": "Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin Firebase, sin npm. Un archivo por paso, en ~/waix/work/bioguilds/. Se abre en http://127.0.0.1:8787/work/bioguilds/index.html (pantalla táctil vertical). Guía: ~/waix/work/bioguilds/bioguilds_guia.md. Paso 3: Escena Hogar: 3 barras y botones.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='' error=",
+   "hist_apr": [
+    {
+     "codigo": "const hogar = {\n    nombre: \"Jugador\",\n    hambre: 80,\n    energia: 95,\n    afecto: 72,\n};\n\nfunction alimentar() {\n    this.hambre += Math.floor(Math.random() * (10 - 3 + 1));\n}\n\nfunction descansar() {\n    this.energia -= Math.floor(Math.random() * (8 - 4 + 1));\n}\n\nfunction jugar() {\n    if (!this.jugador) return;\n\n    const barra = document.createElement(\"div\");\n    barra.classList.add(\"barra\", \"active\");\n\n    const barras = document.querySelectorAll(\".barra.active\");\n    for (let i = 0; i < this.energia; i++) {\n        let boton = document.createElement(\"button\");\n        boton.textContent = `Botón ${i + 1}`;\n        barra.appendChild(boton);\n        \n        if (!botones) continue;\n\n        const x = Math.floor(Math.random() * (this.jugador.x - 20 + 3));\n        const y = Math.floor(Math.random() * (this.jugador.y - 50 + 4));\n\n        boton.style.left = `${x}px`;\n        boton.style.top = `${y}px`;\n\n        this.energia -= i;\n    }\n\n    if (!barra) return;\n\n    barra.addEventListener(\"touchstart\", function(e) {\n        const x = e.touches[0].clientX;\n        const y = e.touches[0].clientY;\n\n        let boton = document.querySelector(\".barra.active\");\n        \n        while (boton && !this.jugador) continue;\n\n        if (!botones) return;\n\n        this.energia -= i;\n    });\n\n    barra.addEventListener(\"touchend\", function(e) {\n        const x = e.touches[0].clientX;\n        const y = e.touches[0].clientY;\n\n        let boton = document.querySelector(\".barra.active\");\n        \n        while (boton && !this.jugador) continue;\n\n        if (!botones) return;\n\n        this.energia -= i + 1;\n    });\n}\n\nfunction dibujarHogar(ctx, x, y) {\n    const barra = document.createElement(\"div\");\n    barra.classList.add(\"barra\", \"active\");\n\n    ctx.fillStyle = \"#00FFCC\";\n    ctx.fillRect(x - 25, y - 30, 48, 60);\n\n    for (let i = 1; i < this.energia + 1; i++) {\n        const boton = document.createElement(\"button\");\n        boton.textContent = `Botón ${i}`;\n        \n        ctx.fillStyle = \"#FFCC00\";\n        ctx.fillRect(boton.style.left, boton.style.top);\n    }\n\n    return barra;\n}\n\nfunction tocarHogar(x, y) {\n    if (!this.jugador) return;\n\n    const x1 = this.x - 25;\n    const y1 = this.y + 30;\n",
+     "firma": "salida='' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='true' error=''"
+  },
+  {
+   "id": 4,
+   "titulo": "Guardado en localStorage",
+   "tarea": "Crea guardar.js: guardarPartida() guarda {companero, jugador, equipo} con localStorage.setItem('bioguilds', JSON.stringify(...)); cargarPartida() lo lee con getItem + JSON.parse y tolera que no exista (try/catch).",
+   "archivo": "guardar.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "localStorage\\.setItem",
+     "localStorage\\.getItem",
+     "JSON\\.stringify",
+     "JSON\\.parse",
+     "function\\s+guardarPartida",
+     "function\\s+cargarPartida"
+    ]
+   },
+   "contexto": "Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin Firebase, sin npm. Un archivo por paso, en ~/waix/work/bioguilds/. Se abre en http://127.0.0.1:8787/work/bioguilds/index.html (pantalla táctil vertical). Guía: ~/waix/work/bioguilds/bioguilds_guia.md. Paso 4: Guardado en localStorage.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "node --check=ok; falta: []"
+  },
+  {
+   "id": 5,
+   "titulo": "Mapa de tiles con movimiento táctil",
+   "tarea": "Crea mapa.js: const TILE (p. ej. 32); mapa = array de filas con 0 suelo, 1 muro, 2 hierba; jugador {x,y}; dibujarMapa(ctx) pinta cada tile y al jugador; moverJugador(dx,dy) no atraviesa muros; addEventListener('touchstart') decide la dirección según dónde se tocó respecto del jugador.",
+   "archivo": "mapa.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "touchstart",
+     "function\\s+dibujarMapa",
+     "function\\s+moverJugador",
+     "TILE",
+     "jugador"
+    ]
+   },
+   "contexto": "Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin Firebase, sin npm. Un archivo por paso, en ~/waix/work/bioguilds/. Se abre en http://127.0.0.1:8787/work/bioguilds/index.html (pantalla táctil vertical). Guía: ~/waix/work/bioguilds/bioguilds_guia.md. Paso 5: Mapa de tiles con movimiento táctil.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "Node.js vN.N.N; falta: ['touchstart', 'function\\\\s+moverJugador']",
+   "hist_apr": [
+    {
+     "codigo": "const TILE = 32;\n\nmap = array of tiles with 0 suelo, 1 muro, 2 hierba;\nlet jugador {x,y};\n\nfunction setup() {\n    // Crea mapa y dibuja los primeros tres tiles (muros)\n    for(let i=0; i<TILE; i++) {\n        map[i] = 'M';\n    }\n}\n\nfunction drawHogar(ctx) {\n    ctx.fillStyle = '#FFAAAA'; // Color de fondo\n    ctx.fillRect(1, 256, TILE - 3, 48); // Pinta los primeros tres tiles (muros)\n}\n\nfunction dibujarMapa(t) {\n    if(map[t.y][t.x] === 'M') { // Si el tile es muro\n        return;\n    }\n    \n    ctx.fillStyle = '#FFAAAA'; // Color de fondo\n    for(let i=0; i<TILE - 2; i++) {\n        map[i+1] = map[i]; // Pinta los tiles que no son muros (hierba)\n    }\n\n    if(map[t.y][t.x + 3] === 'H') { // Si el tile es hierba\n",
+     "firma": "Node.js v26.N.N; falta: ['touchstart', 'function\\\\s+moverJugador']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] node --check=ok; falta: []"
+  },
+  {
+   "id": 6,
+   "titulo": "Encuentro con un compañero salvaje",
+   "tarea": "Crea encuentro.js: lista SALVAJES con 3 criaturas {nombre, vida, ataque}; revisarEncuentro() se llama tras moverse: si el jugador está en hierba y Math.random() < 0.2 llama iniciarEncuentro(), que copia una criatura al azar en salvaje y pone escena = 'combate'.",
+   "archivo": "encuentro.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "Math\\.random",
+     "function\\s+iniciarEncuentro",
+     "salvaje",
+     "function\\s+revisarEncuentro"
+    ]
+   },
+   "contexto": "Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin Firebase, sin npm. Un archivo por paso, en ~/waix/work/bioguilds/. Se abre en http://127.0.0.1:8787/work/bioguilds/index.html (pantalla táctil vertical). Guía: ~/waix/work/bioguilds/bioguilds_guia.md. Paso 6: Encuentro con un compañero salvaje.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "node --check=ok; falta: ['function\\\\s+iniciarEncuentro', 'function\\\\s+revisarEncuentro']",
+   "hist_apr": [
+    {
+     "codigo": "// Step 6/8: Crea encuentro.js\n\nconst salvajes = [\n    { nombre: 'Salamander', vida: 10, ataque: 5 },\n    { nombre: 'Golem', vida: 7, ataque: 3 },\n    // Agrega más criaturas aquí\n];\n\nfunction listaSalvajes() {\n    return salvajes;\n}\n\n// RevisarEncuentro() se llama tras moverse:\nconst iniciarEncuentro = () => {\n    const randomIndex = Math.floor(Math.random() * salvajes.length);\n    const salvaJuego = salvajes[randomIndex];\n    \n    // Copia una criatura al azar en salvaje\n    let escena = 'combate';\n    \n    return { nombre: salvaJuego.nombre, vida: salvaJuego.vida, ataque: salvaJuego.ataque };\n};\n\n// Finalmente se llama revisarEncuentro() con el resultado de iniciarEncuentro()\nrevisarEncuentro();\n",
+     "firma": "node --check=ok; falta: ['function\\\\s+iniciarEncuentro', 'function\\\\s+revisarEncuentro']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] node --check=ok; falta: []"
+  },
+  {
+   "id": 7,
+   "titulo": "Combate por turnos simple",
+   "tarea": "Crea combate.js: dibujarCombate(ctx) muestra companero y salvaje con su vida y botones Atacar/Capturar/Huir; atacar(): tu compañero resta vida al salvaje; si sigue vivo, turno del salvaje que te resta vida; si una vida llega a 0 termina y vuelve escena = 'mapa'.",
+   "archivo": "combate.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "function\\s+atacar",
+     "function\\s+dibujarCombate",
+     "turno",
+     "vida"
+    ]
+   },
+   "contexto": "Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin Firebase, sin npm. Un archivo por paso, en ~/waix/work/bioguilds/. Se abre en http://127.0.0.1:8787/work/bioguilds/index.html (pantalla táctil vertical). Guía: ~/waix/work/bioguilds/bioguilds_guia.md. Paso 7: Combate por turnos simple.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "node --check=ok; falta: ['turno', 'vida']",
+   "hist_apr": [
+    {
+     "codigo": "function setup() {\n  // Configura el contexto Canvas para la pantalla táctil vertical.\n}\n\nfunction draw() {\n  // Limpia y dibuja la pantalla táctil vertical en el canvas.\n}\n\n// Función atacar()\nfunction atacar(companero, salvaje) {\n  if (companero.life <= 0 || !salvaje.canHunt()) return;\n\n  companero.life -= salvaje.attack();\n  \n  // Si se ha huido o termina la escena, vuelve a la pantalla táctil vertical.\n}\n\n// Función dibujarCombate()\nfunction dibujarCombate(ctx) {\n  ctx.fillStyle = 'black';\n  ctx.fillRect(0, 0, width, height);\n}\n",
+     "firma": "node --check=ok; falta: ['turno', 'vida']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] node --check=ok; falta: []"
+  },
+  {
+   "id": 8,
+   "titulo": "Captura",
+   "tarea": "Crea captura.js: array equipo; intentarCaptura(): probabilidad mayor cuanto menos vida le queda al salvaje (p. ej. 1 - vida/vidaMax); si sale bien, push a equipo, guardarPartida() y escena = 'mapa'; si falla, el salvaje ataca (turno).",
+   "archivo": "captura.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "function\\s+intentarCaptura",
+     "Math\\.random",
+     "equipo",
+     "guardarPartida"
+    ]
+   },
+   "contexto": "Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin Firebase, sin npm. Un archivo por paso, en ~/waix/work/bioguilds/. Se abre en http://127.0.0.1:8787/work/bioguilds/index.html (pantalla táctil vertical). Guía: ~/waix/work/bioguilds/bioguilds_guia.md. Paso 8: Captura.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "Node.js vN.N.N; falta: ['function\\\\s+intentarCaptura']",
+   "hist_apr": [
+    {
+     "codigo": "// Step 8/8: Crea captura.js\n\nvar equipo = [];\nvar probabilidadMayorLe quedaAlSalvaje;\n\nfunction iniciarEncuentro() {\n    var vidaMax = 10;\n    // Probabilidades de victoria y derrotas en cada nivel\n    var probabilidadesVictorias = [2, 3];\n    var probabilidadesDerrotas = [4, 5];\n\n    for (var i = 0; i < probabilidadMayorLe quedaAlSalvaje.length; i++) {\n        if (Math.random() < probabilidadVictorias[i]) {\n            equipo.push(i);\n        }\n    }\n\n    // Guardar partida\n    guardarPartida();\n}\n\nfunction guardarPartida() {\n    var partida = \"mapa\";\n    escena = 'mapa';\n    return partida;\n}\n\n// Paso 8: Crea captura.js\n\nvar encontrado = false;\n\nfunction probabilidadMayorLe quedaAlSalvaje() {\n    if (encontrado) {\n        // Si ya se ha intentado, devolver la partida actual\n        var partidaActual = guardarPartida();\n        return partidaActual;\n    } else {\n        // Si no se ha intentado, inicializar el juego y mostrar la pantalla\n        encontrado = true;\n        iniciarEncuentro();\n    }\n}\n\n// Project «bioguilds» — request: Pedido del usuario 04/11-05/11: un juego gráfico que mezcla Pokémon, Los Sims y World of Warcraft (BioGuilds), en HTML5/canvas para el navegador del teléfono, sin instalar nada.\n\nreal context:\nJuego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin Firebase, sin npm. Un archivo por paso, en ~/waix/work/bioguilds/. Se abre en http://127.0.0.1:8787/work/bioguilds/index.html (pantalla táctil vertical). Guía: ~/waix/work/bioguilds/bioguilds_guia.md.\n\nPaso 8: Captura.\n",
+     "firma": "Node.js v26.N.N; falta: ['function\\\\s+intentarCaptura']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] node --check=ok; falta: []"
+  },
+  {
+   "id": 9,
+   "titulo": "test carga scripts (partido)",
+   "tarea": "Crea test_juego.js con stubs DOM/canvas/localStorage/requestAnimationFrame y cargue con vm hogar.js,guardar.js,mapa.js,encuentro.js,combate.js,captura.js,game.js(al final). Imprima OK.",
+   "archivo": "test_juego.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "esperado": "OK",
+    "prueba": "import re,subprocess,os\nh=open('index.html',errors='ignore').read()\nsrc=re.findall(r\"<script\\s+src=[\\\"']([^\\\"']+)[\\\"']\",h)\nneed=['hogar.js','guardar.js','mapa.js','encuentro.js','combate.js','captura.js','game.js']\np=[]\nif [s for s in need if s not in src]: p.append('index')\nt=open('test_juego.js',errors='ignore').read()\nif [s for s in need if s not in t]: p.append('test refs')\nr=subprocess.run(['node',os.path.expanduser('~/waix/bin/check_juego.js'),'.'],capture_output=True,text=True,timeout=45)\nif r.returncode!=0 or 'errores 0' not in (r.stdout or ''): p.append('harness:'+((r.stdout or r.stderr or '')[-180:]))\nprint('OK' if not p else ' | '.join(p))"
+   },
+   "contexto": "Nivel 2 (OK FitoGF 17/11 10:14): ya no basta con que cargue sin error; el test debe ejercer guardar, encuentro, equipo y setup. Carpeta ~/waix/work/proyecto_bioguilds. El check corre node test_juego.js y el harness check_juego.js. Un paso = un archivo principal (test_juego.js); parches en otros .js solo si el error lo exige.",
+   "pistas": [
+    "Stubs primero.",
+    "game.js no debe romper al cargar."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "intentos": 0,
+   "pistas_dadas": 0
+  },
+  {
+   "id": 10,
+   "titulo": "test ejerce APIs (partido)",
+   "tarea": "Nivel 2. Crea test_juego.js que, en Node: (1) arme stubs mínimos de DOM/canvas/localStorage/requestAnimationFrame; (2) cargue con vm, en un mismo contexto y en el orden de index.html, hogar.js, guardar.js, mapa.js, encuentro.js, combate.js, captura.js y game.js al final; (3) después de cargar, compruebe de verdad el juego: guardarPartida+cargarPartida con un objeto {nivel:2, oro:10} redondean igual; iniciarEncuentro (o revisarEncuentro) devuelve un salvaje con nombre; equipo es un array; setup existe y se puede llamar sin lanzar. Si algún script del juego falla, corrígelo en ese archivo (parche corto). Al final imprima OK. Solo código en test_juego.js.",
+   "archivo": "test_juego.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "esperado": "OK",
+    "prueba": "import re,subprocess,os\nh=open(\"index.html\",errors=\"ignore\").read()\nsrc=re.findall(r\"<script\\s+src=[\\\"']([^\\\"']+)[\\\"']\",h)\nneed=[\"hogar.js\",\"guardar.js\",\"mapa.js\",\"encuentro.js\",\"combate.js\",\"captura.js\",\"game.js\"]\np=[]\nfalt=[s for s in need if s not in src]\nif falt: p.append(\"index sin script: \"+\",\".join(falt))\nelif src.index(\"game.js\")!=len(src)-1: p.append(\"game.js debe cargarse al final\")\nt=open(\"test_juego.js\",errors=\"ignore\").read() if os.path.exists(\"test_juego.js\") else \"\"\nif not t.strip(): p.append(\"falta test_juego.js\")\nelse:\n    ft=[s for s in need if s not in t]\n    if ft: p.append(\"test_juego.js no menciona: \"+\",\".join(ft))\n    # nivel 2: el test debe ejercer APIs (no solo cargar)\n    for tok in [\"guardarPartida\",\"cargarPartida\",\"equipo\",\"setup\"]:\n        if tok not in t: p.append(\"nivel2 falta ejercer: \"+tok)\n    if \"iniciarEncuentro\" not in t and \"revisarEncuentro\" not in t:\n        p.append(\"nivel2 falta encuentro\")\nif not p:\n    r=subprocess.run([\"node\",\"test_juego.js\"],capture_output=True,text=True,timeout=45)\n    out=(r.stdout or \"\")+(r.stderr or \"\")\n    if r.returncode!=0 or not re.search(r\"(?m)^OK\\s*$\", r.stdout or \"\"):\n        p.append(\"test_juego.js fallo: \"+out.strip()[-220:])\n    r2=subprocess.run([\"node\",os.path.expanduser(\"~/waix/bin/check_juego.js\"),\".\"],capture_output=True,text=True,timeout=45)\n    if r2.returncode!=0 or \"errores 0\" not in (r2.stdout or \"\"):\n        p.append(\"harness: \"+(r2.stdout or r2.stderr or \"\").strip()[-250:])\nprint(\"OK\" if not p else \" | \".join(p))\n"
+   },
+   "contexto": "Nivel 2 (OK FitoGF 17/11 10:14): ya no basta con que cargue sin error; el test debe ejercer guardar, encuentro, equipo y setup. Carpeta ~/waix/work/proyecto_bioguilds. El check corre node test_juego.js y el harness check_juego.js. Un paso = un archivo principal (test_juego.js); parches en otros .js solo si el error lo exige.",
+   "pistas": [
+    "Primero haga cargar los 7 scripts con vm (como en el nivel 1); después agregue las aserciones.",
+    "guardarPartida/cargarPartida usan localStorage del sandbox: escriba un objeto y léalo de vuelta.",
+    "Si iniciarEncuentro no existe, pruebe revisarEncuentro; el salvaje debe tener al menos .nombre o name.",
+    "equipo debe ser un Array tras cargar captura.js; setup() está en game.js.",
+    "Errores «X is not defined»: el script que define X debe cargar antes; diccionario: is not defined.",
+    "No mande plan JSON: el archivo empieza con const o function, nunca con {."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "intentos": 0,
+   "pistas_dadas": 0
+  },
+  {
+   "id": "11",
+   "titulo": "Dibujar criaturas",
+   "tarea": "Crea sprites.js: function dibujarCriatura(ctx, tipo, x, y, tam) dibuja una criatura simple con formas de canvas (arc, fillStyle, ojos) y un color distinto según tipo: 'fuego', 'agua' o 'planta'.",
+   "archivo": "sprites.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "function\\s+dibujarCriatura",
+     "arc\\(",
+     "fillStyle",
+     "fuego",
+     "agua",
+     "planta"
+    ]
+   },
+   "contexto": "Nivel 3 (acabado visual, pedido de FitoGF 05/12 18:59: BioGuilds no mejora). Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin npm. Version 1 = texto con gráficos estilo historieta (viñetas). Carpeta ~/waix/work/proyecto_bioguilds/. Un archivo por paso; no rompas los archivos que ya funcionan. Paso 11: Dibujar criaturas.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-12-06 00:02",
+   "mochila_palabras": "Criatura, sprites.js, Dibujar Criatura",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA verificar sintaxis: Comprobar un .js con node --check archivo.js. En HTML, abrir la consola del navegador y mirar errores rojos.\ncanvas.getContext('2d'): Get the 2D drawing context of a <canvas>; draw with fillRect, fillText, clearRect. e.g. const ctx = document.getElementById('juego').getContext('2d'); ctx.fillRect(0,0,10,10)",
+   "firma_n": 1,
+   "firma": "node --check=ok; falta: ['arc\\\\(', 'fuego', 'agua', 'planta']",
+   "hist_apr": [
+    {
+     "codigo": "// sprites.js: function dibujarCriatura(ctx, tipo, x, y, tam) {\n    // Dibuja una criatura simple con formas de canvas (arc, fillStyle, ojos)\n    // e.g. const ctx = document.getElementById('juego').getContext('2d');\n    // ctx.fillRect(0, 0, 100, 50);\n    \n    // approved solutions:\n    // game.js (bioguilds/2): setup();\n    \n    // bucle(t) {\n        // limpia y dibuja según escena (llama dibujarHogar/dibujarMapa/dibujarComb)\n        // }\n        \n    // }\n",
+     "firma": "node --check=ok; falta: ['arc\\\\(', 'fuego', 'agua', 'planta']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] node --check=ok; falta: []",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": "12",
+   "titulo": "Viñeta de historieta",
+   "tarea": "Crea vineta.js: function dibujarVineta(ctx, x, y, w, h, texto) dibuja un cuadro de historieta con borde grueso negro (lineWidth) y un globo de diálogo con el texto (fillText), cortando el texto en varias líneas si no cabe.",
+   "archivo": "vineta.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "function\\s+dibujarVineta",
+     "lineWidth",
+     "fillText",
+     "strokeRect|roundRect|quadraticCurveTo"
+    ]
+   },
+   "contexto": "Nivel 3 (acabado visual, pedido de FitoGF 05/12 18:59: BioGuilds no mejora). Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin npm. Version 1 = texto con gráficos estilo historieta (viñetas). Carpeta ~/waix/work/proyecto_bioguilds/. Un archivo por paso; no rompas los archivos que ya funcionan. Paso 12: Viñeta de historieta.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-12-06 00:08",
+   "mochila_palabras": "modulos, funciones y clases.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal\nmodulos.registrar(nombre, archivo, ruta='modulos.json'): load the JSON dict at ruta ({} if missing); if nombre is already there return False; else add data[nombre]={'archivo': e.g. registrar(nombre, archivo, ruta='modulos.json')",
+   "firma_n": 1,
+   "firma": "node --check=ok; falta: ['strokeRect|roundRect|quadraticCurveTo']",
+   "hist_apr": [
+    {
+     "codigo": "function dibujarVineta(ctx, x, y, w, h, texto) {\n    // Escribir un cuadro de historieta con borde grueso negro (lineWidth)\n    ctx.fillStyle = 'black';\n    ctx.fillRect(x - 20, y - 15, w + 40 * 3, h);\n    \n    // Globo de diálogo con el texto\n    let fillText = texto.replace(/\\n/g, '<br>');\n    let fontSize = Math.max(w / 800, 6); // Tamaño del globo en base a la altura total del texto y los anchoas de las líneas\n    ctx.fillStyle = 'white';\n    ctx.font = `${fontSize}px sans-serif`;\n    \n    let textWidths = [];\n    for (let i = 1; i <= w / fontSize * 800; i++) {\n        if (!i) break;\n        textWidths.push(i);\n    }\n    \n    let yOffset = h - textWidths.reduce((a, b) => a + b, 0); // Calcular el alto del texto si no se puede formar líneas\n    ctx.fillText(fillText, x - w / fontSize * 800 + 25, y);\n}\n",
+     "firma": "node --check=ok; falta: ['strokeRect|roundRect|quadraticCurveTo']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] node --check=ok; falta: []",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": "13",
+   "titulo": "Barras de vida (HUD)",
+   "tarea": "Crea hud.js: function dibujarHUD(ctx, equipo) dibuja arriba de la pantalla, por cada criatura del equipo, su nombre y una barra de vida (fillRect) verde si tiene más de la mitad, amarilla si menos y roja si menos de un cuarto.",
+   "archivo": "hud.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "function\\s+dibujarHUD",
+     "fillRect",
+     "vida",
+     "#[0-9a-fA-F]{3,6}|green|red|yellow"
+    ]
+   },
+   "contexto": "Nivel 3 (acabado visual, pedido de FitoGF 05/12 18:59: BioGuilds no mejora). Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin npm. Version 1 = texto con gráficos estilo historieta (viñetas). Carpeta ~/waix/work/proyecto_bioguilds/. Un archivo por paso; no rompas los archivos que ya funcionan. Paso 13: Barras de vida (HUD).",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-12-06 00:13",
+   "mochila_palabras": "json, math, string",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nJSON.stringify/parse(obj): Object to JSON text and back. e.g. console.log(JSON.stringify({a: 1}))",
+   "firma_n": 1,
+   "firma": "node --check=ok; falta: ['function\\\\s+dibujarHUD', 'vida', '#[N-Na-fA-F]{N,N}|green|red|yellow']",
+   "hist_apr": [
+    {
+     "codigo": "// DIBUJAR HOGAR CONTEXTO:\nfunction dibujarHogar(ctx) {\n    ctx.fillStyle = 'rgba(255, 0, 0, 1)';\n    ctx.fillRect(340, 768 - (ctx.height / 2), ctx.width, ctx.height);\n}\n",
+     "firma": "node --check=ok; falta: ['function\\\\s+dibujarHUD', 'vida', '#[N-9a-fA-F]{N,N}|green|red|yellow']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] node --check=ok; falta: []",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": "14",
+   "titulo": "Combate con dibujos",
+   "tarea": "Mejora combate.js: dibujarCombate(ctx) debe usar dibujarCriatura para el compañero y el salvaje y dibujarVineta para el texto del turno, en vez de solo texto. Mantén atacar() y la vida.",
+   "archivo": "combate.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "function\\s+dibujarCombate",
+     "dibujarCriatura",
+     "dibujarVineta",
+     "function\\s+atacar",
+     "vida"
+    ]
+   },
+   "contexto": "Nivel 3 (acabado visual, pedido de FitoGF 05/12 18:59: BioGuilds no mejora). Juego BioGuilds (Pokémon + Sims + WoW) en HTML5/JS puro con <canvas>, sin dependencias, sin CDN, sin npm. Version 1 = texto con gráficos estilo historieta (viñetas). Carpeta ~/waix/work/proyecto_bioguilds/. Un archivo por paso; no rompas los archivos que ya funcionan. Paso 14: Combate con dibujos.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 5,
+   "mochila_hecha": "2026-12-06 00:16",
+   "mochila_palabras": "combinado, combinando, combinada.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod\nBUENA verificar sintaxis: Comprobar un .js con node --check archivo.js. En HTML, abrir la consola del navegador y mirar errores rojos.\ncanvas.getContext('2d'): Get the 2D drawing context of a <canvas>; draw with fillRect, fillText, clearRect. e.g. const ctx = document.getElementById('juego').getContext('2d'); ctx.fillRect(0,0,10,10)",
+   "micro_plan": [
+    "Compruebo .bak y py_compile antes de cambiar el archivo.",
+    "Reviso la salida real del cambio en combate.js."
+   ],
+   "firma_n": 1,
+   "firma": "SyntaxError: Unexpected identifier 'lo')",
+   "hist_apr": [
+    {
+     "codigo": "// combate.js\nlet turno = 'jugador';\nlet vidaCompanero = 100;\nlet vidaSalvaje = 100;\n\nfunction dibujarCombate(ctx) {\n    ctx.fillStyle = '#222';\n    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);\n\n    // Compañero\n    ctx.fillStyle = '#fff';\n    ctx.font = '20px Arial';\n    ctx.fillText('Compañero', 20, 50);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 60, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 60, vidaCompanero, 20);\n\n    // Salvaje\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Salvaje', 20, 150);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 160, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 160, vidaSalvaje, 20);\n\n    // Botones\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 300, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Atacar', 40, 325);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 360, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Capturar', 30, 385);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 420, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Huir', 50, 445);\n}\n\nfunction atacar() {\n    if (turno !== 'jugador') return;\n    \n    vidaSalvaje -= 20;\n    if (vidaSalvaje <= 0) {\n        vidaSalvaje = 0;\n        terminarCombate();\n        return;\n    }\n    \n    turno = 'salvaje';\n    setTimeout(() => {\n        vidaCompanero -= 15;\n        if (vidaCompanero <= 0) {\n            vidaCompanero = 0;\n            terminarCombate();\n            return;\n        }\n        turno = 'jugador';\n    }, 500);\n}\n\nfunction terminarCombate() {\n    if (typeof escena !== 'undefined') {\n        escena = 'mapa';\n    }\n}\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "// combate.js\nlet turno = 'jugador';\nlet vidaCompanero = 100;\nlet vidaSalvaje = 100;\n\nfunction dibujarCombate(ctx) {\n    ctx.fillStyle = '#222';\n    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);\n\n    // Compañero\n    ctx.fillStyle = '#fff';\n    ctx.font = '20px Arial';\n    ctx.fillText('Compañero', 20, 50);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 60, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 60, vidaCompanero, 20);\n\n    // Salvaje\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Salvaje', 20, 150);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 160, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 160, vidaSalvaje, 20);\n\n    // Botones\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 300, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Atacar', 40, 325);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 360, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Capturar', 30, 385);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 420, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Huir', 50, 445);\n}\n\nfunction atacar() {\n    if (turno !== 'jugador') return;\n    \n    vidaSalvaje -= 20;\n    if (vidaSalvaje <= 0) {\n        vidaSalvaje = 0;\n        terminarCombate();\n        return;\n    }\n    \n    turno = 'salvaje';\n    setTimeout(() => {\n        vidaCompanero -= 15;\n        if (vidaCompanero <= 0) {\n            vidaCompanero = 0;\n            terminarCombate();\n            return;\n        }\n        turno = 'jugador';\n    }, 500);\n}\n\nfunction terminarCombate() {\n    if (typeof escena !== 'undefined') {\n        escena = 'mapa';\n    }\n}\n",
+     "firma": "SyntaxError: Unexpected token '<<')"
+    },
+    {
+     "codigo": "// combate.js\nlet turno = 'jugador';\nlet vidaCompanero = 100;\nlet vidaSalvaje = 100;\n\nfunction dibujarCombate(ctx) {\n    ctx.fillStyle = '#222';\n    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);\n\n    // Compañero\n    ctx.fillStyle = '#fff';\n    ctx.font = '20px Arial';\n    ctx.fillText('Compañero', 20, 50);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 60, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 60, vidaCompanero, 20);\n\n    // Salvaje\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Salvaje', 20, 150);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 160, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 160, vidaSalvaje, 20);\n\n    // Botones\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 300, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Atacar', 40, 325);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 360, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Capturar', 30, 385);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 420, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Huir', 50, 445);\n}\n\nfunction atacar() {\n    if (turno !== 'jugador') return;\n    \n    vidaSalvaje -= 20;\n    if (vidaSalvaje <= 0) {\n        vidaSalvaje = 0;\n        terminarCombate();\n        return;\n    }\n    \n    turno = 'salvaje';\n    setTimeout(() => {\n        vidaCompanero -= 15;\n        if (vidaCompanero <= 0) {\n            vidaCompanero = 0;\n            terminarCombate();\n            return;\n        }\n        turno = 'jugador';\n    }, 500);\n}\n\nfunction terminarCombate() {\n    if (typeof escena !== 'undefined') {\n        escena = 'mapa';\n    }\n}\n",
+     "firma": "SyntaxError: Unexpected identifier 'lo')"
+    },
+    {
+     "codigo": "// combate.js\nlet turno = 'jugador';\nlet vidaCompanero = 100;\nlet vidaSalvaje = 100;\n\nfunction dibujarCombate(ctx) {\n    ctx.fillStyle = '#222';\n    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);\n\n    // Compañero\n    ctx.fillStyle = '#fff';\n    ctx.font = '20px Arial';\n    ctx.fillText('Compañero', 20, 50);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 60, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 60, vidaCompanero, 20);\n\n    // Salvaje\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Salvaje', 20, 150);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 160, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 160, vidaSalvaje, 20);\n\n    // Botones\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 300, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Atacar', 40, 325);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 360, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Capturar', 30, 385);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 420, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Huir', 50, 445);\n}\n\nfunction atacar() {\n    if (turno !== 'jugador') return;\n    \n    vidaSalvaje -= 20;\n    if (vidaSalvaje <= 0) {\n        vidaSalvaje = 0;\n        terminarCombate();\n        return;\n    }\n    \n    turno = 'salvaje';\n    setTimeout(() => {\n        vidaCompanero -= 15;\n        if (vidaCompanero <= 0) {\n            vidaCompanero = 0;\n            terminarCombate();\n            return;\n        }\n        turno = 'jugador';\n    }, 500);\n}\n\nfunction terminarCombate() {\n    if (typeof escena !== 'undefined') {\n        escena = 'mapa';\n    }\n}\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "// combate.js\nlet turno = 'jugador';\nlet vidaCompanero = 100;\nlet vidaSalvaje = 100;\n\nfunction dibujarCombate(ctx) {\n    ctx.fillStyle = '#222';\n    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);\n\n    // Compañero\n    ctx.fillStyle = '#fff';\n    ctx.font = '20px Arial';\n    ctx.fillText('Compañero', 20, 50);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 60, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 60, vidaCompanero, 20);\n\n    // Salvaje\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Salvaje', 20, 150);\n    ctx.fillStyle = 'red';\n    ctx.fillRect(20, 160, 100, 20);\n    ctx.fillStyle = 'green';\n    ctx.fillRect(20, 160, vidaSalvaje, 20);\n\n    // Botones\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 300, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Atacar', 40, 325);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 360, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Capturar', 30, 385);\n\n    ctx.fillStyle = '#444';\n    ctx.fillRect(20, 420, 100, 40);\n    ctx.fillStyle = '#fff';\n    ctx.fillText('Huir', 50, 445);\n}\n\nfunction atacar() {\n    if (turno !== 'jugador') return;\n    \n    vidaSalvaje -= 20;\n    if (vidaSalvaje <= 0) {\n        vidaSalvaje = 0;\n        terminarCombate();\n        return;\n    }\n    \n    turno = 'salvaje';\n    setTimeout(() => {\n        vidaCompanero -= 15;\n        if (vidaCompanero <= 0) {\n            vidaCompanero = 0;\n            terminarCombate();\n            return;\n        }\n        turno = 'jugador';\n    }, 500);\n}\n\nfunction terminarCombate() {\n    if (typeof escena !== 'undefined') {\n        escena = 'mapa';\n    }\n}\n",
+     "firma": "SyntaxError: Unexpected identifier 'lo')"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] node --check=ok; falta: []",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Reemplazar dibujarCombate para usar dibujarCriatura y dibujarVineta",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Verificar que atacar() y terminarCombate() sigan intactos",
+     "estado": "pendiente"
+    },
+    {
+     "id": 3,
+     "tarea": "Comprobar sintaxis con node --check",
+     "estado": "pendiente"
+    }
+   ],
+   "subpasos_previos": [
+    [
+     {
+      "id": 1,
+      "tarea": "Compruebo .bak y py_compile antes de cambiar el archivo.",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Reviso la salida real del cambio en combate.js.",
+      "estado": "ok"
+     }
+    ]
+   ],
+   "redivisiones": 1,
+   "micro_on": false
+  }
+ ],
+ "estado_prev_opt": "activo",
+ "nota_pausa": "2026-11-14T16:47-03:00 OK FitoGF opt: pausado (zombie plan-JSON / muchos intentos); reanudar con tip o a mano | reanudado nivel2 2026-11-17T10:20-03:00",
+ "estado_antes_nivel2": "pausado",
+ "nota_nivel2": "2026-11-17T10:20-03:00 cursor-waix-1: reactivado solo BioGuilds (nivel 2 paso 9). Otros siguen pausados.",
+ "nota_mentor": "\n2026-11-17T21:35-03:00 cursor-waix-1: partí bioguilds9 en carga+API; arreglé game.js.\n2026-11-17T21:40-03:00 cursor-waix-1: bioguilds10 OK (var equipo para vm).",
+ "completado_t": 1796528053.657164,
+ "nota_cierre": "2026-11-18T17:00-03:00 cursor-waix-1: todos los pasos ok; cerrado a producción para liberar cola (Waix sin elegibles).",
+ "estado_antes_nivel3": "produccion",
+ "nota_nivel3": "2026-12-05T19:05-03:00 grok-bot: reabierto nivel 3 (acabado visual, pasos 11-14) para que Waix lo haga solo; estaba cerrado en produccion desde 18/11 sin cambios. Al terminar: integrar en index.html, ícono y captura antes de declararlo hecho.",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1796528178.1759949,
+  "nota": "14 pasos vueltos a probar: todos OK"
+ }
+}

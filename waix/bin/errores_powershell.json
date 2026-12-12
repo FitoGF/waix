@@ -1,0 +1,80 @@
+[
+ {
+  "pattern": "is not recognized as (the )?name of a cmdlet|is not recognized as an internal or external command",
+  "cause": "Command, function or script name not found.",
+  "fix": "Check spelling or define the function before calling.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "Missing closing '\\}'",
+  "cause": "A script block was not closed.",
+  "fix": "Balance { }.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "Unexpected token",
+  "cause": "Invalid syntax, often bash/Python syntax in PowerShell.",
+  "fix": "Use PowerShell syntax ($var, -eq, cmdlets).",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "The term '\\w+' is not recognized",
+  "cause": "Same as not recognized: unknown name.",
+  "fix": "Use Get-Command to check it exists.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "running scripts is disabled on this system",
+  "cause": "Execution policy blocks .ps1 scripts.",
+  "fix": "Run with -ExecutionPolicy Bypass for that call (with user OK).",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "Cannot find path .* because it does not exist",
+  "cause": "Path does not exist.",
+  "fix": "Use Test-Path first; check the cwd.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "You cannot call a method on a null-valued expression",
+  "cause": "Calling a method on $null.",
+  "fix": "Check the variable has a value.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "Cannot convert value .* to type",
+  "cause": "Wrong type in a conversion.",
+  "fix": "Convert explicitly ([int]...) after validating.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "The '<' operator is reserved|The '>' operator|-gt|-lt",
+  "cause": "Used < or > as comparison (they are redirections).",
+  "fix": "Use -lt, -gt, -eq.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "Missing an argument for parameter",
+  "cause": "A parameter was given without its value.",
+  "fix": "Pass a value after the -Parametro.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "LangMismatch",
+  "cause": "The answer was written in another language (e.g. Python code in a JS/bash step).",
+  "fix": "Rewrite using only this step's language syntax and runner.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "Output\\w*Error.*got ('\\\"|\\\"')",
+  "cause": "Output has extra quotes around the expected text.",
+  "fix": "Print the bare value, without wrapping it in quotes.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "```|stray '`'|unexpected EOF while looking for matching `` ?`'",
+  "cause": "The file starts with a ``` markdown fence copied from the answer.",
+  "fix": "Save only the code; drop the ``` lines.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ }
+]

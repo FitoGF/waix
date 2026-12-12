@@ -1,0 +1,81 @@
+[
+ {
+  "name": "parche chico, no reescribir todo",
+  "module": "buenas_practicas_html",
+  "args": "cambiar una página grande",
+  "does": "Para agregar un botón o cambiar algo en un HTML grande, NO reescribir el archivo entero (se corta y se pierde). Usar un parche VIEJO/NUEVO: copiar un trozo exacto que existe y reemplazarlo por el trozo nuevo.",
+  "example": "VIEJO: <div id=\"barra\">\nNUEVO: <div id=\"barra\"><button id=\"b2\">Nuevo</button>",
+  "keywords": [
+   "boton",
+   "insertar",
+   "parche",
+   "viejo",
+   "nuevo",
+   "grande",
+   "cortada",
+   "reescribir",
+   "index.html"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "estructura mínima",
+  "module": "buenas_practicas_html",
+  "args": "página nueva",
+  "does": "Toda página: <!DOCTYPE html>, <html>, <head> con <meta charset=\"utf-8\"> y <title>, y <body>. Cerrar cada etiqueta que se abre.",
+  "example": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>X</title></head><body></body></html>",
+  "keywords": [
+   "doctype",
+   "estructura",
+   "etiqueta",
+   "cerrar",
+   "charset"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "ids únicos",
+  "module": "buenas_practicas_html",
+  "args": "id de elementos",
+  "does": "Cada id aparece una sola vez en la página; el mismo nombre en el JavaScript, con las mismas mayúsculas.",
+  "example": "<button id=\"guardar\"> ... document.getElementById('guardar')",
+  "keywords": [
+   "id",
+   "unico",
+   "getelementbyid"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "verificar después de editar",
+  "module": "buenas_practicas_html",
+  "args": "tras un cambio",
+  "does": "Después de editar, comprobar que el archivo termina en </html> y que el tamaño no bajó mucho (señal de que se cortó).",
+  "example": "tail -c 50 index.html; wc -c index.html",
+  "keywords": [
+   "verificar",
+   "</html>",
+   "tamaño",
+   "cortado"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "insertar botón con parche",
+  "module": "buenas_practicas_html",
+  "args": "HTML existente",
+  "does": "Para agregar un botón: localizar el bloque VIEJO alrededor del sitio, reemplazar solo ese tramo por VIEJO+botón (id único). No reescribir <!DOCTYPE> ni toda la página. Comprobar que el archivo sigue terminando en </html>.",
+  "example": "<!-- parche -->\n<div id=\"acciones\">...<button id=\"btnReset\" type=\"button\">Reset</button></div>",
+  "keywords": [
+   "botón",
+   "boton",
+   "insertar",
+   "parche",
+   "button",
+   "reescribir",
+   "index.html",
+   "html"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026; practica_insertar_boton_html"
+ }
+]

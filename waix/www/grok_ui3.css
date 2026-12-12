@@ -1,0 +1,103 @@
+/* grok-ui3 28/11 (FitoGF: "mal acabado"): capa final de acabado. Va al final, gana a las anteriores. */
+:root{--waix-nav-h:64px;--g3-head-h:60px;--g3-gap:12px}
+/* --- cabecera única: siempre la misma arriba --- */
+body.waix-has-nav > header{position:relative;z-index:4600 !important;min-height:56px}
+header .waix-brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.waix-has-nav > #waixBottomNav{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:5000 !important}
+/* --- vistas con scroll: terminan arriba de la barra de 5 pestañas --- */
+body.waix-has-nav #waixViews{margin-bottom:var(--waix-nav-h) !important;padding-bottom:0 !important}
+#inicio-view,#waix-view{padding-bottom:20px !important;justify-content:flex-start !important}
+#inicio-view > *,#waix-view > *,#log > *,#consejoLista > *{flex-shrink:0}
+#waix-view h2{display:none}
+#waix-view{padding-top:14px !important}
+body.waix-has-nav #backstage.on{margin-bottom:var(--waix-nav-h)}
+#bs-log{padding-bottom:20px !important}
+/* --- paneles que se abren desde WAIX: debajo de la cabecera y arriba de la barra --- */
+body.waix-has-nav #actividadesPanel,body.waix-has-nav #misProyPanel,body.waix-has-nav #bibPanel,body.waix-has-nav #cuentasModal,#consejoPanel.waix-tab{
+  top:var(--g3-head-h) !important;bottom:var(--waix-nav-h) !important;left:0 !important;right:0 !important;height:auto !important;
+}
+#actividadesPanel .waix-bar-menu,#consejoPanel .waix-bar-menu{display:none !important}
+.g3-sec-tit b{font-size:1rem;letter-spacing:.02em}
+.g3-back{border:1px solid var(--border);background:rgba(18,22,40,.72);color:var(--text);border-radius:12px;width:34px;height:34px;font-size:1.3rem;line-height:1;cursor:pointer;flex-shrink:0}
+#enCursoPane,#tareasPane,#entrenoPane{padding-bottom:16px}
+#enCursoPantalla{max-height:none !important}
+/* barra de sección (Backstage) */
+.g3-secbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--border)}
+.g3-secbar b{font-size:1rem}
+/* --- chat --- */
+#log{padding-bottom:12px}
+.g3-auto{box-sizing:border-box;width:100%;align-self:stretch;flex-shrink:0;background:rgba(18,22,40,.55) !important;border:1px dashed rgba(148,163,184,.3) !important;color:var(--muted) !important;
+  font-size:.82rem !important;padding:8px 12px !important;border-radius:12px !important;box-shadow:none !important;margin:2px 0}
+.g3-auto .g3-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.g3-auto .g3-l span{flex:1;min-width:0}
+.g3-auto button.g3-mas{border:1px solid var(--border);background:transparent;color:var(--accent);border-radius:10px;padding:3px 10px;font-size:.75rem;cursor:pointer}
+.g3-auto .g3-det{display:none;margin-top:8px;font-size:.75rem;line-height:1.4;white-space:pre-wrap;word-break:break-word;color:#cbd5e1;max-height:40vh;overflow:auto;background:rgba(9,13,22,.7);border-radius:8px;padding:8px}
+.g3-auto.abierto .g3-det{display:block}
+.msg.g3-oculto{display:none !important}
+.msg.g3-aviso{white-space:normal;height:auto !important;max-height:none !important;overflow:visible !important}
+/* --- consejo --- */
+#consejoLista{padding-bottom:12px !important}
+.g3-cargando,.g3-error{margin:24px auto;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.5;max-width:300px}
+.g3-cargando::before{content:'';display:block;width:28px;height:28px;margin:0 auto 10px;border-radius:50%;border:3px solid rgba(148,163,184,.25);border-top-color:var(--accent);animation:g3giro .9s linear infinite}
+.g3-error{color:#fca5a5}
+.g3-error button{margin-top:10px}
+@keyframes g3giro{to{transform:rotate(360deg)}}
+#consejoUso:empty{display:none}
+/* teclado abierto: se esconde la barra de pestañas para que el cuadro de texto quede a la vista */
+body.g3-kb #waixBottomNav{display:none !important}
+body.g3-kb{--waix-nav-h:0px !important}
+/* --- selector de archivos (Backstage > Código) --- */
+#codeFileSelect{display:none !important}
+.g3-filebtn{flex:1;min-width:0;text-align:left;border:1px solid var(--border);background:rgba(18,22,40,.72);color:var(--text);border-radius:12px;padding:8px 12px;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#g3Pick{position:fixed;inset:0;z-index:12000;display:none;background:rgba(0,0,0,.55)}
+#g3Pick.on{display:flex;align-items:flex-end}
+#g3Pick .g3p-caja{width:100%;max-height:82vh;background:#0f1324;border-top:1px solid var(--border);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+#g3Pick .g3p-top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+#g3Pick input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#14182a;color:var(--text);font-size:.9rem}
+#g3Pick .g3p-lista{overflow:auto;flex:1}
+#g3Pick details{border-bottom:1px solid rgba(148,163,184,.12)}
+#g3Pick summary{padding:10px 4px;font-weight:600;cursor:pointer;color:var(--text);font-size:.9rem}
+#g3Pick summary small{color:var(--muted);font-weight:400}
+#g3Pick .g3p-f{display:block;width:100%;text-align:left;border:0;background:transparent;color:#cbd5e1;padding:8px 12px 8px 22px;font-size:.85rem;border-radius:8px;cursor:pointer}
+#g3Pick .g3p-f.sel{background:rgba(34,211,238,.14);color:#fff}
+#g3Pick .g3p-f small{color:var(--muted);margin-left:6px}
+/* --- mensajes (iframe) --- */
+#mensajes-view iframe{height:100% !important}
+/* acciones de cada mensaje en una sola fila */
+#log .msg > .msg-actions,#log .msg > .msg-editbar{display:inline-flex !important;vertical-align:middle;margin-top:8px;gap:10px;align-items:center}
+#log .msg > .msg-editbar{margin-left:12px}
+/* === grok-unif 28/11 (FitoGF 09:55) === */
+/* 2. un solo acceso al menú: la pestaña WAIX (el botón ☰ se quita; todo lo que tenía está en WAIX) */
+.waix-bar-menu,header .dropdown,#topDropdownContent{display:none !important}
+/* 3. un solo chat: la pestaña Consejo se integra en Chat */
+#waixBottomNav button[data-tab="consejo"]{display:none !important}
+.gu-sel{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;flex-shrink:0;min-width:0}
+.gu-sel::-webkit-scrollbar{display:none}
+.gu-sel button{flex:0 0 auto;border:1px solid var(--border);background:rgba(18,22,40,.72);color:var(--text);border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap;line-height:1.1}
+.gu-sel button.on{background:var(--accent-grad);color:#041018;border-color:transparent;box-shadow:0 0 14px rgba(34,211,238,.22)}
+#chat-view > .gu-sel{padding:8px 12px;background:var(--card);border-bottom:1px solid var(--border)}
+#consejoPanel > .gu-top{padding:8px 12px !important;gap:8px}
+#consejoPanel > .gu-top .gu-sel{flex:1}
+#consejoPanel > .gu-top .g3-sec-tit{display:none !important}
+#consejoPanel .compose-meta #consejoPara{display:none !important}
+#consejoLista .msg-c.gu-oculto{display:none !important}
+/* 1. chip de estado simple, con el cupo adentro */
+#consejoTopStrip #consejoEstadoBar{padding:8px 10px !important}
+#chip-mentores #cupoPremiumBar{margin:6px 0 0 !important;padding:0 !important;border:0 !important;background:transparent !important;font-size:.74rem}
+#chip-mentores #cupoPremiumBar .cp-title{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;color:var(--muted)}
+#chip-mentores #cupoPremiumBar .cp-pct{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chip-mentores #cupoPremiumBar .cp-bar{height:4px;border-radius:3px}
+#chip-mentores #cupoPremiumBar .cp-bar>i{height:4px}
+#chip-mentores.open > .mc-sub{display:none}
+#chip-mentores .mc-mentor-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:7px 10px !important}
+#chip-mentores .mc-mentor-row > .mc-top{flex:0 0 auto;margin:0}
+#chip-mentores .mc-mentor-row > .mc-sub{flex:1 1 auto;min-width:0;margin:0 !important;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chip-mentores .mc-mentor-row > .mc-voz,#chip-mentores .mc-mentor-row > .mc-det,#chip-mentores .mc-mentor-row > .mc-timer-row{flex:1 1 100%}
+#chip-mentores .mc-mentor-row .mc-name > span,#chip-mentores .mc-mentor-row .mc-ver,#chip-mentores .mc-mentor-row .mc-cfg,#chip-mentores .mc-timer-row,#chip-mentores .mc-det,#chip-mentores .gu-idioma{display:none !important}
+#chip-mentores.gu-det .mc-mentor-row .mc-name > span,#chip-mentores.gu-det .mc-mentor-row .mc-ver,#chip-mentores.gu-det .mc-mentor-row .mc-cfg{display:inline !important}
+#chip-mentores.gu-det .mc-timer-row,#chip-mentores.gu-det .gu-idioma{display:flex !important}
+#chip-mentores.gu-det .mc-det{display:block !important}
+.gu-masdet{align-self:flex-start;border:1px solid var(--border);background:transparent;color:var(--accent);border-radius:10px;padding:4px 12px;font-size:.75rem;cursor:pointer}
+.gu-idioma{align-items:center;justify-content:space-between;gap:8px;font-size:.75rem;color:var(--muted)}
+.gu-idioma select{border-radius:8px;padding:4px;background:var(--bg,#0b1220);color:inherit;border:1px solid var(--border);font-size:.8rem}
+#consejoTopStrip{max-height:55vh;overflow-y:auto;flex-shrink:0}

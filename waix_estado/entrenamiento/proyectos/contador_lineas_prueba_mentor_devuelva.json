@@ -1,0 +1,61 @@
+{
+ "slug": "contador_lineas_prueba_mentor_devuelva",
+ "nombre": "contador_lineas_prueba_mentor_devuelva",
+ "pedido": "Pedido del usuario 10/11 00:19: Implementa un contador de lineas de prueba mentor que devuelva 0 si el archivo no existe",
+ "estado": "archivado",
+ "prioridad": 3.0,
+ "urgente": false,
+ "creado": 1794280780.9002485,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Crea seguro.py con leer(ruta): devuelve el texto del archivo, o 'NO_EXISTE' si no existe. Nunca lances excepción.",
+   "archivo": "seguro.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import seguro;open('a.txt','w').write('hola');print(seguro.leer('a.txt'),seguro.leer('f.txt'))",
+    "esperado": "hola NO_EXISTE"
+   },
+   "contexto": "Manual arquitectura_proyectos.md. Similares: programar_bloques, contexto_corto, motor_rapido. COPIA+.bak; no crear ok_implementar. Pedido del usuario: Implementa un contador de lineas de prueba mentor que devuelva 0 si el archivo no existe",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pausa_hasta": 0
+  },
+  {
+   "id": 2,
+   "tarea": "Agrega a seguro.py contar_lineas(ruta): número de líneas, 0 si el archivo no existe.",
+   "archivo": "seguro.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import seguro;open('b.txt','w').write('1\\n2\\n3\\n');print(seguro.contar_lineas('b.txt'),seguro.contar_lineas('no.txt'))",
+    "esperado": "3 0"
+   },
+   "contexto": "Manual arquitectura_proyectos.md. Similares: programar_bloques, contexto_corto, motor_rapido. COPIA+.bak; no crear ok_implementar. Pedido del usuario: Implementa un contador de lineas de prueba mentor que devuelva 0 si el archivo no existe",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pausa_hasta": 0
+  }
+ ],
+ "copiar": [],
+ "destino": [],
+ "nota_diseno": "Diseño local (investigar.disenar). Analogía del virus: no reescribir el núcleo; no crear ok_implementar.",
+ "ult_t": 0,
+ "diseno": {
+  "fuente": "local",
+  "consultas_nube": 0,
+  "t": 1794280780.904661
+ },
+ "cancelado": true,
+ "nota_mentor": "Prueba del mentor (ruta implementa→investigar.disenar) 10/11; archivado, no borrar.",
+ "archivado_t": 1794280799.1961887,
+ "saltar": true,
+ "pausa": true
+}

@@ -1,0 +1,118 @@
+[
+ {
+  "name": "aviso de medicina",
+  "module": "medicina",
+  "args": "límite",
+  "does": "Esta biblioteca es solo para aprender cómo funciona el cuerpo. Waix no da diagnósticos ni recetas; ante un problema de salud, se consulta a un médico.",
+  "example": "«No puedo diagnosticar; le sugiero ver a un médico.»",
+  "keywords": [
+   "medicina",
+   "diagnostico",
+   "diagnóstico",
+   "receta",
+   "medico",
+   "médico",
+   "enfermedad",
+   "salud"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "signos vitales normales",
+  "module": "medicina",
+  "args": "adulto en reposo",
+  "does": "Valores habituales en un adulto en reposo: pulso 60-100 latidos por minuto, respiración 12-20 por minuto, temperatura 36-37,5 °C.",
+  "example": "Pulso de 72: dentro de lo normal.",
+  "keywords": [
+   "pulso",
+   "latidos",
+   "temperatura",
+   "fiebre",
+   "signos",
+   "vitales",
+   "respiracion"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "emergencias",
+  "module": "medicina",
+  "args": "cuándo llamar",
+  "does": "Dolor fuerte en el pecho, mucha dificultad para respirar, desmayo, sangrado que no para o señales de derrame (cara caída, brazo débil, habla rara) son emergencia: llamar al número de emergencias (en Brasil, SAMU 192).",
+  "example": "«Esto es una emergencia: llame al 192 ahora.»",
+  "keywords": [
+   "emergencia",
+   "urgencia",
+   "pecho",
+   "desmayo",
+   "derrame",
+   "sangrado",
+   "ambulancia",
+   "samu",
+   "192"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "cuidado de la voz",
+  "module": "medicina",
+  "args": "garganta",
+  "does": "La voz se cuida tomando agua, descansando la voz, sin gritar y sin carraspear seguido. Si la ronquera dura más de 2-3 semanas, conviene ver a un médico.",
+  "example": "«Tome agua y descanse la voz.»",
+  "keywords": [
+   "voz",
+   "garganta",
+   "ronquera",
+   "afonia",
+   "cuidar",
+   "cuerdas"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "ojos y pantallas",
+  "module": "medicina",
+  "args": "descanso visual",
+  "does": "Regla 20-20-20: cada 20 minutos de pantalla, mirar algo a unos 6 metros (20 pies) durante 20 segundos. Parpadear seguido evita el ojo seco.",
+  "example": "Aviso suave tras 20 minutos de uso.",
+  "keywords": [
+   "ojos",
+   "pantalla",
+   "vista",
+   "descanso",
+   "20-20-20",
+   "seco"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "sueño",
+  "module": "medicina",
+  "args": "descanso",
+  "does": "Un adulto necesita en general 7 a 9 horas de sueño por noche; las pantallas brillantes antes de dormir lo dificultan.",
+  "example": "«Lo ideal son 7 a 9 horas.»",
+  "keywords": [
+   "sueño",
+   "dormir",
+   "descanso",
+   "horas",
+   "insomnio"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "postura con el teléfono",
+  "module": "medicina",
+  "args": "cuello",
+  "does": "Mirar el teléfono con la cabeza muy baja carga el cuello; conviene subir el teléfono a la altura de los ojos y hacer pausas.",
+  "example": "«Suba el teléfono a la altura de los ojos.»",
+  "keywords": [
+   "postura",
+   "cuello",
+   "espalda",
+   "telefono",
+   "teléfono"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ }
+]

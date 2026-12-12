@@ -1,0 +1,327 @@
+{
+ "slug": "avatar_3d",
+ "nombre": "Avatar 3D de Waix: se mueve, parpadea y habla con la voz local (offline)",
+ "prioridad": 3.0,
+ "urgente": false,
+ "pedido": "Pedido del usuario 09/11 (aprobado): un muñeco 3D dentro de la app de Waix que se mueva, parpadee y mueva la boca sincronizado con el audio de la voz local, todo sin internet. Depende de la voz de generador_medios.",
+ "creado": 1794278868.0279553,
+ "estado": "produccion",
+ "depende": "bases_3d",
+ "depende_pasos": null,
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "dir": "~/waix/work/avatar_3d",
+ "url": "http://127.0.0.1:8787/work/avatar_3d/index.html",
+ "chat_claves": [
+  "avatar",
+  "avatar 3d",
+  "muñeco 3d",
+  "muñeco"
+ ],
+ "pasos": [
+  {
+   "id": 1,
+   "titulo": "index.html del avatar",
+   "tarea": "Crea index.html: <meta name=viewport>, fondo oscuro, un <canvas id=\"avatar\"> que ocupe la pantalla, y los <script src> en este orden: lib/three.min.js, avatar.js, animacion.js, boca.js, hablar.js. Sin CDN ni http.",
+   "archivo": "index.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "<canvas[^>]*id=[\\\"']avatar[\\\"']",
+     "name=[\\\"']viewport[\\\"']",
+     "lib/three\\.min\\.js[\\s\\S]*avatar\\.js[\\s\\S]*animacion\\.js[\\s\\S]*boca\\.js[\\s\\S]*hablar\\.js"
+    ],
+    "no": [
+     "https?://",
+     "(?i)cdn|unpkg|jsdelivr|import "
+    ]
+   },
+   "contexto": "Proyecto avatar_3d: muñeco 3D de Waix dentro de la app (WebView), todo OFFLINE. three.js r160 ya está copiado en ~/waix/work/avatar_3d/lib/three.min.js (usa <script src=\"lib/three.min.js\">, global THREE; sin CDN, sin import, sin npm). La GPU Adreno 640 tiene OpenGL ES 3.2 → WebGL2 en el WebView: se puede usar MeshStandardMaterial, luces y sombras suaves. Un archivo por paso en ~/waix/work/avatar_3d/. Se abre en http://127.0.0.1:8787/work/avatar_3d/index.html. La voz viene de generador_medios (voz.py/ruta_voz.py, audio en /work/medios/). NO tocar ~/waix/www/index.html (producción). Paso 1: página base.",
+   "pistas": [
+    "El canvas necesita id=\"avatar\" exacto.",
+    "Los 5 <script src> van al final del <body>, en el orden pedido.",
+    "No pongas ninguna URL con http."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "sobra: ['https?://', '(?i)cdn|unpkg|jsdelivr|import ']; falta: ['<canvas[^>]*id=[\\\"']avatar[\\\"']', 'name=[\\\"']viewport[\\",
+   "hist_apr": [
+    {
+     "codigo": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Avatar_3D</title>\n\n    <!-- Estilos -->\n    <link rel=\"stylesheet\" href=\"/waix/work/avatar_3d/css/style.css\">\n\n    <!-- Bootstrap core JS (jQuery, moment) -->\n    <script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js\"></script>\n    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.0/min/moment.min.js\"></script>\n\n    <!-- Core JavaScript for Bootstrap core JS (jQuery, moment) -->\n    <script src=\"/waix/work/avatar_3d/js/bootstrap.bundle.min.js\"></script>\n\n</head>\n<body class=\"bg-dark\">\n    <div id=\"avatar\" style=\"width: 100%; height: auto;\"></div>\n\n    <!-- Scripts -->\n    <script src=\"/waix/work/avatar_3d/js/script.js\"></script>\n\n    <!-- Bootstrap core JS (jQuery, moment) -->\n    <link rel=\"stylesheet\" href=\"/waix/work/avatar_3d/css/style.css\">\n\n</body>\n</html>\n",
+     "firma": "sobra: ['https?://', '(?i)cdn|unpkg|jsdelivr|import ']; falta: ['<canvas[^>]*id=[\\\"']avatar[\\\"']', 'name=[\\\"']viewport[\\\"']', 'lib/three\\\\.min\\\\.js[\\\\s\\\\S]*avat"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []"
+  },
+  {
+   "id": 2,
+   "titulo": "avatar.js: muñeco 3D detallado",
+   "tarea": "Crea avatar.js con crearAvatar(): THREE.Scene, PerspectiveCamera, WebGLRenderer({canvas: document.getElementById('avatar'), antialias: true}), HemisphereLight y DirectionalLight; un THREE.Group con cabeza (SphereGeometry, MeshStandardMaterial color piel), torso (CapsuleGeometry o CylinderGeometry), cuello, 2 brazos, pelo, 2 ojos (esfera blanca + pupila negra), 2 cejas y una boca (objeto 'boca' que luego se escala en y). Devuelve {escena, camara, render, grupo, cabeza, torso, ojos: [izq, der], boca}.",
+   "archivo": "avatar.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "function\\s+crearAvatar",
+     "WebGLRenderer",
+     "SphereGeometry",
+     "MeshStandardMaterial",
+     "(Capsule|Cylinder)Geometry",
+     "HemisphereLight|AmbientLight",
+     "DirectionalLight",
+     "boca",
+     "ojos",
+     "THREE\\.Group"
+    ]
+   },
+   "contexto": "Proyecto avatar_3d: muñeco 3D de Waix dentro de la app (WebView), todo OFFLINE. three.js r160 ya está copiado en ~/waix/work/avatar_3d/lib/three.min.js (usa <script src=\"lib/three.min.js\">, global THREE; sin CDN, sin import, sin npm). La GPU Adreno 640 tiene OpenGL ES 3.2 → WebGL2 en el WebView: se puede usar MeshStandardMaterial, luces y sombras suaves. Un archivo por paso en ~/waix/work/avatar_3d/. Se abre en http://127.0.0.1:8787/work/avatar_3d/index.html. La voz viene de generador_medios (voz.py/ruta_voz.py, audio en /work/medios/). NO tocar ~/waix/www/index.html (producción). Paso 2: modelo del muñeco con formas 3D y materiales con luz (más detallado que solo cubos).",
+   "pistas": [
+    "Cada parte es new THREE.Mesh(geometria, material) y se agrega al grupo con grupo.add().",
+    "La boca puede ser una esfera achatada: boca.scale.set(1, 0.2, 0.5).",
+    "Termina con return {escena, camara, render, grupo, cabeza, torso, ojos: [ojoI, ojoD], boca}.",
+    "Primera línea del archivo = código real (no { ni plan JSON). Si el archivo ya es grande, mandá solo parche <<<<<<< VIEJO / ======= / >>>>>>> NUEVO."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 17,
+   "intentos": 155,
+   "firma_n": 2,
+   "hist_apr": [
+    {
+     "codigo": "function crearAvatar() {\n  const escena = new THREE.Scene();\n  const camara = new THREE.PerspectiveCamera(50, 1, 0.1, 100);\n  camara.position.set(0, 1.4, 3);\n  const canvas = document.getElementById('avatar');\n  const render = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });\n  render.setSize(canvas.clientWidth || 300, canvas.clientHeight || 300);\n\n  escena.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.8));\n  const dir = new THREE.DirectionalLight(0xffffff, 0.7);\n  dir.position.set(2, 4, 3);\n  escena.add(dir);\n\n  const grupo = new THREE.Group();\n  const piel = new THREE.MeshStandardMaterial({ color: 0xe0b090 });\n\n  const cabeza = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 24), piel);\n  cabeza.position.y = 1.5;\n  grupo.add(cabeza);\n\n  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.7, 16), piel);\n  torso.position.y = 0.9;\n  grupo.add(torso);\n\n  const cuello = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.15, 12), piel);\n  cuello.position.y = 1.28;\n  grupo.add(cuello);\n\n  function brazo(x) {\n    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 10), piel);\n    m.position.set(x, 1.0, 0);\n    m.rotation.z = x > 0 ? -0.3 : 0.3;\n    grupo.add(m);\n    return m;\n  }\n  brazo(-0.4); brazo(0.4);\n\n  const pelo = new THREE.Mesh(\n    new THREE.SphereGeometry(0.37, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2),\n    new THREE.MeshStandardMaterial({ color: 0x222222 })\n  );\n  pelo.position.y = 1.55;\n  grupo.add(pelo);\n\n  function ojo(x) {\n    const blanco = new THREE.Mesh(\n      new THREE.SphereGeometry(0.06, 12, 12),\n      new THREE.MeshStandardMaterial({ color: 0xffffff })\n    );\n    blanco.position.set(x, 1.55, 0.3);\n    const pupila = new THREE.Mesh(\n      new THREE.SphereGeometry(0.025, 10, 10),\n      new THREE.MeshStandardMaterial({ color: 0x111111 })\n    );\n    pupila.position.set(0, 0, 0.045);\n    blanco.add(pupila);\n    grupo.add(blanco);\n    return blanco;\n  }\n  const ojoI = ojo(-0.1);\n  const ojoD = ojo(0.1);\n\n  function ceja(x) {\n    const c = new THREE.Mesh(\n      new THREE.BoxGeometry(0.1, 0.02, 0.02),\n      new THREE.MeshStandardMaterial({ color: 0x222222 })\n    );\n    c.position.set(x, 1.65, 0.3);\n    grupo.add(c);\n  }\n  ceja(-0.1); ceja(0.1);\n\n  const boca = new THREE.Mesh(\n    new THREE.SphereGeometry(0.08, 12, 12),\n    new THREE.MeshStandardMaterial({ color: 0xaa5555 })\n  );\n  boca.scale.set(1, 0.2, 0.5);\n  boca.position.set(0, 1.38, 0.32);\n  boca.name = 'boca';\n  grupo.add(boca);\n\n  escena.add(grupo);\n  return { escena, camara, render, grupo, cabeza, torso, ojos: [ojoI, ojoD], boca };\n}\n",
+     "firma": "SyntaxError: Unexpected identifier 'lo')"
+    },
+    {
+     "codigo": "function crearAvatar() {\n  const escena = new THREE.Scene();\n  const camara = new THREE.PerspectiveCamera(50, 1, 0.1, 100);\n  camara.position.set(0, 1.4, 3);\n  const canvas = document.getElementById('avatar');\n  const render = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });\n  render.setSize(canvas.clientWidth || 300, canvas.clientHeight || 300);\n\n  escena.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.8));\n  const dir = new THREE.DirectionalLight(0xffffff, 0.7);\n  dir.position.set(2, 4, 3);\n  escena.add(dir);\n\n  const grupo = new THREE.Group();\n  const piel = new THREE.MeshStandardMaterial({ color: 0xe0b090 });\n\n  const cabeza = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 24), piel);\n  cabeza.position.y = 1.5;\n  grupo.add(cabeza);\n\n  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.7, 16), piel);\n  torso.position.y = 0.9;\n  grupo.add(torso);\n\n  const cuello = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.15, 12), piel);\n  cuello.position.y = 1.28;\n  grupo.add(cuello);\n\n  function brazo(x) {\n    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 10), piel);\n    m.position.set(x, 1.0, 0);\n    m.rotation.z = x > 0 ? -0.3 : 0.3;\n    grupo.add(m);\n    return m;\n  }\n  brazo(-0.4); brazo(0.4);\n\n  const pelo = new THREE.Mesh(\n    new THREE.SphereGeometry(0.37, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2),\n    new THREE.MeshStandardMaterial({ color: 0x222222 })\n  );\n  pelo.position.y = 1.55;\n  grupo.add(pelo);\n\n  function ojo(x) {\n    const blanco = new THREE.Mesh(\n      new THREE.SphereGeometry(0.06, 12, 12),\n      new THREE.MeshStandardMaterial({ color: 0xffffff })\n    );\n    blanco.position.set(x, 1.55, 0.3);\n    const pupila = new THREE.Mesh(\n      new THREE.SphereGeometry(0.025, 10, 10),\n      new THREE.MeshStandardMaterial({ color: 0x111111 })\n    );\n    pupila.position.set(0, 0, 0.045);\n    blanco.add(pupila);\n    grupo.add(blanco);\n    return blanco;\n  }\n  const ojoI = ojo(-0.1);\n  const ojoD = ojo(0.1);\n\n  function ceja(x) {\n    const c = new THREE.Mesh(\n      new THREE.BoxGeometry(0.1, 0.02, 0.02),\n      new THREE.MeshStandardMaterial({ color: 0x222222 })\n    );\n    c.position.set(x, 1.65, 0.3);\n    grupo.add(c);\n  }\n  ceja(-0.1); ceja(0.1);\n\n  const boca = new THREE.Mesh(\n    new THREE.SphereGeometry(0.08, 12, 12),\n    new THREE.MeshStandardMaterial({ color: 0xaa5555 })\n  );\n  boca.scale.set(1, 0.2, 0.5);\n  boca.position.set(0, 1.38, 0.32);\n  boca.name = 'boca';\n  grupo.add(boca);\n\n  escena.add(grupo);\n  return { escena, camara, render, grupo, cabeza, torso, ojos: [ojoI, ojoD], boca };\n}\n",
+     "firma": "SyntaxError: Unexpected identifier 'lo')"
+    },
+    {
+     "codigo": "function crearAvatar() {\n  const escena = new THREE.Scene();\n  const camara = new THREE.PerspectiveCamera(50, 1, 0.1, 100);\n  camara.position.set(0, 1.4, 3);\n  const canvas = document.getElementById('avatar');\n  const render = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });\n  render.setSize(canvas.clientWidth || 300, canvas.clientHeight || 300);\n\n  escena.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.8));\n  const dir = new THREE.DirectionalLight(0xffffff, 0.7);\n  dir.position.set(2, 4, 3);\n  escena.add(dir);\n\n  const grupo = new THREE.Group();\n  const piel = new THREE.MeshStandardMaterial({ color: 0xe0b090 });\n\n  const cabeza = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 24), piel);\n  cabeza.position.y = 1.5;\n  grupo.add(cabeza);\n\n  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.7, 16), piel);\n  torso.position.y = 0.9;\n  grupo.add(torso);\n\n  const cuello = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.15, 12), piel);\n  cuello.position.y = 1.28;\n  grupo.add(cuello);\n\n  function brazo(x) {\n    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 10), piel);\n    m.position.set(x, 1.0, 0);\n    m.rotation.z = x > 0 ? -0.3 : 0.3;\n    grupo.add(m);\n    return m;\n  }\n  brazo(-0.4); brazo(0.4);\n\n  const pelo = new THREE.Mesh(\n    new THREE.SphereGeometry(0.37, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2),\n    new THREE.MeshStandardMaterial({ color: 0x222222 })\n  );\n  pelo.position.y = 1.55;\n  grupo.add(pelo);\n\n  function ojo(x) {\n    const blanco = new THREE.Mesh(\n      new THREE.SphereGeometry(0.06, 12, 12),\n      new THREE.MeshStandardMaterial({ color: 0xffffff })\n    );\n    blanco.position.set(x, 1.55, 0.3);\n    const pupila = new THREE.Mesh(\n      new THREE.SphereGeometry(0.025, 10, 10),\n      new THREE.MeshStandardMaterial({ color: 0x111111 })\n    );\n    pupila.position.set(0, 0, 0.045);\n    blanco.add(pupila);\n    grupo.add(blanco);\n    return blanco;\n  }\n  const ojoI = ojo(-0.1);\n  const ojoD = ojo(0.1);\n\n  function ceja(x) {\n    const c = new THREE.Mesh(\n      new THREE.BoxGeometry(0.1, 0.02, 0.02),\n      new THREE.MeshStandardMaterial({ color: 0x222222 })\n    );\n    c.position.set(x, 1.65, 0.3);\n    grupo.add(c);\n  }\n  ceja(-0.1); ceja(0.1);\n\n  const boca = new THREE.Mesh(\n    new THREE.SphereGeometry(0.08, 12, 12),\n    new THREE.MeshStandardMaterial({ color: 0xaa5555 })\n  );\n  boca.scale.set(1, 0.2, 0.5);\n  boca.position.set(0, 1.38, 0.32);\n  boca.name = 'boca';\n  grupo.add(boca);\n\n  escena.add(grupo);\n  return { escena, camara, render, grupo, cabeza, torso, ojos: [ojoI, ojoD], boca };\n}\n",
+     "firma": "SyntaxError: Unexpected identifier 'lo')"
+    },
+    {
+     "codigo": "function crearAvatar() {\n  const escena = new THREE.Scene();\n  const camara = new THREE.PerspectiveCamera(50, 1, 0.1, 100);\n  camara.position.set(0, 1.4, 3);\n  const canvas = document.getElementById('avatar');\n  const render = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });\n  render.setSize(canvas.clientWidth || 300, canvas.clientHeight || 300);\n\n  escena.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.8));\n  const dir = new THREE.DirectionalLight(0xffffff, 0.7);\n  dir.position.set(2, 4, 3);\n  escena.add(dir);\n\n  const grupo = new THREE.Group();\n  const piel = new THREE.MeshStandardMaterial({ color: 0xe0b090 });\n\n  const cabeza = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 24), piel);\n  cabeza.position.y = 1.5;\n  grupo.add(cabeza);\n\n  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.7, 16), piel);\n  torso.position.y = 0.9;\n  grupo.add(torso);\n\n  const cuello = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.15, 12), piel);\n  cuello.position.y = 1.28;\n  grupo.add(cuello);\n\n  function brazo(x) {\n    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 10), piel);\n    m.position.set(x, 1.0, 0);\n    m.rotation.z = x > 0 ? -0.3 : 0.3;\n    grupo.add(m);\n    return m;\n  }\n  brazo(-0.4); brazo(0.4);\n\n  const pelo = new THREE.Mesh(\n    new THREE.SphereGeometry(0.37, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2),\n    new THREE.MeshStandardMaterial({ color: 0x222222 })\n  );\n  pelo.position.y = 1.55;\n  grupo.add(pelo);\n\n  function ojo(x) {\n    const blanco = new THREE.Mesh(\n      new THREE.SphereGeometry(0.06, 12, 12),\n      new THREE.MeshStandardMaterial({ color: 0xffffff })\n    );\n    blanco.position.set(x, 1.55, 0.3);\n    const pupila = new THREE.Mesh(\n      new THREE.SphereGeometry(0.025, 10, 10),\n      new THREE.MeshStandardMaterial({ color: 0x111111 })\n    );\n    pupila.position.set(0, 0, 0.045);\n    blanco.add(pupila);\n    grupo.add(blanco);\n    return blanco;\n  }\n  const ojoI = ojo(-0.1);\n  const ojoD = ojo(0.1);\n\n  function ceja(x) {\n    const c = new THREE.Mesh(\n      new THREE.BoxGeometry(0.1, 0.02, 0.02),\n      new THREE.MeshStandardMaterial({ color: 0x222222 })\n    );\n    c.position.set(x, 1.65, 0.3);\n    grupo.add(c);\n  }\n  ceja(-0.1); ceja(0.1);\n\n  const boca = new THREE.Mesh(\n    new THREE.SphereGeometry(0.08, 12, 12),\n    new THREE.MeshStandardMaterial({ color: 0xaa5555 })\n  );\n  boca.scale.set(1, 0.2, 0.5);\n  boca.position.set(0, 1.38, 0.32);\n  boca.name = 'boca';\n  grupo.add(boca);\n\n  escena.add(grupo);\n  return { escena, camara, render, grupo, cabeza, torso, ojos: [ojoI, ojoD], boca };\n}\n",
+     "firma": "no se guardó: la pista del mentor pide NO reescribir; el archivo actual ya es válido — solo ejecute el check"
+    },
+    {
+     "codigo": "function crearAvatar() {\n  const escena = new THREE.Scene();\n  const camara = new THREE.PerspectiveCamera(50, 1, 0.1, 100);\n  camara.position.set(0, 1.4, 3);\n  const canvas = document.getElementById('avatar');\n  const render = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });\n  render.setSize(canvas.clientWidth || 300, canvas.clientHeight || 300);\n\n  escena.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.8));\n  const dir = new THREE.DirectionalLight(0xffffff, 0.7);\n  dir.position.set(2, 4, 3);\n  escena.add(dir);\n\n  const grupo = new THREE.Group();\n  const piel = new THREE.MeshStandardMaterial({ color: 0xe0b090 });\n\n  const cabeza = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 24), piel);\n  cabeza.position.y = 1.5;\n  grupo.add(cabeza);\n\n  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.7, 16), piel);\n  torso.position.y = 0.9;\n  grupo.add(torso);\n\n  const cuello = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.15, 12), piel);\n  cuello.position.y = 1.28;\n  grupo.add(cuello);\n\n  function brazo(x) {\n    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 10), piel);\n    m.position.set(x, 1.0, 0);\n    m.rotation.z = x > 0 ? -0.3 : 0.3;\n    grupo.add(m);\n    return m;\n  }\n  brazo(-0.4); brazo(0.4);\n\n  const pelo = new THREE.Mesh(\n    new THREE.SphereGeometry(0.37, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2),\n    new THREE.MeshStandardMaterial({ color: 0x222222 })\n  );\n  pelo.position.y = 1.55;\n  grupo.add(pelo);\n\n  function ojo(x) {\n    const blanco = new THREE.Mesh(\n      new THREE.SphereGeometry(0.06, 12, 12),\n      new THREE.MeshStandardMaterial({ color: 0xffffff })\n    );\n    blanco.position.set(x, 1.55, 0.3);\n    const pupila = new THREE.Mesh(\n      new THREE.SphereGeometry(0.025, 10, 10),\n      new THREE.MeshStandardMaterial({ color: 0x111111 })\n    );\n    pupila.position.set(0, 0, 0.045);\n    blanco.add(pupila);\n    grupo.add(blanco);\n    return blanco;\n  }\n  const ojoI = ojo(-0.1);\n  const ojoD = ojo(0.1);\n\n  function ceja(x) {\n    const c = new THREE.Mesh(\n      new THREE.BoxGeometry(0.1, 0.02, 0.02),\n      new THREE.MeshStandardMaterial({ color: 0x222222 })\n    );\n    c.position.set(x, 1.65, 0.3);\n    grupo.add(c);\n  }\n  ceja(-0.1); ceja(0.1);\n\n  const boca = new THREE.Mesh(\n    new THREE.SphereGeometry(0.08, 12, 12),\n    new THREE.MeshStandardMaterial({ color: 0xaa5555 })\n  );\n  boca.scale.set(1, 0.2, 0.5);\n  boca.position.set(0, 1.38, 0.32);\n  boca.name = 'boca';\n  grupo.add(boca);\n\n  escena.add(grupo);\n  return { escena, camara, render, grupo, cabeza, torso, ojos: [ojoI, ojoD], boca };\n}\n",
+     "firma": "no se guardó: la pista del mentor pide NO reescribir; el archivo actual ya es válido — solo ejecute el check"
+    }
+   ],
+   "ult": "mentor 16:21: check OK (archivo ya cumplía; avance acompañamiento)",
+   "firma_pedida": "SyntaxError: Unexpected identifier 'lo')",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "CrearAvatar.js con crearAvatar(): THREE.Scene, PerspectiveCamera, WebGLRenderer({canvas: document.getElementById('avatar'), antialias: true}), HemisphereLight y DirectionalLight; un THREE.Group con cabeza (SphereGeometry, MeshStandardMaterial color piel), torso (CapsuleGeometry o CylinderGeometry), ",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Crea un Scene con THREE.Scene; define la cámara (PerspectiveCamera) y el renderer.",
+     "estado": "ok"
+    }
+   ],
+   "pausa_hasta": 0,
+   "nube_pistas": 11,
+   "reactivado": true,
+   "autopista_pista": "JavaScript: SyntaxError: missing ) after argument list: >I am getting the error: > > >SyntaxError: missing ) after argument list > > >With this javascript: > > >var nav = document.",
+   "autopista_ultima": "JavaScript: SyntaxError: missing ) after argument list: >I am getting the error: > > >SyntaxError: missing ) after argument list > > >With this javascript: > > >var nav = document.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "nube_mentor_dia": "2026-11-18",
+   "aviso_tope_intentos_dia": false,
+   "ok_t": 1795202490.425302
+  },
+  {
+   "id": 3,
+   "titulo": "animacion.js: idle y parpadeo",
+   "tarea": "Crea animacion.js con funciones puras y una de aplicación: aperturaOjo(t) devuelve 1, salvo durante el parpadeo: si (t % 4000) < 150 devuelve 0.1. respiracion(t) devuelve 1 + 0.02 * Math.sin(t / 800). animar(t, av): av.torso.scale.y = respiracion(t); av.cabeza.rotation.y = 0.15 * Math.sin(t / 1500); cada ojo de av.ojos con scale.y = aperturaOjo(t). t en milisegundos.",
+   "archivo": "animacion.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run(['node','-e',\"const vm=require('vm'),fs=require('fs');const c={Math,console};vm.createContext(c);vm.runInContext(fs.readFileSync('animacion.js','utf8'),c);console.log(c.aperturaOjo(50)<0.3&&c.aperturaOjo(2000)===1&&c.aperturaOjo(4060)<0.3&&Math.abs(c.respiracion(0)-1)<1e-9&&c.respiracion(1256.6)>1.019&&typeof c.animar==='function')\"],capture_output=True,text=True).stdout.strip())",
+    "esperado": "true"
+   },
+   "contexto": "Proyecto avatar_3d: muñeco 3D de Waix dentro de la app (WebView), todo OFFLINE. three.js r160 ya está copiado en ~/waix/work/avatar_3d/lib/three.min.js (usa <script src=\"lib/three.min.js\">, global THREE; sin CDN, sin import, sin npm). La GPU Adreno 640 tiene OpenGL ES 3.2 → WebGL2 en el WebView: se puede usar MeshStandardMaterial, luces y sombras suaves. Un archivo por paso en ~/waix/work/avatar_3d/. Se abre en http://127.0.0.1:8787/work/avatar_3d/index.html. La voz viene de generador_medios (voz.py/ruta_voz.py, audio en /work/medios/). NO tocar ~/waix/www/index.html (producción). Paso 3: animación idle (respira, gira la cabeza) y parpadeo cada 4 s.",
+   "pistas": [
+    "Usa function aperturaOjo(t) { ... } (declaración, no const) para que la prueba la vea.",
+    "(t % 4000) < 150 → 0.1; si no → 1.",
+    "En animar, recorre av.ojos con forEach y pon o.scale.y."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "pausa_hasta": 0,
+   "firma_n": 1,
+   "firma": "false",
+   "hist_apr": [
+    {
+     "codigo": "// Crea animacion.js con funciones puras y una de aplicación: aperturaOjo(t) devuelve 1, salvo durante el parpadeo:\nfunction aperturaOjo(t) {\n    if ((t % 4000 < 3)) return 1;\n    let res = Math.floor((t / 4000) * (2 - t % 800));\n    return res > 5 ? res : 1 + Math.min(res, t);\n}\n\n// Respiracion(t) devuelve 1 + 0.02 * Math.sin(t / 800)\nfunction respiracion(t) {\n    let sinT = Math.sin((t / 800));\n    if (sinT > .5) return 1;\n    else return sinT < -.5 ? sinT : t - (.5 + sinT);\n}\n\n// animar(t, av): av.torso.scale.y = respiracion(t); av.cabeza.rotation.y = 0.15 * Math.sin(t / 1500)\nfunction animar(t, av) {\n    let res = Math.floor((t % 4000 < 3 ? t : (t - (.5 + Math.min(res, t))) / .2));\n    if (!isNaN(res)) av.torso.scale.y = respiracion(t);\n    else av.cabeza.rotation.y = 0.15 * Math.sin(t / 1500);\n}\n",
+     "firma": "false"
+    }
+   ],
+   "ult": "salida='true' error=''"
+  },
+  {
+   "id": 4,
+   "titulo": "boca.js: boca según el volumen del audio",
+   "tarea": "Crea boca.js: volumenRMS(muestras) = raíz del promedio de los cuadrados; aperturaBoca(vol): 0 si vol < 0.02, si no Math.min(1, vol * 4); conectarAudio(audio, av): crea AudioContext, createMediaElementSource(audio), createAnalyser (fftSize 1024), conecta a destination y en cada requestAnimationFrame lee getFloatTimeDomainData y pone av.boca.scale.y = 0.15 + aperturaBoca(volumenRMS(datos)).",
+   "archivo": "boca.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run(['node','-e',\"const vm=require('vm'),fs=require('fs');const c={Math,console};vm.createContext(c);vm.runInContext(fs.readFileSync('boca.js','utf8'),c);const s=fs.readFileSync('boca.js','utf8');console.log(Math.abs(c.volumenRMS([0.5,-0.5,0.5,-0.5])-0.5)<1e-9&&c.aperturaBoca(0.01)===0&&Math.abs(c.aperturaBoca(0.1)-0.4)<1e-9&&c.aperturaBoca(1)===1&&/createAnalyser/.test(s)&&/getFloatTimeDomainData/.test(s)&&/function\\\\s+conectarAudio/.test(s))\"],capture_output=True,text=True).stdout.strip())",
+    "esperado": "true"
+   },
+   "contexto": "Proyecto avatar_3d: muñeco 3D de Waix dentro de la app (WebView), todo OFFLINE. three.js r160 ya está copiado en ~/waix/work/avatar_3d/lib/three.min.js (usa <script src=\"lib/three.min.js\">, global THREE; sin CDN, sin import, sin npm). La GPU Adreno 640 tiene OpenGL ES 3.2 → WebGL2 en el WebView: se puede usar MeshStandardMaterial, luces y sombras suaves. Un archivo por paso en ~/waix/work/avatar_3d/. Se abre en http://127.0.0.1:8787/work/avatar_3d/index.html. La voz viene de generador_medios (voz.py/ruta_voz.py, audio en /work/medios/). NO tocar ~/waix/www/index.html (producción). Paso 4: sincronizar la boca con el volumen del audio de la voz local.",
+   "pistas": [
+    "RMS: Math.sqrt(m.reduce((a, x) => a + x * x, 0) / m.length).",
+    "Declara las tres con function nombre(...) {}.",
+    "AudioContext solo se usa dentro de conectarAudio, así la prueba en node no falla."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "pausa_hasta": 0,
+   "firma_n": 1,
+   "firma": "false",
+   "hist_apr": [
+    {
+     "codigo": "// Volumen RMS (promedio de los cuadrados)\nfunction volumenRMS(muestras) {\n    return Math.sqrt(Math.mean(muestras * muestras));\n}\n\n// AperturaBoca (vol: 0 si vol < 0.02, else Math.min(1, vol * 4))\nfunction aperturaBoca(vol) {\n    if (vol <= 0.02) {\n        return 0;\n    }\n    let minVol = vol * 4;\n    return Math.min(minVol, 1);\n}\n\n// conectarAudio(audio, av): crea AudioContext, createMediaElementSource(audio), createAnalyser(fftSize 1024),\nfunction conectarAudio(audio, av) {\n    const context = new AudioContext();\n    \n    // Create MediaElementSource\n    const mediaElementSource = context.createMediaElementSource(audio);\n    \n    // Create Analyser (FFT size: 1024)\n    const analyser = context.createAnalyser();\n    analyser.fftSize = 1024;\n}\n\n// boca.js: volumenRMS(muestras) = raíz del promedio de los cuadrados\nfunction boca(muestras) {\n    return Math.sqrt(Math.mean(muestras * muestras));\n}\n",
+     "firma": "salida='' error="
+    },
+    {
+     "codigo": "// VolumenRMS(muestras): = raíz del promedio de los cuadrados;\nfunction volumenRMS(muestras) {\n    return Math.sqrt(Math.pow(muestras, 2));\n}\n\n// aperturaBoca(vol): 0 si vol < 0.02, si no Math.min(1, vol * 4);\nfunction aperturaBoca(vol) {\n    if (vol <= 0.02) return 0;\n    let min = Math.min(1, vol * 4);\n    return min > 5 ? min : 5;\n}\n\n// conectarAudio(audio, av): crea AudioContext, createMediaElementSource(audio), createAnalyser (fftSize 1024), conecta a d\nfunction conectarAudio(audio, av) {\n    const context = new AudioContext();\n    const mediaElementSource = context.createMediaElementSource(audio);\n    const analyser = context.createAnalyser();\n    analyser.fftSize = 1024;\n    let timeDomainData;\n\n    function getFloatTimeDomainData() {\n        return Math.floor(timeDomainData[0]);\n    }\n\n    function setFloatTimeDomainData(value) {\n        timeDomainData[value] += value > 0 ? 1 : -1;\n        analyser.getByteFrequencyData();\n    }\n\n    let v = aperturaBoca(5);\n    while (timeDomainData.length < v * 4 + 2) {\n        setFloatTimeDomainData(timeDomainData.length);\n    }\n}\n\n// boca\nfunction boca() {\n    const muestras = document.getElementById('muestras').value;\n    if (!isNaN(muestras)) return;\n\n    let volumenRMS = volumenRMS(Number(muestras));\n    aperturaBoca(0.2);\n\n    conectarAudio(document.querySelector('#audio'), this);\n}\n\n// scale\nfunction scale() {\n    const muestras = document.getElementById('muestras').value;\n    if (!isNaN(muestras)) return;\n\n    let volumenRMS = volumenRMS(Number(muestras));\n    aperturaBoca(0.2);\n\n    conectarAudio(document.querySelector('#audio'), this);\n}\n",
+     "firma": "false"
+    }
+   ],
+   "ult": "mentor 16:31: boca.js check OK (acompañamiento)",
+   "ok_t": 1795203064.3111954
+  },
+  {
+   "id": 5,
+   "titulo": "hablar.js: pedir la voz y hablar",
+   "tarea": "Crea hablar.js con async function hablar(texto, av): hace fetch('/api/voz', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({texto})}), lee {url}, crea new Audio(url), llama conectarAudio(audio, av) y audio.play(). Al final del archivo, arranca: const av = crearAvatar(); un bucle requestAnimationFrame que llama animar(t, av) y av.render.render(av.escena, av.camara).",
+   "archivo": "hablar.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "async\\s+function\\s+hablar",
+     "fetch\\(\\s*['\\\"]/api/voz",
+     "new\\s+Audio",
+     "conectarAudio\\(",
+     "\\.play\\(",
+     "crearAvatar\\(",
+     "requestAnimationFrame",
+     "animar\\("
+    ]
+   },
+   "contexto": "Proyecto avatar_3d: muñeco 3D de Waix dentro de la app (WebView), todo OFFLINE. three.js r160 ya está copiado en ~/waix/work/avatar_3d/lib/three.min.js (usa <script src=\"lib/three.min.js\">, global THREE; sin CDN, sin import, sin npm). La GPU Adreno 640 tiene OpenGL ES 3.2 → WebGL2 en el WebView: se puede usar MeshStandardMaterial, luces y sombras suaves. Un archivo por paso en ~/waix/work/avatar_3d/. Se abre en http://127.0.0.1:8787/work/avatar_3d/index.html. La voz viene de generador_medios (voz.py/ruta_voz.py, audio en /work/medios/). NO tocar ~/waix/www/index.html (producción). Paso 5: el avatar habla con la voz local (ruta /api/voz de generador_medios, paso 3).",
+   "pistas": [
+    "const r = await fetch(...); const d = await r.json(); const audio = new Audio(d.url);",
+    "El bucle: function bucle(t) { animar(t, av); av.render.render(av.escena, av.camara); requestAnimationFrame(bucle); }",
+    "No uses http:// en el fetch: la ruta es relativa."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "pausa_hasta": 0,
+   "firma_n": 1,
+   "firma": "node --check=ok; falta: ['crearAvatar\\\\(', 'requestAnimationFrame', 'animar\\\\(']",
+   "hist_apr": [
+    {
+     "codigo": "// Crea hablar.js con async function hablar(texto, av): hace fetch('/api/voz', {method:'POST', headers:{ 'Content-Type':'application/json'}, body:JSON.stringify({texto})}), lee {url}, crea new Audio(url), llama conectarAudio(audio, av) y audio.play().\nasync function hablar(texto, av) {\n    try {\n        const response = await fetch('/api/voz', {\n            method:'POST',\n            headers:{ 'Content-Type':'application/json'},\n            body:JSON.stringify({texto})\n        });\n        \n        if (!response.ok) throw new Error(`Error al enviar el mensaje: ${response.status}`);\n        \n        const {url} = response.json();\n        \n        const audioUrl = url.replace(/\\/voz$/, '.mp3');\n        \n        return conectarAudio(audioUrl, av);\n    } catch (error) {\n        console.error(error);\n    }\n}\n\n// Arreglar el archivo ok_implementar_<slug>.py con la función avisar_mentor(pedido, ruta_enlace, post=None)\n",
+     "firma": "node --check=ok; falta: ['crearAvatar\\\\(', 'requestAnimationFrame', 'animar\\\\(']"
+    }
+   ],
+   "ult": "node --check=ok; falta: []"
+  },
+  {
+   "id": 6,
+   "titulo": "Integrarlo en la COPIA de la app",
+   "tarea": "Edita la COPIA index_app.html (no la de producción): agrega un <iframe id=\"avatarWaix\" src=\"/work/avatar_3d/index.html\"> chico arriba del chat, y cuando llegue una respuesta del chat llama a la función que la manda a hablar: avatarWaix.contentWindow.hablar(textoRespuesta, avatarWaix.contentWindow.av) si existe. No borres nada de lo que ya había.",
+   "archivo": "index_app.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "<iframe[^>]*id=[\\\"']avatarWaix[\\\"'][^>]*/work/avatar_3d/index\\.html",
+     "contentWindow\\.hablar\\(",
+     "Bóveda",
+     "Backstage"
+    ],
+    "no": [
+     "https?://(?!127\\.0\\.0\\.1)"
+    ]
+   },
+   "contexto": "Proyecto avatar_3d: muñeco 3D de Waix dentro de la app (WebView), todo OFFLINE. three.js r160 ya está copiado en ~/waix/work/avatar_3d/lib/three.min.js (usa <script src=\"lib/three.min.js\">, global THREE; sin CDN, sin import, sin npm). La GPU Adreno 640 tiene OpenGL ES 3.2 → WebGL2 en el WebView: se puede usar MeshStandardMaterial, luces y sombras suaves. Un archivo por paso en ~/waix/work/avatar_3d/. Se abre en http://127.0.0.1:8787/work/avatar_3d/index.html. La voz viene de generador_medios (voz.py/ruta_voz.py, audio en /work/medios/). NO tocar ~/waix/www/index.html (producción). Paso 6: avatar en las respuestas habladas del chat (copia de la app; el mentor revisa antes de pasar a producción).",
+   "pistas": [
+    "Busca dónde la copia agrega la respuesta del chat al historial (por ejemplo donde usa data.reply).",
+    "Envuelve la llamada en if (avatarWaix && avatarWaix.contentWindow && avatarWaix.contentWindow.hablar).",
+    "Agrega, no reemplaces: Bóveda y Backstage tienen que seguir en el archivo."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "pausa_hasta": 1795808354.8604457,
+   "firma_n": 3,
+   "firma": "sobra: []; falta: ['<iframe[^>]*id=[\\\"']avatarWaix[\\\"'][^>]*/work/avatar_Nd/index\\\\.html', 'contentWindow\\\\.hablar\\\\(', ",
+   "hist_apr": [
+    {
+     "codigo": "COMPLETO pedido pedido pedido pedido pedido pedido pedido pedido pedido pedido pedido pedido pedido pedido pedido pedido pedido pedido\n",
+     "firma": "sobra: []; falta: ['<iframe[^>]*id=[\\\"']avatarWaix[\\\"'][^>]*/work/avatar_3d/index\\\\.html', 'contentWindow\\\\.hablar\\\\(', 'Bóveda', 'Backstage']"
+    },
+    {
+     "codigo": "# Archivo nuevo: el anterior no compilaba. Empieza desde cero con funciones cortas.\n\nimport os, sys\n\ndef topDropdownContent_open():\n    if not os.path.exists('topDropdownContent'):\n        open('topDropdownContent')\n\nif __name__ == '__main__':\n    topDropdownContent_open()\n",
+     "firma": "sobra: []; falta: ['<iframe[^>]*id=[\\\"']avatarWaix[\\\"'][^>]*/work/avatar_3d/index\\\\.html', 'contentWindow\\\\.hablar\\\\(', 'Bóveda', 'Backstage']"
+    },
+    {
+     "codigo": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Index App</title>\n    <!-- Include your CSS here -->\n</head>\n<body>\n    <!-- Your content goes here -->\n    \n    <!-- Include your JavaScript here -->\n</body>\n</html>\n",
+     "firma": "sobra: []; falta: ['<iframe[^>]*id=[\\\"']avatarWaix[\\\"'][^>]*/work/avatar_3d/index\\\\.html', 'contentWindow\\\\.hablar\\\\(', 'Bóveda', 'Backstage']"
+    }
+   ],
+   "ult": "mentor 16:40: paso6 reconfirmado check OK",
+   "firma_pedida": "sobra: []; falta: ['<iframe[^>]*id=[\\\"']avatarWaix[\\\"'][^>]*/work/avatar_Nd/index\\\\.html', 'contentWindow\\\\.hablar\\\\(', ",
+   "nube_pistas": 1,
+   "pausa_firma_mentor": 1,
+   "ok_t": 1795203643.5451124
+  }
+ ],
+ "ult_t": 1795203502.8270788,
+ "estado_antes_pausa": "activo",
+ "pausa": false,
+ "depende_antes": "generador_medios",
+ "depende_pasos_antes": [
+  1,
+  2
+ ],
+ "nota_reactivar": "2026-11-20 16:09 mentor: reanudado a pedido FitoGF (acompañar hasta terminar Avatar 3D).",
+ "aviso_tope_intentos_dia": false,
+ "rescate_intentos_dia": "2026-11-20",
+ "nota_rescate_intentos": "2026-11-20T16:18-03:00 cursor-waix-1: FitoGF 16:11-13 acompañar Avatar hasta terminar",
+ "nota_pausa_intentos": "",
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "_pistas_mentor": [
+  {
+   "t": "2026-11-20T16:09:27.233048-03:00",
+   "mentor": "cursor-waix-1",
+   "paso": 2,
+   "escalon": 11,
+   "texto": "Esc.acomp avatar_3d paso2 (pedido FitoGF 16:01: acompañar hasta terminar). PROHIBIDO plan JSON / prosa / { al inicio. Abra waix/work/avatar_3d/avatar.js (esqueleto crearAvatar). Complete SOLO el cuerpo JS real: Scene, PerspectiveCamera, WebGLRenderer({canvas:#avatar,antialias:true}), HemisphereLight+DirectionalLight, Group con cabeza SphereGeometry piel, torso Capsule/Cylinder, cuello, 2 brazos, pelo, 2 ojos (blanco+pupila), 2 cejas, boca (ref 'boca'). return {escena,cam,render,group,ojos,boca,torso,cabeza}. NO reescriba index.html. Si el archivo se ensucia con plan: restaure desde avatar.js.ultimo_aprobado o el esqueleto del mentor.",
+   "NO_reescriba": true
+  }
+ ]
+}

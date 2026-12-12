@@ -1,0 +1,142 @@
+{
+ "slug": "acabado_apps",
+ "nombre": "Revisar el acabado de mis apps",
+ "urgente": true,
+ "creado": "2026-12-05T19:05-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.9,
+ "dir": "~/waix/work/proyecto_acabado_apps",
+ "chat_claves": [
+  "acabado",
+  "icono",
+  "ícono",
+  "terminada",
+  "mal acabada"
+ ],
+ "leccion": "Una app no está terminada solo porque compila: debe tener ícono propio, interfaz revisada con captura y nombre correcto. Yo mismo reviso eso antes de decir «listo».",
+ "pedido": "FitoGF 05/12 18:50 y 18:59: las apps estaban mal acabadas (piano sin ícono ni teclas) y la idea es que Waix las arregle, no el mentor.",
+ "nota_mentor": "2026-12-05T19:05-03:00 GROK: Waix construye su propio revisor de acabado. Al aprobarse, lo usa en piano_apk y en los juegos de mesa antes de declararlos terminados.",
+ "siguiente": "",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "grok-bot",
+ "proyecto_base": "piano_apk",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "tiene_icono_propio(manifiesto:str)->bool: True si hay android:icon y no es el genérico sym_def_app_icon.",
+   "archivo": "acabado.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from acabado import tiene_icono_propio as f\nok=(f('<application android:icon=\"@mipmap/ic_piano\">')==True and f('<application android:label=\"x\">')==False and f('<application android:icon=\"@android:drawable/sym_def_app_icon\">')==False)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Una app terminada necesita: ícono propio (no el genérico de Android), captura real revisada de su interfaz y nombre visible correcto. El ícono se ve en el manifiesto: android:icon=\"...\". El genérico es sym_def_app_icon o falta el atributo.",
+   "estado": "pendiente",
+   "racha": 49,
+   "pistas_dadas": 1,
+   "intentos": 49,
+   "mochila_hecha": "2026-12-06 10:54",
+   "mochila_palabras": "android, icono, símbolo_sym_def_app_icon",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cuerpo: Mi cuerpo es el Pixel 4 XL: batería, temperatura, RAM y disco. Lo cuido: entreno solo en reposo, con batería y RAM suficientes, y paro si se calienta.\npiano_apk.instalar_fuentes(): Copia PianoActivity.java y AndroidManifest.xml al árbol piano-apk-src (dirs java/com/waix/piano); verifica build.gradle com.waix.piano; print OK. No tocar apk-src. e.g. python instalar_fuentes.py",
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "import shutil, os, re, sys\n# acabado.py stub\n# def tiene_icono_propio(manifiesto: str) -> bool:\n#   True si hay android:icon y no es el genérico sym_def_app_icon\n\n\ndef tiene_icono_propio(manifiesto:str):\n    manifiestos = {\n        'manifesto': {'android': True, 'icon': False},\n        'manifesto.json': {'android': True, 'icon': False},\n        '.manifesto.yaml': {'android': True, 'icon': False}\n    }\n\n    return manifiestos[manifiesto].get('android', False)\n",
+     "firma": "KeyError: '<application android:icon=\"@mipmap/ic_piano\">"
+    },
+    {
+     "codigo": "# acabado.py stub\n# def tiene_icono_propio(manifiesto: str) -> bool:\n#   True si hay android:icon y no es el genérico sym_def_app_icon\n\n\ndef tiene_icono_propio(manifiesto:str):\n    manifiestos = ['manifesto:', 'android:', 'sym_def_app_icon']\n    \n    for mane in manifiestos:\n        if mane.lower() not in manifiesto.lower():\n            return False\n    \n    return True\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "# acabado.py stub\n# def tiene_icono_propio(manifiesto: str) -> bool:\n#   True si hay android:icon y no es el genérico sym_def_app_icon\n\n\ndef tiene_icono_propio(manifiesto:str):\n    manistos = ['manifiesto', 'manifest.json']\n    \n    for manif in manistos:\n        if not os.path.isfile(manifiesto + '/' + manif):\n            return False, f\"Manejo de archivos: {manifiesto}/{manif}, no existe.\"\n        \n    return True, None\n",
+     "firma": "NameError: name 'os' is not defined. Did you forget to import 'os'?"
+    },
+    {
+     "codigo": "import os, sys\n# acabado.py stub\n# def tiene_icono_propio(manifiesto: str) -> bool:\n#   True si hay android:icon y no es el genérico sym_def_app_icon\n\n\ndef tiene_icono_propio(manifiesto:str):\n    # Manifiesto = \"MANIFIETO\"\n    if len(manifiesto) < 15:\n        return False, \"Manifiesto debe contener al menos 15 caracteres.\"\n    \n    manifiesto = manifiesto.strip()\n    icono_propio = \"android:icon\"\n    \n    for i in range(3):\n        if not any(icono_propio + \"__\" == manifest.split(\"__\", maxsplit=2)[-i] for manifest in open(\"manifestos.txt\").readlines()):\n            return False, f\"Misma forma de el archivo {manifiesto} en mis textos.txt.\"\n    \n    return True, \"Manifiesto contiene_icon_propio()\"\n\n\ndef validar_email(dato):\n    return bool(re.fullmatch(r'[^@\\s]+@[^@\\s]+\\.[^@\\s]+', dato))\n\n\ndef existe_archivo():\n    if not os.path.isfile('manifestos.txt'):\n        print(\"Manifesto no encontrado. Guarda el archivo manifestos.txt y pruebes con exito.\")\n        sys.exit(1)\n    return True\n",
+     "firma": "FileNotFoundError: [Errno N] No such file or directory: 'manifestos.txt"
+    },
+    {
+     "codigo": "# acabado.py stub\n# def tiene_icono_propio(manifiesto: str) -> bool:\n#   True si hay android:icon y no es el genérico sym_def_app_icon\n\n\ndef tiene_icono_propio(manifiesto:str): \n    # Define what you expect from manifiesto and check if it matches\n    expected = {'android:icon': True, 'sym_def_app_icon': False}\n    \n    for key in expected:\n        if not isinstance(expected[key], dict) or key == \"sym_def_app_icon\":\n            return False\n    \n    return True\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "salida='FALLA' error='' | motivo: checker FALLA sin detalle",
+   "tope_n": 2,
+   "tope_clave": "checker:motivo: checker FALLA sin detalle",
+   "est_n": 2,
+   "est_clase": "checker:motivo: checker FALLA sin detalle",
+   "estrategia": "otra_entrada",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada"
+   ],
+   "est_desde": "2026-12-12 07:30",
+   "micro_on": true,
+   "pistas": [],
+   "micro_sig": "tiene_icono_propio",
+   "micro_hechas": [
+    "tiene_icono_propio"
+   ],
+   "micro_vuelta": 36,
+   "est_vistas": [
+    "registro.leer_pares(ruta, solo_ok): Read the saved block/code pairs, optionally ",
+    "Error tip: motivo: checker FALLA sin detalle Fix: Esc.1 mejora_detector_vr_2 pas",
+    "Error tip: A dict key does not exist. Fix: Use d.get(key, default) or check 'key",
+    "NORMA pedir permiso a FitoGF: Si Android me niega algo (archivos, fotos, micrófo",
+    "registro.registrar(bloques, codigo, ok, ruta='pares.jsonl'): Append one JSON lin",
+    "ERRORES: KeyError: '<application android:icon=\"@mipmap/ic_piano\">: KeyError: '<a"
+   ],
+   "web_firma": "NameError: name 'manifiesto' is not defined. Did you mean: 'manifieto'?",
+   "fallos_ciclo": 19,
+   "micro_div_vuelta": 36,
+   "hist_err": [
+    "KeyError: '<application android:icon=\"@mipmap/ic_piano\">",
+    "FALLA",
+    "NameError: name 'os' is not defined. Did you forget to import 'os'?",
+    "FileNotFoundError: [Errno N] No such file or directory: 'manifestos.txt",
+    "FALLA"
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "faltantes(info:dict)->list: revisa en orden 'icono','captura','nombre' y devuelve los que faltan o son falsos. Mantén tiene_icono_propio.",
+   "archivo": "acabado.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from acabado import faltantes as f\nok=(f({'icono':True,'captura':True,'nombre':'Piano'})==[] and f({'icono':False,'nombre':'P'})==['icono','captura'] and f({})==['icono','captura','nombre'])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Una app terminada necesita: ícono propio (no el genérico de Android), captura real revisada de su interfaz y nombre visible correcto. El ícono se ve en el manifiesto: android:icon=\"...\". El genérico es sym_def_app_icon o falta el atributo.",
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  },
+  {
+   "id": 3,
+   "tarea": "veredicto(info:dict)->str: 'TERMINADO' si no falta nada; si no, 'FALTA: ' y los faltantes separados por ', '. Mantén lo anterior.",
+   "archivo": "acabado.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from acabado import veredicto as f\nok=(f({'icono':1,'captura':1,'nombre':'P'})=='TERMINADO' and f({'nombre':'P'})=='FALTA: icono, captura')\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Una app terminada necesita: ícono propio (no el genérico de Android), captura real revisada de su interfaz y nombre visible correcto. El ícono se ve en el manifiesto: android:icon=\"...\". El genérico es sym_def_app_icon o falta el atributo.",
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  }
+ ],
+ "ult_t": 1797071618.3217063
+}

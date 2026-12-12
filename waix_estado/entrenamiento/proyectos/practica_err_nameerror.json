@@ -1,0 +1,33 @@
+{
+ "slug": "practica_err_nameerror",
+ "nombre": "Práctica del error NameError",
+ "tipo": "entrenamiento",
+ "prioridad": 6,
+ "urgente": false,
+ "pedido": "Práctica corta tras 8 intentos con el mismo error en mejora_generador_medios_2 paso 3: NameError: name 'pedido_valido' is not defined",
+ "creado": 1796565430.4858823,
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "27/11 autonomia GROK: práctica por tope de intentos.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe nombres.py con def total(lista) que usa math.fsum. Pon 'import math' arriba del todo, antes de usarlo.",
+   "archivo": "nombres.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from nombres import total\nprint(total([1, 2, 3.5]))",
+    "esperado": "6.5"
+   },
+   "contexto": "Práctica corta del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "practica_ultima_linea_sola",
+ "nombre": "Práctica: la última línea va sola, sin «si es el programa principal»",
+ "prioridad": 1.24,
+ "urgente": false,
+ "pedido": "Aprender que la prueba carga el archivo como módulo: la llamada final va sola, sin if __name__ == '__main__'.",
+ "creado": 1794876145.7920697,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-16T21:45-03:00 grok-bot: práctica de una lección de lecciones.md (pedido de FitoGF).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe nota.py con dos funciones: nota() que devuelva 'DO' y tocar() que imprima nota(). La última línea del archivo es tocar() sola, a nivel de módulo, sin if __name__ == '__main__'.",
+   "archivo": "nota.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import runpy;runpy.run_path('nota.py')",
+    "esperado": "DO"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, Consejo 16/11 21:40): aprender una de las dificultades de hoy. Trabaje solo en el directorio de este proyecto.",
+   "pistas": [
+    "¿Se imprime DO cuando el archivo se carga como módulo?",
+    "runpy.run_path no pone __name__ == '__main__'.",
+    "Última línea: tocar()  (sin if delante)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 18,
+   "firma_n": 0,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "def nota():\n    return 'DO'\n\ndef tocar():\n    print(nota())\n\nif __name__ == '__main__':\n    tocar()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def nota():\n    return 'DO'\n\ndef tocar():\n    print(nota())\n\nif __name__ == '__main__':\n    tocar()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def nota():\n    return 'DO'\n\ndef tocar():\n    print(nota())\n\nif __name__ == '__main__':\n    tocar()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def nota():\n    return 'DO'\n\ndef tocar():\n    print(nota())\n\nif __name__ == '__main__':\n    tocar()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def nota():\n    return 'DO'\n\ndef tocar():\n    print(nota())\n\nif __name__ == '__main__':\n    tocar()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='DO' error=''",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_hasta": 0,
+   "autopista_pista": "How to make a custom sql query in django?: >I need to make a query, but it is not simple cause I cant't use the Manager.",
+   "autopista_ultima": "How to make a custom sql query in django?: >I need to make a query, but it is not simple cause I cant't use the Manager.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "nube_pistas": 1,
+   "nube_mentor_dia": "2026-11-16"
+  }
+ ],
+ "ult_t": 1794878674.3242025,
+ "completado_t": 1794878701.7319267,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

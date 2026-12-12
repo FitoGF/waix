@@ -1,0 +1,75 @@
+{
+  "slug": "practica_preguntas_de_origen",
+  "nombre": "Práctica: otras formas de preguntar qué es una palabra",
+  "prioridad": 1.32,
+  "urgente": false,
+  "pedido": "Aprender que «qué significa», «definición de» o «de dónde viene» también se consultan en el diccionario.",
+  "creado": 1794917056.096703,
+  "estado": "produccion",
+  "copiar": [],
+  "destino": [],
+  "saltar": false,
+  "nota_mentor": "2026-11-17T09:05-03:00 grok-bot: práctica para usar el diccionario etimológico (pedido de FitoGF).",
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Escribe preguntas.py con responder(pregunta). Debe entender varias formas de preguntar (qué significa, cuál es la definición, significado de, de dónde viene la palabra) y consultar siempre el diccionario etimológico con ruta_definicion. Devuelva el significado de la vida real. No invente definiciones.",
+      "archivo": "preguntas.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import os,sys\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\nsrc=open(\"preguntas.py\",encoding=\"utf-8\").read()\nimport preguntas as p\nimport diccionario_etimologico as d\nok_imp=(\"diccionario_etimologico\" in src and \"ruta_definicion\" in src)\nqs=[\"qué significa pan\",\"cuál es la definición de mesa\",\"significado de libro\",\"de dónde viene la palabra árbol\"]\nok=True\nfor q in qs:\n    a=(p.responder(q) or \"\").strip()\n    r=d.ruta_definicion(q)\n    if not r or not a:\n        ok=False; break\n    corto=r[0].split(\"---detalles---\")[0].strip()\n    clave=corto.split(\"significa:\",1)[-1].strip().rstrip(\".\")\n    if \"En la vida real\" not in a or clave[:24].lower() not in a.lower():\n        ok=False; break\nprint(\"OK\" if ok and ok_imp else \"FALLA\")\n",
+        "esperado": "OK"
+      },
+      "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): usar el diccionario etimológico local, sin internet. Trabaje solo en el directorio de este proyecto. El módulo oficial está en ~/waix/modulos/diccionario_etimologico.py.",
+      "pistas": [
+        "Importe diccionario_etimologico y pase la pregunta entera a ruta_definicion.",
+        "El módulo ya reconoce esas formas de preguntar; no hace falta un analizador propio.",
+        "Devuelva la parte de arriba (antes de ---detalles---) o el texto completo."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 6,
+      "intentos": 39,
+      "firma_n": 1,
+      "firma": "AttributeError: module 'preguntas' has no attribute 'responder",
+      "hist_apr": [
+        {
+          "codigo": "import sys\nsys.path.insert(0, \"/home/waix/waix/modulos\")\nfrom diccionario_etimologico import ruta_definicion\n\ndef responder(pregunta):\n    pregunta = pregunta.lower().strip()\n    \n    # Detectar la palabra clave en diferentes formas de preguntar\n    prefijos = [\n        \"qué significa \",\n        \"cuál es la definición de \",\n        \"significado de \",\n        \"de dónde viene la palabra \",\n        \"de dónde viene \",\n        \"origen de \",\n        \"definición de \",\n    ]\n    \n    palabra = None\n    for prefijo in prefijos:\n        if pregunta.startswith(prefijo):\n            palabra = pregunta[len(prefijo):].strip().rstrip(\"?\")\n            break\n    \n    if not palabra:\n        return \"No entendí la pregunta. Intenta: 'qué significa X', 'definición de X', 'significado de X' o 'de dónde viene la palabra X'.\"\n    \n    resultado = ruta_definicion(palabra)\n    return resultado\n",
+          "firma": "no se guardó: el contenido es un plan JSON, no código"
+        },
+        {
+          "codigo": "def explicar(pregunta):\n    if not pregunta:\n        return \"No entendí la pregunta. Intenta: 'qué es X', 'cuálo es la palabra X' o 'de dónde viene el número X'.\"\n    \n    resultado = ruta_definicion(pregunta)\n    return resultado\n",
+          "firma": "AttributeError: module 'preguntas' has no attribute 'responder"
+        },
+        {
+          "codigo": "# consultar.py (practica_consultar_diccionario/1)\ndef explicar(pregunta):\n    if pregunta.lower() == \"qué es u\":\n        return \"Uso una herramienta que reviso diccionarios etimológicos para entender las palabras clave.\"\n\n    return \"No entreno sin el diccionario. Prueba con una palabra conocida y verifione la respuesta.\"\n\n\n# limpio.py (practica_sin_mundo_inventado/1)\ndef responder(pregunta):\n    if pregunta.lower() == \"cuáles son\":\n        return \"Revisa un diccionario etimológico para entender las palabras clave.\"\n\n    return \"No invento definiciones. Prueba con una palabra y verifione la respuesta.\"\n",
+          "firma": "FALLA"
+        },
+        {
+          "codigo": "import sys\nsys.path.insert(0, \"/home/waix/waix/modulos\")\nfrom diccionario_etimologico import ruta_definicion\n\ndef responder(pregunta):\n    pregunta = pregunta.lower().strip()\n    \n    # Detectar la palabra clave en diferentes formas de preguntar\n    prefijos = [\n        \"qué significa \",\n        \"cuál es la definición de \",\n        \"significado de \",\n        \"de dónde viene la palabra \",\n        \"de dónde viene \",\n        \"origen de \",\n        \"definición de \",\n    ]\n    \n    palabra = None\n    for prefijo in prefijos:\n        if pregunta.startswith(prefijo):\n            palabra = pregunta[len(prefijo):].strip().rstrip(\"?\")\n            break\n    \n    if not palabra:\n        return \"No entendí la pregunta. Intenta: 'qué significa X', 'definición de X', 'significado de X' o 'de dónde viene la palabra X'.\"\n    \n    resultado = ruta_definicion(palabra)\n    return resultado\n",
+          "firma": "no se guardó: el contenido es un plan JSON, no código"
+        },
+        {
+          "codigo": "# consultar_diccionario.py\n\ndef consultar(diccionario, pregunta):\n    return diccionario[pregunta] if isinstance(diccionario, dict) else \"No encontré esa palabra en mi diccionario.\"\n",
+          "firma": "AttributeError: module 'preguntas' has no attribute 'responder"
+        }
+      ],
+      "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+      "firma_pedida": "AttributeError: module 'preguntas' has no attribute 'responder",
+      "pausa_hasta": 0,
+      "reactivado": true,
+      "nube_pistas": 1,
+      "aviso_tope_intentos_dia": false
+    }
+  ],
+  "ult_t": 1795061488.2085783,
+  "nota_pausa_intentos": "2026-11-18: 20 intentos; reanuda tras medianoche local.",
+  "completado_t": 1795061543.324911,
+  "nota_cierre": "todos los pasos ok; sin destino que integrar",
+  "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+  "rescate_intentos_dia": "2026-11-20",
+  "pausa": false,
+  "pausa_hasta": 0,
+  "detenido_manual": null
+}

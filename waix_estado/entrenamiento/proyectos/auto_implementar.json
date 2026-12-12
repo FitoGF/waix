@@ -1,0 +1,242 @@
+{
+ "slug": "auto_implementar",
+ "nombre": "Implementar solo lo aprobado",
+ "prioridad": -4,
+ "urgente": true,
+ "pedido": "Pedido del usuario 31/10: aprender a implementar por mi cuenta los proyectos aprobados, siempre con respaldo, verificación, vuelta atrás si falla y permiso previo del usuario. | Reabierto 02/11 (OK del usuario): corregir respaldos con fecha que nunca se borran y vuelta atrás ante cualquier error.",
+ "creado": 1793486931.3722405,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "En implementar.py, escribir plan(proyecto_dir, destinos): buscar en proyecto_dir los archivos que terminan en '.ultimo_aprobado' (no los '.origen') y devolver una lista ordenada de tuplas (origen, destino). El destino es la ruta de 'destinos' cuyo nombre (basename) coincide con el archivo sin el '.ultimo_aprobado'. Si no hay destino para un archivo, se omite.",
+   "archivo": "implementar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import implementar as I,tempfile,os\nd=tempfile.mkdtemp();p=os.path.join(d,'p');os.makedirs(p)\nfor n in ['a.py.ultimo_aprobado','b.sh.ultimo_aprobado','a.py','c.txt.ultimo_aprobado.origen','z.py.ultimo_aprobado']: open(os.path.join(p,n),'w').write('x')\nr=I.plan(p,[os.path.join(d,'bin','b.sh'),os.path.join(d,'bin','a.py')])\nprint([(os.path.basename(o),os.path.relpath(t,d)) for o,t in r])",
+    "esperado": "[('a.py.ultimo_aprobado', 'bin/a.py'), ('b.sh.ultimo_aprobado', 'bin/b.sh')]"
+   },
+   "contexto": "Trabajas en implementar.py (mantener siempre lo anterior: cada paso agrega una función). La prueba corre en carpetas temporales; nunca toques archivos reales. Ejemplo: 'a.py.ultimo_aprobado' va a la ruta de destinos que termina en 'a.py'.",
+   "pistas": [
+    "¿Ignoras los que terminan en '.origen'?",
+    "Arma un dict nombre→ruta con os.path.basename de cada destino.",
+    "Ordena el resultado por el nombre del archivo de origen."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "listar qué archivos aprobados se copian y adónde",
+   "firma_n": 1,
+   "firma": "NameError: name 'destino' is not defined. Did you mean: 'destinos'?",
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"[('a.py.ultimo_aprobado', 'bin/a.py'), ('b.sh.ultimo_aprobado', 'bin/b.sh')]\" error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Agregar a implementar.py respaldar(destinos, sello=None): para cada destino que exista, copiarlo a destino + '.bak-' + sello (si sello es None, usar la fecha y hora actual). Devolver un dict {destino: ruta_del_bak} solo con los que existían.",
+   "archivo": "implementar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import implementar as I,tempfile,os\nd=tempfile.mkdtemp();a=os.path.join(d,'a.py');b=os.path.join(d,'b.py')\nopen(a,'w').write('v1')\nr=I.respaldar([a,b],'T1')\nprint(list(r)==[a],os.path.basename(r[a]),open(a+'.bak-T1').read(),os.path.exists(b+'.bak-T1'))",
+    "esperado": "True a.py.bak-T1 v1 False"
+   },
+   "contexto": "Trabajas en implementar.py (mantener siempre lo anterior: cada paso agrega una función). La prueba corre en carpetas temporales; nunca toques archivos reales.",
+   "pistas": [
+    "¿Qué haces con un destino que no existe?",
+    "shutil.copy2 copia el archivo con su fecha.",
+    "time.strftime te da el sello por defecto."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "respaldar cada destino antes de cambiarlo",
+   "firma_n": 1,
+   "firma": "NameError: name 'archivos' is not defined",
+   "ult": "[nube qwen/qwen3.8-27b] salida='True a.py.bak-T1 v1 False' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "Agregar a implementar.py aplicar(plan, verificar, sello=None): respaldar los destinos, copiar cada origen a su destino (creando la carpeta si falta) y llamar a verificar(). Si verificar devuelve False o lanza un error, restaurar cada destino desde su .bak, borrar los destinos que no existían antes y devolver False. Si todo sale bien, devolver True.",
+   "archivo": "implementar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import implementar as I,tempfile,os\nd=tempfile.mkdtemp();o1=os.path.join(d,'o1');o2=os.path.join(d,'o2');t1=os.path.join(d,'bin','t1');t2=os.path.join(d,'bin','t2')\nos.makedirs(os.path.dirname(t1));open(o1,'w').write('nuevo');open(o2,'w').write('n2');open(t1,'w').write('viejo')\npl=[(o1,t1),(o2,t2)]\na=I.aplicar(pl,lambda:True,'S1');x=(open(t1).read(),os.path.exists(t2))\nopen(t1,'w').write('viejo');os.remove(t2)\nb=I.aplicar(pl,lambda:False,'S2');y=(open(t1).read(),os.path.exists(t2))\ndef mal():\n    raise RuntimeError('x')\nc=I.aplicar(pl,mal,'S3');z=open(t1).read()\nprint(a,x,b,y,c,z)",
+    "esperado": "True ('nuevo', True) False ('viejo', False) False viejo"
+   },
+   "contexto": "Trabajas en implementar.py (mantener siempre lo anterior: cada paso agrega una función). La prueba corre en carpetas temporales; nunca toques archivos reales. Usa tu propia función respaldar.",
+   "pistas": [
+    "Guarda qué destinos existían ANTES de copiar.",
+    "Envuelve verificar() en try/except.",
+    "Al restaurar, copia el .bak encima del destino; si no había .bak, borra el destino."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "aplicar los cambios y volver atrás si algo falla",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'implementar' has no attribute 'aplicar",
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"True ('nuevo', True) False ('viejo', False) False viejo\" error=''"
+  },
+  {
+   "id": 4,
+   "tarea": "Agregar a implementar.py compila(destinos): devolver True si todos los archivos .py de la lista compilan con py_compile (los que no son .py se ignoran) y False si alguno falla. Con una lista vacía devuelve True.",
+   "archivo": "implementar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import implementar as I,tempfile,os\nd=tempfile.mkdtemp();a=os.path.join(d,'a.py');b=os.path.join(d,'b.py');s=os.path.join(d,'c.sh')\nopen(a,'w').write('x=1\\n');open(b,'w').write('x=(\\n');open(s,'w').write('echo hola\\n')\nprint(I.compila([a,s]),I.compila([a,b]),I.compila([]))",
+    "esperado": "True False True"
+   },
+   "contexto": "Trabajas en implementar.py (mantener siempre lo anterior: cada paso agrega una función). La prueba corre en carpetas temporales; nunca toques archivos reales. Esta es la verificación que se usa por defecto al aplicar.",
+   "pistas": [
+    "py_compile.compile(ruta, doraise=True) lanza un error si no compila.",
+    "Filtra por el final '.py'.",
+    "Atrapa py_compile.PyCompileError y devuelve False."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "verificar que los archivos de Python compilen",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'implementar' has no attribute 'compila",
+   "ult": "[nube qwen/qwen3.8-27b] salida='True False True' error=''"
+  },
+  {
+   "id": 5,
+   "tarea": "Agregar a implementar.py implementar(slug, proyecto_dir, destinos, ok_dir, verificar=None): nunca aplicar sin permiso. Si no existe ok_dir/ok_implementar_<slug>, escribir proyecto_dir/propuesta_implementar.md con el plan y devolver 'propuesta'. Si existe, aplicar el plan (por defecto verificando con compila(destinos)); si sale bien, borrar el archivo de permiso y devolver 'aplicado'; si falla, devolver 'revertido'.",
+   "archivo": "implementar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import implementar as I,tempfile,os\nd=tempfile.mkdtemp();p=os.path.join(d,'p');ok=os.path.join(d,'ok');os.makedirs(p);os.makedirs(ok);t=os.path.join(d,'bin','a.py');os.makedirs(os.path.dirname(t))\nopen(os.path.join(p,'a.py.ultimo_aprobado'),'w').write('x=1\\n');open(t,'w').write('x=0\\n');f=os.path.join(ok,'ok_implementar_s')\nr1=I.implementar('s',p,[t],ok);v1=open(t).read().strip();pr=os.path.exists(os.path.join(p,'propuesta_implementar.md'))\nopen(f,'w').write('ok');r2=I.implementar('s',p,[t],ok);v2=open(t).read().strip();g=os.path.exists(f)\nopen(os.path.join(p,'a.py.ultimo_aprobado'),'w').write('x=(\\n');open(f,'w').write('ok');r3=I.implementar('s',p,[t],ok);v3=open(t).read().strip()\nprint(r1,v1,pr,r2,v2,g,r3,v3)",
+    "esperado": "propuesta x=0 True aplicado x=1 False revertido x=1"
+   },
+   "contexto": "Trabajas en implementar.py (mantener siempre lo anterior: cada paso agrega una función). La prueba corre en carpetas temporales; nunca toques archivos reales. El permiso lo crea el usuario o el mentor y sirve una sola vez. Usa plan, aplicar y compila que ya tienes.",
+   "pistas": [
+    "¿Revisas el permiso ANTES de copiar nada?",
+    "La propuesta solo lista origen → destino de cada línea del plan.",
+    "El permiso se borra solo cuando se aplicó bien."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 6,
+   "intentos": 51,
+   "meta": "pedir permiso antes de aplicar y, sin permiso, dejar solo una propuesta",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'implementar' has no attribute 'implementar",
+   "ult": "[nube qwen/qwen3.8-27b] salida='propuesta x=0 True aplicado x=1 False revertido x=1' error=''",
+   "firma_pedida": "UnboundLocalError: cannot access local variable 'verificar' where it is not associated with a value"
+  },
+  {
+   "id": 6,
+   "tarea": "Change respaldar(destino, sello='impl') so the backup is NEVER a plain '.bak' (that overwrote older backups). Name it destino + '.bak-' + sello + '_' + time.strftime('%Y%m%d%H%M%S'). If that name already exists, add '_1', '_2'... until it is free. Copy with shutil.copy2 and return the path. If destino does not exist, return None.",
+   "archivo": "implementar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import implementar as I,tempfile,os,re\nd=tempfile.mkdtemp();t=os.path.join(d,'a.py');open(t,'w').write('x=0\\n');open(t+'.bak','w').write('VIEJO\\n')\nb=I.respaldar(t,'impl_s');b2=I.respaldar(t,'impl_s')\nprint(bool(re.search(r'\\.bak-impl_s_\\d{8}',b or '')),open(b).read().strip(),b!=b2,os.path.exists(b) and os.path.exists(b2),open(t+'.bak').read().strip(),I.respaldar(os.path.join(d,'no.py'),'impl_s'))",
+    "esperado": "True x=0 True True VIEJO None"
+   },
+   "contexto": "Work in ~/waix/work/proyecto_auto_implementar/implementar.py (your project COPY; never production). Your model writes only ~600 bytes per answer: return ONLY the function(s) you change plus needed imports; approved functions you omit are kept automatically. Tests use temp folders only.",
+   "pistas": [
+    "Build the name first, then loop while os.path.exists(name).",
+    "Remember import time at the top.",
+    "The old '.bak' file must stay untouched."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "dated backup name that never overwrites another backup",
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after 'for' statement on line N",
+   "hist_apr": [
+    {
+     "codigo": "def compila(destinos):\n    \"\"\"\n    Devuelve True si todos los archivos .py de la lista compilan con py_compile.\n    Los archivos que no son .py se ignoran.\n    Si la lista está vacía, devuelve True.\n    \"\"\"\n    for ruta in destinos:\n        if ruta.endswith('.py'):\n            try:\n                py_compile.compile(ruta, doraise=True)\n            except py_compile.PyCompileError:\n                return False\n    return True\n\n\ndef implementar(slug, proyecto_dir, destinos):\n    \"\"\"\n    Implementa el proyecto si hay permiso.\n    - Si no existe ok_dir/ok_implementar_<slug>: escribe propuesta_implementar.md y devuelve 'propuesta'.\n    - Si existe: aplica el plan (verificando con compila(destinos) por defecto);\n      si sale bien, borra el archivo de permiso y devuelve 'aplicado'; si falla, devuelve 'revertido'.\n    \"\"\"\n    permiso_path = os.path.join(ok_dir, f\"ok_implementar_{slug}\")\n\n    # Generar plan\n    plan_list = plan(proyecto_dir, destinos)\n\n    # Si no hay permiso, escribir propuesta\n    if not os.path.exists(permiso_path):\n        propuesta_path = os.path.join(proyecto_dir, \"propuesta_implementar.md\")\n        with open(propuesta_path, 'w', encoding='utf-8') as f:\n            f.write(f\"# Propuesta de implementación: {slug}\\n\\n\")\n            f.write(\"## Plan de archivos:\\n\")\n            for origen, destino in plan_list:\n                f.write(f\"- {os.path.basename(origen)} -> {destino}\\n\")\n            f.write(\"\\n## Verificación:\\n\")\n            f.write(\"Se verificará que los archivos .py compilen correctamente.\\n\")\n        return 'propuesta'\n\n    # Si hay permiso, aplicar\n    if verificar is None:\n        verificar = lambda: compila(destinos)\n\n    exito = aplicar(plan_list, verificar, f\"impl_{slug}\")\n\n    if exito:\n        # Borrar archivo de permiso\n        if os.path.exists(permiso_path):\n            os.remove(permiso_path)\n            dir_destino = os.path.dirname(permiso_path)\n            if dir_destino:\n                try:\n                    os.rmdir(dir_destino)\n                except OSError as e:\n                    pass  # No need to handle the error\n        return 'aplicado'\n    else:\n        return 'revertido'\n\ndef plan(proyecto_dir, destinos):\n    \"\"\"\n    Aplica el plan de archivos.\n    - Si no hay permiso, devuelve False.\n    - Si existe: aplica compila(destinos) y verifica que los archivos .py compilen correctamente.\n      En caso de éxito, devolver 'aplicado'.\n      En caso de falla, devolver 'revertido'.\n    \"\"\"\n    plan_list = []\n\n    for ruta in destinos:\n        if ruta.endswith('.py'):\n            try:\n                py_compile.compile(ruta, doraise=True)\n            except py_compile.PyCompileError as e:\n                return False\n        else:\n            # Ignorar archivos .py que no se compilan con py_compile\n            continue\n\n    for origen, destino in plan_list:\n",
+     "firma": "IndentationError: expected an indented block after 'for' statement on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True x=0 True True VIEJO None' error=''"
+  },
+  {
+   "id": 7,
+   "tarea": "Add def revertir(respaldos): respaldos is a list of (destino, bak). For each pair (last first): if bak is not None, copy bak back over destino with shutil.copy2 and KEEP the bak file; if bak is None, the file was new, so remove destino if it exists. Return nothing.",
+   "archivo": "implementar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import implementar as I,tempfile,os\nd=tempfile.mkdtemp();t=os.path.join(d,'a.py');b=t+'.bak-impl_s_1';n=os.path.join(d,'n.py')\nopen(t,'w').write('x=9\\n');open(b,'w').write('x=0\\n');open(n,'w').write('y=1\\n')\nI.revertir([(t,b),(n,None)]);print(open(t).read().strip(),os.path.exists(b),os.path.exists(n))",
+    "esperado": "x=0 True False"
+   },
+   "contexto": "Work in ~/waix/work/proyecto_auto_implementar/implementar.py (your project COPY; never production). Your model writes only ~600 bytes per answer: return ONLY the function(s) you change plus needed imports; approved functions you omit are kept automatically. Tests use temp folders only.",
+   "pistas": [
+    "for destino, bak in reversed(respaldos):",
+    "Never call os.remove on bak.",
+    "os.path.exists before removing a new file."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "restore originals from backups without deleting them",
+   "firma_n": 1,
+   "firma": "SyntaxError: invalid character '«' (U+NAB)",
+   "hist_apr": [
+    {
+     "codigo": "lan: respaldas, copia, verifica.\n    Si verificar() falla, revertir los cambios y devuelve False.\n    Si todo sale bien, limpie los .bak y devuelve True.\n\nProject «auto_implementar» — request: Pedido del usuario 31/10: aprender a implementar por mi cuenta los proyectos aprobados, siempre con respaldo, verificación, vuelta atrás si falla y permiso previo del usuario. | Reabierto 02/11 (OK del usuario): corregir respaldos con fecha que nunca se borran y vuelta atrás ante cualquier error.\n\nReal context:\nWork in ~/waix/work/proyecto_auto_implementar/implementar.py (your project COPY; never production). Your model writes only ~600 bytes per answer: return ONLY the function(s) you change plus needed imports; approved functions you omit are kept automatically. Tests use temp folders only.\n\nCurrent file implementar.py:\n",
+     "firma": "SyntaxError: invalid character '«' (U+00AB)"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='x=0 True False' error=''"
+  },
+  {
+   "id": 8,
+   "tarea": "Rewrite aplicar(plan_list, verificar, sello) using respaldar(destino, sello) and revertir. Inside one try: for each (origen, destino) save (destino, respaldar(destino, sello)) in a list BEFORE copying, then copy; after all copies, if verificar() is True return True. If verificar() is False OR any exception happens (a copy or verificar failing), call revertir(list) and return False. Never delete the backups.",
+   "archivo": "implementar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import implementar as I,tempfile,os,glob\nd=tempfile.mkdtemp();p=os.path.join(d,'p');os.makedirs(p);oa=os.path.join(p,'a.py.ultimo_aprobado');ob=os.path.join(p,'b.py.ultimo_aprobado')\nopen(oa,'w').write('x=1\\n');open(ob,'w').write('y=1\\n');t=os.path.join(d,'a.py');u=os.path.join(d,'b.py');open(t+'.bak','w').write('VIEJO\\n')\ndef z(): open(t,'w').write('x=0\\n');open(u,'w').write('y=0\\n')\ndef v(): return open(t).read().strip()+open(u).read().strip()\ndef boom(): raise RuntimeError('x')\nz();pl=[(oa,t),(ob,u)];r1=I.aplicar(pl,lambda:True,'impl_s');v1=v();g=glob.glob(t+'.bak-impl_s_*');bk=bool(g) and open(g[0]).read().strip()=='x=0'\nz();r2=I.aplicar(pl,boom,'impl_s');v2=v()\nz();r3=I.aplicar([(oa,t),(os.path.join(p,'falta'),u)],lambda:True,'impl_s');v3=v()\nz();r4=I.aplicar(pl,lambda:False,'impl_s');v4=v()\nprint(r1,v1,bk,open(t+'.bak').read().strip(),r2,v2,r3,v3,r4,v4)",
+    "esperado": "True x=1y=1 True VIEJO False x=0y=0 False x=0y=0 False x=0y=0"
+   },
+   "contexto": "Work in ~/waix/work/proyecto_auto_implementar/implementar.py (your project COPY; never production). Your model writes only ~600 bytes per answer: return ONLY the function(s) you change plus needed imports; approved functions you omit are kept automatically. Tests use temp folders only.",
+   "pistas": [
+    "Append (destino, bak) to the list before shutil.copy2.",
+    "try: ... except Exception: pass, then revertir and return False.",
+    "No os.remove of backups anywhere."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "any error restores everything; backups stay",
+   "firma_n": 1,
+   "firma": "SyntaxError: expected 'except' or 'finally' block",
+   "hist_apr": [
+    {
+     "codigo": "def implementar(slug, proyecto_dir, destinos, ok_dir=None, verificar=None):\n\n    # Verificar si el archivo .py existe en la carpeta de permiso\n    if not os.path.exists(ok_dir) or (ok_dir and not os.path.isdir(ok_dir)):\n        return True\n\n    # Generar plan\n    plan_list = plan(proyecto_dir, destinos)\n\n    # Si no hay permiso, escribir propuesta\n    if not os.path.exists(permeno_path):\n        propuesta_path = os.path.join(proyecto_dir, \"propuesta_implementar.md\")\n        with open(propuesta_path, 'w', encoding='utf-8') as f:\n            f.write(f\"# Propuesta de implementación: {slug}\\n\\n\")\n            f.write(\"## Plan de archivos:\\n\")\n            for origen, destino in plan_list:\n                f.write(f\"- {os.path.basename(origen)} -> {destino}\\n\")\n            f.write(\"\\n## Verificación:\\n\")\n            f.write(\"Se verificará que los archivos .py compilen correctamente.\\n\")\n\n        return 'propuesta'\n\n    # Si hay permiso, aplicar\n    if verificar is None:\n        verificar = lambda: compila(destinos)\n\n    exito = aplicar(plan_list, verificar, \"impl_\" + slug)\n\n    if exito:\n\n        # Borrar archivo de permiso\n        if os.path.exists(permeno_path):\n            os.remove(permeno_path)\n        \n        return 'aplicado'\n    \n    else:\n        return 'revertido'\n\ndef plan(proyecto_dir, destinos):\n\n    def bak(destino, sello):\n        try:\n            py_compile.compile(os.path.join(destino, \"main.py\"), doraise=True)\n            os.remove(\"main.py\")\n            return True\n        except py_compile.PyCompileError as e:\n            print(f\"Error compiling main.py: {e}\")\n            return False\n\n    def respaldar(destino, sello):\n        bak = None\n        if not os.path.exists(os.path.join(destino, \"bak\")) or (os.path.isdir(os.path.join(destino, \"bak\")) and not os.listdir(os.path.join(destino, \"bak\"))): \n            try:\n                shutil.copy2(proyecto_dir + \"/main.py\", destino)\n                bak = respaldar(destinos[0], sello)  # Copy the original main.py\n                if bak is None: \n                    return False\n                else:\n                    os.remove(bak)\n        elif not os.path.exists(os.path.join(destino, \"bak\")) or (os.path.isdir(os.path.join(destino, \"bak\")) and os.listdir(os.path.join(destino, \"bak\"))): \n            try:\n                shutil.copy2(proyecto_dir + \"/main.py\", destino)  # Copy the original main.py\n                bak = respaldar(destinos[0], sello)\n                if not bak: \n",
+     "firma": "SyntaxError: expected 'except' or 'finally' block"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True x=1y=1 True VIEJO False x=0y=0 False x=0y=0 False x=0y=0' error=''"
+  }
+ ],
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1793636518.587799,
+ "primer_objetivo": "editar_parcial",
+ "instalado": "02/11 14:0x en bin/implementar.py (solo módulo, sin permisos creados)",
+ "nota_archivo1102": null,
+ "pausa": false,
+ "sin_uso": {
+  "t": 1795616223.5940537,
+  "nota": "Terminado pero su código no se usa en Waix ni tiene botón: el mentor debe integrarlo o pasarlo a práctica."
+ }
+}

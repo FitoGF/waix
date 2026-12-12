@@ -1,0 +1,37 @@
+{
+ "actualizado": "2026-12-05T12:21:00-03:00",
+ "grok_bot": {
+  "pct_usado": 18,
+  "reinicio": "2026-12-18T19:54-03:00",
+  "reinicio_texto": "vie 18/12 19:54",
+  "actualizado": "2026-12-12T10:18:22-03:00"
+ },
+ "cursor_waix_1": {
+  "pct_usado": 6.4,
+  "reinicio": "2026-12-04T19:54:00-03:00",
+  "reinicio_texto": "vie 04/12 19:54",
+  "actualizado": "2026-11-27T21:56:57-03:00",
+  "cupo_unificado": true
+ },
+ "other_models": {
+  "pct_usado": 1.0,
+  "captura_hora": "2026-11-22T09:21:03-03:00",
+  "nota": "Other Models 1% · captura FitoGF 22/11 09:21."
+ },
+ "on_demand": {
+  "enabled": false,
+  "gastado_usd": 0.36,
+  "nota": "Disabled — captura 09:21. No activar sin OK de FitoGF."
+ },
+ "fuente": "captura FitoGF 22/11 09:21 cursor.com/dashboard usage",
+ "premium": {
+  "pct_usado": 27.7,
+  "reinicio": "2026-12-11T19:54:00-03:00",
+  "reinicio_texto": "vie 11 dic 19:54",
+  "actualizado": "2026-12-05T12:21:00-03:00",
+  "sin_cupo": false,
+  "modo_ahorro": false,
+  "plan": "Premium",
+  "fuente": "consulta de cupo 2026-12-05T12:21:00-03:00"
+ }
+}

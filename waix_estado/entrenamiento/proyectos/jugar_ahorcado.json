@@ -1,0 +1,232 @@
+{
+ "slug": "jugar_ahorcado",
+ "nombre": "Jugar al ahorcado con las pistas",
+ "prioridad": -7,
+ "urgente": true,
+ "pedido": "Pedido del usuario 02/11 16:56: que Waix sepa usar las pistas estilo ahorcado (i n _ _ _) contra los nombres reales de sus funciones.",
+ "creado": 1793649430.7366705,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create ahorcado.py with parsear(patron) -> list: split a hangman pattern like 'i n _ _ _' on spaces into ['i','n','_','_','_']. Ignore extra spaces. Lowercase letters. Keep earlier functions. Must compile.",
+   "archivo": "ahorcado.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport ahorcado as a\nprint(a.parsear('i n _ _ _'),a.parsear('  A  _ c '),a.parsear(''))",
+    "esperado": "['i', 'n', '_', '_', '_'] ['a', '_', 'c'] []"
+   },
+   "contexto": "Mentor hints come like a hangman board: known letters and _ for unknown ones, separated by spaces.",
+   "pistas": [
+    "Rung 1: str.split() with no argument already ignores repeated spaces."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 46,
+   "meta": "read a hangman hint",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'ahorcado' has no attribute 'parsear",
+   "hist_apr": [
+    {
+     "codigo": "def parse_patron(patron):\n    \"\"\"\n    Parsear una patraón a partir de un patron.\n    \n    Args:\n        patron (str): El patron que se va a usar para el parsing.\n\n    Returns:\n        list: Una lista con los caracteres del patron y sus posiciones en la cadena original.\n    \"\"\"\n    # Split the pattern into characters\n    char_list = [char for char in patron]\n    \n    # Initialize an empty list to store the parsed result\n    parsed_result = []\n    \n    # Iterate over each character in the split pattern\n    for index, char in enumerate(char_list):\n        if index == 0:\n            # If it's a new character (not part of any previous characters), add it as is.\n            parsed_result.append(char)\n        else:\n            # Otherwise, append the position and value to the result list.\n            parsed_result.append((index + 1, char))\n    \n    return parsed_result\n\ndef split_a_hangman_pattern(patron):\n    \"\"\"\n    Split a hangman pattern like 'i n _ _ _' on spaces into ['i','n','_','_','_'].\n\n    Args:\n        patron (str): El patron que se va a usar para el parsing.\n    \n    Returns:\n        list: Una lista con los caracteres del patron y sus posiciones en la cadena original.\n    \"\"\"\n    # Split the pattern into characters\n    char_list = [char for char in patron]\n    \n    # Initialize an empty list to store the parsed result\n    parsed_result = []\n    \n    # Iterate over each character in the split pattern\n    for index, char in enumerate(char_list):\n        if index == 0:\n            # If it's a new character (not part of any previous characters), add it as is.\n            parsed_result.append(char)\n        else:\n            # Otherwise, append the position and value to the result list.\n            parsed_result.append((index + 1, char))\n    \n    return parsed_result\n\ndef lower_case_letters(parsed_result):\n    \"\"\"\n    Lowercase letters in a list of tuples.\n\n    Args:\n        parsed_result (list): Una lista con los caracteres del patron y sus posiciones en la cadena original.\n        \n",
+     "firma": "ModuleNotFoundError: No module named 'ahorcado"
+    },
+    {
+     "codigo": "def parse_patron(patron):\n    # Parsear el patron usando split() con no argumento ya que ignoramos espacios repetidos.\n    return [char for char in patron.split()]\n\n# Función para convertir a lista los caracteres de un patrón en letras minúsculas y sin espacios\ndef parse_patron_to_list(patron):\n    # Convertir el patron al formato requerido\n    return list(map(lambda x: x.lower(), parse_patron(patron)))\n\n# Ejemplo de uso:\npatron = \"i n _ _ \"\nprint(parse_patron(patron))  # Output: ['i', 'n', '_', '_']\n",
+     "firma": "ModuleNotFoundError: No module named 'ahorcado"
+    },
+    {
+     "codigo": "def parse_patron(patron):\n    # Parsear patron -> list: split a hangman pattern like \"i n _ _\" on spaces into ['i', 'n', '_', '_']\n    return [p.split(' ', 1)[0] for p in patron]\n\n# Split a hangman pattern like \"i n _ _\" on spaces into ['i','n','_','_'].\ndef split_hangman_pattern(pattern):\n    # Ignore extra spaces\n    if len(pattern) > 2:\n        return [p.split(' ', 1)[0] for p in pattern[1:-1]]\n    else:\n        return []\n\n# Lowercase letters. Keep earlier functions.\ndef lower_letters():\n    pass\n\n# Must compile.\n\nif __name__ == \"__main__\":\n    patron = \"i n _ _\"\n    \n    # Parse the hangman pattern\n    parsed_patron = parse_patron(patron)\n    \n    # Split the hangman pattern into a list of words\n    split_hangman_pattern_result = split_hangman_pattern(parsed_patron)\n\n    print(split_hangman_pattern_result)  # Output: ['i', 'n', '_', '_']\n",
+     "firma": "ModuleNotFoundError: No module named 'ahorcado"
+    },
+    {
+     "codigo": "def parse_patron(patron):\n    \"\"\"\n    Parse a hangman pattern into a list of characters.\n    \n    Args:\n        patron (str): The hangman pattern as a string, e.g., 'i n _ _ _'.\n        \n    Returns:\n        list: A list containing the letters in the hangman pattern.\n             Lowercase and ignore extra spaces. Keep earlier functions.\n             \n    \"\"\"\n    # Split the pattern into characters\n    char_list = patron.split()\n    \n    return [char.lower() for char in char_list]\n\ndef split_into_spaces(char_list):\n    \"\"\"\n    Split a list of characters (e.g., ['i', 'n', '_', '_']) on spaces and remove extra spaces.\n    \n    Args:\n        char_list (list): The list containing the characters to be split into spaces.\n        \n    Returns:\n        str: A string with each character separated by one space, ignoring extra spaces.\n\n    \"\"\"\n    # Remove extra spaces\n    return ' '.join(char_list)\n\ndef lower_chars(char):\n    \"\"\"\n    Lowercase a single letter.\n    \n    Args:\n        char (str): The letter to be lowercase.\n        \n",
+     "firma": "ModuleNotFoundError: No module named 'ahorcado"
+    },
+    {
+     "codigo": "def ahorcado(patron):\n    # Parsear patron -> list: split a hangman pattern like \"i n _ _ _\" on spaces into ['i','n','_','_','_']\n    patron = ' '.join(patron.split())\n    \n    # Ignore extra spaces and lowercase letters\n    patron = ''.join([char.lower() for char in patron if char.isalpha()])\n    \n    # Keep earlier functions\n    return list(patron)\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'parsear"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['i', 'n', '_', '_', '_'] ['a', '_', 'c'] []\" error=''",
+   "firma_pedida": "ModuleNotFoundError: No module named 'ahorcado"
+  },
+  {
+   "id": 2,
+   "tarea": "Add coincide(patron, palabra) -> bool: True if palabra has exactly as many chars as the pattern has slots and every known letter matches at its position ('_' matches any char, case-insensitive). Keep earlier functions. Must compile.",
+   "archivo": "ahorcado.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport ahorcado as a\nprint(a.coincide('i n _ _ _','intro'),a.coincide('i n _ _ _','inicio'),a.coincide('_ _ _ c','marc'),a.coincide('_ _ _ c','marx'),a.coincide('a _','A_'))",
+    "esperado": "True False True False True"
+   },
+   "contexto": "Length is the first clue: a 5-slot board only fits 5-letter names.",
+   "pistas": [
+    "Rung 1: compare lengths first, then walk both with zip."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 40,
+   "meta": "match a word to the board",
+   "firma_n": 1,
+   "firma": "salida='False False False False False' error=",
+   "hist_apr": [
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    patron = patron.lower()\n    palabra = palabra.lower()\n    \n    if len(patron) != len(palabra):\n        raise ValueError(\"Length is the first clue: a 5-slot board only fits 5-letter names.\")\n",
+     "firma": "ValueError: Length is the first clue: a N-slot board only fits N-letter names."
+    },
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    patron = patron.lower()\n    palabra = palabra.lower()\n\n    if len(patron) != len(palabra):\n        return False\n\n    for p, c in zip(patron, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n",
+     "firma": "salida='False False False False False' error="
+    },
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    patron = patron.lower()\n    palabra = palabra.lower()\n    \n    if len(patron) != len(palabra):\n        return False\n\n    for p, c in zip(patron, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n",
+     "firma": "salida='False False False False False' error="
+    },
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    patron = patron.lower()\n    palabra = palabra.lower()\n    \n    if len(patron) != len(palabra):\n        raise ValueError(\"Pistas no tienen el mismo número de caracteres que nombres\")\n\n    for p, c in zip(patron, palabra):\n        if p != '_' and p != c:\n            return False\n\n    return True\n",
+     "firma": "ValueError: Pistas no tienen el mismo número de caracteres que nombres"
+    },
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    patron = patron.lower()\n    palabra = palabra.lower()\n    \n    if len(patron) != len(palabra):\n        return False\n\n    for p, c in zip(patron, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n",
+     "firma": "salida='False False False False False' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True False True False True' error=''",
+   "firma_pedida": "salida='False False False False False' error="
+  },
+  {
+   "id": 3,
+   "tarea": "Add candidatos(rutas) -> list: read each file path in rutas (skip missing ones) and return the sorted list, without duplicates, of names found with re.findall(r'def (\\w+)', text). Keep earlier functions. Must compile.",
+   "archivo": "ahorcado.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport ahorcado as a\nopen('x.py','w').write('def uno():\\n  pass\\ndef dos(a):\\n  def uno(): pass\\n')\nopen('y.py','w').write('class K:\\n    def tres(self): pass\\n')\nprint(a.candidatos(['x.py','y.py','no.py']))",
+    "esperado": "['dos', 'tres', 'uno']"
+   },
+   "contexto": "The words to guess are names of functions that already exist in my own code (bin/*.py).",
+   "pistas": [
+    "Rung 1: a set removes duplicates; sorted() gives a list back."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 59,
+   "meta": "know which names exist in my code",
+   "firma_n": 59,
+   "firma": "AttributeError: module 'ahorcado' has no attribute 'candidatos",
+   "hist_apr": [
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n\n    for p, c in zip(slots, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'candidatos"
+    },
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n\n    for p, c in zip(slots, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'candidatos"
+    },
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n\n    for p, c in zip(slots, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'candidatos"
+    },
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n\n    for p, c in zip(slots, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'candidatos"
+    },
+    {
+     "codigo": "def parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n\n    for p, c in zip(slots, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'candidatos"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['dos', 'tres', 'uno']\" error=''",
+   "firma_pedida": "AttributeError: module 'ahorcado' has no attribute 'candidatos",
+   "nube_pistas": 1
+  },
+  {
+   "id": 4,
+   "tarea": "Add filtrar(patron, palabras) -> list: the words from palabras that coincide with patron, keeping their order. Keep earlier functions. Must compile.",
+   "archivo": "ahorcado.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport ahorcado as a\nprint(a.filtrar('_ _ s',['uno','dos','tres','mas']),a.filtrar('z _',['ab']))",
+    "esperado": "['dos', 'mas'] []"
+   },
+   "contexto": "Filtering the real names with the board leaves only the possible answers.",
+   "pistas": [
+    "Rung 1: one list comprehension using coincide."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "narrow the options with the board",
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after function definition on line N",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef parsear(patron):\n    patron = patron.lower().split()  # Filtrando los caracteres especiales y separándolos en una lista\n    \n    def coincide(patron, palabra):\n        slots = parsear(patron)  # Recorriendo la lista de palabras\n        palabra = palabra.lower()\n        \n        if len(slots) != len(palabra):  # Verificando que las palabras coincidan con el patron\n            return False\n        \n        for p, c in zip(slots, palabra):\n            if p == '_':  # Si se encuentra un '_' en la lista de palabras, no es posible coincidir con el patron\n                return True\n            \n    def candidatos(rutas):\n        nombres = set()\n        \n        for ruta in rutas:\n            try: \n                with open(ruta, 'r', encoding='utf-8') as f:\n                    text = f.read()  # Lendo el contenido de la ruta\n                    palabras = parsear(text)  # Recorriendo la lista de palabras\n                    nombres.update(re.findall(r'def (\\w+)', text))  # Filtrando los caracteres especiales y separándolos en una lista\n                    \n            except Exception:\n                continue\n            \n        return sorted(nombres)\n    \n    def buscar_palabras(patron, palabra):\n        slots = parsear(patron)  # Recorriendo la lista de palabras\n        palabra = palabra.lower()\n        \n        if len(slots) != len(palabra):  # Verificando que las palabras coincidan con el patron\n            return False\n        \n        for p, c in zip(slots, palabra):\n            if p == '_':  # Si se encuentra un '_' en la lista de palabras, no es posible coincidir con el patron\n                return True\n            \n    def buscar_palabras(patron, palabra):\n",
+     "firma": "IndentationError: expected an indented block after function definition on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['dos', 'mas'] []\" error=''"
+  },
+  {
+   "id": 5,
+   "tarea": "Add usar_pista(texto, rutas) -> list: find the hangman board inside a mentor hint text (the first run of 2 or more single chars separated by single spaces, each a letter, digit or _), then return filtrar(board, candidatos(rutas)). If no board, return []. Keep earlier functions. Must compile.",
+   "archivo": "ahorcado.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport ahorcado as a\nopen('z.py','w').write('def intro(): pass\\ndef inicio(): pass\\ndef indic(): pass\\n')\nprint(a.usar_pista('Rung 2: the function is i n _ _ _ , look in bin',['z.py']),a.usar_pista('no board here',['z.py']))",
+    "esperado": "['indic', 'intro'] []"
+   },
+   "contexto": "When a mentor hint arrives with a board, use it right away against my real function names instead of guessing blindly.",
+   "pistas": [
+    "Rung 1: a regex like (?:\\w ){1,}\\w finds single chars joined by spaces; make sure each piece is one char only."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 46,
+   "meta": "use the mentor's hangman hints",
+   "firma_n": 1,
+   "firma": "NameError: name 'coincido' is not defined. Did you mean: 'coincide'?",
+   "hist_apr": [
+    {
+     "codigo": "import re\nimport os\n\ndef parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n\n    for p, c in zip(slots, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n\ndef candidatos(rutas):\n    nombres = set()\n    for ruta in rutas:\n        if not os.path.exists(ruta):\n            continue\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                text = f.read()\n            nombres.update(re.findall(r'def (\\w+)', text))\n        except Exception:\n            continue\n    return sorted(nombres)\n\n\ndef filtrar(patron, palabras):\n    return [palabra for palabra in palabras if patron.split() == coincido(patron, palabra)]\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'usar_pista"
+    },
+    {
+     "codigo": "import re\nimport os\n\ndef parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n\n    for p, c in zip(slots, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n\ndef candidatos(rutas):\n    nombres = set()\n    for ruta in rutas:\n        if not os.path.exists(ruta):\n            continue\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                text = f.read()\n            nombres.update(re.findall(r'def (\\w+)', text))\n        except Exception:\n            continue\n    return sorted(nombres)\n\n\ndef filtrar(patron, palabras):\n    return [palabra for palabra in palabras if patron.split() == coincido(patron, palabra)]\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'usar_pista"
+    },
+    {
+     "codigo": "import re\nimport os\n\ndef parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n\n    for p, c in zip(slots, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n\ndef candidatos(rutas):\n    nombres = set()\n    for ruta in rutas:\n        if not os.path.exists(ruta):\n            continue\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                text = f.read()\n            nombres.update(re.findall(r'def (\\w+)', text))\n        except Exception:\n            continue\n    return sorted(nombres)\n\n\ndef filtrar(patron, palabras):\n    return [palabra for palabra in palabras if patron.split() == coincido(patron, palabra)]\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'usar_pista"
+    },
+    {
+     "codigo": "import re\nimport os\n\ndef parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n\n    for p, c in zip(slots, palabra):\n        if p != '_' and p != c:\n            return False\n    \n    return True\n\ndef candidatos(rutas):\n    nombres = set()\n    for ruta in rutas:\n        if not os.path.exists(ruta):\n            continue\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                text = f.read()\n            nombres.update(re.findall(r'def (\\w+)', text))\n        except Exception:\n            continue\n    return sorted(nombres)\n\n\ndef filtrar(patron, palabras):\n    return [palabra for palabra in palabras if patron.split() == coincido(patron, palabra)]\n",
+     "firma": "AttributeError: module 'ahorcado' has no attribute 'usar_pista"
+    },
+    {
+     "codigo": "import os\n\nimport re\n\ndef parsear(patron):\n    return patron.lower().split()\n\ndef coincide(patron, palabra):\n    slots = parsear(patron)\n    palabra = palabra.lower()\n    \n    if len(slots) != len(palabra):\n        return False\n    \n    for p, c in zip(slots, palabra):\n        if p == '_' or c == '_':\n            continue\n\n        if p != '_' and p != c:\n            return False\n    \n    return True\n\ndef candidatos(rutas):\n    nombres = set()\n    \n    # Remove leading spaces\n    palabras = [p.strip() for p in rutas]\n    \n    # Split into words of one character each, with nothing glued before or after\n    patron = ' '.join(patron.split())\n    \n    for ruta in rutas:\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                text = f.read()\n                \n                palabras = [p.strip() for p in re.findall(patron, text)]\n            \n            nombres.update(re.findall(coincido(patron, palabra), text))\n        \n        except Exception:\n            continue\n    \n    return sorted(nombres)\n\ndef filtrar(patron, palabras):\n    return [palabra for palabra in palabras if patron.split() == coincido(patron, palabra)]\n\n# Example usage\nprint(filtrar('a', ['abc', 'abz', '_']))\n",
+     "firma": "NameError: name 'coincido' is not defined. Did you mean: 'coincide'?"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['indic', 'intro'] []\" error=''",
+   "firma_pedida": "AttributeError: module 'ahorcado' has no attribute 'usar_pista",
+   "nube_pistas": 1
+  }
+ ],
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/ahorcado.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793665425.4698148
+}

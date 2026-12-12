@@ -1,0 +1,62 @@
+{
+ "slug": "practica_extraer_audio",
+ "nombre": "Práctica: extraer el audio de un video",
+ "prioridad": -9,
+ "urgente": false,
+ "pedido": "Aprender a sacar solo el sonido de un video con ffmpeg (mp3, wav o m4a).",
+ "creado": 1794918525.4680443,
+ "estado": "archivado",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T09:35-03:00 grok-bot: práctica nueva (pedido de FitoGF, Consejo 17/11 09:26).\n[2026-11-18T09:02-03:00 cursor-waix-1] archivado por redundancia (OK FitoGF «Si, reducir redundancia»). Subconjunto de practica_convertir_video_audio (ambos ffmpeg). Bak: proyectos_redundancia_202611180902/practica_extraer_audio.json",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe extraer_audio.py con extraer(video, salida) que use ffmpeg (con subprocess) para guardar solo el audio del video en el formato que indique la extensión de salida (.mp3, .wav o .m4a). Sin imagen: use la opción -vn. Sobrescriba la salida si ya existe (-y), pero nunca toque el video original.",
+   "archivo": "extraer_audio.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,subprocess,tempfile,json\nimport extraer_audio as x\nd=tempfile.mkdtemp()\nok=True\ndef info(r):\n    o=subprocess.run([\"ffprobe\",\"-v\",\"error\",\"-show_streams\",\"-show_format\",\"-of\",\"json\",r],capture_output=True,text=True).stdout\n    return json.loads(o or \"{}\")\ntry:\n    v=os.path.join(d,\"video.mp4\")\n    subprocess.run([\"ffmpeg\",\"-v\",\"error\",\"-y\",\"-f\",\"lavfi\",\"-i\",\"testsrc=size=160x120:rate=10:duration=3\",\"-f\",\"lavfi\",\"-i\",\"sine=frequency=440:duration=3\",\"-c:v\",\"mpeg4\",\"-c:a\",\"aac\",\"-shortest\",v],check=True)\n    for ext in (\"mp3\",\"wav\",\"m4a\"):\n        s=os.path.join(d,\"audio.\"+ext)\n        x.extraer(v,s)\n        i=info(s)\n        tipos=[t.get(\"codec_type\") for t in i.get(\"streams\",[])]\n        dur=float(i.get(\"format\",{}).get(\"duration\",0))\n        ok=ok and tipos==[\"audio\"] and 2.5<dur<3.6\n    ok=ok and os.path.exists(v)\nexcept Exception as e:\n    ok=False\nprint(\"OK\" if ok else \"FALLA\")\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): trabaje solo en el directorio de este proyecto. Todo funciona sin internet. Nunca borre ni sobrescriba el archivo original.",
+   "pistas": [
+    "Use subprocess.run([...], check=True) con una lista, no un texto con comillas.",
+    "Comando base: ffmpeg -y -i video -vn salida. ffmpeg elige el códec por la extensión.",
+    "Para .m4a puede agregar -c:a aac; para .mp3 -c:a libmp3lame."
+   ],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "firma_n": 0,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "import os\nfrom subprocess import run\n\ndef extraer_audio(video_path):\n    # Convertir el video a audio.mp3 con ffmpeg -vn\n    result = run([\"ffmpeg\", \"-i\", video_path, \"-vn\", \"output.mp3\"], check=True)\n    \n    return \"output.mp3\"\n\n# Escribe la función extraer_audio.py con las comas y los espacios de nuevo en adelante.\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "import subprocess\n\ndef extraer_audio(video_path):\n    try:\n        # Ejecuta ffmpeg con el argumento -vn y guarda el resultado en salida.mp3\n        output = subprocess.run([\"ffmpeg\", \"-i\", video_path, \"-vn\", \"output.mp3\"], check=True, timeout=180)\n        \n        if not output[0]:\n            raise Exception(\"Error: El proceso de ffmpeg no se ejecutó correctamente.\")\n    \n    except Exception as e:\n        print(f\"Error: {e}\")\n        return None\n\n    return \"output.mp3\"\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "import subprocess\n\ndef extraer_audio(video_path):\n    try:\n        # Ejecuta ffmpeg con el argumento -vn y guarda el resultado en salida.mp3\n        output = subprocess.run([\"ffmpeg\", \"-i\", video_path, \"-vn\", \"output.mp3\"], check=True, timeout=180)\n        \n        if not output[0]:\n            raise Exception(\"Error: El proceso de ffmpeg no se ejecutó correctamente.\")\n    \n    except Exception as e:\n        print(f\"Error: {e}\")\n        return None\n\n    return \"output.mp3\"\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "salida='FALLA' error=''",
+   "firma_pedida": "FALLA",
+   "pausa_firma_mentor": 0,
+   "pausa_hasta": 0
+  }
+ ],
+ "leccion": "Si convierto, saco audio o edito una imagen, el resultado va a un archivo nuevo: nunca borro ni piso el original.",
+ "ult_t": 1794969901.9059782,
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

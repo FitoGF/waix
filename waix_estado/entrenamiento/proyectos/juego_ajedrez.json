@@ -1,0 +1,188 @@
+{
+ "slug": "juego_ajedrez",
+ "nombre": "Ajedrez digital",
+ "urgente": false,
+ "creado": "2026-12-05T19:25-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2.5,
+ "dir": "~/waix/work/proyecto_juego_ajedrez",
+ "chat_claves": [
+  "ajedrez",
+  "alfil",
+  "caballo"
+ ],
+ "leccion": "Un juego de mesa se construye por partes: primero las reglas en código que se puedan probar, después el dibujo, el ícono y la captura.",
+ "pedido": "FitoGF 05/12 18:44 (vía COMPOSER): nuevos proyectos de juegos de mesa digitales: ajedrez, dominó, parchís, damas, monopolio.",
+ "nota_mentor": "2026-12-05T19:25-03:00 GROK: fase 1 = reglas básicas probadas. Fase 2 (después): tablero dibujado, ícono propio y captura revisada con acabado_apps.",
+ "siguiente": "",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "grok-bot",
+ "proyecto_base": "",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "tablero_inicial()->list[str]: 8 filas de 8 letras. Fila 0 'rnbqkbnr', fila 1 'pppppppp', filas 2-5 '........', fila 6 'PPPPPPPP', fila 7 'RNBQKBNR'.",
+   "archivo": "ajedrez.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('ajedrez','tablero_inicial')\nt=f()\nif not isinstance(t,list): _falla('debe devolver una lista; devolvio '+type(t).__name__)\nif len(t)!=8: _falla('debe tener 8 filas; tiene %d' % len(t))\nif not all(isinstance(r,str) for r in t): _falla('cada fila debe ser un str de 8 letras, no lista; fila 0 es '+_r(t[0]))\nfor i,e in [(0,'rnbqkbnr'),(7,'RNBQKBNR'),(6,'PPPPPPPP'),(3,'........')]:\n    if t[i]!=e: _falla('fila %d esperada %r; obtuvo %s' % (i,e,_r(t[i])))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Minúsculas = negras, mayúsculas = blancas, punto = casilla vacía.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 66,
+   "mochila_hecha": "2026-12-06 08:54",
+   "mochila_palabras": "diccionario1, filas, letras",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str",
+   "firma_n": 0,
+   "firma": "TypeError: 'list' object is not callable",
+   "hist_apr": [
+    {
+     "codigo": "# Ejemplo de código completo para la función tablero_inicial.py\n\ndef tablero_inicial():\n    # Returns list[str] with 8 rows and each containing 8 letters 'rnbqkbnr'\n    return [''.join(['r', 'n', 'b', 'q', 'k', 'b', 'r']) for _ in range(8)]\n\n# Guardo el resultado de la función en una variable\ntablero_inicial = tablero_inicial()\n\nprint(tablero_inicial)\n",
+     "firma": "TypeError: 'list' object is not callable"
+    },
+    {
+     "codigo": "# Lista de block dicts para la función traducir\n\nbloques_traducir = [\n    {\n        'b': 'leer', \n        'ruta': 'a.txt'\n    },\n    {\n        'b': [1, 2], \n        'ruta': ['lista']\n    }\n]\n",
+     "firma": "FALLA: falta la funcion tablero_inicial en ajedrez.py"
+    },
+    {
+     "codigo": "# Ejemplo de código completo para la función tablero_inicial.py\n\ndef tablero_inicial():\n    # Returns list[str] with 8 rows and each containing 8 letters 'rnbqkbnr'\n    return [''.join(['r', 'n', 'b', 'q', 'k', 'b', 'r']) for _ in range(8)]\n\n# Guardo el resultado de la función en una variable\ntablero_inicial = tablero_inicial()\n\nprint(tablero_inicial)\n",
+     "firma": "TypeError: 'list' object is not callable"
+    },
+    {
+     "codigo": "# Ejemplo de función tablero_inicial.py\n\ndef tablero_inicial():\n    # Returns list[str] with 8 rows and each containing 8 characters 'rnbqkbnr'\n    return [''.join(['r' if i == 'p' else 'b' for i in row]) for row in [['r', 'n', 'b', 'q', 'k', 'n', 'r', '.']]*2]\n\ntablero_inicial = [\n    ['rnbqkbnr', 'pppppppp', '[........]', 'PPPPPPPP', 'RNBQKBNR'],\n    [' ', '', '', '', ''],\n    [' ', '', '', '', '']\n]\n",
+     "firma": "TypeError: 'list' object is not callable"
+    },
+    {
+     "codigo": "import random\n\ntablero_inicial = [\n    ['rnbqkbnr', 'pppppppp', '........', 'PPPPPPPP', 'RNBQKBNR'],\n    [' ', '', '', '', ''],\n    [' ', '', '', '', '']\n]\n\ndef tablero_inicial(): \n    # returns list[str]\n    return [\"rnbqkbnr\", \"pppppppp\", \"[........]\", \"PPPPPPPP\", \"RNBQKBNR\"]\n\ntablero_inicial = [\n    ['rnbqkbnr', 'pppppppp', '[........]', 'PPPPPPPP', 'RNBQKBNR'],\n    [' ', '', '', '', ''],\n    [' ', '', '', '', '']\n]\n\ndef tablero_inicial(): \n    # Returns list[str] with 8 rows and each containing 8 characters 'rnbqkbnr'\n    return [''.join(['r' if i == 'p' else 'b' for i in row]) for row in [['r', 'n', 'b', 'q', 'k', 'n', 'r', '.']]*2]\n\ntablero_inicial = [\n    ['rnbqkbnr', 'pppppppp', '[........]', 'PPPPPPPP', 'RNBQKBNR'],\n    [' ', '', '', '', ''],\n    [' ', '', '', '', '']\n]\n\ndef tablero_inicial():\n    # Returns list[str] with 8 rows and each containing 8 characters 'rnbqkbnr'\n    return [''.join(['r' if i == 'p' else 'b' for i in row]) for row in [['r', 'n', 'b', 'q', 'k', 'n', 'r', '.']]*2]\n\ntablero_inicial = [\n    ['rnbqkbnr', 'pppppppp', '[........]', 'PPPPPPPP', 'RNBQKBNR'],\n    [' ', '', '', '', ''],\n    [' ', '', '', '', '']\n]\n",
+     "firma": "TypeError: 'list' object is not callable"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-lightning:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "TypeError",
+   "pistas": [],
+   "micro_plan": [
+    "FitoGF 05/12 18:44 (vía COMPOSER): nuevos proyectos de juegos de mesa digitales: ajedrez, dominó, parchís, damas, monopolio."
+   ],
+   "micro_on": false,
+   "micro_sig": "tablero_inicial",
+   "micro_hechas": [
+    "tablero_inicial"
+   ],
+   "micro_vuelta": 36,
+   "micro_div_vuelta": 33,
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-07 09:19",
+   "fallos_ciclo": 0,
+   "firma_pedida": "TypeError: 'list' object is not callable",
+   "nube_pistas": 3,
+   "nube_mentor_dia": "2026-12-11",
+   "autopista_pista": "Convert list to tuple in Python: >I'm trying to convert a list to a tuple.",
+   "autopista_ultima": "Convert list to tuple in Python: >I'm trying to convert a list to a tuple.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "web_firma": "FALLA: debe tener N filas; tiene N"
+  },
+  {
+   "id": 2,
+   "tarea": "movs_caballo(f:int,c:int)->list: casillas (fila,col) adonde salta un caballo, dentro del tablero 0-7, ordenadas.",
+   "archivo": "ajedrez.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('ajedrez','movs_caballo')\na=f(0,0)\nif a!=[(1,2),(2,1)]: _falla('movs_caballo(0,0) esperado [(1,2),(2,1)] (tuplas, ordenadas, dentro del tablero); obtuvo '+_r(a))\nb=f(4,4)\nif len(b)!=8: _falla('movs_caballo(4,4) debe dar 8 casillas; dio %d: %s' % (len(b),_r(b)))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "El caballo salta en L: 2 en una dirección y 1 en la otra (8 combinaciones). Descartar las que salen del tablero.",
+   "estado": "pendiente",
+   "racha": 6,
+   "pistas_dadas": 0,
+   "intentos": 96,
+   "mochila_hecha": "2026-12-12 01:04",
+   "mochila_palabras": "movs_caballo, lista casillas, filas.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA checklist antes de actuar: Orden: 1) Releo tarea y prueba. 2) Busco en mis diccionarios. 3) Conservo lo que ya pasó. 4) Nombres exactos. 5) py_compile. 6) Corro la prueba. 7) Mismo error\nmodulos.listar(ruta='modulos.json'): ruta='modulos.json') -> sorted list of names ([] if missing). e.g. listar(ruta='modulos.json')",
+   "firma_n": 1,
+   "firma": "FALLA: movs_caballo(N,N) esperado [(N,N),(N,N)] (tuplas, ordenadas, dentro del tablero); obtuvo []",
+   "hist_apr": [
+    {
+     "codigo": "import random\n\n\n\n\n\n\ndef tablero_inicial():\n    return [\n        'rnbqkbnr',\n        'pppppppp',\n        '........',\n        '........',\n        '........',\n        '........',\n        'PPPPPPPP',\n        'RNBQKBNR'\n    ]\n\n\ndef movs_caballo(f:int,c:int)->list:\n    if f < 0 or c < 0 or f >= 8 or c >= 7: \n        return []\n    else:\n        lista_movimientos = [(f+1, c), (f-1, c), (f, g+1), (f, g-1)]\n        return lista_movimientos\n",
+     "firma": "NameError: name 'g' is not defined"
+    },
+    {
+     "codigo": "import random\n\n\n\n\n\n\ndef tablero_inicial():\n    return [\n        'rnbqkbnr',\n        'pppppppp',\n        '........',\n        '........',\n        '........',\n        '........',\n        'PPPPPPPP',\n        'RNBQKBNR'\n    ]\n\n\ndef movs_caballo(f:int,c:int):\n    # Guardo la lista de casillas que salen en el caballo si se puede seguir dentro del tablero\n    return [(i, j) for i in range(1, f+1) if (j, i)] + [(0, 0)]\n",
+     "firma": "FALLA: movs_caballo(N,N) esperado [(N,N),(N,N)] (tuplas, ordenadas, dentro del tablero); obtuvo [(N, N)]"
+    },
+    {
+     "codigo": "import random\n\n\n\n\n\n\ndef tablero_inicial():\n    return [\n        'rnbqkbnr',\n        'pppppppp',\n        '........',\n        '........',\n        '........',\n        '........',\n        'PPPPPPPP',\n        'RNBQKBNR'\n    ]\n\n\ndef movs_caballo(f:int,c:int)->list:\n    if f < c:\n        return [(f, c)]\n    else:\n        return []\n",
+     "firma": "FALLA: movs_caballo(N,N) esperado [(N,N),(N,N)] (tuplas, ordenadas, dentro del tablero); obtuvo []"
+    },
+    {
+     "codigo": "import random\n\n\n\n\n\n\ndef tablero_inicial():\n    return [\n        \"rnbqkbnr\",\n        \"pppppppp\",\n        \"...\",\n        \"...\",\n        \"...\",\n        \"..PPPPRP\",\n        \"RNBQKBNR\"\n    ]\n\n\ndef movs_caballo(f:int,c:int): # returns list of tuples (row,col)\n    if f < c or g > h:\n        return []\n    else:\n        moves = [(f, i) for i in range(1,8)] + [(i,f) for i in range(1,8)]\n        return sorted(moves)\n\n\ndef frecuencia_0_1():\n    global g\n    if not g: \n        raise NameError(\"g is not defined\")\n    return len(g)\n",
+     "firma": "NameError: name 'g' is not defined"
+    },
+    {
+     "codigo": "import random\n\n\n\n\n\n\ndef tablero_inicial():\n    return [\n        'rnbqkbnr',\n        'pppppppp',\n        '........',\n        '........',\n        '........',\n        '........',\n        'PPPPPPPP',\n        'RNBQKBNR'\n    ]\n\n\ndef movs_caballo(f:int,c:int):\n    # Define variables for easy access\n    g = f + c - 10\n    \n    if not isinstance(g, int): \n        raise ValueError(\"Invalid move: column must be between 0 and 7.\")\n    \n    return list(range(0,g+1))\n",
+     "firma": "FALLA: movs_caballo(N,N) esperado [(N,N),(N,N)] (tuplas, ordenadas, dentro del tablero); obtuvo []"
+    }
+   ],
+   "ult": "salida='FALLA: movs_caballo(0,0) esperado [(1,2),(2,1)] (tuplas, ordenadas, dentro del tablero); obtuvo []' error=''",
+   "fallos_ciclo": 6,
+   "tope_n": 2,
+   "tope_clave": "checker:FALLA: movs_caballo(N,N) esperado [(N,N)",
+   "est_n": 2,
+   "est_clase": "checker:FALLA: movs_caballo(N,N) esperado [(N,N)",
+   "micro_on": true,
+   "micro_sig": "movs_caballo",
+   "micro_hechas": [
+    "movs_caballo"
+   ],
+   "web_firma": "FALLA: movs_caballo(N,N) esperado [(N,N),(N,N)] (tuplas, ordenadas, dentro del tablero); obtuvo []",
+   "micro_vuelta": 66,
+   "pistas": [],
+   "estrategia": "nube_otro_enfoque",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada",
+    "nube_otro_enfoque"
+   ],
+   "est_desde": "2026-12-12 11:31",
+   "micro_div_vuelta": 66,
+   "est_vistas": [
+    "BUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o ",
+    "NORMA modelo local: Mi motor local es Qwen2.5-0.5B (~/waix/models/qwen0.5.gguf) ",
+    "NORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o ",
+    "oracion.a_bloque(texto): Turn a sentence into a block dict with verb, slots, rut",
+    "ERRORES: FALLA: avanzar(1, 5) esperado 6 (68 casillas en circulo); ob: FALLA: av",
+    "bloques.traducir(lista): Turn a list of block dicts into Python code, one line p",
+    "ERRORES: ERROR, expected_pos=0, actual_pos=0) esperado (pos_: salida=\"FALLA: mov"
+   ],
+   "pausa_motivo": "12/12 11:34: 30 intentos fallidos; último error: FALLA: movs_caballo(0,0) esperado [(1,2),(2,1)] (tuplas, ordenadas, dentro del tablero); obtuvo []",
+   "pausa_hasta": 0,
+   "pausas_intentos_n": 3,
+   "firma_pedida": "",
+   "reactivado": true,
+   "hist_err": [
+    "FALLA: movs_caballo(N,N) esperado [(N,N),(N,N)] (tuplas, ordenadas, dentro del t",
+    "NameError: name 'g' is not defined",
+    "FALLA: movs_caballo(N,N) esperado [(N,N),(N,N)] (tuplas, ordenadas, dentro del t",
+    "FALLA: movs_caballo(N,N) esperado [(N,N),(N,N)] (tuplas, ordenadas, dentro del t",
+    "NameError: name 'g' is not defined",
+    "FALLA: movs_caballo(N,N) esperado [(N,N),(N,N)] (tuplas, ordenadas, dentro del t"
+   ],
+   "tope_ultimo": "2026-12-12 09:49",
+   "est_nube_dia": "2026-12-12",
+   "est_nube_desde": "2026-12-12 08:37|6"
+  }
+ ],
+ "ult_t": 1797092690.5108557
+}

@@ -1,0 +1,127 @@
+{
+ "slug": "usar_diccionario",
+ "nombre": "Consultar el diccionario desde un error",
+ "prioridad": 9.0,
+ "urgente": true,
+ "pedido": "Pedido del usuario 02/11 18:06: modulo que, dado un error, saque palabras clave, llame diccionario.buscar y devuelva pocas lineas cortas (<=300 B) para sumar al pedido. Enganche a proyectos.py: paso posterior con OK.",
+ "creado": 1793653958.7273834,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create consulta.py with palabras(texto) -> list: lowercase texto, take re.findall(r'[a-z_]{3,}', ...), drop words in STOP = {'the','and','for','not','has','with','from','error','line','file','name','object'}, remove duplicates keeping first order. Must compile.",
+   "archivo": "consulta.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile,json\nsys.path.insert(0,os.getcwd())\nsys.path.insert(1,'/data/data/com.termux/files/home/waix/bin')\nimport consulta as c\nos.chdir(tempfile.mkdtemp())\njson.dump([{'name':'respaldar','module':'implementar','args':'destino','does':'Make a dated backup.','example':'respaldar(x)','keywords':['backup','file']},{'name':'open','module':'builtins','args':'path','does':'Open a file.','example':'open(p)','keywords':['file','read']},{'name':'re.findall','module':'re','args':'p, t','does':'All regex matches.','example':'re.findall(p,t)','keywords':['regex']}],open('d.json','w'))\nprint(c.palabras(\"NameError: name 'respaldar' is not defined\"),c.palabras(\"Line 3: open file, OPEN regex\"),c.palabras(''))",
+    "esperado": "['nameerror', 'respaldar', 'defined'] ['open', 'regex'] []"
+   },
+   "contexto": "An error text has a few useful words; the rest is noise.",
+   "pistas": [
+    "Rung 1: re.findall gives the words; a list plus an 'if w not in out' keeps order without duplicates."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "pick keywords from an error",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'consulta' has no attribute 'palabras",
+   "hist_apr": [
+    {
+     "codigo": "def create_query(text):\n    # Lowercase and take re.findall(r'[a-z_]{3,}', ...), drop duplicates keeping first order\n    query = lowercase_text(text).lower().split()\n    \n    # Remove STOP words from the list of keywords (if any)\n    if 'the' in text or 'and' in text or 'for' in text:\n        stop_words = {'the', 'and', 'for'}\n        query = [word for word in query if not word.lower() in stop_words]\n    \n    # Remove duplicates keeping first order\n    unique_keywords = list(set(query))\n    \n    return unique_keywords\n\ndef lowercase_text(text):\n    \"\"\"Converts text to lower case.\"\"\"\n    return text.lower()\n\n# Example usage:\ntext_input = \"The quick brown fox jumps over the lazy dog. The quick brown fox is a bit faster than the lazy dog.\"\nquery = create_query(text_input)\nprint(query)  # Output: ['quick', 'brown', 'fox', 'jumps', 'over', 'lazy', 'dog']\n",
+     "firma": "AttributeError: module 'consulta' has no attribute 'palabras"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['nameerror', 'respaldar', 'defined'] ['open', 'regex'] []\" error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Add consultar(texto, ruta=None, maximo=3) -> list: for each word of palabras(texto) call diccionario.buscar(word) (pass ruta=ruta only if ruta is not None), collect result lines without duplicates in order, stop at maximo lines. Import diccionario at top. Keep earlier functions. Must compile.",
+   "archivo": "consulta.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile,json\nsys.path.insert(0,os.getcwd())\nsys.path.insert(1,'/data/data/com.termux/files/home/waix/bin')\nimport consulta as c\nos.chdir(tempfile.mkdtemp())\njson.dump([{'name':'respaldar','module':'implementar','args':'destino','does':'Make a dated backup.','example':'respaldar(x)','keywords':['backup','file']},{'name':'open','module':'builtins','args':'path','does':'Open a file.','example':'open(p)','keywords':['file','read']},{'name':'re.findall','module':'re','args':'p, t','does':'All regex matches.','example':'re.findall(p,t)','keywords':['regex']}],open('d.json','w'))\nprint(c.consultar('respaldar failed','d.json'));print(len(c.consultar('backup open regex','d.json',2)),c.consultar('zzz qqq','d.json'))",
+    "esperado": "['implementar.respaldar(destino): Make a dated backup. e.g. respaldar(x)']\n2 []"
+   },
+   "contexto": "bin/diccionario.py has buscar(palabra, ruta, maximo) that returns short lines.",
+   "pistas": [
+    "Rung 1: import diccionario, then loop words and extend a list, checking len() each time."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "look up the error words",
+   "firma_n": 1,
+   "firma": "TypeError: object of type 'generator' has no len()",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\nSTOP = {'the','and','for','not','has','with','from','error','line','file','name','object'}\n\ndef palabras(texto):\n    texto = texto.lower()\n    matches = re.findall(r'[a-z_]{3,}', texto)\n    vistos = set()\n    resultado = []\n    for w in matches:\n        if w in STOP:\n            continue\n        if w in vistos:\n            continue\n        vistos.add(w)\n        resultado.append(w)\n    return resultado\n\n\ndef consultar(texto, ruta=None, maximo=3):\n    palabras = palabras(texto)  # Call the function to get words from text\n\n    if not ruta:\n        for w in palabras:\n            yield w\n\n    else:  # If there is a path specified (ruta)\n        result_lines = []\n        for word in palabras(ruta=ruta):  # Yield each found word\n            if word not in STOP and len(result_line) < maximo:\n                result_lines.append(word)\n\n        return result_lines\n\n# Example usage:\ndef main():\n    texto = \"La palabra 'error' aparece en la lista de palabras.\"\n    resultado = consultar(texto)\n    \n    for w in resultado:  # Print each word\n        print(w)\n\nif __name__ == \"__main__\":\n    main()\n",
+     "firma": "TypeError: object of type 'generator' has no len()"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['implementar.respaldar(destino): Make a dated backup. e.g. respaldar(x)']\\n2 []\" error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "Add resumen(texto, ruta=None, limite=300) -> str: join consultar(texto, ruta) lines with '\\n', adding whole lines in order and skipping any line that would make the total UTF-8 byte length pass limite. Return '' if nothing fits. Keep earlier functions. Must compile.",
+   "archivo": "consulta.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile,json\nsys.path.insert(0,os.getcwd())\nsys.path.insert(1,'/data/data/com.termux/files/home/waix/bin')\nimport consulta as c\nos.chdir(tempfile.mkdtemp())\njson.dump([{'name':'respaldar','module':'implementar','args':'destino','does':'Make a dated backup.','example':'respaldar(x)','keywords':['backup','file']},{'name':'open','module':'builtins','args':'path','does':'Open a file.','example':'open(p)','keywords':['file','read']},{'name':'re.findall','module':'re','args':'p, t','does':'All regex matches.','example':'re.findall(p,t)','keywords':['regex']}],open('d.json','w'))\nr=c.resumen('backup open regex','d.json');print(r.count(chr(10)),len(r.encode())<=300);print(repr(c.resumen('backup open','d.json',60)),repr(c.resumen('zzz','d.json')),repr(c.resumen('backup','d.json',5)))",
+    "esperado": "2 True\n'builtins.open(path): Open a file. e.g. open(p)' '' ''"
+   },
+   "contexto": "The result is added to my request, so it must stay short (about 300 bytes).",
+   "pistas": [
+    "Rung 1: build a string line by line; check len(candidate.encode()) before keeping it."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "keep the hint small",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'consulta' has no attribute 'resumen",
+   "hist_apr": [
+    {
+     "codigo": "import re\nimport diccionario\n\nSTOP = {'the','and','for','not','has','with','from','error','line','file','name','object'}\n\ndef palabras(texto):\n    texto = texto.lower()\n    matches = re.findall(r'[a-z_]{3,}', texto)\n    vistos = set()\n    resultado = []\n    \n    for w in matches:\n        if w in STOP:\n            continue\n        \n        # Check if the word is already seen\n        if w not in vistos:\n            vistos.add(w)\n\n        resultado.append(w)  # Add to result list\n\n    return resultado\n\ndef consultar(texto, ruta=None, maximo=3):\n    resultado = []\n    \n    for word in palabras(texto):  \n        if ruta is None: \n            lineas = diccionario.buscar(word)\n        else:\n            lineas = diccionario.buscar(word)\n\n        for linea in lineas:\n            if linea not in vistos:\n                vistos.add(linea)  # Add to seen list\n                resultado.append(linea)  \n                \n                if len(resultado) >= maximo: \n                    return resultado\n\n",
+     "firma": "AttributeError: module 'consulta' has no attribute 'resumen"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"2 True\\n'builtins.open(path): Open a file. e.g. open(p)' '' ''\" error=''"
+  }
+ ],
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/consulta.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793654124.689308,
+ "recomendacion_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-20T23:50:56-03:00",
+  "si": true,
+  "como": "diccionario",
+  "motivo": "amplía consulta de significado/origen; 1 destino(s) hacia rutas vivas; marcado producción",
+  "prioridad": 5
+ },
+ "pausa": false,
+ "detenido_manual": false,
+ "auto_implementar": true,
+ "cola_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-21T00:01:43-03:00",
+  "motivo": "OK FitoGF: encolar recomendadas"
+ },
+ "nota_mentor": "\n[2026-11-21T00:01:43-03:00] En cola de auto-implementación (mentor). Usar .ultimo_aprobado → destino.\n[2026-11-21T10:37:50-03:00] cursor-waix-1: FitoGF 10:32 — ya revisada; estado→aprobado (Hechas).",
+ "completado_t": 1795618584.3052602,
+ "conexion": {
+  "t": 1795618584.3052647,
+  "por": "auto_revision_mentor",
+  "nota": "la app ya tiene lo del proyecto"
+ }
+}

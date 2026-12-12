@@ -1,0 +1,60 @@
+[
+ {
+  "name": "compilar con avisos",
+  "module": "buenas_practicas_cpp",
+  "args": "antes de entregar",
+  "does": "Compilar con clang++ -Wall -Wextra archivo.cpp -o prog y leer los avisos. Cada instrucción termina en ;.",
+  "example": "clang++ -Wall -Wextra main.cpp -o main && ./main",
+  "keywords": [
+   "compilar",
+   "clang++",
+   "wall",
+   "sintaxis",
+   "punto y coma"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "includes y std",
+  "module": "buenas_practicas_cpp",
+  "args": "bibliotecas",
+  "does": "Incluir lo que se usa (#include <iostream>, <vector>, <string>) y usar std:: delante (std::cout).",
+  "example": "#include <iostream>\nint main(){ std::cout << \"hola\\n\"; }",
+  "keywords": [
+   "include",
+   "std",
+   "iostream",
+   "cout"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "inicializar variables",
+  "module": "buenas_practicas_cpp",
+  "args": "variables",
+  "does": "Dar siempre un valor inicial (int n = 0;). Revisar los límites de los arreglos: usar .size() y .at().",
+  "example": "std::vector<int> v(3, 0); for (size_t i = 0; i < v.size(); ++i) {}",
+  "keywords": [
+   "inicializar",
+   "vector",
+   "indice",
+   "size",
+   "limites"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "main y retorno",
+  "module": "buenas_practicas_cpp",
+  "args": "programa mínimo",
+  "does": "Todo programa tiene int main() { ... return 0; }. Compilar y ejecutar solo después de -Wall sin errores.",
+  "example": "int main(){ return 0; }",
+  "keywords": [
+   "main",
+   "return",
+   "compilar",
+   "cpp"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026"
+ }
+]

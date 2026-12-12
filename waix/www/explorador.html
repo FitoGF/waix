@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WAIX · Archivos</title>
+<style>
+:root{--bg:#05060d;--card:#121628;--fg:#f1f5f9;--muted:#94a3b8;--border:rgba(148,163,184,.22);--acc:#22d3ee;--warn:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;font-size:15px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--border);padding:8px 10px}
+.fila{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button{background:#1e293b;color:var(--fg);border:1px solid #475569;border-radius:9px;padding:6px 10px;font-size:14px}
+button.p{background:var(--acc);color:#001;border:0}button.r{background:var(--warn);color:#000;border:0}
+#ruta{font-size:12px;color:var(--muted);word-break:break-all;margin-top:6px}
+#lista{padding:4px 0 90px}.it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.it .ic{font-size:22px;width:28px;text-align:center}.it .nm{flex:1;word-break:break-all}.it .mt{font-size:11px;color:var(--muted)}
+.aviso{padding:14px;color:var(--muted);text-align:center}
+#hoja{position:fixed;inset:0;display:none;z-index:10}#hoja .f{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#hoja .c{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:16px 16px 0 0;padding:12px;max-height:88vh;overflow:auto}
+#hoja .c button{width:100%;margin:4px 0;text-align:left;padding:10px}
+#ver{display:none;position:fixed;inset:0;background:var(--bg);z-index:20;flex-direction:column}
+#ver textarea{flex:1;width:100%;background:#0a0c18;color:var(--fg);border:0;padding:10px;font:13px monospace}
+#ver .cont{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}
+#ver img,#ver video{max-width:100%;max-height:100%}
+.it.sel{background:rgba(34,211,238,.16);box-shadow:inset 4px 0 0 var(--acc)}.it.sel .nm{color:var(--acc);font-weight:600}.it.sel .nm::after{content:' ✔';}
+.it:active{background:rgba(34,211,238,.10)}#raices button.act{background:var(--acc);color:#001;border-color:var(--acc);font-weight:600}
+.gira{display:inline-block;width:18px;height:18px;border:3px solid rgba(34,211,238,.25);border-top-color:var(--acc);border-radius:50%;animation:gira .8s linear infinite;vertical-align:middle}
+@keyframes gira{to{transform:rotate(360deg)}}
+#carga{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#carga .gira{width:26px;height:26px;margin-right:10px}
+#barraCarga{display:none;position:fixed;top:0;left:0;right:0;height:3px;z-index:31;background:linear-gradient(90deg,transparent,var(--acc),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:barra 1s linear infinite}
+@keyframes barra{from{background-position:-50% 0}to{background-position:150% 0}}
+#portapapeles{display:none;background:#334155;padding:6px 10px;font-size:13px}
+</style></head><body>
+<header>
+ <div class="fila"><button onclick="location.href='/'" title="Volver a Waix">⬅️ Waix</button><b style="flex:1">🗂️ Archivos</b>
+ <button onclick="subirNivel()" title="Subir un nivel">⬆️</button><button onclick="nuevaCarpeta()" title="Nueva carpeta">➕📁</button>
+ <button onclick="document.getElementById('fsub').click()" title="Subir archivo">📤</button></div>
+ <div class="fila" id="raices" style="margin-top:6px"></div>
+ <div id="ruta"></div>
+</header>
+<div id="barraCarga"></div><div id="carga"><span class="gira"></span><span id="cargaT">Cargando…</span></div>
+<div id="portapapeles"></div>
+<div id="lista"></div>
+<input type="file" id="fsub" multiple style="display:none" onchange="subirArchivos(this.files)">
+<div id="hoja"><div class="f" onclick="cerrarHoja()"></div><div class="c" id="hojaC"></div></div>
+<div id="ver"><div class="fila" style="padding:8px;background:var(--card)"><button onclick="cerrarVer()">✖️ Cerrar</button><b id="verN" style="flex:1;word-break:break-all;font-size:13px"></b><button class="p" id="verG" onclick="guardarTexto()" style="display:none">💾 Guardar</button></div><div class="cont" id="verC"></div></div>
+<script>
+function infoC(x){if(x.sin_acceso)return 'carpeta · 🔒 sin acceso';if(x.c===0)return 'carpeta vacía'+(PARCIAL?' (o con archivos ocultos por Android)':'');if(x.c==null)return 'carpeta';return 'carpeta · '+x.c+(x.c==1?' elemento':' elementos')+(x.t||!x.aprox?' · '+(x.aprox?'más de ':'')+tam(x.t):'')+(x.na?' · ⚠️ '+x.na+' sin acceso':'');}var PARCIAL=false;
+
+let RUTA=localStorage.getItem('waix_explorador_ruta')||'', DATOS=null, CLIP=null, SEL=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const une=(a,b)=>a.endsWith('/')?a+b:a+'/'+b;
+function tam(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
+function icono(n,d){if(d)return '📁';const e=n.split('.').pop().toLowerCase();
+ if(['jpg','jpeg','png','gif','webp','bmp'].includes(e))return '🖼️';if(['mp3','wav','ogg','m4a','opus','flac'].includes(e))return '🎵';
+ if(['mp4','webm','mkv','3gp','mov'].includes(e))return '🎬';if(['apk'].includes(e))return '📦';if(['zip','tar','gz','7z','rar'].includes(e))return '🗜️';
+ if(['py','js','html','css','json','sh','java','md','txt','csv','log','xml','kt','gradle'].includes(e))return '📝';return '📄';}
+let CARGAS=0,TCARGA=null,MARCA=localStorage.getItem('waix_explorador_marca')||'';
+function cargando(on,t){CARGAS=Math.max(0,CARGAS+(on?1:-1));const v=CARGAS>0;$('barraCarga').style.display=v?'block':'none';
+ if(v){if(t)$('cargaT').textContent=t;if(!TCARGA)TCARGA=setTimeout(()=>{if(CARGAS>0)$('carga').style.display='block';},250);}else{clearTimeout(TCARGA);TCARGA=null;$('carga').style.display='none';$('cargaT').textContent='Cargando…';}}
+function marcarFila(i){MARCA=DATOS&&DATOS.items[i]?une(RUTA,DATOS.items[i].n):'';localStorage.setItem('waix_explorador_marca',MARCA);
+ $('lista').querySelectorAll('.it').forEach((el,k)=>el.classList.toggle('sel',k===i));}
+async function api(u,o,t){cargando(true,t);try{return await api0(u,o);}finally{cargando(false);}}
+async function api0(u,o){const r=await fetch(u,o);let j={};try{j=await r.json();}catch(e){}if(!r.ok||j.ok===false)throw new Error(j.error||('error '+r.status));return j;}
+async function post(a,d){return api('/api/explorador/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});}
+async function ir(r){try{const j=await api('/api/explorador/listar?ruta='+encodeURIComponent(r||''));DATOS=j;RUTA=j.ruta;localStorage.setItem('waix_explorador_ruta',RUTA);pintar();refrescarC(j.ruta,0);}
+ catch(e){alert('No se pudo abrir: '+e.message);if(r)ir('');}}
+function refrescarC(r,n){if(n>=6||!DATOS||!DATOS.items.some(x=>x.aprox))return;setTimeout(async()=>{if(RUTA!==r)return;try{const j=await api('/api/explorador/listar?ruta='+encodeURIComponent(r));if(RUTA!==r)return;DATOS=j;pintar();refrescarC(r,n+1);}catch(e){}},4000);}
+function pintar(){const j=DATOS;PARCIAL=!!j.parcial;
+ let act='';j.raices.forEach(x=>{const rr=x.ruta.replace(/\/$/,'');if((j.ruta===rr||j.ruta.startsWith(rr+'/'))&&rr.length>act.length)act=rr;});
+ $('raices').innerHTML=j.raices.map(x=>'<button class="'+(x.ruta.replace(/\/$/,'')===act?'act':'')+'" onclick="ir(\''+esc(x.ruta)+'\')">'+esc(x.nombre)+'</button>').join('');
+ $('ruta').textContent=j.ruta+(j.escribible?'':'  · solo lectura');
+ let h=j.aviso?'<div class="aviso">'+esc(j.aviso)+'</div>':'';
+ if(!j.items.length&&!j.aviso)h+='<div class="aviso">Carpeta vacía</div>';
+ j.items.forEach((x,i)=>{h+='<div class="it'+(une(j.ruta,x.n)===MARCA?' sel':'')+'" onclick="tocar('+i+')"><span class="ic">'+icono(x.n,x.d)+'</span><span class="nm">'+esc(x.n)+'<div class="mt">'+(x.d?infoC(x):tam(x.t))+(x.m?' · '+new Date(x.m*1000).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'}):'')+'</div></span>'+(x.d?'':'<span onclick="event.stopPropagation();menu('+i+')">⋮</span>')+'</div>';});
+ $('lista').innerHTML=h; pintarClip();const s=$('lista').querySelector('.it.sel');if(s)s.scrollIntoView({block:'center'});}
+function subirNivel(){if(DATOS&&DATOS.padre){MARCA=RUTA;localStorage.setItem('waix_explorador_marca',MARCA);ir(DATOS.padre);}}
+function tocar(i){marcarFila(i);const x=DATOS.items[i];if(x.d)ir(une(RUTA,x.n));else menu(i);}
+function menu(i){marcarFila(i);const x=DATOS.items[i];SEL=une(RUTA,x.n);const w=DATOS.escribible;
+ let b='<b style="word-break:break-all">'+icono(x.n,x.d)+' '+esc(x.n)+'</b>';
+ if(!x.d)b+='<button onclick="ver()">👁️ Abrir / ver</button><button onclick="bajar()">⬇️ Descargar / abrir con otra app</button>';
+ else b+='<button onclick="cerrarHoja();ir(SEL)">📂 Entrar</button>';
+ b+='<button onclick="copiarRuta()">🔗 Copiar ruta</button><button onclick="marcar(\'copiar\')">📋 Copiar a…</button>';
+ if(w)b+='<button onclick="marcar(\'mover\')">✂️ Mover a…</button><button onclick="renombrar()">✏️ Renombrar</button><button class="r" onclick="quitar()">🗑️ Mover a la papelera</button>';
+ b+='<button onclick="cerrarHoja()">Cancelar</button>';$('hojaC').innerHTML=b;$('hoja').style.display='block';}
+function cerrarHoja(){$('hoja').style.display='none';}
+// mantener presionado una carpeta también abre el menú
+document.addEventListener('contextmenu',e=>{const it=e.target.closest('.it');if(!it)return;e.preventDefault();const i=[...$('lista').querySelectorAll('.it')].indexOf(it);if(i>=0)menu(i);});
+function bajar(){location.href='/api/explorador/bajar?ruta='+encodeURIComponent(SEL)+'&descargar=1';cerrarHoja();}
+function copiarRuta(){try{navigator.clipboard.writeText(SEL);}catch(e){}cerrarHoja();}
+async function ver(){cerrarHoja();const n=SEL.split('/').pop(),e=n.split('.').pop().toLowerCase(),u='/api/explorador/bajar?ruta='+encodeURIComponent(SEL);
+ $('verN').textContent=SEL;$('verG').style.display='none';const c=$('verC');c.innerHTML='<div class="aviso"><span class="gira"></span> Cargando…</div>';$('ver').style.display='flex';
+ if(['jpg','jpeg','png','gif','webp','bmp','svg'].includes(e)){c.innerHTML='<div class="aviso" id="verCarga"><span class="gira"></span> Cargando…</div><img src="'+u+'" style="display:none" onload="this.style.display=\'\';var z=document.getElementById(\'verCarga\');if(z)z.remove()" onerror="this.outerHTML=\'<div class=aviso>No se pudo abrir la imagen</div>\';var z=document.getElementById(\'verCarga\');if(z)z.remove()">';return;}
+ if(['mp4','webm','3gp','mov','mkv'].includes(e)){c.innerHTML='<video controls src="'+u+'"></video>';return;}
+ if(['mp3','wav','ogg','m4a','opus','flac'].includes(e)){c.innerHTML='<audio controls src="'+u+'"></audio>';return;}
+ try{const j=await api('/api/explorador/leer?ruta='+encodeURIComponent(SEL));
+  if(j.binario){const d=j.descripcion||{};c.innerHTML='<div class="aviso" style="text-align:left;max-width:520px;margin:20px auto;line-height:1.5"><div style="font-size:1.15em;margin-bottom:6px">🤖 Waix: esto es '+esc((d.tipo||'un archivo binario').replace(/^./,x=>x.toLowerCase()))+'.</div><div>📏 '+esc(d.tamano||'')+' · 🕒 '+esc(d.fecha||'')+'</div>'+(d.detalles||[]).map(x=>'<div>'+esc(x)+'</div>').join('')+(d.para_que?'<div style="margin-top:8px">🎯 Para qué sirve: '+esc(d.para_que)+'</div>':'')+'<div style="margin-top:10px">💡 '+esc(d.consejo||'')+'</div><button style="margin-top:12px" onclick="bajar()">⬇️ Descargar / abrir con otra app</button>'+(e==='apk'?'<div id="fichaApp" style="margin-top:14px"><span class="gira"></span> Buscando capturas y para qué sirve…</div>':'')+'</div>';if(e==='apk')fichaApp(SEL);return;}
+  c.innerHTML='<textarea id="verT" spellcheck="false"'+(j.escribible&&!j.cortado?'':' readonly')+'></textarea>';$('verT').value=j.texto+(j.cortado?'\n\n[… archivo muy largo, se muestra solo el comienzo]':'');
+  if(j.escribible&&!j.cortado)$('verG').style.display='';}catch(err){c.innerHTML='<div class="aviso">'+esc(err.message)+'</div>';}}
+async function fichaApp(ruta){const box=document.getElementById('fichaApp');if(!box)return;
+ try{const r=await fetch('/api/explorador/ficha?ruta='+encodeURIComponent(ruta));const f=await r.json();if(!document.getElementById('fichaApp'))return;
+  if(!f.hay){box.innerHTML=f.sin_internet?'📡 Sin internet: cuando haya conexión, Waix buscará capturas y para qué sirve esta app.':'🔎 No encontré más información pública de esta app.';return;}
+  const B=p=>'/api/explorador/bajar?ruta='+encodeURIComponent(p);let h='<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">'+(f.icono?'<img src="'+B(f.icono)+'" style="width:48px;height:48px;border-radius:10px">':'')+'<b style="font-size:1.1em">'+esc(f.app||f.paquete)+'</b></div>';
+  if(f.resumen)h+='<div>🎯 <b>Para qué sirve:</b> '+esc(f.resumen)+'</div>';
+  if(f.capturas&&f.capturas.length)h+='<div style="margin-top:8px">📸 Capturas en funcionamiento (toque una para agrandarla):</div><div style="display:flex;gap:8px;overflow-x:auto;padding:6px 0">'+f.capturas.map(c=>'<img src="'+B(c)+'" style="height:300px;border-radius:8px;flex:none;cursor:pointer" onclick="window.open(this.src)">').join('')+'</div>';
+  if(f.descripcion)h+='<details open style="margin-top:6px"><summary>📝 Más detalles</summary><div style="white-space:pre-line;margin-top:6px">'+esc(f.descripcion)+'</div></details>';
+  h+='<div style="margin-top:8px;opacity:.7;font-size:.85em">Fuente: '+esc(f.fuente||'')+(f.guardada?' · guardado en el teléfono (se ve sin internet)':' · guardado para verlo sin internet')+'</div>';box.innerHTML=h;
+ }catch(err){box.innerHTML='No pude buscar la ficha: '+esc(err.message);}}
+function cerrarVer(){$('ver').style.display='none';$('verC').innerHTML='';}
+async function guardarTexto(){if(!confirm('¿Guardar los cambios? Se deja una copia .bak-explorador.'))return;
+ try{await api('/api/explorador/guardar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ruta:SEL,texto:$('verT').value})},'Guardando…');alert('Guardado ✔️');ir(RUTA);}catch(e){alert('No se pudo guardar: '+e.message);}}
+async function renombrar(){const v=prompt('Nuevo nombre:',SEL.split('/').pop());cerrarHoja();if(!v)return;try{await post('renombrar',{ruta:SEL,nuevo:v});ir(RUTA);}catch(e){alert(e.message);}}
+async function quitar(){cerrarHoja();if(!confirm('¿Mover a la papelera?\n'+SEL+'\n(Se puede recuperar desde la carpeta papelera de Waix.)'))return;
+ try{await post('papelera',{ruta:SEL,confirm:true});ir(RUTA);}catch(e){alert(e.message);}}
+async function nuevaCarpeta(){if(!DATOS.escribible)return alert('Esta zona es de solo lectura.');const v=prompt('Nombre de la carpeta nueva:');if(!v)return;try{await post('carpeta',{ruta:RUTA,nombre:v});ir(RUTA);}catch(e){alert(e.message);}}
+function marcar(a){CLIP={a:a,ruta:SEL};cerrarHoja();pintarClip();}
+function pintarClip(){const p=$('portapapeles');if(!CLIP){p.style.display='none';return;}p.style.display='block';
+ p.innerHTML=(CLIP.a=='mover'?'✂️ Mover ':'📋 Copiar ')+esc(CLIP.ruta.split('/').pop())+' → vaya a la carpeta destino y toque <button class="p" onclick="pegar()">Pegar aquí</button> <button onclick="CLIP=null;pintarClip()">Cancelar</button>';}
+async function pegar(){try{await post(CLIP.a,{ruta:CLIP.ruta,destino:RUTA});CLIP=null;ir(RUTA);}catch(e){alert(e.message);}}
+async function subirArchivos(fs){if(!DATOS.escribible)return alert('Esta zona es de solo lectura.');
+ for(const f of fs){try{await api('/api/explorador/subir?dir='+encodeURIComponent(RUTA)+'&nombre='+encodeURIComponent(f.name),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:f},'Subiendo '+f.name+'…');}catch(e){alert(f.name+': '+e.message);}}
+ $('fsub').value='';ir(RUTA);}
+ir(RUTA);
+</script></body></html>

@@ -1,0 +1,249 @@
+[
+ {
+  "name": "átomo",
+  "module": "quimica",
+  "args": "materia",
+  "does": "Todo está hecho de átomos. Cada átomo tiene un núcleo con protones y neutrones, y electrones alrededor. El número de protones define el elemento.",
+  "example": "Hidrógeno: 1 protón.",
+  "keywords": [
+   "atomo",
+   "atomos",
+   "proton",
+   "neutron",
+   "electron",
+   "nucleo",
+   "quimica"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "elemento y tabla periódica",
+  "module": "quimica",
+  "args": "elementos",
+  "does": "Un elemento es un tipo de átomo (oxígeno, carbono, hierro). La tabla periódica los ordena por número de protones; hoy hay 118 conocidos.",
+  "example": "O = oxígeno, C = carbono, Fe = hierro.",
+  "keywords": [
+   "elemento",
+   "elementos",
+   "tabla",
+   "periodica",
+   "simbolo",
+   "quimica"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "molécula y compuesto",
+  "module": "quimica",
+  "args": "uniones",
+  "does": "Una molécula son átomos unidos. Un compuesto une elementos distintos en proporción fija: el agua (H2O) son 2 hidrógenos y 1 oxígeno.",
+  "example": "H2O, CO2, NaCl (sal).",
+  "keywords": [
+   "molecula",
+   "compuesto",
+   "enlace",
+   "formula",
+   "h2o",
+   "agua"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "estados de la materia",
+  "module": "quimica",
+  "args": "sólido, líquido, gas",
+  "does": "La materia suele estar en sólido, líquido o gas. Al calentar pasa de sólido a líquido (fusión) y de líquido a gas (evaporación); al enfriar, al revés.",
+  "example": "El hielo se funde a 0 °C; el agua hierve a 100 °C al nivel del mar.",
+  "keywords": [
+   "estado",
+   "solido",
+   "liquido",
+   "gas",
+   "fusion",
+   "evaporacion",
+   "hervir",
+   "congelar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "mezcla y solución",
+  "module": "quimica",
+  "args": "mezclas",
+  "does": "En una mezcla las sustancias no se unen químicamente y se pueden separar (filtrar, evaporar). Una solución es una mezcla pareja, como sal disuelta en agua.",
+  "example": "Agua con sal: se separa evaporando.",
+  "keywords": [
+   "mezcla",
+   "solucion",
+   "disolver",
+   "soluto",
+   "solvente",
+   "separar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "reacción química",
+  "module": "quimica",
+  "args": "cambio",
+  "does": "En una reacción química unas sustancias se transforman en otras nuevas. Señales: cambio de color, gas, calor o luz. La masa total se conserva.",
+  "example": "Hierro + oxígeno + agua → óxido.",
+  "keywords": [
+   "reaccion",
+   "quimica",
+   "cambio",
+   "oxidacion",
+   "combustion",
+   "masa"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "ácidos y bases (pH)",
+  "module": "quimica",
+  "args": "pH",
+  "does": "El pH mide lo ácido o básico de 0 a 14: 7 es neutro (agua pura), menos de 7 ácido (limón, vinagre), más de 7 básico (bicarbonato, lavandina).",
+  "example": "Limón pH ~2; jabón ~9-10.",
+  "keywords": [
+   "acido",
+   "base",
+   "basico",
+   "alcalino",
+   "ph",
+   "neutro",
+   "vinagre",
+   "bicarbonato"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "neutralización",
+  "module": "quimica",
+  "args": "ácido + base",
+  "does": "Un ácido y una base se neutralizan y forman sal y agua. Por eso el bicarbonato calma un poco la acidez y reacciona con vinagre haciendo burbujas de CO2.",
+  "example": "Vinagre + bicarbonato → burbujas.",
+  "keywords": [
+   "neutralizar",
+   "neutralizacion",
+   "bicarbonato",
+   "vinagre",
+   "burbujas",
+   "co2"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "oxidación",
+  "module": "quimica",
+  "args": "óxido",
+  "does": "La oxidación es una reacción con oxígeno: el hierro se oxida, la manzana cortada se pone marrón y el fuego es una oxidación rápida (combustión).",
+  "example": "Pintura o aceite protegen el hierro.",
+  "keywords": [
+   "oxidacion",
+   "oxido",
+   "oxigeno",
+   "herrumbre",
+   "combustion",
+   "fuego"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "seguridad con productos de limpieza",
+  "module": "quimica",
+  "args": "peligro",
+  "does": "Nunca mezclar lavandina (cloro) con amoníaco ni con ácidos o vinagre: liberan gases tóxicos. Usar en lugar ventilado, con guantes, y guardar lejos de niños.",
+  "example": "«No mezcle cloro con amoníaco.»",
+  "keywords": [
+   "lavandina",
+   "cloro",
+   "agua sanitaria",
+   "amoniaco",
+   "limpieza",
+   "toxico",
+   "mezclar",
+   "guantes"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "química en la cocina",
+  "module": "quimica",
+  "args": "cocina",
+  "does": "Cocinar es química: el dorado de la carne y el pan es la reacción de Maillard, la levadura produce CO2 que infla la masa y el ácido del limón 'cocina' el pescado del ceviche.",
+  "example": "Pan: levadura → CO2 → masa inflada.",
+  "keywords": [
+   "maillard",
+   "levadura",
+   "dorar",
+   "fermentacion",
+   "cocina",
+   "quimica"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "agua",
+  "module": "quimica",
+  "args": "molécula clave",
+  "does": "El agua (H2O) disuelve muchísimas sustancias, por eso se llama solvente universal. Hierve a 100 °C al nivel del mar y a menos temperatura en la montaña.",
+  "example": "En altura el agua hierve antes de 100 °C.",
+  "keywords": [
+   "agua",
+   "h2o",
+   "solvente",
+   "hervir",
+   "altura"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "Grupos y periodos tabla periódica",
+  "module": "quimica",
+  "args": "Tabla periódica: grupos y periodos",
+  "does": "Los periodos son filas horizontales (7) y los grupos son columnas verticales (18) que agrupan elementos con propiedades químicas similares.",
+  "example": "El grupo 1 contiene los metales alcalinos, como el sodio (Na).",
+  "keywords": [
+   "grupos",
+   "periodos",
+   "tabla",
+   "periódica",
+   "elementos",
+   "químicos",
+   "familias",
+   "químicas",
+   "columna",
+   "fila"
+  ],
+  "probado": "nutrido 07/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Tabla periódica de los elementos (https://es.wikipedia.org/?curid=2797); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-07",
+  "origen": "nutrir",
+  "detalle": "La tabla periódica está organizada en siete periodos, que representan niveles de energía de los electrones externos. Cada periodo inicia con un metal alcalino y termina con un gas noble, mostrando variaciones en propiedades como electronegatividad y radio atómico. Los dieciocho grupos son columnas verticales; los elementos dentro de un mismo grupo comparten configuración electrónica de valencia y, por tanto, comportamientos químicos semejantes. Algunos grupos poseen nombres tradicionales: el grupo 1 (metales alcalinos), el 2 (metales alcalinotérreos), el 17 (halógenos) y el 18 (gases nobles). La disposición permite predecir reactividad, estados de oxidación y tipos de enlaces, facilitando la comprensión de tendencias periódicas como la energía de ionización y la afinidad electrónica."
+ },
+ {
+  "name": "Reacciones redox básicas",
+  "module": "quimica",
+  "args": "Reacciones de oxidación y reducción",
+  "does": "Una reacción redox implica transferencia de electrones entre reactivos; el agente oxidante gana electrones y se reduce, mientras que el agente reductor pierde electrones y se oxida, cambiando sus estados de oxidación.",
+  "example": "2 Fe + 3 Cl₂ → 2 FeCl₃ (Fe oxidado, Cl₂ reducido)",
+  "keywords": [
+   "reacciones",
+   "redox",
+   "básicas",
+   "reacción",
+   "oxidación",
+   "reducción",
+   "agente",
+   "oxidante",
+   "reductor",
+   "transferencia",
+   "electrones"
+  ],
+  "probado": "nutrido 09/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Reducción-oxidación (https://es.wikipedia.org/?curid=259648); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-09",
+  "origen": "nutrir",
+  "detalle": "En una reacción de oxidación‑reducción, también llamada reacción rédox, se transfiere al menos un electrón de un reactante (agente reductor) a otro (agente oxidante). El agente que pierde electrones aumenta su número de oxidación y se dice que se oxida; el que los recibe disminuye su número de oxidación y se reduce. Estas transformaciones obedecen la conservación de la carga total: el número de electrones cedidos es igual al número aceptado. En la práctica, los agentes oxidantes son sustancias con alta afinidad electrónica, como el oxígeno, el cloro o los iones metálicos en alto estado de oxidación; los reductores poseen electrones fácilmente disponibles, como metales alcalinos o compuestos con hidrógeno en bajo estado de oxidación. Las reacciones redox son la base de procesos biológicos (respiración, fotosíntesis), industriales (corrosión, galvanoplastia) y de generación de energía (pilas, celdas de combustible)."
+ }
+]

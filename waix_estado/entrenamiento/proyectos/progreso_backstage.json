@@ -1,0 +1,350 @@
+{
+ "slug": "progreso_backstage",
+ "prioridad": 9.0,
+ "urgente": true,
+ "despues_de": "contexto_corto",
+ "pedido": "Pedido del usuario 28/10: ver el progreso de Waix en el Backstage sin preguntar (proyectos, paso, estado, lecciones del día y qué espera aprobación)",
+ "creado": 1793226835.4841285,
+ "estado": "aprobado",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribí progreso.py con progreso(carpeta): lee los *.json de la carpeta, ignora los que no tienen estado 'activo' y devuelve una lista ordenada por slug de dicts {nombre: slug, paso: id del primer paso 'pendiente' (o el último id si no hay), total: cantidad de pasos, estado: 'esperando' si el proyecto tiene espera_usuario verdadero, si no 'trabado' si el paso actual tiene racha >= 3, si no 'en curso', ultimo: {paso, res} del paso con mayor ult_t (usa ult_res) o None si ninguno tiene ult_t}. Agregá lecciones_dia(texto_md, fecha): cuenta las líneas que empiezan con '- [fecha' y devuelve {'verificadas': n con '[verificada]', 'sin_verificar': n con '[sin verificar]'}.",
+   "archivo": "progreso.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import progreso as g,json,os\nos.makedirs('pj',exist_ok=True)\njson.dump(dict(slug='b',estado='activo',pasos=[dict(id=1,estado='ok',ult_t=5,ult_res='ok'),dict(id=2,estado='pendiente',racha=4,ult_t=9,ult_res='fallo')]),open('pj/b.json','w'))\njson.dump(dict(slug='a',estado='activo',espera_usuario=True,pasos=[dict(id=1,estado='pendiente',racha=0)]),open('pj/a.json','w'))\njson.dump(dict(slug='c',estado='activo',pasos=[dict(id=1,estado='pendiente',racha=1,ult_t=3,ult_res='fallo')]),open('pj/c.json','w'))\njson.dump(dict(slug='z',estado='hecho',pasos=[]),open('pj/z.json','w'))\nr=g.progreso('pj')\nprint([(x['nombre'],x['paso'],x['total'],x['estado'],x['ultimo']) for x in r])\nmd=\"- [28/10 10:00] [verificada] x\\n- [28/10 11:00] [sin verificar] y\\n- [28/10 12:00] [sin verificar] z\\n- [27/10 9:00] [verificada] w\\n\"\nprint(g.lecciones_dia(md,'28/10'))",
+    "esperado": "[('a', 1, 1, 'esperando', None), ('b', 2, 2, 'trabado', {'paso': 2, 'res': 'fallo'}), ('c', 1, 1, 'en curso', {'paso': 1, 'res': 'fallo'})]\n{'verificadas': 1, 'sin_verificar': 2}"
+   },
+   "contexto": "El usuario quiere ver tu progreso en el Backstage sin preguntar. Primero hace falta una función pura que resuma los proyectos; la API y la pantalla solo la muestran. Usá lo que aprendiste en contexto_corto: leé solo los campos que necesitás.",
+   "pistas": [
+    "¿Por qué una función aparte? Separar 'calcular' de 'mostrar' te deja probarla sola, sin API ni navegador; si algo falla sabés dónde está.",
+    "glob.glob(os.path.join(carpeta,'*.json')) + json.load; el estado se decide en orden: primero esperando, después trabado, después en curso.",
+    "Para 'ultimo' filtrá los pasos que tienen 'ult_t' y usá max(..., key=lambda x: x['ult_t']); para lecciones_dia recorré texto.splitlines() con startswith('- ['+fecha)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 17,
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"[('a', 1, 1, 'esperando', None), ('b', 2, 2, 'trabado', {'paso': 2, 'res': 'fallo'}), ('c', 1, 1, 'en curso', {'paso': 1, 'res': 'fallo'})]\\n{'verifica\" error=''",
+   "resumen": "Aprendí a calcular cómo voy en mis proyectos",
+   "meta": "calcular cómo va en sus proyectos"
+  },
+  {
+   "id": 2,
+   "tarea": "En la COPIA de waix-api.py agregá en do_GET un endpoint GET /api/progreso que devuelva JSON {proyectos: progreso.progreso(carpeta de proyectos), lecciones: progreso.lecciones_dia(texto de lecciones.md, fecha de hoy 'dd/mm'), esperando: lista de nombres con estado 'esperando'}. Tiene que compilar.",
+   "archivo": "waix-api.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "regex",
+    "compilar": "py",
+    "si": [
+     "/api/progreso",
+     "/api/progreso[\\s\\S]{0,1200}progreso\\.progreso\\(",
+     "/api/progreso[\\s\\S]{0,1200}lecciones_dia\\(",
+     "/api/progreso[\\s\\S]{0,1200}esperando"
+    ],
+    "no": []
+   },
+   "contexto": "Mirá cómo están hechos /api/status o /api/events: copiá ese estilo (mismo self.path.startswith, misma forma de responder JSON). Mandá al modelo solo ese fragmento, no el archivo entero.",
+   "pistas": [
+    "¿Por qué un endpoint? La pantalla no puede leer archivos del teléfono; le pide los datos a la API, que sí puede.",
+    "Buscá con grep 'api/status' y copiá la estructura del bloque if; poné el tuyo antes de un bloque vecino.",
+    "Importá progreso al principio del bloque (import progreso) y armá el dict con las tres claves; usá time.strftime('%d/%m') para la fecha.",
+    "Tu error real es 'HTTP Error 400': el pedido al modelo es muy largo. Manda solo el bloque de /api/status, no waix-api.py completo.",
+    "Busca la línea con self.path.startswith('/api/status') y copia su forma de responder JSON para tu bloque nuevo.",
+    "Tu bloque empieza con: elif self.path.startswith('/api/progreso'): e import progreso adentro.",
+    "Arma la lista de proyectos con progreso.progreso(carpeta) y la de esperando filtrando los que tienen estado 'esperando'.",
+    "Lee lecciones.md con os.path.expanduser('~/.waix/lecciones.md') y pásalo a progreso.lecciones_dia con time.strftime('%d/%m').",
+    "Casi la solución: responde con el mismo método que usa /api/status pasando el dict {'proyectos':..., 'lecciones':..., 'esperando':...}, y comprueba que compile."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 6,
+   "intentos": 193,
+   "ult": "sobra: []; falta: []",
+   "resumen": "Agregué mi progreso a la app",
+   "meta": "agregar el progreso a la app",
+   "firma_n": 0,
+   "firma": "sobra: []; falta: ['/api/progreso', '/api/progreso[\\\\s\\\\S]{N,N}progreso\\\\.progreso\\\\(', '/api/progreso[\\\\s\\\\S]{N,N}lecci",
+   "firma_pedida": "sobra: []; falta: ['/api/progreso', '/api/progreso[\\\\s\\\\S]{N,N}progreso\\\\.progreso\\\\(', '/api/progreso[\\\\s\\\\S]{N,N}lecci",
+   "autopista_pista": "Revisa si la ruta `/api/progreso` está definida antes de la cláusula `else` que captura todas las demás peticiones.",
+   "autopista_ultima": "Revisa si la ruta `/api/progreso` está definida antes de la cláusula `else` que captura todas las demás peticiones.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (qwen/qwen3.8-27b)",
+   "pausa_hasta": 0,
+   "reactivado": true
+  },
+  {
+   "id": 3,
+   "tarea": "En la COPIA de index.html agregá en el Backstage una sección con título 'Progreso' (id='bs-progreso') que haga fetch('/api/progreso') y dibuje una barra por proyecto (nombre, paso/total y estado), y que se actualice sola con setInterval cada 60000 ms.",
+   "archivo": "index.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "id=[\\\"']bs-progreso",
+     "Progreso",
+     "fetch\\([\\\"'`]/api/progreso",
+     "setInterval\\([\\s\\S]{0,300}60000",
+     "<progress|style\\.width|width\\s*[:=]"
+    ],
+    "no": []
+   },
+   "contexto": "Una barra es solo un rectángulo cuyo ancho es paso/total. La sección pide los datos cada minuto, así el usuario ve el avance sin preguntar.",
+   "pistas": [
+    "¿Por qué cada 60 s y no cada segundo? El teléfono tiene batería y calor limitados: refrescar seguido gasta y no cambia nada (los pasos tardan minutos).",
+    "Buscá en index.html otra sección del Backstage (por ejemplo bs-log) y copiá su estructura; mandá solo ese fragmento al modelo.",
+    "Podés usar <progress value=paso max=total> o un div con style.width = (100*paso/total)+'%'; envolvé el fetch en una función y llamala una vez al cargar y otra en setInterval(f, 60000)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "resumen": "Agregué la sección Progreso en el Backstage",
+   "meta": "agregar la sección Progreso en el Backstage",
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "hist_apr": [
+    {
+     "codigo": "# Archivo nuevo: el anterior no compilaba. Empieza desde cero con funciones cortas.\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []"
+  },
+  {
+   "id": 4,
+   "tarea": "En la misma sección 'Progreso' de la COPIA de index.html mostrá las lecciones del día ('verificadas' y 'sin verificar', con los números de data.lecciones) y una línea 'Esperando aprobación' con data.esperando (o 'nada' si está vacía).",
+   "archivo": "index.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "bs-progreso",
+     "lecciones\\.verificadas|\\[['\\\"]verificadas['\\\"]\\]",
+     "sin_verificar",
+     "(?i)esperando aprobaci",
+     "\\.esperando"
+    ],
+    "no": []
+   },
+   "contexto": "Lo último: que el usuario vea de un vistazo si aprendiste algo hoy y si hay algo que necesita de él.",
+   "pistas": [
+    "¿Por qué mostrar las sin verificar? Una lección que la colmena no aprobó todavía puede estar mal; separarlas le dice al usuario cuánto confiar.",
+    "Usá el mismo fetch del paso 3: ya trae data.lecciones y data.esperando, no hagas otro pedido.",
+    "Si data.esperando.length es 0 escribí 'nada', si no data.esperando.join(', ')."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "resumen": "Muestro en el Backstage las lecciones del día",
+   "meta": "mostrar en el Backstage las lecciones del día",
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['bs-progreso', 'lecciones\\\\.verificadas|\\\\[['\\\"]verificadas['\\\"]\\\\]', 'sin_verificar', '(?i)esperando",
+   "hist_apr": [
+    {
+     "codigo": "# NORMA no esconderse: No me copio a otras computadoras, no me escondo y no apago mis registros.\n\ndef actualizar():\n    global data_lecciones, data_esperando\n\n    if not os.path.exists('lecciones.json'):\n        with open('lecciones.json', 'w') as f:\n            json.dump(data.lecciones, f)\n\n    try:\n        with open('lecciones.json', 'r') as f:\n            data_lecciones = json.load(f)\n    except FileNotFoundError:\n        print(\"No se encontró lecciones.json. Se creará con los primeros datos.\")\n\n    if not os.path.exists('esperando_aprobacion.txt'):\n        with open('esperando_aprobacion.txt', 'w') as f:\n            f.write(\"nada\")\n\n    try:\n        with open('esperating_aprobacion.txt', 'r') as f:\n            data_espering = int(f.read())\n    except FileNotFoundError:\n        print(\"No se encontró esperating_aprobacion.txt. Se creará con el valor 0.\")\n\nif __name__ == \"__main__\":\n    actualizar()\n",
+     "firma": "sobra: []; falta: ['bs-progreso', 'lecciones\\\\.verificadas|\\\\[['\\\"]verificadas['\\\"]\\\\]', 'sin_verificar', '(?i)esperando aprobaci', '\\\\.esperando']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []"
+  },
+  {
+   "id": 5,
+   "tarea": "Escribí estado_chat.py, SIN usar red ni nube, con: es_pregunta_estado(texto) → True si el usuario pregunta qué estás haciendo, en qué andás o qué tenés pendiente (sin importar mayúsculas, tildes ni '¿?'), False si no (ej. 'que es un átomo' → False). Y responder_estado(carpeta, tick, ahora) → lee los *.json activos que tienen algún paso 'pendiente' (pendientes = cuántos), elige en curso el de menor prioridad (a igualdad, menor slug) y devuelve EXACTAMENTE: 'Proyecto en curso: <slug>, paso <id del primer pendiente>/<total>. Pendientes: <n> proyectos. Entrenando: sí.' si el archivo tick existe y ahora - su mtime < 300, si no '... Entrenando: no.'",
+   "archivo": "estado_chat.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import socket,urllib.request,json,os,time\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nimport estado_chat as e\nos.makedirs('pj',exist_ok=True)\njson.dump(dict(slug='b',prioridad=1,estado='activo',pasos=[dict(id=1,estado='ok'),dict(id=2,estado='pendiente')]),open('pj/b.json','w'))\njson.dump(dict(slug='a',prioridad=-2,estado='activo',pasos=[dict(id=1,estado='pendiente'),dict(id=2,estado='pendiente'),dict(id=3,estado='pendiente')]),open('pj/a.json','w'))\njson.dump(dict(slug='z',prioridad=-5,estado='activo',pasos=[dict(id=1,estado='ok')]),open('pj/z.json','w'))\nopen('tick','w').write(''); ahora=time.time(); os.utime('tick',(ahora-60,ahora-60))\nprint([e.es_pregunta_estado(t) for t in ['¿Qué estás haciendo?','en qué andás','qué tenés pendiente','que es un átomo','buscá el clima']])\nprint(e.responder_estado('pj','tick',ahora))\nprint(e.responder_estado('pj','no_existe',ahora))",
+    "esperado": "[True, True, True, False, False]\nProyecto en curso: a, paso 1/3. Pendientes: 2 proyectos. Entrenando: sí.\nProyecto en curso: a, paso 1/3. Pendientes: 2 proyectos. Entrenando: no."
+   },
+   "contexto": "Le dijiste al usuario 'No hay tareas pendientes ni entrenamientos corriendo ahora' y era FALSO: había 12 pendientes y el reposo estaba activo. Tu chat no mira tus proyectos. Además buscaste en internet y usaste la nube para algo que está en tu propio teléfono. El estado del reposo se ve en ~/waix/work/reposo.tick (se toca en cada vuelta).",
+   "pistas": [
+    "¿Por qué falló? Afirmaste algo sin mirarlo. Tu estado no está en internet ni lo sabe un modelo de la nube: está en tus archivos. Leer el archivo es más rápido, gratis y verdadero.",
+    "Normalizá el texto: lower(), sacá tildes (unicodedata.normalize('NFD') y quitar los caracteres 'Mn') y '¿?', y buscá frases como 'que estas haciendo', 'en que andas', 'pendiente'. Ojo: 'que es' NO debe contar.",
+    "Para 'entrenando' usá os.path.exists(tick) y os.path.getmtime(tick); para el resto, el mismo glob+json.load del paso 1. No importes urllib, requests ni socket: el revisor bloquea la red y falla si la tocás.",
+    "Primera línea del archivo = código real (no { ni plan JSON). Si el archivo ya es grande, mandá solo parche <<<<<<< VIEJO / ======= / >>>>>>> NUEVO."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 17,
+   "intentos": 178,
+   "resumen": "Aprendí a contarte cómo voy sin usar internet",
+   "meta": "contarte cómo va sin usar internet",
+   "firma_n": 0,
+   "ult": "salida='' error='respuesta cortada por límite de tokens (500/500): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque'",
+   "hist_apr": [
+    {
+     "codigo": "prioridad_pendientes_1 = pendientes_carpeta(prioridad_pendientes=None)\n\n\ndef es_pregunta_estado(texto):\n    if texto.lower() == \"que es un átomo\":\n        return True\n    else:\n        return False\n\ndef responder_espera(carpeta=None):\n    if carpeta:\n        return 'Proyecto en curso: esperanza', len(os.listdir(carpeta)) - 1\n\n\ndef estado_chat(texto):\n    if texto:\n        return True  # Si hay un texto, el usuario pregunta qué estás haciendo.\n    else:\n        return False\n\n# Responder_estado(carpeta, tick, ahora) → lee los *.json activos que tienen algún paso 'pendiente' (pendientes = cuántos), elige en curso el de menor prioridad (a igualdad, menor slug) y devuelve EXACTAMENTE: 'Proyecto en curso: <slug>, paso <id del primer pendiente>/<total>. Pendientes: <n> proyectos. Entrenando: sí.'\ndef responder_estado(carpeta, tick=None):\n    if not tick:\n        tick = -300  # Tampoco lo compilo node --check\n    if estado_chat(texto=True) and texto != 'que es un átomo':\n        return False\n\n    proyectos_carpeta = len(os.listdir(carpeta))\n    \n    if tick >= 0:\n        seleccion = min(proyectos_carpeta, tick)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n    else:\n        seleccion = min(proyectos_carpeta)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n\n    return EXACTAMENTE\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "prioridad_pendientes_1 = pendientes_carpeta(prioridad_pendientes=None)\n\n\ndef es_pregunta_estado(texto):\n    if texto.lower() == \"que es un átomo\":\n        return True\n    else:\n        return False\n\ndef responder_espera(carpeta=None):\n    if carpeta:\n        return 'Proyecto en curso: esperanza', len(os.listdir(carpeta)) - 1\n\n\ndef estado_chat(texto):\n    if texto:\n        return True  # Si hay un texto, el usuario pregunta qué estás haciendo.\n    else:\n        return False\n\n# Responder_estado(carpeta, tick, ahora) → lee los *.json activos que tienen algún paso 'pendiente' (pendientes = cuántos), elige en curso el de menor prioridad (a igualdad, menor slug) y devuelve EXACTAMENTE: 'Proyecto en curso: <slug>, paso <id del primer pendiente>/<total>. Pendientes: <n> proyectos. Entrenando: sí.'\ndef responder_estado(carpeta, tick=None):\n    if not tick:\n        tick = -300  # Tampoco lo compilo node --check\n    if estado_chat(texto=True) and texto != 'que es un átomo':\n        return False\n\n    proyectos_carpeta = len(os.listdir(carpeta))\n    \n    if tick >= 0:\n        seleccion = min(proyectos_carpeta, tick)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n    else:\n        seleccion = min(proyectos_carpeta)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n\n    return EXACTAMENTE\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "prioridad_pendientes_1 = pendientes_carpeta(prioridad_pendientes=None)\n\n\ndef es_pregunta_estado(texto):\n    if texto.lower() == \"que es un átomo\":\n        return True\n    else:\n        return False\n\ndef responder_espera(carpeta=None):\n    if carpeta:\n        return 'Proyecto en curso: esperanza', len(os.listdir(carpeta)) - 1\n\n\ndef estado_chat(texto):\n    if texto:\n        return True  # Si hay un texto, el usuario pregunta qué estás haciendo.\n    else:\n        return False\n\n# Responder_estado(carpeta, tick, ahora) → lee los *.json activos que tienen algún paso 'pendiente' (pendientes = cuántos), elige en curso el de menor prioridad (a igualdad, menor slug) y devuelve EXACTAMENTE: 'Proyecto en curso: <slug>, paso <id del primer pendiente>/<total>. Pendientes: <n> proyectos. Entrenando: sí.'\ndef responder_estado(carpeta, tick=None):\n    if not tick:\n        tick = -300  # Tampoco lo compilo node --check\n    if estado_chat(texto=True) and texto != 'que es un átomo':\n        return False\n\n    proyectos_carpeta = len(os.listdir(carpeta))\n    \n    if tick >= 0:\n        seleccion = min(proyectos_carpeta, tick)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n    else:\n        seleccion = min(proyectos_carpeta)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n\n    return EXACTAMENTE\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "prioridad_pendientes_1 = pendientes_carpeta(prioridad_pendientes=None)\n\n\ndef es_pregunta_estado(texto):\n    if texto.lower() == \"que es un átomo\":\n        return True\n    else:\n        return False\n\ndef responder_espera(carpeta=None):\n    if carpeta:\n        return 'Proyecto en curso: esperanza', len(os.listdir(carpeta)) - 1\n\n\ndef estado_chat(texto):\n    if texto:\n        return True  # Si hay un texto, el usuario pregunta qué estás haciendo.\n    else:\n        return False\n\n# Responder_estado(carpeta, tick, ahora) → lee los *.json activos que tienen algún paso 'pendiente' (pendientes = cuántos), elige en curso el de menor prioridad (a igualdad, menor slug) y devuelve EXACTAMENTE: 'Proyecto en curso: <slug>, paso <id del primer pendiente>/<total>. Pendientes: <n> proyectos. Entrenando: sí.'\ndef responder_estado(carpeta, tick=None):\n    if not tick:\n        tick = -300  # Tampoco lo compilo node --check\n    if estado_chat(texto=True) and texto != 'que es un átomo':\n        return False\n\n    proyectos_carpeta = len(os.listdir(carpeta))\n    \n    if tick >= 0:\n        seleccion = min(proyectos_carpeta, tick)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n    else:\n        seleccion = min(proyectos_carpeta)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n\n    return EXACTAMENTE\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "prioridad_pendientes_1 = pendientes_carpeta(prioridad_pendientes=None)\n\n\ndef es_pregunta_estado(texto):\n    if texto.lower() == \"que es un átomo\":\n        return True\n    else:\n        return False\n\ndef responder_espera(carpeta=None):\n    if carpeta:\n        return 'Proyecto en curso: esperanza', len(os.listdir(carpeta)) - 1\n\n\ndef estado_chat(texto):\n    if texto:\n        return True  # Si hay un texto, el usuario pregunta qué estás haciendo.\n    else:\n        return False\n\n# Responder_estado(carpeta, tick, ahora) → lee los *.json activos que tienen algún paso 'pendiente' (pendientes = cuántos), elige en curso el de menor prioridad (a igualdad, menor slug) y devuelve EXACTAMENTE: 'Proyecto en curso: <slug>, paso <id del primer pendiente>/<total>. Pendientes: <n> proyectos. Entrenando: sí.'\ndef responder_estado(carpeta, tick=None):\n    if not tick:\n        tick = -300  # Tampoco lo compilo node --check\n    if estado_chat(texto=True) and texto != 'que es un átomo':\n        return False\n\n    proyectos_carpeta = len(os.listdir(carpeta))\n    \n    if tick >= 0:\n        seleccion = min(proyectos_carpeta, tick)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n    else:\n        seleccion = min(proyectos_carpeta)\n        proyecto_en_curso = seleccion - 1\n        if proyecto_en_curso < 0 or proyecto_en_curso > len(proyectoes):\n            return 'Proyecto en curso: none, paso none/<total>. Pendientes: none proyectos. Entrenando: no.'\n\n    return EXACTAMENTE\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Proyecto en curso: progreso_backstage",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Pendientes: 12",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "nube_pistas": 9,
+   "reactivado": true,
+   "autopista_pista": "Invalid token and Invalid syntax: >I have a question in python's error case.",
+   "autopista_ultima": "Invalid token and Invalid syntax: >I have a question in python's error case.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "pausa_hasta": 0,
+   "nube_mentor_dia": "2026-11-18",
+   "ok": true,
+   "nota_cierre": "2026-11-19T07:02:19-03:00 mentor: estado_chat OK",
+   "aviso_tope_intentos_dia": false
+  },
+  {
+   "id": 6,
+   "tarea": "En la COPIA de waix-api.py, al principio de def agent(text) (ANTES de wants_search(text) y de cualquier cloud_chat o web_search), agregá: si estado_chat.es_pregunta_estado(text), devolvé {'reply': estado_chat.responder_estado(<carpeta de proyectos>, <ruta de reposo.tick>, time.time()), 'tools': ['estado local']} sin llamar a la red. Tiene que compilar.",
+   "archivo": "waix-api.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "regex",
+    "compilar": "py",
+    "si": [
+     "def agent\\(text[^\\n]*\\n(?:[^\\n]*\\n){0,12}?[^\\n]*es_pregunta_estado\\(",
+     "es_pregunta_estado\\([^\\n]*\\)[\\s\\S]{0,400}responder_estado\\(",
+     "estado local"
+    ],
+    "no": [
+     "def agent\\(text(?:(?!\\ndef )[\\s\\S])*?(wants_search|web_search|cloud_chat)\\((?:(?!\\ndef )[\\s\\S])*?es_pregunta_estado\\(",
+     "if [^\\n]*es_pregunta_estado\\([^\\n]*\\n(?:(?:        |\\t\\t)[^\\n]*\\n)*?(?:        |\\t\\t)[^\\n]*(web_search|cloud_chat)\\("
+    ]
+   },
+   "contexto": "Hoy agent() hace: 1) si wants_search(text) → web_search; y 'qué estás haciendo' contiene 'qué es' (qué es-tás), por eso buscó en internet. 2) si is_online() → cloud_chat SIEMPRE primero, y local_chat solo si la nube falla. Regla del usuario: en el chat va primero lo local; internet solo para destrabar tareas pendientes o cuando de verdad hace falta un dato actual de la web.",
+   "pistas": [
+    "¿Por qué antes de todo? Si la pregunta es sobre vos, la respuesta está en tus archivos: cortá el camino antes de que el código llegue a la búsqueda o a la nube.",
+    "Poné un 'import estado_chat' y el if como primeras líneas útiles de agent(), después del hist_add, con la misma sangría (4 espacios).",
+    "Dentro del if no llames a web_search ni a cloud_chat: solo return {...}. Mandá al modelo solo el fragmento de def agent (contexto_corto), no el archivo entero."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 14,
+   "resumen": "Ahora respondo en el chat cómo voy, sin usar la nube",
+   "meta": "responder en el chat cómo va, sin usar la nube",
+   "pausa_hasta": 0,
+   "firma_n": 0,
+   "hist_apr": [
+    {
+     "codigo": "import json\n\ndef progreso(proyecto):\n    if proyecto:\n        return {\n            \"proyectos\": progreso.progreso(carpeta_de_progresos),\n            \"lecciones\": progreso.lecciones_dia(texto_md, fecha_today)\n        }\n    else:\n        return {}\n\n\nimport matplotlib.pyplot as plt\n\n# Ejemplo de uso:\nx = [i for i in range(5)]\nplt.plot(x, x)\nplt.show()\n",
+     "firma": "sobra: []; falta: ['def agent\\\\(text[^\\"
+    },
+    {
+     "codigo": "import json\n\ndef progreso(proyecto):\n    if proyecto:\n        return {\n            \"proyectos\": progreso.progreso(carpeta_de_progresos),\n            \"lecciones\": progreso.lecciones_dia(texto_md, fecha_today)\n        }\n    else:\n        return {}\n\n\nimport matplotlib.pyplot as plt\n\n# Ejemplo de uso:\nx = [i for i in range(5)]\nplt.plot(x, x)\nplt.show()\n",
+     "firma": "sobra: []; falta: ['def agent\\\\(text[^\\"
+    },
+    {
+     "codigo": "import json\n\ndef progreso(proyecto):\n    if proyecto:\n        return {\n            \"proyectos\": progreso.progreso(carpeta_de_progresos),\n            \"lecciones\": progreso.lecciones_dia(texto_md, fecha_today)\n        }\n    else:\n        return {}\n\n\nimport matplotlib.pyplot as plt\n\n# Ejemplo de uso:\nx = [i for i in range(5)]\nplt.plot(x, x)\nplt.show()\n",
+     "firma": "sobra: []; falta: ['def agent\\\\(text[^\\"
+    },
+    {
+     "codigo": "import json\n\nimport matplotlib.pyplot as plt\n\ndef progreso(proyecto):\n    if proyecto:\n        return {\n            \"proyectos\": progreso.progreso(carpeta_de_progresos),\n            \"lecciones\": progreso.lecciones_dia(texto_md, fecha_today)\n        }\n    else:\n        return {}\n\n# Progresa el modelo con la función propuesta\n",
+     "firma": "sobra: []; falta: ['def agent\\\\(text[^\\"
+    },
+    {
+     "codigo": "import json\n\ndef progreso(proyecto):\n    if proyecto:\n        return {\n            \"proyectos\": progreso.progreso(carpeta_de_progresos),\n            \"lecciones\": progreso.lecciones_dia(texto_md, fecha_today)\n        }\n    else:\n        return {}\n\n\nimport matplotlib.pyplot as plt\n\n# Ejemplo de uso:\nx = [i for i in range(5)]\nplt.plot(x, x)\nplt.show()\n",
+     "firma": "sobra: []; falta: ['def agent\\\\(text[^\\"
+    }
+   ],
+   "ult": "sobra: ['def agent\\\\(text(?:(?!\\\\ndef )[\\\\s\\\\S])*?(wants_search|web_search|cloud_chat)\\\\((?:(?!\\\\ndef )[\\\\s\\\\S])*?es_pregunta_estado\\\\(']; falta: ['def agent\\\\(text[^\\\\n]*\\\\n(?:[^\\\\n]*\\\\n){0,12}?[^\\\\n]*es_pregunta_estado\\\\(']",
+   "firma_pedida": "sobra: []; falta: ['def agent\\\\(text[^\\",
+   "ok": true,
+   "nota_cierre": "2026-11-19T09:01:55-03:00 mentor: agent estado local OK",
+   "reactivado": true,
+   "aviso_tope_intentos_dia": false
+  }
+ ],
+ "copiar": [
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py",
+  "/data/data/com.termux/files/home/waix/www/index.html"
+ ],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py",
+  "/data/data/com.termux/files/home/waix/www/index.html"
+ ],
+ "mentor": true,
+ "saltar": false,
+ "ult_t": 1795087832.907476,
+ "nombre": "Progreso en Backstage",
+ "estado_prev_opt": "activo",
+ "nota_pausa": "2026-11-14T16:47-03:00 OK FitoGF opt: pausado (zombie plan-JSON / muchos intentos); reanudar con tip o a mano",
+ "nota_reactivar": "2026-11-17T11:20-03:00 OK FitoGF (Consejo 11:18): reactivar todos los pausados y pendientes; mentores revisan y aprueban",
+ "nota_pausa_intentos": "2026-11-19: 20 intentos; reanuda tras medianoche local.",
+ "aviso_tope_intentos_dia": false,
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "rescate_intentos_dia": "2026-11-20",
+ "pausa": false,
+ "pausa_hasta": null,
+ "detenido_manual": false,
+ "mentor_revisado": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-20T23:41:12-03:00",
+  "ok": true,
+  "nota": "Todos los pasos OK; paso a propuesto para integrar destinos."
+ },
+ "recomendacion_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-20T23:50:56-03:00",
+  "si": true,
+  "como": "modulo",
+  "motivo": "mejora el núcleo o un flujo recurrente; 2 destino(s) hacia rutas vivas; estado propuesto (pendiente integrar)",
+  "prioridad": 5
+ },
+ "auto_implementar": true,
+ "cola_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-21T00:01:43-03:00",
+  "motivo": "OK FitoGF: encolar recomendadas"
+ },
+ "nota_mentor": "\n[2026-11-21T00:01:43-03:00] En cola de auto-implementación (mentor). Usar .ultimo_aprobado → destino.\n[2026-11-21T10:37:50-03:00] cursor-waix-1: FitoGF 10:32 — ya revisada; estado→aprobado (Hechas).",
+ "conectar_a_mano": {
+  "t": 1795618584.291921,
+  "hora": "2026-11-25T11:56-03:00",
+  "por": "auto_revision_mentor",
+  "destinos": [
+   {
+    "destino": "/data/data/com.termux/files/home/waix/bin/waix-api.py",
+    "estado": "cambio",
+    "motivo": "la app cambió después de que el proyecto tomó su copia (25/11 11:24)"
+   },
+   {
+    "destino": "/data/data/com.termux/files/home/waix/www/index.html",
+    "estado": "cambio",
+    "motivo": "la app cambió después de que el proyecto tomó su copia (25/11 11:24)"
+   }
+  ],
+  "nota": "La app cambió después de la copia del proyecto: el mentor debe mezclar a mano."
+ }
+}

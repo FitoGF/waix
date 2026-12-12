@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAIX · Rescate</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#05060d;color:#f1f5f9;padding:16px;line-height:1.45}
+h1{font-size:1.2rem;margin:0 0 6px}p{color:#94a3b8;font-size:.9rem}
+.c{background:#121628;border:1px solid #2a3150;border-radius:14px;padding:12px;margin:12px 0}
+button{padding:9px 12px;border-radius:10px;border:1px solid #3a4266;background:#1e2438;color:#fff;font-size:.9rem;margin:4px 0}
+.ok{background:#22d3ee;color:#041018;border:0;font-weight:700}
+small{color:#94a3b8}.f{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #222a44;padding:6px 0}
+</style></head><body>
+<h1>🛟 Rescate de WAIX</h1>
+<p>Use esta página si la app dejó de abrir después de un cambio. Aquí puede volver cualquier archivo a una copia anterior. No se borra nada.</p>
+<div class="c"><b>Mis cambios de diseño</b><p>Quita todos los colores, textos y tamaños que cambió (queda copia).</p><button class="ok" onclick="quitarDiseno()">Volver al diseño original</button></div>
+<div id="L">Cargando…</div>
+<p><a href="/" style="color:#22d3ee">← Abrir WAIX</a></p>
+<script>
+function j(u,b){return fetch(u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{cache:'no-store'}).then(function(r){return r.json();});}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function quitarDiseno(){ if(!confirm('¿Quitar todos sus cambios de diseño?'))return; j('/api/dev/estilos',{cambios:[],motivo:'Rescate: diseño original'}).then(function(r){alert(r.ok?'Listo':'Error: '+r.error);}); }
+function volver(f,b){ if(!confirm('¿Volver '+f+' a la copia '+b+'?'))return; j('/api/dev/revertir',{f:f,bak:b}).then(function(r){alert(r.ok?'Listo. Abra WAIX de nuevo.':'Error: '+r.error);cargar();}); }
+function copias(f,box){ box.innerHTML='Cargando…'; j('/api/dev/copias?f='+encodeURIComponent(f)).then(function(r){
+  box.innerHTML=(r.copias||[]).slice(0,12).map(function(c){return '<div class="f"><span>'+esc(c.bak.slice(f.length+1))+'<br><small>'+esc(c.mod)+' · '+Math.round(c.bytes/1024)+' KB</small></span><button data-f="'+esc(f)+'" data-b="'+esc(c.bak)+'">Volver a esta</button></div>';}).join('')||'<small>Sin copias.</small>';
+  box.onclick=function(e){var b=e.target.closest('button');if(b)volver(b.dataset.f,b.dataset.b);};});}
+function cargar(){ j('/api/dev/archivos').then(function(r){ var L=document.getElementById('L');
+  L.innerHTML=(r.archivos||[]).filter(function(a){return /\.(html|js|css)$/.test(a.f);}).map(function(a,i){return '<div class="c"><b>'+esc(a.f)+'</b> <small>cambiado '+esc(a.mod)+'</small><br><button data-i="'+i+'" data-f="'+esc(a.f)+'">Ver copias</button><div id="cp'+i+'"></div></div>';}).join('');
+  L.onclick=function(e){var b=e.target.closest('button[data-i]');if(b)copias(b.dataset.f,document.getElementById('cp'+b.dataset.i));};
+ }).catch(function(e){document.getElementById('L').textContent='No responde el servidor de Waix: '+e;}); }
+cargar();
+</script></body></html>

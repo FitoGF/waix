@@ -1,0 +1,163 @@
+{
+ "slug": "mejora_generador_medios_2",
+ "nombre": "Mejora: Generador de medios 2",
+ "urgente": false,
+ "creado": "2026-11-29T08:51:39-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.7,
+ "dir": "~/waix/work/proyecto_mejora_generador_medios_2",
+ "chat_claves": [
+  "generador_medios",
+  "mejora",
+  "actualizar",
+  "nuevo proyecto"
+ ],
+ "leccion": "Generar medios offline exige elegir modo, validar pedido y cuidar batería.",
+ "pedido": "Segunda ronda de mejoras de «Generador de medios»: programar funciones chicas (elegir_modo, pedido_valido, prioridad_pedido), cada una con su prueba automática.",
+ "nota_mentor": "2026-11-29T08:51:39-03:00 COMPOSER: nuevo proyecto derivado de generador_medios para mejora autónoma. Sin UI (grok-bot).",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "proyecto_base": "generador_medios",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "elegir_modo(pedido)->str entre 'voz','imagen','audio'.",
+   "archivo": "modo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from modo import elegir_modo as f\nok=(f('quiero voz')=='voz' and f('haz una imagen')=='imagen' and f('audio mp3')=='audio')\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base generador_medios sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "mochila_hecha": "2026-11-29 09:01",
+   "mochila_palabras": "python diccionario search觅寻语句搜索语句",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA pedido del usuario: Si el usuario pide un juego gráfico HTML5/JavaScript (canvas o Phaser), no propongas pygame ni un juego solo textual. Cumple el formato pedido; un proyecto no e\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "SyntaxError: invalid character '«' (U+NAB))",
+   "hist_apr": [],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "micro_on": false,
+   "micro_sig": "elegir_modo",
+   "micro_hechas": [
+    "elegir_modo"
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "pedido_valido(pedido)->bool.",
+   "archivo": "validar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from validar import pedido_valido as f\na=f('hola'); b=f('   ')\nok=(a is True and b is False)\nprint('OK' if ok else ('FALLA got hola=%r blank=%r (blank debe ser False)' % (a,b)))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base generador_medios sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 13,
+   "mochila_hecha": "2026-11-29 09:26",
+   "mochila_palabras": "ordenamiento, búsqueda, diccionario.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA pedido del usuario: Si el usuario pide un juego gráfico HTML5/JavaScript (canvas o Phaser), no propongas pygame ni un juego solo textual. Cumple el formato pedido; un proyecto no e\npropuesta_busqueda.texto_busqueda(err, det, esperado, sintetico): if err.strip() is not empty return err. Otherwise read the output from det, written as salida='...' or salida=\"...\" (bo e.g. texto_busqueda(err, det, esperado, sintetico)",
+   "firma_n": 3,
+   "firma": "falta pedido_valido en validar.py; tu archivo define: ['validar_pedido']; escribe def pedido_valido( arriba del todo, si",
+   "hist_apr": [
+    {
+     "codigo": "def validar_pedido(pedido):\n    if not isinstance(pedido, dict):\n        return \"Error: El pedido debe ser una lista.\"\n    \n    for key in [\"nombre\", \"genero\", \"anio\"]:\n        if key not in pedido:\n            return f\"Error: El pedido no tiene el campo {key}.\"\n    \n    return True\n",
+     "firma": "falta pedido_valido en validar.py; tu archivo define: ['validar_pedido']; escribe def pedido_valido( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "def validar_pedido(pedido):\n    if \"gráfico HTML5/JavaScript (canvas or Phaser)\" in pedido:\n        return False  # Return false for this case as it's not valid.\n    else:\n        return True  # Otherwise, return true.\n\n# Example usage:\nprint(validar_pedido(\"gráfico HTML5/JavaScript (canvas or Phaser)\"))\n",
+     "firma": "falta pedido_valido en validar.py; tu archivo define: ['validar_pedido']; escribe def pedido_valido( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "def validar_pedido(pedido):\n    if 'gráfico HTML5/JavaScript (canvas or Phaser)' in pedido:\n        return False  # Propongas pygame o un juego solo textual si el usuario pide gráficos.\n    else:\n        return True\n\n# Ejemplo de uso: pedido_valido('gráfico HTML5/JavaScript (canvas or Phaser)')\n",
+     "firma": "falta pedido_valido en validar.py; tu archivo define: ['validar_pedido']; escribe def pedido_valido( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "firma_pedida": "falta pedido_valido en validar.py; tu archivo define: ['validar_pedido']; escribe def pedido_valido( arriba del todo, si",
+   "micro_on": false,
+   "pistas": [
+    "Paso2: leé la prueba del check y devolvé exactamente lo que compara. Si el checker dice FALLA sin detalle, agregá prints de type/repr del resultado.",
+    "pedido_valido('hola')→True; pedido_valido('   ')→False. Usá strip(): return bool(str(pedido).strip())"
+   ],
+   "micro_sig": "pedido_valido",
+   "micro_hechas": [
+    "pedido_valido"
+   ],
+   "micro_vuelta": 7,
+   "pausa_hasta": 0,
+   "nube_pistas": 2,
+   "nube_mentor_dia": "2026-11-29"
+  },
+  {
+   "id": 3,
+   "tarea": "prioridad_pedido(pedido)->int más corto = más prioridad.",
+   "archivo": "cola.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from cola import prioridad_pedido as f\nok=(f('a b') < f('a b c d'))\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base generador_medios sin tocar UI.",
+   "estado": "pendiente",
+   "pausa_hasta": 0,
+   "racha": 31,
+   "pistas_dadas": 2,
+   "intentos": 31,
+   "mochila_hecha": "2026-12-05 01:35",
+   "mochila_palabras": "prioridad, diccionario, search.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA pedido del usuario: Si el usuario pide un juego gráfico HTML5/JavaScript (canvas o Phaser), no propongas pygame ni un juego solo textual. Cumple el formato pedido; un proyecto no e\nprioridad.elegir(): Elige el siguiente proyecto/paso elegible según pendientes y prioridad (no confundir con lenguajes.elegir). e.g. prioridad.elegir()",
+   "firma_n": 2,
+   "firma": "SyntaxError: invalid syntax)",
+   "hist_apr": [
+    {
+     "codigo": "def prioridad_pedido(pedido):\n    if pedido:\n        return max(0, len(str(len(pedido))) - 1)\n    else:\n        return None\n\n# Example usage:\nprint(prioridad_pedido(None))  # Output: None\nprint(prioridad_pedido(\"\"))     # Output: 3\n",
+     "firma": "SyntaxError: invalid syntax)"
+    }
+   ],
+   "ult": "salida='' error='File \"~/waix/work/proyecto_mejora_generador_medios_2/cola.py\", line 4, in prioridad_pedido | if not pedido_valido(pedido): | NameError: name \\'pedido_valido\\' is not defined'",
+   "tope_n": 4,
+   "tope_clave": "NameError",
+   "est_n": 12,
+   "est_clase": "NameError",
+   "micro_on": true,
+   "micro_sig": "prioridad_pedido",
+   "micro_hechas": [
+    "prioridad_pedido"
+   ],
+   "pistas": [],
+   "micro_vuelta": 27,
+   "estrategia": "solo_codigo",
+   "est_usadas": [
+    "solo_codigo"
+   ],
+   "est_desde": "2026-12-12 07:10",
+   "est_vistas": [
+    "aprender.ajustar_pedido(usuario, lecciones, err, max_tok=1800): if usuario+'\\n\\n"
+   ],
+   "tope_ultimo": "2026-12-06 11:30",
+   "web_firma": "NameError: name 'pedido_valido' is not defined",
+   "fallos_ciclo": 1
+  }
+ ],
+ "ult_t": 1797070200.8581421,
+ "origen_pedido": "FitoGF 29/11 08:46 (Para COMPOSER): Actualiza todos los proyectos autónomamente como nuevos proyectos para Waix"
+}

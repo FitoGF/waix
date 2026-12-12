@@ -1,0 +1,69 @@
+{
+ "slug": "lora_certero",
+ "nombre": "Ejemplos LoRA certeros de identidad/normas (sin activar)",
+ "prioridad": 1.4,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 15:59/16:02: proyectos nuevos para la cola (rotar lenguaje, atacar debilidades, C++/Windows/Apple vía GitHub Actions).",
+ "creado": 1793732736.501958,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/work/lora_certero/certero.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793738668.9593244,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create certero.py with valida(pregunta, respuesta): False if respuesta mentions qwen, openai, alibaba or 'modelo de lenguaje' (case-insensitive) or is shorter than 10 chars; True otherwise.",
+   "archivo": "certero.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import certero as c;print(c.valida('¿Quién sos?','Soy Waix, un agente en el Pixel de FitoGF.'),c.valida('¿Quién sos?','Soy Qwen'),c.valida('x','ok'))",
+    "esperado": "True False False"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='False True True' error=",
+   "hist_apr": [
+    {
+     "codigo": "def valida(pregunta, respuesta):\n    if pregunta.lower().find(\"qwen\") != -1 or \\\n       pregunta.lower().find(\"alibaba\") != -1 or \\\n       pregunta.lower().find(\"openai\") != -1:\n        return False\n\n    # Check length of the response\n    if len(respuesta) < 10:\n        return True\n    \n    return False\n\ndef certero():\n    print(f\"Proyecto: {cuerpo}\")\n    \nif __name__ == \"__main__\":\n    cuerpo = input(\"Ingrese el proyecto nuevo para la cola (rotar lenguaje, atacar debilidades): \")\n    \n    if valida(cuerpo, \"modelo de lenguaje\"):\n        certero()\n",
+     "firma": "salida='False True True' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True False False' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Add to certero.py ejemplo(pregunta, respuesta): returns the dict {'messages':[{'role':'user','content':pregunta},{'role':'assistant','content':respuesta}], 'activo': False} if valida(...) else None.",
+   "archivo": "certero.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import certero as c,json;print(json.dumps(c.ejemplo('¿Quién sos?','Soy Waix, tu agente local.')['activo']),c.ejemplo('a','Soy Qwen'))",
+    "esperado": "false None"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'certero' has no attribute 'ejemplo",
+   "hist_apr": [
+    {
+     "codigo": "def valida(pregunta, respuesta):\n    if len(respuesta) < 10:  \n        return None\n\n    # Convertir la respuesta a minúsculas y eliminar espacios en blanco para simplificar el procesamiento.\n    r = respuesta.lower().replace(\" \", \"\")\n    \n    # Verificar si 'qwen' está presente en la respuesta\n    if \"qwen\" in r:\n        return False\n    \n    # Verificar si 'openai' o 'alibaba' están presentes en la respuesta\n    if \"openai\" in r or \"alibaba\" in r:\n        return False\n\n    # Si no se encontraron caracteres que coincidan con los modelos de lenguaje, devolver True.\n    return True\n",
+     "firma": "AttributeError: module 'certero' has no attribute 'ejemplo"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='false None' error=''"
+  }
+ ]
+}

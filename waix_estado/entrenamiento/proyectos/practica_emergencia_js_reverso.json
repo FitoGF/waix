@@ -1,0 +1,35 @@
+{
+ "slug": "practica_emergencia_js_reverso",
+ "nombre": "Práctica (javascript): invertir una palabra",
+ "prioridad": 8.5,
+ "urgente": false,
+ "pedido": "Respaldo local si no hay proyectos reales despausables.",
+ "creado": 1795307818.0320218,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-21T21:36-03:00 cursor-waix-1: práctica respaldo — sin reales despausables.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe reverso.js que, con node, imprima aloh (salida exacta: aloh) a partir de hola.",
+   "archivo": "reverso.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess\nr=subprocess.run(['node','reverso.js'],capture_output=True,text=True,timeout=10)\nok=r.stdout.strip()=='aloh'\nprint('OK' if ok else 'FALLA '+repr(r.stdout.strip()))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1795354165.2909708,
+ "completado_t": 1795354189.3952188,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

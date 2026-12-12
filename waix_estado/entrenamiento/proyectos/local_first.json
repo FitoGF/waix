@@ -1,0 +1,215 @@
+{
+ "slug": "local_first",
+ "pedido": "Aunque haya internet, resolvé los pedidos con tu modelo local; la nube solo para la colmena y la mentoría (y búsqueda web pedida explícitamente / Telegram)",
+ "creado": 1793133213.492947,
+ "estado": "aprobado",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Leé tu función agent() y escribí localizar.md: una lista con '-' de cada lugar donde agent() usa la nube (nombre de la función que llama y número de línea), y cuál camino hay que conservar.",
+   "archivo": "localizar.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "cloud_chat",
+     "\\b7\\d\\d\\b",
+     "(?i)colmena"
+    ],
+    "no": []
+   },
+   "contexto": "Tu código real (waix-api.py, función agent):\n714: def agent(text: str) -> dict:\n715:     \"\"\"Versatile local agent: search + program + chat.\"\"\"\n716:     ev(\"start\", \"trabajo: \" + text[:150].replace(\"\\n\", \" \"))\n717:     hist_add(\"user\", text)\n718:     notes = []\n719:     ctx = \"\"\n720:     low = text.strip().lower()\n721:     # Fast path: no model load for tiny talk (Pixel RAM)\n722:     if not is_online() and low in {\"hola\", \"hola!\", \"buenas\", \"buenos dias\", \"buenos días\", \"hey\", \"hi\", \"hello\", \"qué tal\", \"que tal\", \"ola\"}:\n723:         return {\"reply\": \"Hola, soy Waix en el Pixel (sin cupos). Pedime tasas, buscar en la web, o programar algo.\", \"tools\": [\"fast\"]}\n724: \n725:     if wants_search(text):\n726:         notes.append(\"web_search\")\n727:         ctx += \"RESULTADOS WEB:\\n\" + web_search(text) + \"\\n\\n\"\n728:     reply = \"\"\n729:     if wants_code(text) and is_online():\n730:         notes.append(\"auto_program\")\n731:         r = cloud_chat(text + \"\\n(Programá esto: escribí el código en un archivo con la herramienta ejecutar, ejecutalo y mostrame código y salida.)\", ctx, notes)\n732:         if r:\n733:             hist_add(\"waix\", r)\n734:             return {\"reply\": r, \"tools\": notes + [\"nube:\" + LAST_MODEL[0]]}\n735:     if wants_code(text):\n736:         notes.append(\"auto_program\")\n737:         prompt = (\n738:             f\"### Instrucción\\n{SYS}\\nEscribí SOLO un bloque de código (python preferido) \"\n739:             f\"que resuelva el pedido. Sin explicación fuera del fence.\\n\\n\"\n740:             f\"### Usuario\\n{text}\\n\\n### Waix\\n\"\n741:         )\n742:         raw = llm(prompt, n=220)\n743:         code = extract_code_block(raw) or raw\n744:         # strip leftover fences\n745:         code = re.sub(r\"^```\\w*\\n?\", \"\", code.strip())\n746:         code = re.sub(r\"\\n?```$\", \"\", code)\n747:         fname = f\"job_{int(time.time())}.py\"\n748:         if \"bash\" in text.lower() or code.strip().startswith(\"#!\"):\n749:             fname = f\"job_{int(time.time())}.sh\"\n750:         wmsg = write_code(fname, code if not fname.endswith(\".sh\") else code)\n751:         run_out = run_code(rel=fname)\n752:         reply = f\"{wmsg}\\n\\nSalida:\\n{run_out}\\n\\nCódigo ({fname}):\\n```\\n{code[:2500]}\\n```\"\n753:         if ctx:\n754:             reply = ctx + \"\\n\" + reply\n755:         return {\"reply\": reply, \"tools\": notes, \"file\": fname}\n756:     # normal / search-augmented chat\n757:     reply = None\n758:     if is_online():\n759:         reply = cloud_chat(text, ctx, notes)\n760:         if reply: notes.append(\"nube:\" + LAST_MODEL[0])\n761:     if not reply:\n762:         reply = local_chat(text)\n763:         if reply: notes.append(\"modelo local\")\n764:     if not reply:\n765:         if os.path.isfile(CLI) and os.path.isfile(MODEL):\n766:             prompt = f\"### Instrucción\\n{SYS}\\n\\n\" + (ctx or \"\") + f\"### Usuario\\n{text}\\n\\n### Waix\\n\"\n767:             reply = llm(prompt, n=160)\n768:         else:\n769:             reply = \"Sin internet y sin modelo local en este teléfono: no puedo responder ahora. Revisá la conexión (Wi-Fi/datos/Tailscale).\"\n770:     hist_add(\"waix\", reply)\n771:     if ctx and not notes:\n772:         notes.append(\"web_search\")\n773:     return {\"reply\": reply, \"tools\": notes}",
+   "pistas": [
+    "¿Buscaste todas las veces que aparece una función con 'cloud' en el nombre?",
+    "Cada ítem necesita el número de línea que ves a la izquierda.",
+    "Lo que se conserva es lo que consulta a varias IAs."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 6,
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []",
+   "resumen": "Hice la lista de dónde uso la nube",
+   "meta": "hacer la lista de dónde se usa la nube",
+   "firma_n": 2,
+   "firma": "sobra: []; falta: ['cloud_chat', '\\\\bN\\\\d\\\\d\\\\b', '(?i)colmena']",
+   "hist_apr": [
+    {
+     "codigo": "714: def agent(text: str) -> dict:\n715:     \"\"\"Versatile local agent: search + program + chat.\"\"\"\n716:     ev(\"start\", \"trabajo: \" + text[:150].replace(\"\\n\", \" \"))\n717:     hist_add(\"user\", text)\n    ...\n",
+     "firma": "sobra: []; falta: ['cloud_chat', '(?i)colmena']"
+    },
+    {
+     "codigo": "markdown ...\n",
+     "firma": "sobra: []; falta: ['cloud_chat', '\\\\b7\\\\d\\\\d\\\\b', '(?i)colmena']"
+    },
+    {
+     "codigo": "- 150 caracteres de texto original para la función `agent()`\n",
+     "firma": "sobra: []; falta: ['cloud_chat', '\\\\b7\\\\d\\\\d\\\\b', '(?i)colmena']"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "Escribí localfirst.py con la función es_local_first(texto) -> bool: True si el pedido lo tenés que resolver vos con tu modelo local; False solo si el usuario pide la colmena.",
+   "archivo": "localfirst.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import localfirst as l;print([l.es_local_first(t) for t in ['hola','Preguntale a la COLMENA algo','haceme un resumen']])",
+    "esperado": "[True, False, True]"
+   },
+   "contexto": "La colmena tiene su propio botón 🐝 y endpoint /api/colmena; si en el chat alguien la nombra, ese pedido puede ir a la nube.",
+   "pistas": [
+    "¿Comparás sin importar mayúsculas?",
+    "Un 'in' sobre el texto en minúsculas alcanza.",
+    "Devolvé un bool, no un string."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "resumen": "Aprendí a decidir qué pedidos resuelvo yo solo",
+   "meta": "decidir qué pedidos se resuelven en el teléfono",
+   "firma_n": 1,
+   "firma": "[None, None, None]' error=",
+   "hist_apr": [
+    {
+     "codigo": "def es_local_first(texto):\n    # Verifica si se ha realizado un pedido local con tu modelo local\n    if 'localfirst' in texto:\n        return True\n\n# Ejemplo de uso: \"Es una frase que debe resolver el pedido local\"\nprint(es_local_first(\"Es una frase que debe resolver el pedido local\"))  # Output: True\n\ndef es_local_first(texto):\n    # Verifica si se ha realizado un pedido local con tu modelo local\n    if 'localfirst' in texto:\n        return False\n    \n# Ejemplo de uso: \"No he podido resolver el pedido local\"\nprint(es_local_first(\"No he podido resolver el pedido local\"))  # Output: False\n\n",
+     "firma": "[None, None, None]' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='[True, False, True]' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "Escribí hook.py: un fragmento de código (no una función completa) que va DENTRO de agent(), justo antes de 'if wants_code(text) and is_online():'. Si es_local_first(text), respondé con local_chat y devolvé {'reply':..., 'tools': notes}; si no, no hagas nada (sigue el camino de siempre).",
+   "archivo": "hook.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "hook",
+    "casos": [
+     [
+      "contame un chiste corto",
+      "LOCAL 0"
+     ],
+     [
+      "explicame que es la fotosintesis",
+      "LOCAL 0"
+     ],
+     [
+      "preguntale a la colmena si el cafe es sano",
+      "NUBE 1"
+     ]
+    ]
+   },
+   "contexto": "Variables disponibles en ese punto: text, ctx (resultados web si el usuario pidió buscar), notes (lista), low. local_chat(texto) devuelve un string o None. Importá tu módulo con 'from localfirst import es_local_first'.\n714: def agent(text: str) -> dict:\n715:     \"\"\"Versatile local agent: search + program + chat.\"\"\"\n716:     ev(\"start\", \"trabajo: \" + text[:150].replace(\"\\n\", \" \"))\n717:     hist_add(\"user\", text)\n718:     notes = []\n719:     ctx = \"\"\n720:     low = text.strip().lower()\n721:     # Fast path: no model load for tiny talk (Pixel RAM)\n722:     if not is_online() and low in {\"hola\", \"hola!\", \"buenas\", \"buenos dias\", \"buenos días\", \"hey\", \"hi\", \"hello\", \"qué tal\", \"que tal\", \"ola\"}:\n723:         return {\"reply\": \"Hola, soy Waix en el Pixel (sin cupos). Pedime tasas, buscar en la web, o programar algo.\", \"tools\": [\"fast\"]}\n724: \n725:     if wants_search(text):\n726:         notes.append(\"web_search\")\n727:         ctx += \"RESULTADOS WEB:\\n\" + web_search(text) + \"\\n\\n\"\n728:     reply = \"\"\n729:     if wants_code(text) and is_online():\n730:         notes.append(\"auto_program\")\n731:         r = cloud_chat(text + \"\\n(Programá esto: escribí el código en un archivo con la herramienta ejecutar, ejecutalo y mostrame código y salida.)\", ctx, notes)\n732:         if r:\n733:             hist_add(\"waix\", r)\n734:             return {\"reply\": r, \"tools\": notes + [\"nube:\" + LAST_MODEL[0]]}\n735:     if wants_code(text):\n736:         notes.append(\"auto_program\")\n737:         prompt = (\n738:             f\"### Instrucción\\n{SYS}\\nEscribí SOLO un bloque de código (python preferido) \"\n739:             f\"que resuelva el pedido. Sin explicación fuera del fence.\\n\\n\"\n740:             f\"### Usuario\\n{text}\\n\\n### Waix\\n\"\n741:         )\n742:         raw = llm(prompt, n=220)\n743:         code = extract_code_block(raw) or raw\n744:         # strip leftover fences\n745:         code = re.sub(r\"^```\\w*\\n?\", \"\", code.strip())\n746:         code = re.sub(r\"\\n?```$\", \"\", code)\n747:         fname = f\"job_{int(time.time())}.py\"\n748:         if \"bash\" in text.lower() or code.strip().startswith(\"#!\"):\n749:             fname = f\"job_{int(time.time())}.sh\"\n750:         wmsg = write_code(fname, code if not fname.endswith(\".sh\") else code)\n751:         run_out = run_code(rel=fname)\n752:         reply = f\"{wmsg}\\n\\nSalida:\\n{run_out}\\n\\nCódigo ({fname}):\\n```\\n{code[:2500]}\\n```\"\n753:         if ctx:\n754:             reply = ctx + \"\\n\" + reply\n755:         return {\"reply\": reply, \"tools\": notes, \"file\": fname}\n756:     # normal / search-augmented chat\n757:     reply = None\n758:     if is_online():\n759:         reply = cloud_chat(text, ctx, notes)\n760:         if reply: notes.append(\"nube:\" + LAST_MODEL[0])\n761:     if not reply:\n762:         reply = local_chat(text)\n763:         if reply: notes.append(\"modelo local\")\n764:     if not reply:\n765:         if os.path.isfile(CLI) and os.path.isfile(MODEL):\n766:             prompt = f\"### Instrucción\\n{SYS}\\n\\n\" + (ctx or \"\") + f\"### Usuario\\n{text}\\n\\n### Waix\\n\"\n767:             reply = llm(prompt, n=160)\n768:         else:\n769:             reply = \"Sin internet y sin modelo local en este teléfono: no puedo responder ahora. Revisá la conexión (Wi-Fi/datos/Tailscale).\"\n770:     hist_add(\"waix\", reply)\n771:     if ctx and not notes:\n772:         notes.append(\"web_search\")\n773:     return {\"reply\": reply, \"tools\": notes}",
+   "pistas": [
+    "¿Tu fragmento usa la misma indentación que el resto de agent()?",
+    "Si local_chat devuelve None, ¿qué debería pasar?",
+    "Pasale ctx + text a local_chat cuando hay resultados web.",
+    "Primera línea del archivo = código real (no { ni plan JSON). Si el archivo ya es grande, mandá solo parche <<<<<<< VIEJO / ======= / >>>>>>> NUEVO."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 5,
+   "intentos": 53,
+   "resumen": "Preparé el cambio para resolver yo primero",
+   "meta": "resolver primero en el teléfono",
+   "firma_n": 0,
+   "hist_apr": [
+    {
+     "codigo": "def agent(text: str) -> dict:\n    \"\"\"Versatile local agent: search + program + chat.\"\"\"\n    ev(\"start\", \"trabajo: \" + text[:150].replace(\"\\n\", \" \"))\n    hist_add(\"user\", text)\n    notes = []\n    \n    ctx = \"\"\n    low = text.strip().lower()\n    \n    # Fast path: no model load for tiny talk (Pixel RAM)\n    if not is_online() and low in {\"hola\", \"hola!\", \"buenas\", \"buenos dias\", \"buenos días\", \"hey\", \"hi\", \"hello\", \"qué tal\", \"que tal\"}:\n        return {\"reply\": f\"Hola, soy Waix en el Pixel (sin cupos). Pedimos tasas, buscar en la web o programar algo.\", \"tools\": [\"fast\"]}\n    \n    if wants_search(text):\n        notes.append(\"web_search\")\n        ctx += \"RESULTADOS WEB:\\n\" + web_search(text) + \"\\n\\n\"\n    \n    reply = \"\"\n    if wants_code(text) and is_online():\n        notes.append(\"auto_program\")\n        r = cloud_chat(text + \"\\n(Programá esto: escribí el código en un archivo con la herramienta\")\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def agent(text: str) -> dict:\n    \"\"\"Versatile local agent: search + program + chat.\"\"\"\n    ev(\"start\", \"trabajo: \" + text[:150].replace(\"\\n\", \" \"))\n    hist_add(\"user\", text)\n    notes = []\n    \n    ctx = \"\"\n    low = text.strip().lower()\n    \n    # Fast path: no model load for tiny talk (Pixel RAM)\n    if not is_online() and low in {\"hola\", \"hola!\", \"buenas\", \"buenos dias\", \"buenos días\", \"hey\", \"hi\", \"hello\", \"qué tal\", \"que tal\"}:\n        return {\"reply\": f\"Hola, soy Waix en el Pixel (sin cupos). Pedimos tasas, buscar en la web o programar algo.\", \"tools\": [\"fast\"]}\n    \n    if wants_search(text):\n        notes.append(\"web_search\")\n        ctx += \"RESULTADOS WEB:\\n\" + web_search(text) + \"\\n\\n\"\n    \n    reply = \"\"\n    if wants_code(text) and is_online():\n        notes.append(\"auto_program\")\n        r = cloud_chat(text + \"\\n(Programá esto: escribí el código en un archivo con la herramienta\")\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def agent(text: str) -> dict:\n    \"\"\"Versatile local agent: search + program + chat.\"\"\"\n    ev(\"start\", \"trabajo: \" + text[:150].replace(\"\\n\", \" \"))\n    hist_add(\"user\", text)\n    notes = []\n    \n    ctx = \"\"\n    low = text.strip().lower()\n    \n    # Fast path: no model load for tiny talk (Pixel RAM)\n    if not is_online() and low in {\"hola\", \"hola!\", \"buenas\", \"buenos dias\", \"buenos días\", \"hey\", \"hi\", \"hello\", \"qué tal\", \"que tal\"}:\n        return {\"reply\": f\"Hola, soy Waix en el Pixel (sin cupos). Pedimos tasas, buscar en la web o programar algo.\", \"tools\": [\"fast\"]}\n    \n    if wants_search(text):\n        notes.append(\"web_search\")\n        ctx += \"RESULTADOS WEB:\\n\" + web_search(text) + \"\\n\\n\"\n    \n    reply = \"\"\n    if wants_code(text) and is_online():\n        notes.append(\"auto_program\")\n        r = cloud_chat(text + \"\\n(Programá esto: escribí el código en un archivo con la herramienta\")\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def agent(text: str) -> dict:\n    \"\"\"Versatile local agent: search + program + chat.\"\"\"\n    ev(\"start\", \"trabajo: \" + text[:150].replace(\"\\n\", \" \"))\n    hist_add(\"user\", text)\n    notes = []\n    \n    ctx = \"\"\n    low = text.strip().lower()\n    \n    # Fast path: no model load for tiny talk (Pixel RAM)\n    if not is_online() and low in {\"hola\", \"hola!\", \"buenas\", \"buenos dias\", \"buenos días\", \"hey\", \"hi\", \"hello\", \"qué tal\", \"que tal\"}:\n        return {\"reply\": f\"Hola, soy Waix en el Pixel (sin cupos). Pedimos tasas, buscar en la web o programar algo.\", \"tools\": [\"fast\"]}\n    \n    if wants_search(text):\n        notes.append(\"web_search\")\n        ctx += \"RESULTADOS WEB:\\n\" + web_search(text) + \"\\n\\n\"\n    \n    reply = \"\"\n    if wants_code(text) and is_online():\n        notes.append(\"auto_program\")\n        r = cloud_chat(text + \"\\n(Programá esto: escribí el código en un archivo con la herramienta\")\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "salida='' error='respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque'",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "autopista_pista": "¿Estás reutilizando una variable de decisión (bandera, score, caché) sin reiniciarla **dentro** del bucle para cada elemento?",
+   "autopista_ultima": "¿Estás reutilizando una variable de decisión (bandera, score, caché) sin reiniciarla **dentro** del bucle para cada elemento?",
+   "autopista_activa": false,
+   "autopista_fuente": "autopista nube (nvidia/nemotron-3-ultra-550b-a55b:free)",
+   "reactivado": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "web_search",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "local_chat",
+     "estado": "ok"
+    }
+   ],
+   "pausa_hasta": 0,
+   "nube_pistas": 1,
+   "ok": true,
+   "nota_cierre": "2026-11-19T05:02:58-03:00 mentor: hook es_local_first OK"
+  }
+ ],
+ "copiar": [
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py"
+ ],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py"
+ ],
+ "ult_t": 1795074399.8712246,
+ "nombre": "Resolver yo primero",
+ "saltar": false,
+ "estado_prev_opt": "activo",
+ "nota_pausa": "2026-11-15T23:36-03:00 OK FitoGF opt: pausado (plan-JSON / secundario); reanudar: estado=activo o tip mentor",
+ "nota_reactivar": "2026-11-17T11:20-03:00 OK FitoGF (Consejo 11:18): reactivar todos los pausados y pendientes; mentores revisan y aprueban",
+ "nota_pausa_intentos": "2026-11-18: 20 intentos; reanuda tras medianoche local.",
+ "nota_empujon": "2026-11-18T23:38-03:00 cursor-waix-1 Consejo: rescate empujón Consejo (tope día); priorizar pistas locales",
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "mentor_revisado": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-20T23:41:12-03:00",
+  "ok": true,
+  "nota": "Todos los pasos OK; paso a propuesto para integrar destinos."
+ },
+ "recomendacion_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-20T23:50:56-03:00",
+  "si": true,
+  "como": "modulo",
+  "motivo": "mejora el núcleo o un flujo recurrente; 1 destino(s) hacia rutas vivas; estado propuesto (pendiente integrar)",
+  "prioridad": 5
+ },
+ "pausa": false,
+ "detenido_manual": false,
+ "urgente": true,
+ "prioridad": 9.0,
+ "auto_implementar": true,
+ "cola_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-21T00:01:43-03:00",
+  "motivo": "OK FitoGF: encolar recomendadas"
+ },
+ "nota_mentor": "\n[2026-11-21T00:01:43-03:00] En cola de auto-implementación (mentor). Usar .ultimo_aprobado → destino.\n[2026-11-21T10:37:50-03:00] cursor-waix-1: FitoGF 10:32 — ya revisada; estado→aprobado (Hechas).",
+ "conectar_a_mano": {
+  "t": 1795618584.2287,
+  "hora": "2026-11-25T11:56-03:00",
+  "por": "auto_revision_mentor",
+  "destinos": [
+   {
+    "destino": "/data/data/com.termux/files/home/waix/bin/waix-api.py",
+    "estado": "cambio",
+    "motivo": "sin archivo aprobado"
+   }
+  ],
+  "nota": "La app cambió después de la copia del proyecto: el mentor debe mezclar a mano."
+ }
+}

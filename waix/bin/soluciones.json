@@ -1,0 +1,3466 @@
+{
+"adaptarse_solo/1": {
+"archivo": "adaptar.py",
+"fmt": "python",
+"tarea": "Create adaptar.py with mem_mb(texto) -> int: from the text of /proc/meminfo return MemAvailable in MB (kB // 1024); 0 if the line is missing.",
+"firmas": [
+"mem_mb(texto) — Create adaptar.py with mem_mb(texto) -> int: from the text of /proc/meminfo return MemAvai"
+]
+},
+"adaptarse_solo/2": {
+"archivo": "adaptar.py",
+"fmt": "python",
+"tarea": "In adaptar.py add hay_red(host='1.1.1.1', puerto=53, timeout=2) -> bool: True if socket.create_connection((host, puerto), timeout) works (close it), False on any error. Keep earlier functions.",
+"firmas": [
+"mem_mb(texto)",
+"hay_red(host='1.1.1.1', puerto=53, timeout=2) — In adaptar.py add hay_red(host='1.1.1.1', puerto=53, timeout=2) -> bool: True if socket.cr"
+]
+},
+"adaptarse_solo/3": {
+"archivo": "adaptar.py",
+"fmt": "python",
+"tarea": "In adaptar.py add modo(ram_mb, red) -> str: 'minimo' if ram_mb < 500, else 'local' if not red, else 'normal'. Keep earlier functions.",
+"firmas": [
+"mem_mb(texto)",
+"hay_red(host='1.1.1.1', puerto=53, timeout=2)",
+"modo(ram_mb, red) — In adaptar.py add modo(ram_mb, red) -> str: 'minimo' if ram_mb < 500, else 'local' if not "
+]
+},
+"adaptarse_solo/4": {
+"archivo": "adaptar.py",
+"fmt": "python",
+"tarea": "In adaptar.py add reintentar(f, veces=3) -> value or None: call f(); if it raises, try again up to veces times in total; return the first result, or None if all fail. Keep earlier functions.",
+"firmas": [
+"mem_mb(texto)",
+"hay_red(host='1.1.1.1', puerto=53, timeout=2)",
+"modo(ram_mb, red)",
+"reintentar(f, veces=3) — In adaptar.py add reintentar(f, veces=3) -> value or None: call f();"
+]
+},
+"adaptarse_solo/5": {
+"archivo": "adaptar.py",
+"fmt": "python",
+"tarea": "In adaptar.py add plan(ram_mb, red, fallos) -> dict with 'modo': modo(ram_mb, red), 'ctx': 1024 if ram_mb < 800 else 2048, 'ayuda': True only if fallos >= 3 and red. Keep earlier functions.",
+"firmas": [
+"mem_mb(texto)",
+"hay_red(host='1.1.1.1', puerto=53, timeout=2)",
+"modo(ram_mb, red) — In adaptar.py add plan(ram_mb, red, fallos) -> dict with 'modo': modo(ram_mb, red), 'ctx':",
+"reintentar(f, veces=3)",
+"plan(ram_mb, red, fallos) — In adaptar.py add plan(ram_mb, red, fallos) -> dict with 'modo': modo(ram_mb, red), 'ctx':"
+]
+},
+"ahorro_bateria/1": {
+"archivo": "ahorro.py",
+"fmt": "python",
+"tarea": "Escribí ahorro.py con activar(ruta_flag, apagar_modelo, reposo_off): guarda en ruta_flag un JSON {\"on\": true, \"t\": <hora>}, llama a reposo_off() (pausa tus entrenamientos) y a apagar_modelo() (baja llama-server). Las dos son funciones que recibe como parámetro.",
+"firmas": [
+"activar(ruta_flag, apagar_modelo, reposo_off) — Escribí ahorro.py con activar(ruta_flag, apagar_modelo, reposo_off): guarda en ruta_flag u",
+"desactivar(ruta_flag, reposo_on)",
+"activo(ruta_flag)"
+]
+},
+"ahorro_bateria/2": {
+"archivo": "ahorro.py",
+"fmt": "python",
+"tarea": "Agregá a ahorro.py (mantené activar) desactivar(ruta_flag, reposo_on) que guarda {\"on\": false} y llama reposo_on(), y activo(ruta_flag) -> bool (False si el archivo no existe).",
+"firmas": [
+"activar(ruta_flag, apagar_modelo, reposo_off) — Agregá a ahorro.py (mantené activar) desactivar(ruta_flag, reposo_on) que guarda {\"on\": fa",
+"desactivar(ruta_flag, reposo_on) — Agregá a ahorro.py (mantené activar) desactivar(ruta_flag, reposo_on) que guarda {\"on\": fa",
+"activo(ruta_flag) — Agregá a ahorro.py (mantené activar) desactivar(ruta_flag, reposo_on) que guarda {\"on\": fa"
+]
+},
+"ahorro_bateria/3": {
+"archivo": "index.html",
+"fmt": "html",
+"tarea": "En index.html (COPIA de trabajo) agregá al menú (topDropdownContent) un botón '🔋 Ahorro' que haga fetch('/api/ahorro', POST) y muestre la respuesta. No borres los otros botones. Mirá cómo escriben los porcentajes los botones vecinos (es plantilla).",
+"firmas": [
+"script sin funciones; usa: topDropdownContent.open, JSON.stringify, r.json, d.reply, document.getElementById, el.classList.toggle, body, header, function, el"
+]
+},
+"ahorro_bateria/4": {
+"archivo": "watchdog.sh",
+"fmt": "sh",
+"tarea": "En watchdog.sh (COPIA) hacé que, si existe ~/.waix/ahorro.json con \"on\": true, NO lance reposo.py y revise el cuerpo cada 3600 s en vez de 600.",
+"firmas": [
+"script sin funciones; usa: watchdog.sh, ahorro.json, reposo.py, cuerpo.last, cuerpo.py, telegram.json, telegram.pid, telegram.py, telegram.log, watchdog.log"
+]
+},
+"ahorro_bateria/5": {
+"archivo": "telegram.py",
+"fmt": "python",
+"tarea": "En telegram.py (COPIA) hacé que, con el modo ahorro activo, el bucle espere más entre consultas (por ejemplo time.sleep(30) en vez de 1).",
+"firmas": [
+"main()"
+]
+},
+"ahorro_bateria/6": {
+"archivo": "endpoint_ahorro.py",
+"fmt": "python",
+"tarea": "Propuesta de endpoint (NO tocás la API): endpoint_ahorro.py con manejar(on, ruta_flag, apagar_modelo, reposo_off, reposo_on) que usa ahorro.activar/desactivar y devuelve un texto honesto para el usuario.",
+"firmas": [
+"manejar(on, ruta_flag, apagar_modelo, reposo_off, reposo_on) — Propuesta de endpoint (NO tocás la API): endpoint_ahorro.py con manejar(on, ruta_flag, apa"
+]
+},
+"android_auto/1": {
+"archivo": "modo_auto.py",
+"fmt": "python",
+"tarea": "Escribe modo_auto.py con respuesta_corta(texto, max_palabras=15)->str: se queda con la primera oración (hasta el primer punto, ! o ?) y la corta a max_palabras palabras.",
+"firmas": [
+"respuesta_corta(texto, max_palabras=15) — Escribe modo_auto.py con respuesta_corta(texto, max_palabras=15)->str: se queda con la pri"
+]
+},
+"android_auto/2": {
+"archivo": "seguro_auto.py",
+"fmt": "python",
+"tarea": "Escribe seguro_auto.py con es_seguro_en_auto(accion)->bool: True para musica, llamar, navegar, responder_voz; False para video, leer_largo, escribir, foto y cualquier otra.",
+"firmas": [
+"es_seguro_en_auto(accion) — Devuelve True si la acción es segura mientras se conduce."
+]
+},
+"apple_basico/1": {
+"archivo": "portable.sh",
+"fmt": "bash",
+"tarea": "Create portable.sh: POSIX shell compatible with macOS (no GNU-only flags like sed -i without suffix, no readlink -f): prints the number of arguments. Windows/macOS no existen en el Pixel: aquí solo se revisa código portátil; la prueba real corre en GitHub Actions (plataformas/).",
+"firmas": [
+"script sin funciones; usa: portable.sh"
+]
+},
+"apple_basico/2": {
+"archivo": "hola.swift",
+"fmt": "swift",
+"tarea": "Create hola.swift (Swift): print(\"hola Apple\"). No imports needed. Windows/macOS no existen en el Pixel: aquí solo se revisa código portátil; la prueba real corre en GitHub Actions (plataformas/).",
+"firmas": [
+"print(\"hola Apple\") — Create hola.swift (Swift): print(\"hola Apple\")."
+]
+},
+"apple_basico/3": {
+"archivo": "hola_mac.zsh",
+"fmt": "zsh",
+"tarea": "Create hola_mac.zsh (zsh): print -r -- 'hola Apple'. Then it runs with zsh and swift on macOS in GitHub Actions.",
+"firmas": [
+"script sin funciones; usa: print"
+]
+},
+"apps_contactos_calendario/1": {
+"archivo": "contactos.py",
+"fmt": "python",
+"tarea": "Escribe contactos.py con buscar_contactos(contactos, q)->list: filtra dicts con keys name/number; q vacío → todos; match case-insensitive en name o number; sin mutar la lista original.",
+"firmas": [
+"buscar_contactos(contactos, q) — Escribe contactos.py con buscar_contactos(contactos, q)->list: filtra dicts con keys name/"
+]
+},
+"apps_contactos_calendario/2": {
+"archivo": "abrir_contactos.py",
+"fmt": "python",
+"tarea": "Escribe abrir_contactos.py con cmd_abrir_contactos()->list[str]: comando am para abrir la app Contactos del teléfono (MAIN + APP_CONTACTS). Sin ejecutar am; solo devolver el argv.",
+"firmas": [
+"cmd_abrir_contactos() — Escribe abrir_contactos.py con cmd_abrir_contactos()->list[str]: comando am para abrir la "
+]
+},
+"apps_contactos_calendario/3": {
+"archivo": "abrir_calendario.py",
+"fmt": "python",
+"tarea": "Escribe abrir_calendario.py con cmd_abrir_calendario()->list[str]: igual que contactos pero category APP_CALENDAR.",
+"firmas": [
+"cmd_abrir_calendario() — Escribe abrir_calendario.py con cmd_abrir_calendario()->list[str]: igual que contactos per"
+]
+},
+"apps_contactos_calendario/4": {
+"archivo": "evento.py",
+"fmt": "python",
+"tarea": "Escribe evento.py con armar_evento(titulo, inicio, fin)->dict con keys titulo, inicio, fin (strings). titulo vacío → ValueError. fin <= inicio → ValueError.",
+"firmas": [
+"armar_evento(titulo, inicio, fin) — Escribe evento.py con armar_evento(titulo, inicio, fin)->dict con keys titulo, inicio, fin"
+]
+},
+"aprender_de_errores/1": {
+"archivo": "repeticion.py",
+"fmt": "python",
+"tarea": "contar_repetidos(errores:list)->dict: cuántas veces aparece cada texto de error. ['a','b','a'] -> {'a':2,'b':1}. Lista vacía -> {}.",
+"firmas": [
+"contar_repetidos(errores) — contar_repetidos(errores:list)->dict: cuántas veces aparece cada texto de error."
+]
+},
+"aprender_de_errores/2": {
+"archivo": "repeticion.py",
+"fmt": "python",
+"tarea": "debe_cambiar(errores:list, n=3)->bool: True si los últimos n errores son el mismo texto. Mantén contar_repetidos.",
+"firmas": [
+"contar_repetidos(errores) — Mantén contar_repetidos.",
+"debe_cambiar(errores, n=3) — debe_cambiar(errores:list, n=3)->bool: True si los últimos n errores son el mismo texto."
+]
+},
+"aprender_de_errores/3": {
+"archivo": "pista_uso.py",
+"fmt": "python",
+"tarea": "anotar_pista(ruta, pista, sirvio:bool): agrega al final del archivo una línea JSON {'pista': pista, 'sirvio': sirvio}. No borra lo anterior.",
+"firmas": [
+"anotar_pista(ruta, pista, sirvio) — anotar_pista(ruta, pista, sirvio:bool): agrega al final del archivo una línea JSON {'pista"
+]
+},
+"aprender_de_errores/4": {
+"archivo": "pista_uso.py",
+"fmt": "python",
+"tarea": "tasa_sirvio(ruta)->float: de las líneas JSON del archivo, fracción con 'sirvio' True, redondeada a 2 decimales; 0.0 si el archivo no existe o está vacío. Mantén anotar_pista.",
+"firmas": [
+"anotar_pista(ruta, pista, sirvio) — Mantén anotar_pista.",
+"tasa_sirvio(ruta) — tasa_sirvio(ruta)->float: de las líneas JSON del archivo, fracción con 'sirvio' True, redo"
+]
+},
+"aprender_de_errores/5": {
+"archivo": "nube_motivo.py",
+"fmt": "python",
+"tarea": "anotar_nube(ruta, motivo:str, proveedor:str): agrega una línea JSON con 'motivo', 'proveedor' y 't' (hora time.time()). Si motivo está vacío o solo espacios, lanza ValueError y no escribe nada.",
+"firmas": [
+"anotar_nube(ruta, motivo, proveedor) — anotar_nube(ruta, motivo:str, proveedor:str): agrega una línea JSON con 'motivo', 'proveed"
+]
+},
+"aprender_de_verdad/1": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "Crea aprender.py con def firma_error(traza) -> str. Toma la última línea con un tipo de error (por ejemplo «IndentationError: unexpected indent») y la normaliza: sin rutas, sin «line N» y con los números cambiados por N. Dos trazas del mismo error en archivos o líneas distintas deben dar la misma fi",
+"firmas": [
+"firma_error(traza) — Normaliza el error y devuelve una string con la firma."
+]
+},
+"aprender_de_verdad/2": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "En aprender.py agrega def es_repetido(codigo_nuevo, codigo_previo, firma_nueva, firmas_previas, umbral=0.9) -> bool. Devuelve True si firma_nueva (no vacía) ya está en firmas_previas, o si difflib.SequenceMatcher(None, codigo_nuevo, codigo_previo).ratio() >= umbral. Si no, False. No borres firma_err",
+"firmas": [
+"firma_error(traza) — Normaliza el error y devuelve una string con la firma.",
+"es_repetido(codigo_nuevo, codigo_previo, firma_nueva, firmas_previas, umbral=0.9) — Devuelve True si firma_nueva (no vacía) ya está en firmas_previas,"
+]
+},
+"aprender_de_verdad/3": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "En aprender.py agrega def lecciones_relevantes(firma, lecciones) -> list. Saca las palabras clave de la firma (en minúsculas, de 3 letras o más, sin palabras vacías como 'de', 'la', 'que') y también códigos como 'u+2026'. Devuelve solo las lecciones que comparten al menos una palabra clave, en el mi",
+"firmas": [
+"firma_error(traza) — Normaliza el error y devuelve una string con la firma.",
+"es_repetido(codigo_nuevo, codigo_previo, firma_nueva, firmas_previas, umbral=0.9) — Devuelve True si firma_nueva (no vacía) ya está en firmas_previas,",
+"normalizar_codigo(codigo) — Normaliza el código para comparación: elimina comentarios, docstrings,",
+"codigo_duplicado(codigo_nuevo, codigo_previo, umbral=0.95) — Detecta si el código nuevo es sustancialmente igual al previo.",
+"lecciones_relevantes(firma, lecciones) — Filtra las lecciones relevantes basándose en palabras clave de la firma."
+]
+},
+"aprender_de_verdad/4": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "En aprender.py agrega def decidir(historial) -> str, donde historial es una lista de dicts {'codigo','firma'} y el último es el intento actual. Devuelve 'cambiar_enfoque' si el código del último es casi igual al anterior (usa es_repetido) o si su firma ya apareció antes, menos de 3 veces. Devuelve '",
+"firmas": [
+"firma_error(traza) — Normaliza el error y devuelve una string con la firma.",
+"es_repetido(codigo_nuevo, codigo_previo, firma_nueva, firmas_previas, umbral=0.9) — Devuelve True si firma_nueva (no vacía) ya está en firmas_previas,",
+"normalizar_codigo(codigo) — Normaliza el código para comparación: elimina comentarios, docstrings,",
+"codigo_duplicado(codigo_nuevo, codigo_previo, umbral=0.95) — Detecta si el código nuevo es sustancialmente igual al previo.",
+"lecciones_relevantes(firma, lecciones) — Filtra las lecciones relevantes basándose en palabras clave de la firma.",
+"decidir(historial) — Decide la siguiente acción basada en el historial de intentos.",
+"conservar_lo_aprobado(archivo_previo, archivo_nuevo, funciones_aprobadas) — Recupera funciones aprobadas que faltan en archivo_nuevo desde archivo_previo."
+]
+},
+"aprender_del_error/1": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "Creá aprender.py con def tras_fallo_local(ex, error_de, buscar_error, leccion_verificada) -> dict. Arma det = ('local trabado: ' + str(ex))[:200]; err = error_de(det); después llama buscar_error(err) (si tira excepción, cuenta como ('','')); si hay texto llama leccion_verificada(err, texto) y si no,",
+"firmas": [
+"tokens(s) — Estimación de tokens: len(s) // 4",
+"ajustar_pedido(usuario, lecciones, err, max_tok=1800) — Construye el pedido final respetando max_tok.",
+"firma(err) — Normaliza un error para generar una firma única.",
+"nube_o_anota(msgs, disponible, chat, log_path, proyecto, paso) — Intenta usar la nube (chat) si está disponible."
+]
+},
+"aprender_del_error/2": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "En aprender.py agregá def tokens(s) -> int (estimado: len(s)//4) y def ajustar_pedido(usuario, lecciones, err, max_tok=1800) -> str. Si tokens de usuario + '\\n\\n' + todas las lecciones unidas por '\\n' cabe en max_tok, devolvé eso. Si no, elegí UNA lección, la más útil (la que comparte más palabras c",
+"firmas": [
+"tokens(s) — Estimación de tokens: len(s) // 4",
+"ajustar_pedido(usuario, lecciones, err, max_tok=1800) — Construye el pedido final respetando max_tok.",
+"firma(err) — Normaliza un error para generar una firma única.",
+"nube_o_anota(msgs, disponible, chat, log_path, proyecto, paso) — Intenta usar la nube (chat) si está disponible."
+]
+},
+"aprender_del_error/3": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "En aprender.py agregá def firma(err) -> str (normaliza: quita nombres de archivo entre comillas y números, minúsculas, sin espacios dobles) y def puede_preguntar_causa(estado, firma, dia, tope=5) -> bool: cupo SEPARADO de 5 consultas por día para preguntarle a la colmena la CAUSA de un error; cada f",
+"firmas": [
+"tokens(s) — Estimación de tokens: len(s) // 4",
+"ajustar_pedido(usuario, lecciones, err, max_tok=1800) — Construye el pedido final respetando max_tok.",
+"firma(err) — Normaliza un error para generar una firma única.",
+"nube_o_anota(msgs, disponible, chat, log_path, proyecto, paso) — Intenta usar la nube (chat) si está disponible."
+]
+},
+"aprender_del_error/4": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "En aprender.py agregá def nube_o_anota(msgs, disponible, chat, log_path, proyecto, paso): si disponible() es True devuelve chat(msgs). Si es False NO llama a chat, agrega una línea JSON a log_path con {'evento':'nube_saltada','motivo':'sin cupo','proyecto','paso','t'} y devuelve None. Tiene que comp",
+"firmas": [
+"tokens(s) — Estimación de tokens: len(s) // 4",
+"ajustar_pedido(usuario, lecciones, err, max_tok=1800) — Construye el pedido final respetando max_tok.",
+"firma(err) — Normaliza un error para generar una firma única.",
+"nube_o_anota(msgs, disponible, chat, log_path, proyecto, paso) — Intenta usar la nube (chat) si está disponible."
+]
+},
+"aprender_seccion/1": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "In aprender.py add tokens(s)->int (len(s)//4) and ajustar_pedido(usuario, lecciones, err, max_tok=1800)->str: if usuario+'\\n\\n'+all lessons joined by '\\n' fits, return it; else keep only the lesson sharing most words with err (case-insensitive), then trim the lesson and then usuario's end until it f",
+"firmas": [
+"firma_error(traza) — Normaliza el error y devuelve una string con la firma.",
+"es_repetido(codigo_nuevo, codigo_previo, firma_nueva, firmas_previas, umbral=0.9) — Devuelve True si firma_nueva (no vacía) ya está en firmas_previas,",
+"normalizar_codigo(codigo) — Normaliza el código para comparación: elimina comentarios, docstrings,",
+"codigo_duplicado(codigo_nuevo, codigo_previo, umbral=0.95) — Detecta si el código nuevo es sustancialmente igual al previo.",
+"lecciones_relevantes(firma, lecciones) — Filtra las lecciones relevantes basándose en palabras clave de la firma.",
+"decidir(historial) — Decide la siguiente acción basada en el historial de intentos.",
+"conservar_lo_aprobado(archivo_previo, archivo_nuevo, funciones_aprobadas) — Recupera funciones aprobadas que faltan en archivo_nuevo desde archivo_previo.",
+"tokens(s) — In aprender.py add tokens(s)->int (len(s)//4) and ajustar_pedido(usuario, lecciones, err, ",
+"ajustar_pedido(usuario, lecciones, err, max_tok=1800) — In aprender.py add tokens(s)->int (len(s)//4) and ajustar_pedido(usuario, lecciones, err, "
+]
+},
+"aprender_seccion/2": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "In aprender.py add firma(err) (drop quoted names and digits, lowercase, single spaces), puede_preguntar_causa(estado, firma, dia, tope=5)->bool: a SEPARATE quota of 5 cause questions per day, each firma once; resets daily, keeps used firmas; and repetido(historial, err): last 3 errors equal err. Kee",
+"firmas": [
+"firma_error(traza) — Normaliza el error y devuelve una string con la firma.",
+"es_repetido(codigo_nuevo, codigo_previo, firma_nueva, firmas_previas, umbral=0.9) — Devuelve True si firma_nueva (no vacía) ya está en firmas_previas,",
+"normalizar_codigo(codigo) — Normaliza el código para comparación: elimina comentarios, docstrings,",
+"codigo_duplicado(codigo_nuevo, codigo_previo, umbral=0.95) — Detecta si el código nuevo es sustancialmente igual al previo.",
+"lecciones_relevantes(firma, lecciones) — Filtra las lecciones relevantes basándose en palabras clave de la firma.",
+"decidir(historial) — Decide la siguiente acción basada en el historial de intentos.",
+"conservar_lo_aprobado(archivo_previo, archivo_nuevo, funciones_aprobadas) — Recupera funciones aprobadas que faltan en archivo_nuevo desde archivo_previo.",
+"tokens(s)",
+"ajustar_pedido(usuario, lecciones, err, max_tok=1800)",
+"firma(err) — Genera una firma normalizada para un error.",
+"puede_preguntar_causa(estado, firma, dia, tope=5) — Verifica si se puede preguntar la causa de un error, con un cupo diario separado.",
+"repetido(historial, err) — Verifica si los últimos 3 errores en el historial son iguales a err."
+]
+},
+"aprender_seccion/3": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "In aprender.py add nube_o_anota(msgs, disponible, chat, log_path, proyecto, paso): if disponible() return chat(msgs); else do not call chat, append a JSON line {evento:'nube_saltada', motivo:'sin cupo', proyecto, paso, t} to log_path and return None. Keep every existing function (firma_error, es_rep",
+"firmas": [
+"firma_error(traza) — Normaliza el error y devuelve una string con la firma.",
+"es_repetido(codigo_nuevo, codigo_previo, firma_nueva, firmas_previas, umbral=0.9) — Devuelve True si firma_nueva (no vacía) ya está en firmas_previas,",
+"normalizar_codigo(codigo) — Normaliza el código para comparación: elimina comentarios, docstrings,",
+"codigo_duplicado(codigo_nuevo, codigo_previo, umbral=0.95) — Detecta si el código nuevo es sustancialmente igual al previo.",
+"lecciones_relevantes(firma, lecciones) — Filtra las lecciones relevantes basándose en palabras clave de la firma.",
+"decidir(historial) — Decide la siguiente acción basada en el historial de intentos.",
+"conservar_lo_aprobado(archivo_previo, archivo_nuevo, funciones_aprobadas) — Recupera funciones aprobadas que faltan en archivo_nuevo desde archivo_previo.",
+"tokens(s)",
+"ajustar_pedido(usuario, lecciones, err, max_tok=1800)",
+"firma(err) — Genera una firma normalizada para un error.",
+"puede_preguntar_causa(estado, firma, dia, tope=5) — Verifica si se puede preguntar la causa de un error, con un cupo diario separado.",
+"repetido(historial, err) — Verifica si los últimos 3 errores en el historial son iguales a err."
+]
+},
+"aprender_seccion/4": {
+"archivo": "aprender.py",
+"fmt": "python",
+"tarea": "Reply ONLY with one new function, def tras_fallo_local(ex, error_de, buscar_error, leccion_verificada) -> dict, in one python block. Do NOT repeat aprender.py: your function is appended to it automatically (parche). Body: det=('local trabado: '+str(ex))[:200]; err=error_de(det); try: texto, fuente =",
+"firmas": [
+"firma_error(traza) — Normaliza el error y devuelve una string con la firma.",
+"es_repetido(codigo_nuevo, codigo_previo, firma_nueva, firmas_previas, umbral=0.9) — Devuelve True si firma_nueva (no vacía) ya está en firmas_previas,",
+"normalizar_codigo(codigo) — Normaliza el código para comparación: elimina comentarios, docstrings,",
+"codigo_duplicado(codigo_nuevo, codigo_previo, umbral=0.95) — Detecta si el código nuevo es sustancialmente igual al previo.",
+"lecciones_relevantes(firma, lecciones) — Filtra las lecciones relevantes basándose en palabras clave de la firma.",
+"decidir(historial) — Decide la siguiente acción basada en el historial de intentos.",
+"conservar_lo_aprobado(archivo_previo, archivo_nuevo, funciones_aprobadas) — Recupera funciones aprobadas que faltan en archivo_nuevo desde archivo_previo.",
+"tokens(s)",
+"ajustar_pedido(usuario, lecciones, err, max_tok=1800)",
+"firma(err) — Genera una firma normalizada para un error.",
+"puede_preguntar_causa(estado, firma, dia, tope=5) — Verifica si se puede preguntar la causa de un error, con un cupo diario separado.",
+"repetido(historial, err) — Verifica si los últimos 3 errores en el historial son iguales a err."
+]
+},
+"archivos_seguros/1": {
+"archivo": "seguro.py",
+"fmt": "python",
+"tarea": "Create seguro.py with leer(ruta): returns the file text, or 'NO_EXISTE' if the file does not exist (like f.txt). Never raise.",
+"firmas": [
+"leer(ruta) — Create seguro.py with leer(ruta): returns the file text, or 'NO_EXISTE' if the file does n"
+]
+},
+"archivos_seguros/2": {
+"archivo": "seguro.py",
+"fmt": "python",
+"tarea": "Add to seguro.py contar_lineas(ruta): number of lines, 0 if the file does not exist.",
+"firmas": [
+"leer(ruta)",
+"contar_lineas(ruta) — Add to seguro.py contar_lineas(ruta): number of lines, 0 if the file does not exist."
+]
+},
+"archivos_seguros/3": {
+"archivo": "seguro.py",
+"fmt": "python",
+"tarea": "Add to seguro.py mem_libre_mb(texto): from the TEXT of /proc/meminfo (passed as argument, do not run it as a command) return MemAvailable in MB (kB // 1024); 0 if missing.",
+"firmas": [
+"leer(ruta)",
+"contar_lineas(ruta)",
+"mem_libre_mb(texto) — Add to seguro.py mem_libre_mb(texto): from the TEXT of /proc/meminfo (passed as argument, "
+]
+},
+"audiolibro_wow_lore/1": {
+"archivo": "plan.md",
+"fmt": "markdown",
+"tarea": "Escribe plan.md: el guion del audiolibro sobre la historia de World of Warcraft, con al menos 6 capítulos en orden (una línea por capítulo empezando con '-'), por ejemplo: los Titanes y Azeroth, la Guerra de los Ancestros, la llegada de los orcos, la Segunda Guerra, el Rey Exánime, la Legión Ardient",
+"firmas": [
+"script sin funciones; usa: Plan.md, plan.md, api.sh, validar.limpiar, e.g"
+]
+},
+"audiolibro_wow_lore/2": {
+"archivo": "capitulo_01.md",
+"fmt": "markdown",
+"tarea": "Escribe capitulo_01.md: narración del capítulo 1 (los Titanes, los Dioses Antiguos y el nacimiento de Azeroth), con título '# ', en español, como un cuento para escuchar, de al menos 1500 caracteres y con tus propias palabras.",
+"firmas": [
+"script sin funciones; usa: oracion.a_bloque, e.g, a.txt, oracion"
+]
+},
+"audiolibro_wow_lore/4": {
+"archivo": "narrar.py",
+"fmt": "python",
+"tarea": "Escribe narrar.py con una función limpiar(md) que quite las marcas de markdown (los '#' del inicio de línea y los '*') y deje el texto listo para leer en voz alta.",
+"firmas": [
+"limpiar(md) — Quita marcas de markdown básicas para dejar texto limpio de lectura."
+]
+},
+"audiolibro_wow_lore/5": {
+"archivo": "narrar.py",
+"fmt": "python",
+"tarea": "Completa narrar.py: además de limpiar(md), si se ejecuta como 'python narrar.py entrada.md salida.wav' lee el capítulo, lo limpia y lo convierte en audio con espeak-ng sin internet (subprocess: espeak-ng -v es -s 150 -w salida.wav -f archivo_temporal.txt). Al terminar, si el WAV existe y pesa más de",
+"firmas": [
+"limpiar(md) — Quita marcas de markdown básicas para dejar texto limpio de lectura."
+]
+},
+"auto_implementar/1": {
+"archivo": "implementar.py",
+"fmt": "python",
+"tarea": "En implementar.py, escribir plan(proyecto_dir, destinos): buscar en proyecto_dir los archivos que terminan en '.ultimo_aprobado' (no los '.origen') y devolver una lista ordenada de tuplas (origen, destino). El destino es la ruta de 'destinos' cuyo nombre (basename) coincide con el archivo sin el '.u",
+"firmas": [
+"plan(proyecto_dir, destinos) — Busca en proyecto_dir archivos terminados en '.ultimo_aprobado' y devuelve"
+]
+},
+"auto_implementar/2": {
+"archivo": "implementar.py",
+"fmt": "python",
+"tarea": "Agregar a implementar.py respaldar(destinos, sello=None): para cada destino que exista, copiarlo a destino + '.bak-' + sello (si sello es None, usar la fecha y hora actual). Devolver un dict {destino: ruta_del_bak} solo con los que existían.",
+"firmas": [
+"plan(proyecto_dir, destinos) — Busca en proyecto_dir archivos terminados en '.ultimo_aprobado' y devuelve",
+"respaldar(destinos, sello=None) — Para cada destino que exista, lo copia a destino + '.bak-' + sello."
+]
+},
+"auto_implementar/3": {
+"archivo": "implementar.py",
+"fmt": "python",
+"tarea": "Agregar a implementar.py aplicar(plan, verificar, sello=None): respaldar los destinos, copiar cada origen a su destino (creando la carpeta si falta) y llamar a verificar(). Si verificar devuelve False o lanza un error, restaurar cada destino desde su .bak, borrar los destinos que no existían antes y",
+"firmas": [
+"plan(proyecto_dir, destinos) — Busca en proyecto_dir archivos terminados en '.ultimo_aprobado' y devuelve",
+"respaldar(destinos, sello=None) — Para cada destino que exista, lo copia a destino + '.bak-' + sello.",
+"aplicar(plan, verificar, sello=None) — Aplica el plan de implementación:"
+]
+},
+"auto_implementar/4": {
+"archivo": "implementar.py",
+"fmt": "python",
+"tarea": "Agregar a implementar.py compila(destinos): devolver True si todos los archivos .py de la lista compilan con py_compile (los que no son .py se ignoran) y False si alguno falla. Con una lista vacía devuelve True.",
+"firmas": [
+"plan(proyecto_dir, destinos) — Busca en proyecto_dir archivos terminados en '.ultimo_aprobado' y devuelve",
+"respaldar(destinos, sello=None) — Para cada destino que exista, lo copia a destino + '.bak-' + sello.",
+"aplicar(plan, verificar, sello=None) — Aplica el plan de implementación:",
+"compila(destinos) — Devuelve True si todos los archivos .py de la lista compilan con py_compile."
+]
+},
+"auto_implementar/5": {
+"archivo": "implementar.py",
+"fmt": "python",
+"tarea": "Agregar a implementar.py implementar(slug, proyecto_dir, destinos, ok_dir, verificar=None): nunca aplicar sin permiso. Si no existe ok_dir/ok_implementar_<slug>, escribir proyecto_dir/propuesta_implementar.md con el plan y devolver 'propuesta'. Si existe, aplicar el plan (por defecto verificando con",
+"firmas": [
+"plan(proyecto_dir, destinos) — Devuelve una lista de tuplas (origen, destino) para los archivos que terminan en '.ultimo_",
+"respaldar(destino) — Si destino existe, crea una copia de seguridad con extensión .bak y devuelve la ruta.",
+"aplicar(plan_list, verificar, sello) — Aplica el plan: respalda, copia, verifica.",
+"compila(destinos) — Devuelve True si todos los archivos .py de la lista compilan con py_compile.",
+"implementar(slug, proyecto_dir, destinos, ok_dir, verificar=None) — Implementa el proyecto si hay permiso."
+]
+},
+"auto_implementar/6": {
+"archivo": "implementar.py",
+"fmt": "python",
+"tarea": "Change respaldar(destino, sello='impl') so the backup is NEVER a plain '.bak' (that overwrote older backups). Name it destino + '.bak-' + sello + '_' + time.strftime('%Y%m%d%H%M%S'). If that name already exists, add '_1', '_2'... until it is free. Copy with shutil.copy2 and return the path. If desti",
+"firmas": [
+"plan(proyecto_dir, destinos) — Devuelve una lista de tuplas (origen, destino) para los archivos que terminan en '.ultimo_",
+"respaldar(destino, sello='impl') — Si destino existe, crea una copia de seguridad con nombre destino + '.bak-' + sello + '_' ",
+"aplicar(plan_list, verificar, sello) — Aplica el plan: respalda, copia, verifica.",
+"compila(destinos) — Devuelve True si todos los archivos .py de la lista compilan con py_compile.",
+"implementar(slug, proyecto_dir, destinos, ok_dir, verificar=None) — Implementa el proyecto si hay permiso."
+]
+},
+"auto_implementar/7": {
+"archivo": "implementar.py",
+"fmt": "python",
+"tarea": "Add def revertir(respaldos): respaldos is a list of (destino, bak). For each pair (last first): if bak is not None, copy bak back over destino with shutil.copy2 and KEEP the bak file; if bak is None, the file was new, so remove destino if it exists. Return nothing.",
+"firmas": [
+"plan(proyecto_dir, destinos) — Devuelve una lista de tuplas (origen, destino) para los archivos que terminan en '.ultimo_",
+"respaldar(destino, sello='impl') — Si destino existe, crea una copia de seguridad con nombre destino + '.bak-' + sello + '_' ",
+"aplicar(plan_list, verificar, sello) — Aplica el plan: respalda, copia, verifica.",
+"compila(destinos) — Devuelve True si todos los archivos .py de la lista compilan con py_compile.",
+"implementar(slug, proyecto_dir, destinos, ok_dir, verificar=None) — Implementa el proyecto si hay permiso.",
+"revertir(respaldos) — Revierte los cambios aplicados usando la lista de respaldos."
+]
+},
+"auto_implementar/8": {
+"archivo": "implementar.py",
+"fmt": "python",
+"tarea": "Rewrite aplicar(plan_list, verificar, sello) using respaldar(destino, sello) and revertir. Inside one try: for each (origen, destino) save (destino, respaldar(destino, sello)) in a list BEFORE copying, then copy; after all copies, if verificar() is True return True. If verificar() is False OR any ex",
+"firmas": [
+"plan(proyecto_dir, destinos) — Devuelve una lista de tuplas (origen, destino) para los archivos que terminan en '.ultimo_",
+"respaldar(destino, sello='impl') — Si destino existe, crea una copia de seguridad con nombre destino + '.bak-' + sello + '_' ",
+"revertir(respaldos) — Revierte los cambios aplicados usando la lista de respaldos.",
+"aplicar(plan_list, verificar, sello) — Rewrite aplicar(plan_list, verificar, sello) using respaldar(destino, sello) and revertir.",
+"compila(destinos) — Devuelve True si todos los archivos .py de la lista compilan con py_compile.",
+"implementar(slug, proyecto_dir, destinos, ok_dir, verificar=None) — Implementa el proyecto si hay permiso."
+]
+},
+"auto_obd/1": {
+"archivo": "obd.py",
+"fmt": "python",
+"tarea": "Escribe obd.py con pid_rpm(resp), pid_velocidad(resp), pid_temp(resp) que leen respuestas tipo «41 0C 1A F8». rpm=(A*256+B)/4, velocidad=A, temp=A-40. Devuelven números.",
+"firmas": [
+"pid_rpm(resp) — Escribe obd.py con pid_rpm(resp), pid_velocidad(resp), pid_temp(resp) que leen respuestas ",
+"pid_velocidad(resp) — Escribe obd.py con pid_rpm(resp), pid_velocidad(resp), pid_temp(resp) que leen respuestas ",
+"pid_temp(resp) — Escribe obd.py con pid_rpm(resp), pid_velocidad(resp), pid_temp(resp) que leen respuestas "
+]
+},
+"auto_obd/2": {
+"archivo": "dtc.py",
+"fmt": "python",
+"tarea": "Escribe dtc.py con decodificar_dtc(dos_bytes)->str: recibe «01 33» y devuelve «P0133». Letra por los 2 bits altos (P,C,B,U), dígito por los 2 siguientes, y los 3 caracteres hex restantes en mayúscula.",
+"firmas": [
+"decodificar_dtc(dos_bytes) — Escribe dtc.py con decodificar_dtc(dos_bytes)->str: recibe «01 33» y devuelve «P0133»."
+]
+},
+"auto_obd/3": {
+"archivo": "seguro.py",
+"fmt": "python",
+"tarea": "Escribe seguro.py con comando_seguro(cmd)->bool: True solo para modos 01, 03 y 09 (ej. 010C, 03, 0902) y para ATZ, ATE0, ATSP0, ATRV; False para todo lo demás (04 borra fallas). Ignora espacios y mayúsculas.",
+"firmas": [
+"comando_seguro(cmd) — Verifica si un comando OBD es seguro (solo lectura)."
+]
+},
+"auto_obd/4": {
+"archivo": "simulador.py",
+"fmt": "python",
+"tarea": "Escribe simulador.py con responder(cmd)->str que imita un adaptador ELM327 sin auto: 010C -> «41 0C 1A F8», 010D -> «41 0D 3C», 0105 -> «41 05 7B», ATZ -> «ELM327 v1.5», y «NO DATA» para lo demás.",
+"firmas": [
+"responder(cmd) — Escribe simulador.py con responder(cmd)->str que imita un adaptador ELM327 sin auto: 010C "
+]
+},
+"avatar_2/1": {
+"archivo": "limites.py",
+"fmt": "python",
+"tarea": "Escribe limites.py con pegar_borde(x,y,w,h,W,H)->(x,y): y queda entre 0 y H-h; x va a 0 si el centro (x+w/2) es menor que W/2, si no a W-w. Devuelve enteros.",
+"firmas": [
+"pegar_borde(x, y, w, h, W, H) — Escribe limites.py con pegar_borde(x,y,w,h,W,H)->(x,y): y queda entre 0 y H-h;"
+]
+},
+"avatar_2/2": {
+"archivo": "mirar.py",
+"fmt": "python",
+"tarea": "Escribe mirar.py con direccion_ojos(cx,cy,tx,ty,max_d=4)->(dx,dy): vector desde el ojo (cx,cy) hacia el toque (tx,ty), de largo como máximo max_d; (0.0,0.0) si es el mismo punto; redondea a 2 decimales y devuelve floats.",
+"firmas": [
+"direccion_ojos(cx, cy, tx, ty, max_d=4) — Escribe mirar.py con direccion_ojos(cx,cy,tx,ty,max_d=4)->(dx,dy): vector desde el ojo (cx"
+]
+},
+"avatar_2/3": {
+"archivo": "saludo.py",
+"fmt": "python",
+"tarea": "Escribe saludo.py con angulos_saludo(t)->dict con claves hombro, codo, muneca (grados) para t de 0 a 1. Respeta la anatomía: hombro 0..180, codo 0..150 (nunca negativo), muneca -70..80. El codo y la muñeca deben cambiar con t (la mano va y viene).",
+"firmas": [
+"angulos_saludo(t) — Devuelve ángulos del brazo para un saludo (mano va y viene)."
+]
+},
+"avatar_2/4": {
+"archivo": "caras.py",
+"fmt": "python",
+"tarea": "Escribe caras.py con cara_para(texto)->str: devuelve feliz, triste, sorprendido, pensando o neutral según palabras del texto (gracias/genial -> feliz; lo siento/error -> triste; wow/increíble -> sorprendido; pensando/un momento -> pensando; si no, neutral). Sin importar mayúsculas.",
+"firmas": [
+"cara_para(texto) — Escribe caras.py con cara_para(texto)->str: devuelve feliz, triste, sorprendido, pensando "
+]
+},
+"avatar_3d/2": {
+"archivo": "avatar.js",
+"fmt": "javascript",
+"tarea": "Crea avatar.js con crearAvatar(): THREE.Scene, PerspectiveCamera, WebGLRenderer({canvas: document.getElementById('avatar'), antialias: true}), HemisphereLight y DirectionalLight; un THREE.Group con cabeza (SphereGeometry, MeshStandardMaterial color piel), torso (CapsuleGeometry o CylinderGeometry), ",
+"firmas": [
+"crearAvatar() — Crea avatar.js con crearAvatar(): THREE.Scene, PerspectiveCamera, WebGLRenderer({canvas: d"
+]
+},
+"backstage_completo/1": {
+"archivo": "eventos_bg.py",
+"fmt": "python",
+"tarea": "Escribí eventos_bg.py con evento(tipo, texto, ruta='~/.waix/eventos_bg.jsonl'): agrega UNA línea JSON {\"t\": <time.time()>, \"tipo\": tipo, \"texto\": texto} al archivo (expanduser) y no rompe si falla. Agregá leer(ruta, desde=0) que devuelva la lista de dicts con t > desde.",
+"firmas": [
+"evento(tipo, texto, ruta='~/.waix/eventos_bg.jsonl') — Escribí eventos_bg.py con evento(tipo, texto, ruta='~/.waix/eventos_bg.jsonl'): agrega UNA",
+"leer(ruta='~/.waix/eventos_bg.jsonl', desde=0) — Agregá leer(ruta, desde=0) que devuelva la lista de dicts con t > desde."
+]
+},
+"backstage_completo/2": {
+"archivo": "sesion_eventos.py",
+"fmt": "python",
+"tarea": "Escribí sesion_eventos.py con registrar_sesion(ejercicios, ev): ejercicios es una lista de dicts {tarea, ok}; llama ev('sesion', 'inicio'), después ev('ejercicio_ok' o 'ejercicio_fallo', tarea) por cada uno y al final ev('sesion', 'fin X/N ok'). Así lo usarían reposo/entreno/proyectos.",
+"firmas": [
+"registrar_sesion(ejercicios, ev) — Escribí sesion_eventos.py con registrar_sesion(ejercicios, ev): ejercicios es una lista de"
+]
+},
+"backstage_completo/3": {
+"archivo": "mezclar.py",
+"fmt": "python",
+"tarea": "Escribí mezclar.py con mezclar(api_evs, bg_evs, desde=0): api_evs y bg_evs son listas de dicts con 't'; devuelve una sola lista con los que tienen t > desde, ordenada por t (más viejo primero), marcando cada uno de bg con 'fuente': 'fondo' si no la tiene.",
+"firmas": [
+"mezclar(api_evs, bg_evs, desde=0) — Escribí mezclar.py con mezclar(api_evs, bg_evs, desde=0): api_evs y bg_evs son listas de d"
+]
+},
+"backstage_completo/4": {
+"archivo": "waix-api.py",
+"fmt": "python",
+"tarea": "En la COPIA de waix-api.py, en la ruta GET /api/events, mezclá ev_since(...) con los eventos de ~/.waix/eventos_bg.jsonl (desde 'since'), ordenados por hora. No borres otras rutas y que compile.",
+"firmas": [
+"redact(text)",
+"JUEZ_LAST (constante)",
+"ROOT (constante)",
+"WWW (constante)",
+"WORK (constante)",
+"CLI (constante)",
+"MODEL (constante)",
+"PORT (constante)",
+"SYS (constante)",
+"sh(cmd, timeout=120, cwd=None)",
+"AUTO_SYS (constante)",
+"CLOUD_SYS (constante)"
+]
+},
+"backstage_completo/5": {
+"archivo": "index.html",
+"fmt": "html",
+"tarea": "Opcional: en la COPIA de index.html, en el render de Backstage, dale un color o ícono distinto a los eventos de fondo según su tipo (ejercicio_ok verde, ejercicio_fallo rojo, sesion/proyecto otro) o un filtro para verlos.",
+"firmas": [
+"script sin funciones; usa: document.getElementById, logDiv.innerHTML, eventos.forEach, document.createElement, entry.className, ev.tipo, entry.classList.add, entry.textContent, ev.msg, logDiv.appendChild"
+]
+},
+"bases_3d/1": {
+"archivo": "b1_cubo.py",
+"fmt": "python",
+"tarea": "[Etapa 1] Escribe b1_cubo.py: define TU función proyectar(p, f=100, cx=80, cy=80) que convierte puntos N×3 en N×2 con u = cx + f*x/z y v = cy - f*y/z. Toma el cubo de lado 2 (b3d.cubo(2)), rótalo con R = b3d.rot_x(20) @ b3d.rot_y(30), muévelo a z = 5 (b3d.transformar(V, R, (0, 0, 5))), proyéctalo y ",
+"firmas": [
+"proyectar(p, f=100, cx=80, cy=80) — [Etapa 1] Escribe b1_cubo.py: define TU función proyectar(p, f=100, cx=80, cy=80) que conv",
+"R (constante)"
+]
+},
+"bases_3d/2": {
+"archivo": "b2_luz.py",
+"fmt": "python",
+"tarea": "[Etapa 2] Escribe b2_luz.py: con un rayo por píxel (b3d.rayos(160, 160, 100, (80, 80))) dibuja una esfera de centro (0, 0, 4) y radio 1 sobre un piso y = -1. Define TU función lambert(n, L) = max(0, n·L). Luz L = b3d.normalizar((-1, 1, -1)). Valores: fondo 255; esfera 255*(0.1 + 0.9*lambert); piso i",
+"firmas": [
+"lambert(n, L) — Define TU función lambert(n, L) = max(0, n·L).",
+"main()"
+]
+},
+"bases_3d/3": {
+"archivo": "b3_textura.py",
+"fmt": "python",
+"tarea": "[Etapa 3] Escribe b3_textura.py: la misma esfera (centro (0, 0, 4), r = 1) SIN piso y con fondo 255. Define TU función uv_esfera(n) que devuelve u = 0.5 + atan2(n_x, -n_z)/(2π) y v = 0.5 - asin(n_y)/π. Pega la textura tex = b3d.damero(256, 8) con b3d.muestrear(tex, u, v) y multiplícala por la luz (0",
+"firmas": [
+"uv_esfera(n) — Define TU función uv_esfera(n) que devuelve u = 0.5 + atan2(n_x, -n_z)/(2π) y v = 0.5 - as",
+"guardar_png(img, filename)",
+"main()"
+]
+},
+"bases_3d/4": {
+"archivo": "b4_esqueleto.py",
+"fmt": "python",
+"tarea": "[Etapa 4] Escribe b4_esqueleto.py: arma un esqueleto humano de frente con el canon de 8 cabezas. Guarda b4_esqueleto.json con {'altura_cabezas': 8, 'articulaciones': {nombre: [x, y]}} en unidades de cabeza (y = 0 arriba de la cabeza, y = 8 en los pies; x = 0 en el eje del cuerpo) para TODOS los nomb",
+"firmas": [
+"armar_esqueleto_hijo(hijo)",
+"main()"
+]
+},
+"bases_3d/5": {
+"archivo": "b5_fisica.py",
+"fmt": "python",
+"tarea": "[Etapa 5] Escribe b5_fisica.py con dos funciones: paso_particulas(pos, vel, dt, arrastre) que PRIMERO frena vel = vel*(1 - arrastre*dt) y DESPUÉS mueve pos = pos + vel*dt, y devuelve (pos, vel); difundir(c, k) que devuelve c + k*(arriba + abajo + izquierda + derecha - 4*c) con bordes cerrados (np.pa",
+"firmas": [
+"paso_particulas(pos, vel, dt, arrastre) — [Etapa 5] Escribe b5_fisica.py con dos funciones: paso_particulas(pos, vel, dt, arrastre) ",
+"difundir(c, k) — difundir(c, k) que devuelve c + k*(arriba + abajo + izquierda + derecha - 4*c) con bordes "
+]
+},
+"bases_3d/6": {
+"archivo": "b6_gravedad.py",
+"fmt": "python",
+"tarea": "[Etapa 6] Escribe b6_gravedad.py con: caida(y0, v0, g, dt, t_max, e) que simula hasta t_max con v -= g*dt; y += v*dt; t += dt y devuelve la lista de (t, y); si y < 0 agrega (t, 0.0), pone y = 0 y v = -v*e (si e == 0, termina). alcance(v0, angulo_grados, g, dt) que simula un tiro desde (0, 0) y devue",
+"firmas": [
+"b6_gravedad(tmax=15.0) — [Etapa 6] Escribe b6_gravedad.py con: caida(y0, v0, g, dt, t_max, e) que simula hasta t_ma",
+"dibuja_caida(caída_funcion, t_max=15.0)",
+"caida(y0, v0, g, dt, t_max, e) — [Etapa 6] Escribe b6_gravedad.py con: caida(y0, v0, g, dt, t_max, e) que simula hasta t_ma",
+"alcance(v0, angulo_grados, g, dt) — alcance(v0, angulo_grados, g, dt) que simula un tiro desde (0, 0) y devuelve x cuando y < "
+]
+},
+"bases_3d/7": {
+"archivo": "b7_animacion.py",
+"fmt": "python",
+"tarea": "[Etapa 7] Escribe b7_animacion.py con: interpolar(claves, t) lineal entre claves [(t, valor)] (antes de la primera vale la primera; después de la última, la última) y suavizar(x) = 3x² - 2x³. En if __name__ == '__main__': 24 cuadros (i = 0..23) del cubo de la etapa 1 girando en Y de 0 a 45 grados co",
+"firmas": [
+"interpolar(claves, t) — [Etapa 7] Escribe b7_animacion.py con: interpolar(claves, t) lineal entre claves [(t, valo",
+"suavizar(x) — después de la última, la última) y suavizar(x) = 3x² - 2x³."
+]
+},
+"bash_exacto/2": {
+"archivo": "unir.sh",
+"fmt": "bash",
+"tarea": "Add to unir.sh: if the first argument is -M, print the rest in UPPERCASE joined by ', '.",
+"firmas": [
+"script sin funciones; usa: shift"
+]
+},
+"bioguilds/1": {
+"archivo": "index.html",
+"fmt": "html",
+"tarea": "Crea index.html: <meta name=viewport>, un <canvas id=\"juego\"> que ocupe la pantalla y los <script src> en este orden: hogar.js, guardar.js, mapa.js, encuentro.js, combate.js, captura.js y game.js al final. Sin CDN.",
+"firmas": [
+"script sin funciones; usa: hogar.js, guardar.js, mapa.js, encuentro.js, combate.js, captura.js, game.js, body, margin, padding"
+]
+},
+"bioguilds/2": {
+"archivo": "game.js",
+"fmt": "javascript",
+"tarea": "Crea game.js: obtiene el canvas #juego y ctx = getContext('2d'); ajusta tamaño a la ventana; variable global escena ('hogar'|'mapa'|'combate'); function bucle(t) limpia y dibuja según escena (llama dibujarHogar/dibujarMapa/dibujarCombate solo si typeof === 'function') y se vuelve a pedir con request",
+"firmas": [
+"setup()",
+"bucle(t) — function bucle(t) limpia y dibuja según escena (llama dibujarHogar/dibujarMapa/dibujarComb",
+"dibujarHogar() — function bucle(t) limpia y dibuja según escena (llama dibujarHogar/dibujarMapa/dibujarComb",
+"dibujarMapa(t) — function bucle(t) limpia y dibuja según escena (llama dibujarHogar/dibujarMapa/dibujarComb"
+]
+},
+"bioguilds/3": {
+"archivo": "hogar.js",
+"fmt": "javascript",
+"tarea": "Crea hogar.js: objeto companero {nombre, hambre, energia, afecto} (0-100); funciones alimentar(), descansar(), jugar() que suben su barra (tope 100); dibujarHogar(ctx) dibuja 3 barras con fillRect y 3 botones; tocarHogar(x,y) detecta qué botón se tocó. No uses el DOM fuera de las funciones de dibujo",
+"firmas": [
+"alimentar() — funciones alimentar(), descansar(), jugar() que suben su barra (tope 100);",
+"descansar() — funciones alimentar(), descansar(), jugar() que suben su barra (tope 100);",
+"jugar() — funciones alimentar(), descansar(), jugar() que suben su barra (tope 100);",
+"dibujarHogar(ctx) — dibujarHogar(ctx) dibuja 3 barras con fillRect y 3 botones;",
+"tocarHogar(x, y) — tocarHogar(x,y) detecta qué botón se tocó."
+]
+},
+"bioguilds/4": {
+"archivo": "guardar.js",
+"fmt": "javascript",
+"tarea": "Crea guardar.js: guardarPartida() guarda {companero, jugador, equipo} con localStorage.setItem('bioguilds', JSON.stringify(...)); cargarPartida() lo lee con getItem + JSON.parse y tolera que no exista (try/catch).",
+"firmas": [
+"guardarPartida() — Crea guardar.js: guardarPartida() guarda {companero, jugador, equipo} con localStorage.set",
+"cargarPartida() — cargarPartida() lo lee con getItem + JSON.parse y tolera que no exista (try/catch)."
+]
+},
+"bioguilds/5": {
+"archivo": "mapa.js",
+"fmt": "javascript",
+"tarea": "Crea mapa.js: const TILE (p. ej. 32); mapa = array de filas con 0 suelo, 1 muro, 2 hierba; jugador {x,y}; dibujarMapa(ctx) pinta cada tile y al jugador; moverJugador(dx,dy) no atraviesa muros; addEventListener('touchstart') decide la dirección según dónde se tocó respecto del jugador.",
+"firmas": [
+"dibujarMapa(ctx) — dibujarMapa(ctx) pinta cada tile y al jugador;",
+"moverJugador(dx, dy) — moverJugador(dx,dy) no atraviesa muros;"
+]
+},
+"bioguilds/6": {
+"archivo": "encuentro.js",
+"fmt": "javascript",
+"tarea": "Crea encuentro.js: lista SALVAJES con 3 criaturas {nombre, vida, ataque}; revisarEncuentro() se llama tras moverse: si el jugador está en hierba y Math.random() < 0.2 llama iniciarEncuentro(), que copia una criatura al azar en salvaje y pone escena = 'combate'.",
+"firmas": [
+"iniciarEncuentro() — revisarEncuentro() se llama tras moverse: si el jugador está en hierba y Math.random() < 0",
+"revisarEncuentro() — revisarEncuentro() se llama tras moverse: si el jugador está en hierba y Math.random() < 0"
+]
+},
+"bioguilds/7": {
+"archivo": "combate.js",
+"fmt": "javascript",
+"tarea": "Crea combate.js: dibujarCombate(ctx) muestra companero y salvaje con su vida y botones Atacar/Capturar/Huir; atacar(): tu compañero resta vida al salvaje; si sigue vivo, turno del salvaje que te resta vida; si una vida llega a 0 termina y vuelve escena = 'mapa'.",
+"firmas": [
+"dibujarCombate(ctx) — Crea combate.js: dibujarCombate(ctx) muestra companero y salvaje con su vida y botones Ata",
+"atacar() — atacar(): tu compañero resta vida al salvaje;",
+"terminarCombate()"
+]
+},
+"bioguilds/8": {
+"archivo": "captura.js",
+"fmt": "javascript",
+"tarea": "Crea captura.js: array equipo; intentarCaptura(): probabilidad mayor cuanto menos vida le queda al salvaje (p. ej. 1 - vida/vidaMax); si sale bien, push a equipo, guardarPartida() y escena = 'mapa'; si falla, el salvaje ataca (turno).",
+"firmas": [
+"intentarCaptura() — intentarCaptura(): probabilidad mayor cuanto menos vida le queda al salvaje (p."
+]
+},
+"bioguilds/9": {
+"archivo": "test_juego.js",
+"fmt": "javascript",
+"tarea": "Crea test_juego.js con stubs DOM/canvas/localStorage/requestAnimationFrame y cargue con vm hogar.js,guardar.js,mapa.js,encuentro.js,combate.js,captura.js,game.js(al final). Imprima OK.",
+"firmas": [
+"script sin funciones; usa: Symbol.toPrimitive, sb.window, sb.globalThis, vm.createContext, hogar.js, guardar.js, mapa.js, encuentro.js, combate.js, captura.js"
+]
+},
+"bioguilds/10": {
+"archivo": "test_juego.js",
+"fmt": "javascript",
+"tarea": "Nivel 2. Crea test_juego.js que, en Node: (1) arme stubs mínimos de DOM/canvas/localStorage/requestAnimationFrame; (2) cargue con vm, en un mismo contexto y en el orden de index.html, hogar.js, guardar.js, mapa.js, encuentro.js, combate.js, captura.js y game.js al final; (3) después de cargar, compr",
+"firmas": [
+"script sin funciones; usa: Symbol.toPrimitive, sb.window, sb.globalThis, vm.createContext, hogar.js, guardar.js, mapa.js, encuentro.js, combate.js, captura.js"
+]
+},
+"bioguilds/11": {
+"archivo": "sprites.js",
+"fmt": "javascript",
+"tarea": "Crea sprites.js: function dibujarCriatura(ctx, tipo, x, y, tam) dibuja una criatura simple con formas de canvas (arc, fillStyle, ojos) y un color distinto según tipo: 'fuego', 'agua' o 'planta'.",
+"firmas": [
+"dibujarCriatura(ctx, tipo, x, y, tam) — Crea sprites.js: function dibujarCriatura(ctx, tipo, x, y, tam) dibuja una criatura simple"
+]
+},
+"bioguilds/12": {
+"archivo": "vineta.js",
+"fmt": "javascript",
+"tarea": "Crea vineta.js: function dibujarVineta(ctx, x, y, w, h, texto) dibuja un cuadro de historieta con borde grueso negro (lineWidth) y un globo de diálogo con el texto (fillText), cortando el texto en varias líneas si no cabe.",
+"firmas": [
+"dibujarVineta(ctx, x, y, w, h, texto) — Crea vineta.js: function dibujarVineta(ctx, x, y, w, h, texto) dibuja un cuadro de histori"
+]
+},
+"bioguilds/13": {
+"archivo": "hud.js",
+"fmt": "javascript",
+"tarea": "Crea hud.js: function dibujarHUD(ctx, equipo) dibuja arriba de la pantalla, por cada criatura del equipo, su nombre y una barra de vida (fillRect) verde si tiene más de la mitad, amarilla si menos y roja si menos de un cuarto.",
+"firmas": [
+"dibujarHUD(ctx, equipo) — Crea hud.js: function dibujarHUD(ctx, equipo) dibuja arriba de la pantalla, por cada criat"
+]
+},
+"bioguilds/14": {
+"archivo": "combate.js",
+"fmt": "javascript",
+"tarea": "Mejora combate.js: dibujarCombate(ctx) debe usar dibujarCriatura para el compañero y el salvaje y dibujarVineta para el texto del turno, en vez de solo texto. Mantén atacar() y la vida.",
+"firmas": [
+"dibujarCombate(ctx) — Mejora combate.js: dibujarCombate(ctx) debe usar dibujarCriatura para el compañero y el sa",
+"dibujarCombate(ctx) — Mejora combate.js: dibujarCombate(ctx) debe usar dibujarCriatura para el compañero y el sa",
+"atacar() — Mantén atacar() y la vida.",
+"terminarCombate()"
+]
+},
+"bloques_primero/1": {
+"archivo": "plano.json",
+"fmt": "json",
+"tarea": "Escribe plano.json: el plano (lista JSON de bloques de la caja, en Python) de un programa que lee datos.txt y muestra cuántas palabras tiene. Usa al menos los bloques leer_archivo y mostrar; nada escrito a mano.",
+"firmas": [
+"script sin funciones; usa: datos.txt, texto.split"
+]
+},
+"bloques_primero/5": {
+"archivo": "plano_final.json",
+"fmt": "json",
+"tarea": "Escribe plano_final.json: el programa completo armado SOLO con bloques (sin a_mano): lee datos.txt, muestra el total de palabras y en otra línea la palabra más larga, usando tu bloque nuevo palabra_mas_larga.",
+"firmas": [
+"script sin funciones; usa: datos.txt, texto.split"
+]
+},
+"boton_copiar_codigo/1": {
+"archivo": "copiar_codigo.js",
+"fmt": "js",
+"tarea": "Escribe copiar_codigo.js con function conBotonCopiar(html): devuelve el mismo html pero con '<button class=\"btnCopiar\">Copiar</button>' justo antes de cada '<pre'. Si no hay '<pre', devuelve html igual. Al final: if(typeof module!=='undefined') module.exports={conBotonCopiar};",
+"firmas": [
+"conBotonCopiar(html) — Escribe copiar_codigo.js con function conBotonCopiar(html): devuelve el mismo html pero co"
+]
+},
+"boton_copiar_codigo/2": {
+"archivo": "copiar_codigo.js",
+"fmt": "js",
+"tarea": "En copiar_codigo.js agrega function textoACopiar(codeHtml): convierte el html escapado de un bloque de código en texto normal: &lt; a <, &gt; a >, &quot; a \", &#39; a ', y &amp; a & (este al final). Conserva conBotonCopiar y exporta las dos.",
+"firmas": [
+"conBotonCopiar(html) — Conserva conBotonCopiar y exporta las dos.",
+"textoACopiar(codeHtml) — En copiar_codigo.js agrega function textoACopiar(codeHtml): convierte el html escapado de "
+]
+},
+"boton_reset/1": {
+"archivo": "traba.py",
+"fmt": "python",
+"tarea": "Escribí traba.py con trabado(historial, ahora, n, llama_activa): historial es una lista de (t, step) con la hora y el valor de STEP. Devuelve True si el último STEP no está vacío, quedó IGUAL desde hace más de n segundos y llama_activa es False.",
+"firmas": [
+"trabado(historial, ahora, n, llama_activa) — historial: lista de tuplas (t, step) donde t es timestamp (float) y step es str."
+]
+},
+"boton_reset/2": {
+"archivo": "reset.py",
+"fmt": "python",
+"tarea": "Escribí reset.py con reset_estado(estado): estado es un dict con 'STEP' (lista de 1 string), 'COLMENA_JOBS' (lista de 1 int), 'trabajos' (lista de dicts con 'estado'), 'historial' y 'boveda'. Deja STEP en [''], COLMENA_JOBS en [0], marca como 'cancelado' los trabajos con estado 'corriendo', NO toca ",
+"firmas": [
+"reset_estado(estado) — Escribí reset.py con reset_estado(estado): estado es un dict con 'STEP' (lista de 1 string"
+]
+},
+"boton_reset/3": {
+"archivo": "reset_http.py",
+"fmt": "python",
+"tarea": "Escribí reset_http.py: un servidor mínimo con http.server. Definí ESTADO (dict como el del paso 2) y una clase Handler con do_POST: si self.path == '/api/reset' llama reset.reset_estado(ESTADO) y responde JSON {\"ok\": true, \"liberados\": n}; si no, 404. Con if __name__ == '__main__' arrancá en el puer",
+"firmas": [
+"ESTADO (constante)"
+]
+},
+"boton_reset/4": {
+"archivo": "waix-api.py",
+"fmt": "python",
+"tarea": "En la COPIA de waix-api.py, dentro de do_POST, agregá la ruta /api/reset: vacía STEP, pone COLMENA_JOBS en 0 (con _CL) y responde {\"ok\": true}. No borres ninguna otra ruta y que compile.",
+"firmas": [
+"STEP (constante)",
+"COLMENA_JOBS (constante)",
+"_CL (constante)"
+]
+},
+"boton_reset/5": {
+"archivo": "index.html",
+"fmt": "html",
+"tarea": "En la COPIA de index.html agregá en el panel Backstage (div id=backstage, junto a las pestañas) un botón '🔄 Reiniciar Waix' que pida confirm('¿Reiniciar Waix?') y solo si aceptan haga fetch('/api/reset', {method:'POST'}) y muestre el resultado. No borres nada.",
+"firmas": [
+"script sin funciones; usa: top.active, backstage.on, line.start, line.model, line.tool, line.exec, line.code, line.diff, line.error, line.fondo"
+]
+},
+"boton_reset/6": {
+"archivo": "telegram.py",
+"fmt": "python",
+"tarea": "Opcional: en la COPIA de telegram.py hacé que /reset (solo si uid == c['chat_id'], el dueño) haga POST a http://127.0.0.1:8787/api/reset y conteste el resultado.",
+"firmas": [
+"CFG (constante)",
+"NOTIFY (constante)",
+"INBOX (constante)",
+"API_LOCAL (constante)",
+"ALERTAS (constante)",
+"MIN_GAP (constante)",
+"load_cfg()",
+"save_cfg(c)",
+"log(msg)",
+"api(c, method, _to=40) — Opcional: en la COPIA de telegram.py hacé que /reset (solo si uid == c['chat_id'], el dueñ",
+"send_text(c, text, chat=None, reply_to=None)",
+"send_file(c, method, field, path, caption='', chat=None)"
+]
+},
+"chat_local_primero/1": {
+"archivo": "waix-api.py",
+"fmt": "python",
+"tarea": "En la COPIA de waix-api.py, en def agent(text), en la parte de charla normal (el comentario '# normal / search-augmented chat'), invertí el orden: llamá PRIMERO a local_chat(text). Usá cloud_chat(text, ctx, notes) solo si local_chat devolvió None, lanzó una excepción (incluido TimeoutError) o devolv",
+"firmas": [
+"redact(text)",
+"JUEZ_LAST (constante)",
+"ROOT (constante)",
+"WWW (constante)",
+"WORK (constante)",
+"CLI (constante)",
+"MODEL (constante)",
+"PORT (constante)",
+"SYS (constante)",
+"sh(cmd, timeout=120, cwd=None)",
+"AUTO_SYS (constante)",
+"CLOUD_SYS (constante)"
+]
+},
+"chat_local_primero/2": {
+"archivo": "waix-api.py",
+"fmt": "python",
+"tarea": "En la COPIA de waix-api.py corregí def wants_search(text) para que cada clave cuente solo como palabra completa o como comienzo de palabra (busc, cotiz), nunca dentro de otra: 'qué estás haciendo' → False, 'qué es un átomo' → True, 'buscá el clima' → True, 'cotización' → True, 'qué escribo' → False.",
+"firmas": [
+"redact(text)",
+"JUEZ_LAST (constante)",
+"ROOT (constante)",
+"WWW (constante)",
+"WORK (constante)",
+"CLI (constante)",
+"MODEL (constante)",
+"PORT (constante)",
+"SYS (constante)",
+"sh(cmd, timeout=120, cwd=None)",
+"AUTO_SYS (constante)",
+"CLOUD_SYS (constante)"
+]
+},
+"chat_local_primero/3": {
+"archivo": "waix-api.py",
+"fmt": "python",
+"tarea": "En la COPIA de waix-api.py, en agent(), cuando contesta la charla normal: si respondió local agregá 'modelo local' a notes y registrá ev('modelo', 'local'); si respondió la nube agregá 'nube:' + LAST_MODEL[0] y registrá ev('modelo', 'nube:' + LAST_MODEL[0]). Las 'tools' de la respuesta tienen que de",
+"firmas": [
+"redact(text)",
+"JUEZ_LAST (constante)",
+"ROOT (constante)",
+"WWW (constante)",
+"WORK (constante)",
+"CLI (constante)",
+"MODEL (constante)",
+"PORT (constante)",
+"SYS (constante)",
+"sh(cmd, timeout=120, cwd=None)",
+"AUTO_SYS (constante)",
+"CLOUD_SYS (constante)"
+]
+},
+"cola_auto_impl_recomendadas/6": {
+"archivo": "impl_usar_diccionario.md",
+"fmt": "markdown",
+"tarea": "Auto-implementar proyecto `usar_diccionario`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_usar_diccionario/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+"firmas": [
+"script sin funciones; usa: os.path.exists, os.path.join, os.listdir, archivo.endswith, os.path.splitext, uuid.uuid4, shutil.copyfile, waix.yaml, shutil.copytree, x.destino"
+]
+},
+"cola_auto_impl_recomendadas/8": {
+"archivo": "impl_aprender_del_error.md",
+"fmt": "markdown",
+"tarea": "Auto-implementar proyecto `aprender_del_error`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_aprender_del_error/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+"firmas": [
+"script sin funciones; usa: Path.home, proyecto_dir.rglob, archivo.read_text, import, proyecto_dir, print, contenido"
+]
+},
+"cola_cerca_terminar/1": {
+"archivo": "avance.py",
+"fmt": "python",
+"tarea": "Escribe avance.py con fraccion(pasos)->float: pasos es una lista de dicts con clave 'estado'. Devolvé (cantidad con estado 'ok') / (total). Si la lista está vacía, devolvé 0.0.",
+"firmas": [
+"fraccion(pasos) — Escribe avance.py con fraccion(pasos)->float: pasos es una lista de dicts con clave 'estad"
+]
+},
+"cola_cerca_terminar/2": {
+"archivo": "cerca.py",
+"fmt": "python",
+"tarea": "Escribe cerca.py con esta_cerca(pasos, umbral=0.7)->bool: True si fraccion(pasos) >= umbral. Importá fraccion desde avance.",
+"firmas": [
+"guardar_archivo(texto)",
+"existe_archivo()",
+"esta_cerca(pasos, umbral=0.7) — Escribe cerca.py con esta_cerca(pasos, umbral=0.7)->bool: True si fraccion(pasos) >= umbra"
+]
+},
+"cola_cerca_terminar/3": {
+"archivo": "ordenar.py",
+"fmt": "python",
+"tarea": "Escribe ordenar.py con ordenar_cola(proyectos)->list[str]: cada proyecto es {'slug':str,'pasos':list}. Devolvé los slugs ordenados: primero mayor fraccion(pasos); si empatan, menos pasos pendientes ('pendiente'); si empatan, slug alfabético. Importá fraccion desde avance.",
+"firmas": [
+"ordenar_cola(proyectos) — Escribe ordenar.py con ordenar_cola(proyectos)->list[str]: cada proyecto es {'slug':str,'p"
+]
+},
+"cola_cerca_terminar/4": {
+"archivo": "elegir.py",
+"fmt": "python",
+"tarea": "Escribe elegir.py con elegir_siguiente(proyectos)->str|None: de los que tienen al menos un paso 'pendiente', elegí el slug según ordenar_cola; si ninguno tiene pendiente, None. Reutilizá ordenar_cola.",
+"firmas": [
+"guardar_archivo(texto)",
+"ordenar_lista(datos)",
+"elegir_siguiente(proyectos) — Escribe elegir.py con elegir_siguiente(proyectos)->str|None: de los que tienen al menos un"
+]
+},
+"contexto_corto/1": {
+"archivo": "ctx.py",
+"fmt": "python",
+"tarea": "Escribí ctx.py con tokens_aprox(texto) que devuelva (len(texto) + 3) // 4 (≈4 caracteres por token), y cabe(mensajes, ctx, reserva): mensajes es una lista de dicts con 'content'; devuelve True si la suma de tokens_aprox de todos los content más reserva es <= ctx.",
+"firmas": [
+"tokens_aprox(texto) — Escribí ctx.py con tokens_aprox(texto) que devuelva (len(texto) + 3) // 4 (≈4 caracteres p",
+"cabe(mensajes, ctx, reserva) — Escribí ctx.py con tokens_aprox(texto) que devuelva (len(texto) + 3) // 4 (≈4 caracteres p",
+"fragmento(texto, nombre, margen)",
+"recortar(texto, ctx_tokens, nombre)"
+]
+},
+"contexto_corto/2": {
+"archivo": "ctx.py",
+"fmt": "python",
+"tarea": "Agregá a ctx.py fragmento(texto, nombre, margen): busca la línea que empieza con 'def nombre(' y devuelve, unidas con '\\n', desde margen líneas antes hasta el final de esa función (la última línea antes de la próxima línea NO vacía que empiece sin sangría), sin las líneas vacías del final. Si no la ",
+"firmas": [
+"tokens_aprox(texto)",
+"cabe(mensajes, ctx, reserva)",
+"fragmento(texto, nombre, margen) — Agregá a ctx.py fragmento(texto, nombre, margen): busca la línea que empieza con 'def nomb",
+"recortar(texto, ctx_tokens, nombre)"
+]
+},
+"contexto_corto/3": {
+"archivo": "ctx.py",
+"fmt": "python",
+"tarea": "Agregá a ctx.py recortar(texto, ctx_tokens, nombre): si tokens_aprox(texto) <= ctx_tokens devuelve texto; si no, usa fragmento(texto, nombre, 3); si el fragmento existe y entra lo devuelve; si no, devuelve los primeros ctx_tokens*4 caracteres del fragmento (o del texto si no hubo fragmento).",
+"firmas": [
+"tokens_aprox(texto) — Agregá a ctx.py recortar(texto, ctx_tokens, nombre): si tokens_aprox(texto) <= ctx_tokens ",
+"cabe(mensajes, ctx, reserva)",
+"fragmento(texto, nombre, margen) — si no, usa fragmento(texto, nombre, 3);",
+"recortar(texto, ctx_tokens, nombre) — Agregá a ctx.py recortar(texto, ctx_tokens, nombre): si tokens_aprox(texto) <= ctx_tokens "
+]
+},
+"contexto_corto/4": {
+"archivo": "rotacion.py",
+"fmt": "python",
+"tarea": "Escribí rotacion.py con espera(racha) = 0 si racha < 3, si no min(2 ** (racha // 3), 8) sesiones; y elegir(proyectos, n_sesion): proyectos es una lista de dicts {slug, prioridad, racha, ult_sesion}; descarta los que todavía esperan (n_sesion - ult_sesion <= espera(racha)) y devuelve el slug de menor",
+"firmas": [
+"espera(racha) — Escribí rotacion.py con espera(racha) = 0 si racha < 3, si no min(2 ** (racha // 3), 8) se",
+"elegir(proyectos, n_sesion) — y elegir(proyectos, n_sesion): proyectos es una lista de dicts {slug, prioridad, racha, ul"
+]
+},
+"contexto_corto/5": {
+"archivo": "ajuste.py",
+"fmt": "python",
+"tarea": "Escribí ajuste.py con ajustar(msgs, ctx=2048, maxt=700): usa tu ctx.py (import ctx). Si ctx.cabe(msgs, ctx, maxt) devuelve msgs tal cual. Si no, devuelve una lista NUEVA (sin modificar la original) donde solo el contenido del ÚLTIMO mensaje 'user' se recorta con ctx.recortar(texto, disponible, '') y",
+"firmas": [
+"ajustar(msgs, ctx_size=2048, maxt=700) — Escribí ajuste.py con ajustar(msgs, ctx=2048, maxt=700): usa tu ctx.py (import ctx)."
+]
+},
+"contexto_corto/6": {
+"archivo": "parche.txt",
+"fmt": "python",
+"tarea": "Escribí parche.txt: las líneas mínimas que hay que agregar a intento() de proyectos.py para que el mensaje que va a L.chat pase antes por tu ajuste.ajustar(msgs, 2048, 700). Solo esas líneas (el import y la llamada), sin el archivo entero.",
+"firmas": [
+"script sin funciones; usa: Parche.txt, ajuste.py, ajuste.ajustar, L.chat, llama.cpp, import, ajuste, def, txt, print"
+]
+},
+"cpp_basico/1": {
+"archivo": "suma.cpp",
+"fmt": "cpp",
+"tarea": "Create suma.cpp (C++17): reads integers from standard input until EOF and prints their sum followed by a newline.",
+"firmas": [
+"script sin funciones; usa: nums.push_back, nums.begin, nums.end, int, std, long, while, nums"
+]
+},
+"cpp_basico/2": {
+"archivo": "par.cpp",
+"fmt": "cpp",
+"tarea": "Create par.cpp (C++17): reads one integer n from stdin and prints 'par' or 'impar'.",
+"firmas": [
+"script sin funciones; usa: using, int, cin, cout"
+]
+},
+"cpp_basico/3": {
+"archivo": "hola_cpp.cpp",
+"fmt": "cpp",
+"tarea": "Create hola_cpp.cpp (portable C++17, only <iostream>): prints exactly 'hola desde C++'. It will be compiled on Linux, Windows (MSVC/g++) and macOS.",
+"firmas": [
+"script sin funciones; usa: int, std"
+]
+},
+"crecer_modulos/1": {
+"archivo": "modulos.py",
+"fmt": "python",
+"tarea": "Create modulos.py with registrar(nombre, archivo, ruta='modulos.json') -> bool: load the JSON dict at ruta ({} if missing); if nombre is already there return False; else add data[nombre]={'archivo': archivo} and write it back, return True. Also listar(ruta='modulos.json') -> sorted list of names ([]",
+"firmas": [
+"registrar(nombre, archivo, ruta='modulos.json') — Create modulos.py with registrar(nombre, archivo, ruta='modulos.json') -> bool: load the J",
+"listar(ruta='modulos.json') — Also listar(ruta='modulos.json') -> sorted list of names ([] if missing)."
+]
+},
+"crecer_modulos/2": {
+"archivo": "modulos.py",
+"fmt": "python",
+"tarea": "In modulos.py add compila(archivo) -> bool: True if py_compile.compile(archivo, doraise=True) works, False on any error. Then registrar_seguro(nombre, archivo, ruta='modulos.json') -> bool: only call registrar if compila(archivo) is True, else return False. Keep earlier functions.",
+"firmas": [
+"registrar(nombre, archivo, ruta='modulos.json') — Then registrar_seguro(nombre, archivo, ruta='modulos.json') -> bool: only call registrar i",
+"listar(ruta='modulos.json')",
+"compila(archivo) — In modulos.py add compila(archivo) -> bool: True if py_compile.compile(archivo, doraise=Tr",
+"registrar_seguro(nombre, archivo, ruta='modulos.json') — Then registrar_seguro(nombre, archivo, ruta='modulos.json') -> bool: only call registrar i"
+]
+},
+"crecer_modulos/3": {
+"archivo": "modulos.py",
+"fmt": "python",
+"tarea": "In modulos.py add cargar(nombre, ruta='modulos.json'): return the Python module loaded from the registered archivo with importlib.util.spec_from_file_location, or None if nombre is not registered or loading fails. Keep earlier functions.",
+"firmas": [
+"registrar(nombre, archivo, ruta='modulos.json')",
+"listar(ruta='modulos.json')",
+"compila(archivo)",
+"registrar_seguro(nombre, archivo, ruta='modulos.json')",
+"cargar(nombre, ruta='modulos.json') — In modulos.py add cargar(nombre, ruta='modulos.json'): return the Python module loaded fro"
+]
+},
+"crecer_modulos/4": {
+"archivo": "modulos.py",
+"fmt": "python",
+"tarea": "In modulos.py add llamar(nombre, funcion, *args, ruta='modulos.json'): load the module with cargar and return getattr(module, funcion)(*args); return None if the module or the function is missing, or if the call raises. Keep earlier functions.",
+"firmas": [
+"registrar(nombre, archivo, ruta='modulos.json')",
+"listar(ruta='modulos.json')",
+"compila(archivo)",
+"registrar_seguro(nombre, archivo, ruta='modulos.json')",
+"cargar(nombre, ruta='modulos.json') — In modulos.py add llamar(nombre, funcion, *args, ruta='modulos.json'): load the module wit",
+"llamar(nombre, funcion, *args) — In modulos.py add llamar(nombre, funcion, *args, ruta='modulos.json'): load the module wit"
+]
+},
+"crecer_modulos/5": {
+"archivo": "modulos.py",
+"fmt": "python",
+"tarea": "In modulos.py add quitar(nombre, ruta='modulos.json') -> bool: remove nombre from the registry (do NOT delete its file) and return True, or False if it was not there. Keep earlier functions.",
+"firmas": [
+"registrar(nombre, archivo, ruta='modulos.json')",
+"listar(ruta='modulos.json')",
+"compila(archivo)",
+"registrar_seguro(nombre, archivo, ruta='modulos.json')",
+"cargar(nombre, ruta='modulos.json')",
+"llamar(nombre, funcion, *args)",
+"quitar(nombre, ruta='modulos.json') — In modulos.py add quitar(nombre, ruta='modulos.json') -> bool: remove nombre from the regi"
+]
+},
+"cuenta_existente/1": {
+"archivo": "cuentas.py",
+"fmt": "python",
+"tarea": "En la COPIA de cuentas.py agregá registrar_existente(sitio, usuario, password, vault=vault): guarda en la bóveda (vault.add('acceso', ...)) una cuenta YA creada con campos usuario y password (la que te dan, sin generar ninguna), y en CUENTAS_JSON deja el sitio con id, estado 'creada' y usuario. Devu",
+"firmas": [
+"CUENTAS_JSON (constante)",
+"SITIOS (constante)",
+"sugerir_usuarios(sitio)",
+"generar_password()",
+"abrir_url(url) — Abre la URL en Chrome desde Termux (el WebView no abre URLs externas).",
+"iniciar(sitio, dry_run=False)",
+"copiar_password(sitio)",
+"obtener_pasos(sitio)",
+"confirmar(sitio, usuario)",
+"main()",
+"registrar_existente(sitio, usuario, password, vault=vault) — En la COPIA de cuentas.py agregá registrar_existente(sitio, usuario, password, vault=vault"
+]
+},
+"cuenta_existente/2": {
+"archivo": "cuentas.py",
+"fmt": "python",
+"tarea": "En la COPIA de cuentas.py: (1) confirmar() sin cuenta pendiente devuelve {'ok': False, 'error': ...} con un texto que diga que use \"Ya tengo cuenta\"; (2) registrar_existente NO pisa un sitio que ya está 'creada' (devuelve ok False y deja la bóveda igual).",
+"firmas": [
+"CUENTAS_JSON (constante)",
+"SITIOS (constante)",
+"sugerir_usuarios(sitio)",
+"generar_password()",
+"abrir_url(url) — Abre la URL en Chrome desde Termux (el WebView no abre URLs externas).",
+"iniciar(sitio, dry_run=False)",
+"copiar_password(sitio)",
+"obtener_pasos(sitio)",
+"confirmar(sitio, usuario, vault=vault) — Confirma una cuenta pendiente.",
+"main()",
+"registrar_existente(sitio, usuario, password, vault=vault) — Registra una cuenta existente (creada por fuera)."
+]
+},
+"cuenta_existente/3": {
+"archivo": "waix-api.py",
+"fmt": "python",
+"tarea": "En la COPIA de waix-api.py, en _cuentas_post, agregá la acción 'existente' (POST /api/cuentas/existente con sitio, usuario, password) que llame a cuentas.registrar_existente y devuelva su resultado con self._json. Nunca pongas la contraseña en ev(), print ni logs. Que compile.",
+"firmas": [
+"redact(text)",
+"JUEZ_LAST (constante)",
+"ROOT (constante)",
+"WWW (constante)",
+"WORK (constante)",
+"CLI (constante)",
+"MODEL (constante)",
+"PORT (constante)",
+"SYS (constante)",
+"sh(cmd, timeout=120, cwd=None)",
+"AUTO_SYS (constante)",
+"CLOUD_SYS (constante)"
+]
+},
+"cuenta_existente/4": {
+"archivo": "index.html",
+"fmt": "html",
+"tarea": "En la COPIA de index.html, en el panel Gestión de Cuentas, agregá por sitio un botón 'Ya tengo cuenta' que muestre un input de usuario y uno de contraseña (type=password) y haga fetch POST a /api/cuentas/existente. La contraseña nunca se muestra, ni va a console.log ni a alert.",
+"firmas": [
+"script sin funciones; usa: top.active, backstage.on, line.start, line.model, line.tool, line.exec, line.code, line.diff, line.error, view.off"
+]
+},
+"detector_vr/1": {
+"archivo": "memoria_objetos.py",
+"fmt": "python",
+"tarea": "Escribe memoria_objetos.py con guardar(nombre, rasgos, archivo) que agrega {nombre: rasgos} a un JSON, y reconocer(rasgos, archivo, umbral=0.9)->nombre o None usando similitud coseno (el más parecido si pasa el umbral).",
+"firmas": [
+"rastro(rasgos)",
+"guardar(nombre, rasgos, archivo) — Escribe memoria_objetos.py con guardar(nombre, rasgos, archivo) que agrega {nombre: rasgos",
+"reconocer(rasgos, archivo, umbral=0.9) — Escribe memoria_objetos.py con guardar(nombre, rasgos, archivo) que agrega {nombre: rasgos"
+]
+},
+"detector_vr/2": {
+"archivo": "tocar.py",
+"fmt": "python",
+"tarea": "Escribe tocar.py con objeto_en_toque(objetos, tx, ty)->nombre o None; objetos es una lista de dict con nombre,x,y,w,h. Si el toque cae en varias cajas, devuelve la de menor área.",
+"firmas": [
+"objeto_en_toque(objetos, tx, ty) — Escribe tocar.py con objeto_en_toque(objetos, tx, ty)->nombre o None;"
+]
+},
+"detector_vr/3": {
+"archivo": "explicar.py",
+"fmt": "python",
+"tarea": "Escribe explicar.py con explicar_objeto(nombre, fichas)->str. fichas es un dict nombre -> {que, uso}. Devuelve «<Nombre>: <que>. Sirve para <uso>.» (nombre con mayúscula inicial) o «No conozco ese objeto todavía.» si no está.",
+"firmas": [
+"f()",
+"explicar_objeto(nombre, fichas) — Escribe explicar.py con explicar_objeto(nombre, fichas)->str."
+]
+},
+"detector_vr/4": {
+"archivo": "traducir.py",
+"fmt": "python",
+"tarea": "Escribe traducir.py con traducir_texto(texto, glosario)->str: traduce palabra por palabra (busca en minúsculas), deja igual las que no están y respeta la mayúscula inicial de cada palabra.",
+"firmas": [
+"traducir_texto(texto, glosario) — Escribe traducir.py con traducir_texto(texto, glosario)->str: traduce palabra por palabra "
+]
+},
+"dibujo_por_etapas/6": {
+"archivo": "notas_etapa1.md",
+"fmt": "markdown",
+"tarea": "[Etapa 1] Escribe notas_etapa1.md con al menos 3 líneas que empiecen con '-' sobre lo que aprendiste en la etapa 1. Al aprobar este paso se toma el EXAMEN de la etapa 1 (se re-corrigen todos tus ejercicios y se examina el módulo); solo así se desbloquea la etapa 2.",
+"firmas": [
+"script sin funciones; usa: trazos.py, notas_etapa1.md"
+]
+},
+"dibujo_por_etapas/7": {
+"archivo": "e2_circulo.py",
+"fmt": "python",
+"tarea": "[Etapa 2] Escribe e2_circulo.py: con geometria dibuja SOLO EL CONTORNO de un círculo de radio 40 con centro (100,100) y grosor 3, sin relleno. Guarda e2_circulo.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport ",
+"firmas": [
+"main()"
+]
+},
+"dibujo_por_etapas/8": {
+"archivo": "e2_figuras.py",
+"fmt": "python",
+"tarea": "[Etapa 2] Escribe e2_figuras.py: cuatro archivos, cada uno con UNA figura en contorno (grosor 3) y usando transformaciones: e2_triangulo.png (triángulo), e2_cuadrado.png (cuadrado ROTADO 30°), e2_rectangulo.png (rectángulo 140×70 en ESPEJO y TRASLADADO 5 px) y e2_elipse.png (elipse 70×35). Las dos p",
+"firmas": [
+"dibujar_triangulo()",
+"dibujar_cuadrado()",
+"dibujar_rectangulo()",
+"dibujar_elipse()"
+]
+},
+"dibujo_por_etapas/9": {
+"archivo": "e2_union.py",
+"fmt": "python",
+"tarea": "[Etapa 2] Escribe e2_union.py: dos círculos superpuestos de radio 45 en (80,100) y (130,100) UNIDOS: dibuja solo el borde exterior de la unión (sin las líneas que se cruzan adentro), grosor 4. Guarda e2_union.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.p",
+"firmas": [
+"union_contorno(img, figuras, grosor) — Dibuja el contorno exterior de la unión de varias figuras.",
+"main()"
+]
+},
+"dibujo_por_etapas/10": {
+"archivo": "notas_etapa2.md",
+"fmt": "markdown",
+"tarea": "[Etapa 2] Escribe notas_etapa2.md con al menos 3 líneas que empiecen con '-' sobre lo que aprendiste en la etapa 2. Al aprobar este paso se toma el EXAMEN de la etapa 2 (se re-corrigen todos tus ejercicios y se examina el módulo); solo así se desbloquea la etapa 3.",
+"firmas": [
+"script sin funciones; usa: notas_etapa2.md, notas_etapa2"
+]
+},
+"dibujo_por_etapas/11": {
+"archivo": "e3_casa.py",
+"fmt": "python",
+"tarea": "[Etapa 3] Escribe e3_casa.py: arma una CASA como conjunto geométrico (cuadrado + triángulo de techo, con chimenea si quieres) y dibuja solo el borde exterior grueso con silueta_geo.dibujar_contorno(figs, grosor=5). Guarda e3_casa.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sy",
+"firmas": [
+"main()"
+]
+},
+"dibujo_por_etapas/12": {
+"archivo": "e3_persona.py",
+"fmt": "python",
+"tarea": "[Etapa 3] Escribe e3_persona.py: arma una PERSONA con figuras (círculo de cabeza + rectángulo de torso + rectángulos para brazos y piernas) y dibuja solo el contorno exterior unido, sin relleno ni líneas internas. Guarda e3_persona.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; ",
+"firmas": [
+"main()"
+]
+},
+"dibujo_por_etapas/13": {
+"archivo": "e3_diccionario.py",
+"fmt": "python",
+"tarea": "[Etapa 3] Escribe e3_diccionario.py: toma la silueta 'dragon' del diccionario (~/waix/modulos/siluetas) y guarda una COPIA MODIFICADA en MODO CONTORNO (por ejemplo espejo y cabeza 1,4 veces) en e3_dragon.png con siluetas.contorno. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.pa",
+"firmas": [
+"main()"
+]
+},
+"dibujo_por_etapas/14": {
+"archivo": "notas_etapa3.md",
+"fmt": "markdown",
+"tarea": "[Etapa 3] Escribe notas_etapa3.md con al menos 3 líneas que empiecen con '-' sobre lo que aprendiste en la etapa 3. Al aprobar este paso se toma el EXAMEN de la etapa 3 (se re-corrigen todos tus ejercicios y se examina el módulo); solo así se desbloquea la etapa 4.",
+"firmas": [
+"script sin funciones; usa: silueta_geo.py"
+]
+},
+"editar_parcial/1": {
+"archivo": "parche.py",
+"fmt": "python",
+"tarea": "Crear parche.py con reemplazar_bloque(ruta, viejo, nuevo): si viejo aparece EXACTAMENTE una vez, lo reemplaza por nuevo, guarda y devuelve True. Si no aparece o aparece más de una vez, devuelve False sin tocar el archivo. El resto del archivo queda idéntico byte por byte (lee y escribe en binario o ",
+"firmas": [
+"reemplazar_bloque(ruta, viejo, nuevo) — Crear parche.py con reemplazar_bloque(ruta, viejo, nuevo): si viejo aparece EXACTAMENTE un"
+]
+},
+"editar_parcial/2": {
+"archivo": "parche.py",
+"fmt": "python",
+"tarea": "Agregar a parche.py (sin borrar reemplazar_bloque) insertar_despues(ruta, ancla, texto): inserta texto justo después de ancla si ancla aparece exactamente una vez y devuelve True; si no aparece o se repite, devuelve False sin tocar nada.",
+"firmas": [
+"reemplazar_bloque(ruta, viejo, nuevo) — Agregar a parche.py (sin borrar reemplazar_bloque) insertar_despues(ruta, ancla, texto): i",
+"insertar_despues(ruta, ancla, texto) — Agregar a parche.py (sin borrar reemplazar_bloque) insertar_despues(ruta, ancla, texto): i"
+]
+},
+"editar_parcial/3": {
+"archivo": "parche.py",
+"fmt": "python",
+"tarea": "En parche.py, ambas funciones deben verificar después de escribir: si la ruta termina en .py, compilar con py_compile; si termina en .sh, correr bash -n. Si la verificación falla, restaurar el contenido original y devolver False. Además, si el archivo nuevo queda más de un 10 % más chico que el orig",
+"firmas": [
+"reemplazar_bloque(ruta, viejo, nuevo)",
+"insertar_despues(ruta, ancla, texto)"
+]
+},
+"editar_parcial/4": {
+"archivo": "aplicar_espera.py",
+"fmt": "python",
+"tarea": "Create aplicar_espera.py that does 'import parche' and uses reemplazar_bloque or insertar_despues on telegram_practica.py so that, when power-saving mode is on (ahorro.activo of ~/waix/work/ahorro.json), the main loop waits 30 s (time.sleep(30)) instead of 1. If importing ahorro fails, everything st",
+"firmas": [
+"aplicar_espera() — Create aplicar_espera.py that does 'import parche' and uses reemplazar_bloque or insertar_"
+]
+},
+"errores_limpios/1": {
+"archivo": "limpiar_errores.py",
+"fmt": "python",
+"tarea": "Create limpiar_errores.py with limpiar(ruta) -> int: first copy ruta to ruta+'.bak-waix' (shutil.copy2), then load the JSON list, remove every entry whose 'pattern' is a file path from the sandbox (contains 'sandbox' or starts with '/data/'), save the rest as JSON, and return how many were removed.",
+"firmas": [
+"limpiar(ruta) — Create limpiar_errores.py with limpiar(ruta) -> int: first copy ruta to ruta+'.bak-waix' ("
+]
+},
+"errores_limpios/2": {
+"archivo": "propuesta_aprender_error.py",
+"fmt": "python",
+"tarea": "Create propuesta_aprender_error.py (a PROPOSAL, do not edit entreno_local.py). First copy ~/waix/bin/entreno_local.py to ~/waix/bin/entreno_local.py.bak-propuesta if it does not exist. Define _aprender_error(err, code, lang, C=None): C defaults to the consulta module. ruta = C.ruta_err(lang). If not",
+"firmas": [
+"_aprender_error(err, code, lang, C=None) — Define _aprender_error(err, code, lang, C=None): C defaults to the consulta module."
+]
+},
+"errores_limpios/3": {
+"archivo": "prueba_lenguaje.py",
+"fmt": "python",
+"tarea": "Create prueba_lenguaje.py with probar(d) -> tuple: create empty JSON lists d/errores.json and d/errores_bash.json; build a helper object whose ruta_err(lang) returns d/errores_<lang>.json for bash and d/errores.json otherwise, and that uses consulta.error_pista, consulta.nombre_error and consulta.ag",
+"firmas": [
+"probar(d) — Create prueba_lenguaje.py with probar(d) -> tuple: create empty JSON lists d/errores.json "
+]
+},
+"generador_medios/1": {
+"archivo": "voz.py",
+"fmt": "python",
+"tarea": "Crea voz.py con decir(texto, salida, voz='es-419', velocidad=155): ejecuta con subprocess.run la lista ['espeak-ng','-v',voz,'-s',str(velocidad),'-w',salida,texto] (check=True) y devuelve salida. Sin internet.",
+"firmas": [
+"decir(texto, salida, voz='es-419', velocidad=155) — Crea voz.py con decir(texto, salida, voz='es-419', velocidad=155): ejecuta con subprocess."
+]
+},
+"generador_medios/2": {
+"archivo": "voz.py",
+"fmt": "python",
+"tarea": "Amplía voz.py (manteniendo decir): si salida termina en .ogg, genera primero un .wav temporal con espeak-ng y lo convierte con ffmpeg (libopus 24k). Agrega a_medios(texto, ext='wav') que crea ~/waix/work/medios/ (os.makedirs exist_ok) y guarda ahí voz_<int(time.time()*1000)>.<ext> usando decir(); de",
+"firmas": [
+"decir(texto, salida, voz='es-419', velocidad=155) — Agrega a_medios(texto, ext='wav') que crea ~/waix/work/medios/ (os.makedirs exist_ok) y gu",
+"a_medios(texto, ext='wav') — Agrega a_medios(texto, ext='wav') que crea ~/waix/work/medios/ (os.makedirs exist_ok) y gu"
+]
+},
+"generador_medios/3": {
+"archivo": "ruta_voz.py",
+"fmt": "python",
+"tarea": "Crea ruta_voz.py que importe voz. responder(texto): si texto empieza con '/voz ' genera el audio con voz.a_medios(resto) y devuelve {'ok': True, 'ruta': ruta, 'texto': resto}; si no, devuelve None. api_voz(cuerpo): recibe un dict {'texto': ...}, genera el audio y devuelve {'ok': True, 'url': '/work/",
+"firmas": [
+"responder(texto) — responder(texto): si texto empieza con '/voz ' genera el audio con voz.a_medios(resto) y d",
+"api_voz(cuerpo) — api_voz(cuerpo): recibe un dict {'texto': ...}, genera el audio y devuelve {'ok': True, 'u"
+]
+},
+"generador_medios/4": {
+"archivo": "imagen_plan.md",
+"fmt": "markdown",
+"tarea": "Escribe imagen_plan.md con el plan para generar imágenes SIN internet en el Pixel 4 XL: motor stable-diffusion.cpp (compilado en Termux, CPU), modelo chico tipo SD-Turbo o tiny-SD cuantizado (q4_0/q8_0), tamaño de imagen (256 o 512 px), RAM que necesita en MB, tiempo estimado en segundos o minutos, ",
+"firmas": [
+"script sin funciones; usa: diffusion.cpp, modelo.gguf, salida.png"
+]
+},
+"generador_medios/5": {
+"archivo": "medir_imagen.py",
+"fmt": "python",
+"tarea": "Crea medir_imagen.py con viabilidad(ruta='/proc/meminfo', modelo_mb=1500): lee MemAvailable y SwapFree (en kB) y devuelve {'ram_libre_mb': int(kB/1024), 'swap_libre_mb': int(kB/1024), 'modelo_mb': modelo_mb, 'alcanza': ram_libre_mb >= modelo_mb}.",
+"firmas": [
+"viabilidad(ruta='/proc/meminfo', modelo_mb=1500) — Crea medir_imagen.py con viabilidad(ruta='/proc/meminfo', modelo_mb=1500): lee MemAvailabl"
+]
+},
+"generador_medios/6": {
+"archivo": "vineta.py",
+"fmt": "python",
+"tarea": "Crea vineta.py con vineta(texto, salida, ancho=512, alto=384): escribe un archivo SVG (texto puro, sin internet) estilo viñeta de historieta: <rect> de borde negro grueso, un personaje simple (<circle> cabeza y <ellipse> cuerpo), un globo de diálogo (<ellipse> o <rect> redondeado) con el texto dentr",
+"firmas": [
+"vineta(texto, salida, ancho=512, alto=384) — Crea vineta.py con vineta(texto, salida, ancho=512, alto=384): escribe un archivo SVG (tex"
+]
+},
+"gigu_copiloto/1": {
+"archivo": "tarifa.py",
+"fmt": "python",
+"tarea": "Escribe tarifa.py con metricas(pago, km, minutos)->dict con 'por_km'=pago/km y 'por_hora'=pago/(minutos/60), ambos redondeados a 2 decimales. Si km o minutos es 0, ese valor es 0.",
+"firmas": [
+"metricas(pago, km, minutos) — Escribe tarifa.py con metricas(pago, km, minutos)->dict con 'por_km'=pago/km y 'por_hora'="
+]
+},
+"gigu_copiloto/2": {
+"archivo": "calificar.py",
+"fmt": "python",
+"tarea": "Escribe calificar.py con color(por_km, por_hora, meta_km, meta_hora)->str: 'verde' si los dos llegan a su meta; 'rojo' si alguno queda por debajo del 70 % de su meta; si no, 'amarillo'.",
+"firmas": [
+"calificar(self, viaje) — Escribe calificar.py con color(por_km, por_hora, meta_km, meta_hora)->str: 'verde' si los ",
+"color(por_km, por_hora, meta_km, meta_hora) — Escribe calificar.py con color(por_km, por_hora, meta_km, meta_hora)->str: 'verde' si los "
+]
+},
+"gigu_copiloto/3": {
+"archivo": "ganancia.py",
+"fmt": "python",
+"tarea": "Escribe ganancia.py con neta(pago, km, costo_km)->float: pago menos km*costo_km (gasolina y desgaste), redondeado a 2 decimales.",
+"firmas": [
+"neta(pago, km, costo_km) — Escribe ganancia.py con neta(pago, km, costo_km)->float: pago menos km*costo_km (gasolina "
+]
+},
+"gigu_copiloto/4": {
+"archivo": "historial.py",
+"fmt": "python",
+"tarea": "Escribe historial.py con mejor_hora(viajes)->int: viajes es una lista de dict con 'hora' (0-23) y 'por_hora'; devuelve la hora con el promedio de por_hora más alto. Lista vacía -> -1.",
+"firmas": [
+"mejor_hora(viajes) — Escribe historial.py con mejor_hora(viajes)->int: viajes es una lista de dict con 'hora' ("
+]
+},
+"github_waix/1": {
+"archivo": "paso_llave.sh",
+"fmt": "sh",
+"tarea": "Escribí paso_llave.sh: genera una llave ed25519 en ~/.ssh/id_ed25519_github con comentario correo@ejemplo.com y sin passphrase, SOLO si ese archivo no existe (nunca pisás llaves), y deja la privada con permisos 600.",
+"firmas": [
+"script sin funciones; usa: correo@ejemplo.com, gmail.com, set, mkdir, chmod, exit, ssh-keygen"
+]
+},
+"github_waix/2": {
+"archivo": "paso_config.sh",
+"fmt": "sh",
+"tarea": "Escribí paso_config.sh: agrega a ~/.ssh/config un bloque 'Host github.com' con HostName github.com, User git e IdentityFile ~/.ssh/id_ed25519_github, sin borrar lo que haya y sin duplicarlo si ya está.",
+"firmas": [
+"script sin funciones; usa: github.com, mkdir, touch, chmod, cat"
+]
+},
+"github_waix/3": {
+"archivo": "paso_envio.sh",
+"fmt": "sh",
+"tarea": "Escribí paso_envio.sh: copia ~/.ssh/id_ed25519_github.pub a ~/waix/work/github_llave.txt, la manda con python ~/waix/bin/telegram.py --enviar \"<mensaje>\" explicando que la pegue en https://github.com/settings/ssh/new, y si el envío salió bien agrega una línea con la fecha a ~/waix/work/envios_github",
+"firmas": [
+"script sin funciones; usa: paso_envio.sh, id_ed25519_github.pub, github_llave.txt, envios_github.log, telegram.py, github.com, exit, cp, python"
+]
+},
+"github_waix/4": {
+"archivo": "paso_ssh.sh",
+"fmt": "sh",
+"tarea": "Escribí paso_ssh.sh: verifica la conexión con ssh -T git@github.com (BatchMode, sin colgarse) y muestra la respuesta. Pasa cuando GitHub diga 'Hi USUARIO_GITHUB'; hasta que el usuario pegue la llave, va a fallar: eso es esperar, no un error tuyo.",
+"firmas": [
+"script sin funciones; usa: github.com, ssh, while, read, case, exit, esac"
+]
+},
+"github_waix/5": {
+"archivo": "paso_git.sh",
+"fmt": "sh",
+"tarea": "Escribí paso_git.sh: en el repo ~/waix configura SOLO local (git config --local) user.name 'Waix' y user.email correo@ejemplo.com. No agregues remotos ni hagas push.",
+"firmas": [
+"script sin funciones; usa: user.name, user.email, correo@ejemplo.com, gmail.com, set, cd, git"
+]
+},
+"github_waix/6": {
+"archivo": ".gitignore",
+"fmt": "text",
+"tarea": "Mejorá la COPIA de .gitignore de ~/waix (mantené lo que tiene) para que además excluya llaves privadas (id_ed25519*, id_rsa*), la bóveda (vault*, boveda*), .env y tokens, sin dejar de subir bin/*.py y www/index.html.",
+"firmas": [
+"script sin funciones; usa: README.md, local.properties, api.py.bak, token, client_secret, apk-src, bin, www, id_ed25519, id_rsa"
+]
+},
+"github_waix/7": {
+"archivo": "paso_gitignore.sh",
+"fmt": "sh",
+"tarea": "Write paso_gitignore.sh: first back up ~/waix/.gitignore to ~/waix/.gitignore.bak-<date> (never overwrite an older backup), then copy your approved ~/waix/work/proyecto_github_waix/.gitignore over ~/waix/.gitignore. No other changes.",
+"firmas": [
+"script sin funciones; usa: gitignore.bak, set, exit, while, cp"
+]
+},
+"github_waix/8": {
+"archivo": "paso_destrack.sh",
+"fmt": "sh",
+"tarea": "Write paso_destrack.sh: in ~/waix run exactly 'git rm --cached bin/vault.py' so git stops tracking it but the file stays on disk. Touch nothing else: no commit, no remote, no push, no history rewrite.",
+"firmas": [
+"script sin funciones; usa: vault.py, cd, git"
+]
+},
+"github_waix/9": {
+"archivo": "paso_historia.sh",
+"fmt": "sh",
+"tarea": "Write paso_historia.sh: write to ~/waix/work/historia_gh.txt every commit (all branches) that touched bin/proyectos.py, one per line with hash and message, and print it. Only those commits. Read-only: change nothing in the repo.",
+"firmas": [
+"script sin funciones; usa: proyectos.py, historia_gh.txt, mkdir, git, cat"
+]
+},
+"hablar_sin_tailscale/1": {
+"archivo": "enlace_mentor.py",
+"fmt": "python",
+"tarea": "Crea enlace_mentor.py con def avisar_mentor(pedido, ruta_enlace, post=None) -> bool. Lee ruta_enlace: línea 1 = URL, línea 2 = 'Nombre: valor'. Si no existe o falla algo, devuelve False. Llama post(url, datos_bytes_json, headers) con headers = {Nombre: valor, 'Content-Type': 'application/json'}. Si ",
+"firmas": [
+"avisar_mentor(pedido, ruta_enlace, post=None) — Crea enlace_mentor.py con def avisar_mentor(pedido, ruta_enlace, post=None) -> bool.",
+"leer_del_mentor(remoto, carpeta_local, visto_json, run=None)",
+"guardar_pistas(archivos, ruta_pm)",
+"revisar_mentor(estado_json, leer, cada=600, ahora=None)"
+]
+},
+"hablar_sin_tailscale/2": {
+"archivo": "enlace_mentor.py",
+"fmt": "python",
+"tarea": "En enlace_mentor.py agrega def leer_del_mentor(remoto, carpeta_local, visto_json, run=None) -> list. Llama run(['rclone','copy',remoto,carpeta_local]) (si run es None usa subprocess.call). Devuelve las rutas de archivos .md o .json de carpeta_local que no están en visto_json, y guarda en visto_json ",
+"firmas": [
+"avisar_mentor(pedido, ruta_enlace, post=None)",
+"leer_del_mentor(remoto, carpeta_local, visto_json, run=None) — En enlace_mentor.py agrega def leer_del_mentor(remoto, carpeta_local, visto_json, run=None",
+"guardar_pistas(archivos, ruta_pm)",
+"revisar_mentor(estado_json, leer, cada=600, ahora=None)"
+]
+},
+"hablar_sin_tailscale/3": {
+"archivo": "enlace_mentor.py",
+"fmt": "python",
+"tarea": "En enlace_mentor.py agrega def guardar_pistas(archivos, ruta_pm) -> int. Por cada archivo: si es .json usa d['slug'] y d['pista']; si es .md, línea 1 'slug: X' y el resto es la pista (unido en una línea). Agrega a ruta_pm una línea '- [fecha] Pista del mentor para SLUG: TEXTO'. Ignora archivos malos",
+"firmas": [
+"avisar_mentor(pedido, ruta_enlace, post=None)",
+"leer_del_mentor(remoto, carpeta_local, visto_json, run=None)",
+"guardar_pistas(archivos, ruta_pm) — En enlace_mentor.py agrega def guardar_pistas(archivos, ruta_pm) -> int.",
+"revisar_mentor(estado_json, leer, cada=600, ahora=None)"
+]
+},
+"hablar_sin_tailscale/4": {
+"archivo": "enlace_mentor.py",
+"fmt": "python",
+"tarea": "In enlace_mentor.py add def revisar_mentor(estado_json, leer, cada=600, ahora=None): if less than 'cada' seconds passed since the last saved time, return None; otherwise save the time and return leer(). Then, in the COPY of proyectos.py, at the start of intento(), add a try/except that calls revisar",
+"firmas": [
+"avisar_mentor(pedido, ruta_enlace, post=None)",
+"leer_del_mentor(remoto, carpeta_local, visto_json, run=None)",
+"guardar_pistas(archivos, ruta_pm) — Then, in the COPY of proyectos.py, at the start of intento(), add a try/except that calls ",
+"revisar_mentor(estado_json, leer, cada=600, ahora=None) — In enlace_mentor.py add def revisar_mentor(estado_json, leer, cada=600, ahora=None): if le"
+]
+},
+"idea_esencial/1": {
+"archivo": "resumen.py",
+"fmt": "python",
+"tarea": "Create resumen.py with partes(texto): returns a dict {'verbo','archivo','funcion'}. verbo: the first word of the text, lowercase. archivo: the first word ending in .py, .sh, .json or .txt. funcion: the first name right before '(' (for example traducir in 'traducir(lista)'). If something is missing, ",
+"firmas": [
+"partes(texto) — Create resumen.py with partes(texto): returns a dict {'verbo','archivo','funcion'}."
+]
+},
+"idea_esencial/2": {
+"archivo": "resumen.py",
+"fmt": "python",
+"tarea": "Add to resumen.py (keep partes) esencia(texto, max_palabras=25): returns a str that starts with 'verbo archivo funcion:' followed by the goal, taken from the first sentence of the text after ':' if there is one. Cut to max_palabras words in total, but never drop the file or the function.",
+"firmas": [
+"partes(texto) — Add to resumen.py (keep partes) esencia(texto, max_palabras=25): returns a str that starts",
+"esencia(texto, max_palabras=25) — Add to resumen.py (keep partes) esencia(texto, max_palabras=25): returns a str that starts"
+]
+},
+"idea_esencial/3": {
+"archivo": "pares.py",
+"fmt": "python",
+"tarea": "Create pares.py with guardar(enunciados, ruta='pares_esencia.jsonl'): for each text in the list append ONE JSON line {\"t\": time.time(), \"enunciado\": texto, \"resumen\": resumen.esencia(texto)} without deleting what is there, and return how many it added. leer(ruta='pares_esencia.jsonl') returns the li",
+"firmas": [
+"guardar(enunciados, ruta='pares_esencia.jsonl') — Create pares.py with guardar(enunciados, ruta='pares_esencia.jsonl'): for each text in the",
+"leer(ruta='pares_esencia.jsonl') — leer(ruta='pares_esencia.jsonl') returns the list of dicts, or [] if the file does not exi"
+]
+},
+"idea_esencial/4": {
+"archivo": "propuesta.py",
+"fmt": "python",
+"tarea": "Create propuesta.py with antes_de_intento(tarea, contexto): returns a dict {'tarea': esencia(tarea), 'contexto': esencia(contexto, 15), 'ahorro': how many words are saved}. It is only a proposal: do not import or modify proyectos.py or any file outside this folder.",
+"firmas": [
+"antes_de_intento(tarea, contexto) — Create propuesta.py with antes_de_intento(tarea, contexto): returns a dict {'tarea': esenc"
+]
+},
+"juego_ajedrez/1": {
+"archivo": "ajedrez.py",
+"fmt": "python",
+"tarea": "tablero_inicial()->list[str]: 8 filas de 8 letras. Fila 0 'rnbqkbnr', fila 1 'pppppppp', filas 2-5 '........', fila 6 'PPPPPPPP', fila 7 'RNBQKBNR'.",
+"firmas": [
+"tablero_inicial() — tablero_inicial()->list[str]: 8 filas de 8 letras."
+]
+},
+"juego_domino/1": {
+"archivo": "domino.py",
+"fmt": "python",
+"tarea": "fichas()->list[tuple]: las 28 fichas (a,b) con 0<=a<=b<=6, ordenadas.",
+"firmas": [
+"fichas() — fichas()->list[tuple]: las 28 fichas (a,b) con 0<=a<=b<=6, ordenadas."
+]
+},
+"juego_domino/2": {
+"archivo": "domino.py",
+"fmt": "python",
+"tarea": "puede_jugar(ficha:tuple, extremo:int)->bool: True si algún lado de la ficha coincide con el número del extremo de la mesa.",
+"firmas": [
+"fichas()",
+"puede_jugar(ficha, extremo) — puede_jugar(ficha:tuple, extremo:int)->bool: True si algún lado de la ficha coincide con e"
+]
+},
+"jugar_ahorcado/1": {
+"archivo": "ahorcado.py",
+"fmt": "python",
+"tarea": "Create ahorcado.py with parsear(patron) -> list: split a hangman pattern like 'i n _ _ _' on spaces into ['i','n','_','_','_']. Ignore extra spaces. Lowercase letters. Keep earlier functions. Must compile.",
+"firmas": [
+"parsear(patron) — Create ahorcado.py with parsear(patron) -> list: split a hangman pattern like 'i n _ _ _' "
+]
+},
+"jugar_ahorcado/2": {
+"archivo": "ahorcado.py",
+"fmt": "python",
+"tarea": "Add coincide(patron, palabra) -> bool: True if palabra has exactly as many chars as the pattern has slots and every known letter matches at its position ('_' matches any char, case-insensitive). Keep earlier functions. Must compile.",
+"firmas": [
+"parsear(patron)",
+"coincide(patron, palabra) — Add coincide(patron, palabra) -> bool: True if palabra has exactly as many chars as the pa"
+]
+},
+"jugar_ahorcado/3": {
+"archivo": "ahorcado.py",
+"fmt": "python",
+"tarea": "Add candidatos(rutas) -> list: read each file path in rutas (skip missing ones) and return the sorted list, without duplicates, of names found with re.findall(r'def (\\w+)', text). Keep earlier functions. Must compile.",
+"firmas": [
+"parsear(patron)",
+"coincide(patron, palabra)",
+"candidatos(rutas) — Add candidatos(rutas) -> list: read each file path in rutas (skip missing ones) and return"
+]
+},
+"jugar_ahorcado/4": {
+"archivo": "ahorcado.py",
+"fmt": "python",
+"tarea": "Add filtrar(patron, palabras) -> list: the words from palabras that coincide with patron, keeping their order. Keep earlier functions. Must compile.",
+"firmas": [
+"parsear(patron)",
+"coincide(patron, palabra) — Add filtrar(patron, palabras) -> list: the words from palabras that coincide with patron, ",
+"candidatos(rutas)",
+"filtrar(patron, palabras) — Add filtrar(patron, palabras) -> list: the words from palabras that coincide with patron, "
+]
+},
+"jugar_ahorcado/5": {
+"archivo": "ahorcado.py",
+"fmt": "python",
+"tarea": "Add usar_pista(texto, rutas) -> list: find the hangman board inside a mentor hint text (the first run of 2 or more single chars separated by single spaces, each a letter, digit or _), then return filtrar(board, candidatos(rutas)). If no board, return []. Keep earlier functions. Must compile.",
+"firmas": [
+"parsear(patron)",
+"coincide(patron, palabra)",
+"candidatos(rutas) — Add usar_pista(texto, rutas) -> list: find the hangman board inside a mentor hint text (th",
+"filtrar(patron, palabras) — Add usar_pista(texto, rutas) -> list: find the hangman board inside a mentor hint text (th",
+"usar_pista(texto, rutas) — Add usar_pista(texto, rutas) -> list: find the hangman board inside a mentor hint text (th"
+]
+},
+"lenguaje_pedido/1": {
+"archivo": "detectar.js",
+"fmt": "javascript",
+"tarea": "Create detectar.js (Node.js, JavaScript only) exporting detectar(codigo): returns 'python' if it has 'def ' or 'import ' or print( without ';', 'javascript' if it has console.log or let/const, else 'bash'. module.exports = { detectar };",
+"firmas": [
+"detectar(codigo) — Create detectar.js (Node.js, JavaScript only) exporting detectar(codigo): returns 'python'"
+]
+},
+"local_first/1": {
+"archivo": "localizar.md",
+"fmt": "markdown",
+"tarea": "Leé tu función agent() y escribí localizar.md: una lista con '-' de cada lugar donde agent() usa la nube (nombre de la función que llama y número de línea), y cuál camino hay que conservar.",
+"firmas": [
+"script sin funciones; usa: localizar.md, api.py"
+]
+},
+"local_first/2": {
+"archivo": "localfirst.py",
+"fmt": "python",
+"tarea": "Escribí localfirst.py con la función es_local_first(texto) -> bool: True si el pedido lo tenés que resolver vos con tu modelo local; False solo si el usuario pide la colmena.",
+"firmas": [
+"es_local_first(texto) — Determina si el pedido debe ser resuelto por el modelo local."
+]
+},
+"lora_certero/1": {
+"archivo": "certero.py",
+"fmt": "python",
+"tarea": "Create certero.py with valida(pregunta, respuesta): False if respuesta mentions qwen, openai, alibaba or 'modelo de lenguaje' (case-insensitive) or is shorter than 10 chars; True otherwise.",
+"firmas": [
+"valida(pregunta, respuesta) — Create certero.py with valida(pregunta, respuesta): False if respuesta mentions qwen, open"
+]
+},
+"lora_certero/2": {
+"archivo": "certero.py",
+"fmt": "python",
+"tarea": "Add to certero.py ejemplo(pregunta, respuesta): returns the dict {'messages':[{'role':'user','content':pregunta},{'role':'assistant','content':respuesta}], 'activo': False} if valida(...) else None.",
+"firmas": [
+"valida(pregunta, respuesta) — Add to certero.py ejemplo(pregunta, respuesta): returns the dict {'messages':[{'role':'use",
+"ejemplo(pregunta, respuesta) — Add to certero.py ejemplo(pregunta, respuesta): returns the dict {'messages':[{'role':'use"
+]
+},
+"mejora_android_auto_2/1": {
+"archivo": "prioridad.py",
+"fmt": "python",
+"tarea": "ordenar_comandos(comandos)->list[str]: comandos más cortos primero, luego alfabético.",
+"firmas": [
+"ordenar_comandos(comandos) — ordenar_comandos(comandos)->list[str]: comandos más cortos primero, luego alfabético."
+]
+},
+"mejora_android_auto_2/2": {
+"archivo": "voz_corta.py",
+"fmt": "python",
+"tarea": "resumir_para_manejo(texto, max_palabras=8)->str: recorta a pocas palabras sin vaciar.",
+"firmas": [
+"resumir_para_manejo(texto, max_palabras=8) — resumir_para_manejo(texto, max_palabras=8)->str: recorta a pocas palabras sin vaciar."
+]
+},
+"mejora_android_auto_2/3": {
+"archivo": "acciones_auto.py",
+"fmt": "python",
+"tarea": "acciones_seguras()->list[str]: devuelve lista fija de acciones no distractivas.",
+"firmas": [
+"acciones_segura()",
+"acciones_seguras() — acciones_seguras()->list[str]: devuelve lista fija de acciones no distractivas."
+]
+},
+"mejora_generador_medios_2/1": {
+"archivo": "modo.py",
+"fmt": "python",
+"tarea": "elegir_modo(pedido)->str entre 'voz','imagen','audio'.",
+"firmas": [
+"elegir_modo(pedido) — elegir_modo(pedido)->str entre 'voz','imagen','audio'."
+]
+},
+"mejora_generador_medios_2/2": {
+"archivo": "validar.py",
+"fmt": "python",
+"tarea": "pedido_valido(pedido)->bool.",
+"firmas": [
+"pedido_valido(pedido) — pedido_valido(pedido)->bool."
+]
+},
+"mejora_gigu_copiloto_2/1": {
+"archivo": "zonas.py",
+"fmt": "python",
+"tarea": "puntuar_zona(viajes, zona)->float: promedio por_hora de una zona; vacío->0.0.",
+"firmas": [
+"puntuar_zona(viajes, zona) — Calcula el promedio de por_hora para una zona dada."
+]
+},
+"mejora_neuroevolucion_2/1": {
+"archivo": "fitness.py",
+"fmt": "python",
+"tarea": "normalizar_puntajes(xs)->list[float] suma 1.0; vacío->[].",
+"firmas": [
+"normalizar_puntajes(xs) — normalizar_puntajes(xs)->list[float] suma 1.0;"
+]
+},
+"mejora_neuroevolucion_2/2": {
+"archivo": "elite.py",
+"fmt": "python",
+"tarea": "tam_elite(tam)->int mínimo 2.",
+"firmas": [
+"tam_elite(tam) — tam_elite(tam)->int mínimo 2."
+]
+},
+"mejora_titiritero_apps_2/1": {
+"archivo": "intents.py",
+"fmt": "python",
+"tarea": "cmd_app(nombre)->list[str]|None para 'contactos','calendario','camara'.",
+"firmas": [
+"cmd_app(nombre) — cmd_app(nombre)->list[str]|None para 'contactos','calendario','camara'."
+]
+},
+"mejora_titiritero_apps_2/2": {
+"archivo": "seguridad.py",
+"fmt": "python",
+"tarea": "es_accion_segura(nombre)->bool solo para apps permitidas.",
+"firmas": [
+"es_accion_segura(nombre) — es_accion_segura(nombre)->bool solo para apps permitidas."
+]
+},
+"mejora_traductor_codigo_humano_2/1": {
+"archivo": "intencion.py",
+"fmt": "python",
+"tarea": "detectar_intencion(texto)->str entre 'explicar','resumir','codigo'.",
+"firmas": [
+"detectar_intencion(texto) — detectar_intencion(texto)->str entre 'explicar','resumir','codigo'."
+]
+},
+"mejora_traductor_codigo_humano_2/2": {
+"archivo": "plantilla.py",
+"fmt": "python",
+"tarea": "plantilla_explicacion(nombre, pasos)->str con formato corto.",
+"firmas": [
+"plantilla_explicacion(nombre, pasos) — plantilla_explicacion(nombre, pasos)->str con formato corto."
+]
+},
+"mejora_traductor_codigo_humano_2/3": {
+"archivo": "ida_vuelta.py",
+"fmt": "python",
+"tarea": "es_traduccion_consistente(a,b)->bool: False si alguno vacío.",
+"firmas": [
+"es_traduccion_consistente(a, b) — es_traduccion_consistente(a,b)->bool: False si alguno vacío.",
+"check()"
+]
+},
+"mejora_voz_garganta_2/1": {
+"archivo": "frases.py",
+"fmt": "python",
+"tarea": "separar_frases(texto)->list[str] sin vacíos.",
+"firmas": [
+"separar_frases(texto) — Separa un texto en frases, eliminando vacíos."
+]
+},
+"mejora_voz_garganta_2/2": {
+"archivo": "respira.py",
+"fmt": "python",
+"tarea": "insertar_pausas(frases)->str une con ' ... '.",
+"firmas": [
+"insertar_pausas(frases) — insertar_pausas(frases)->str une con ' ..."
+]
+},
+"mejora_voz_garganta_2/3": {
+"archivo": "voz_lista.py",
+"fmt": "python",
+"tarea": "voz_lista(texto)->bool True si hay al menos una frase.",
+"firmas": [
+"existe_archivo()",
+"voz_lista(texto) — voz_lista(texto)->bool True si hay al menos una frase.",
+"insertar_pausas(frases)",
+"insercion_pausa(frase)",
+"voca_lista(texto)",
+"lista_palabras(palabra)"
+]
+},
+"motor_estudio/1": {
+"archivo": "motor.py",
+"fmt": "python",
+"tarea": "Create motor.py with tokenize(text, vocab) -> list of ints: lowercase, split on spaces, map each word to vocab[word], unknown words to vocab['<unk>']. vocab is a dict.",
+"firmas": [
+"tokenize(text, vocab) — Create motor.py with tokenize(text, vocab) -> list of ints: lowercase, split on spaces, ma"
+]
+},
+"motor_estudio/2": {
+"archivo": "motor.py",
+"fmt": "python",
+"tarea": "In motor.py add softmax(xs) -> list of floats: subtract max(xs) first for stability, then exp and divide by the sum. Empty list returns []. Keep earlier functions.",
+"firmas": [
+"tokenize(text, vocab)",
+"softmax(xs) — In motor.py add softmax(xs) -> list of floats: subtract max(xs) first for stability, then "
+]
+},
+"motor_estudio/3": {
+"archivo": "motor.py",
+"fmt": "python",
+"tarea": "In motor.py add sample(probs, temp, r) -> int index: if temp == 0 return the index of the largest prob (greedy). Else raise each prob to 1/temp, renormalize, and walk the cumulative sum until it passes r (a float in [0,1)). Keep earlier functions.",
+"firmas": [
+"tokenize(text, vocab)",
+"softmax(xs)",
+"sample(probs, temp, r) — In motor.py add sample(probs, temp, r) -> int index: if temp == 0 return the index of the "
+]
+},
+"motor_estudio/4": {
+"archivo": "motor.py",
+"fmt": "python",
+"tarea": "In motor.py add train(tokens) -> dict {word: {next_word: count}} counting each pair of neighbours. generate(model, start, n) -> list: start with [start], n times append the most frequent next word (ties: alphabetical first); stop early if the last word has no next. Keep earlier functions.",
+"firmas": [
+"tokenize(text, vocab)",
+"softmax(xs)",
+"sample(probs, temp, r)",
+"train(tokens) — In motor.py add train(tokens) -> dict {word: {next_word: count}} counting each pair of nei",
+"generate(model, start, n) — generate(model, start, n) -> list: start with [start], n times append the most frequent ne"
+]
+},
+"motor_estudio/5": {
+"archivo": "motor.py",
+"fmt": "python",
+"tarea": "In motor.py add tokens_per_s(fn, n) -> float: call fn() n times, measure with time.perf_counter(), return n / elapsed (elapsed at least 1e-9). Keep earlier functions.",
+"firmas": [
+"tokenize(text, vocab)",
+"softmax(xs)",
+"sample(probs, temp, r)",
+"train(tokens)",
+"generate(model, start, n)",
+"tokens_per_s(fn, n) — In motor.py add tokens_per_s(fn, n) -> float: call fn() n times, measure with time.perf_co"
+]
+},
+"motor_rapido/1": {
+"archivo": "local_llm.py",
+"fmt": "python",
+"tarea": "En local_llm.py cambiá '-t', '4' por '-t', '2' y agregá '-tb', '4' (hilos de lectura del prompt) en el arranque de llama-server. Devolvé el archivo completo; tiene que compilar.",
+"firmas": [
+"MODEL (constante)",
+"MODEL_RESPALDO (constante)",
+"start_llama_server(model_path, port=8080, ctx_size=4096, cache_reuse=256) — Inicia el servidor llama-server con los parámetros optimizados.",
+"main()"
+]
+},
+"motor_rapido/2": {
+"archivo": "watchdog.sh",
+"fmt": "sh",
+"tarea": "En watchdog.sh dejá TODOS los arranques de llama-server con '-t 2 -tb 4' y agregá '--cache-reuse 256'. Tiene que pasar 'sh -n'.",
+"firmas": [
+"script sin funciones; usa: watchdog.sh"
+]
+},
+"motor_rapido/3": {
+"archivo": "prompt_fijo.py",
+"fmt": "python",
+"tarea": "Creá prompt_fijo.py con SISTEMA (constante str con tus reglas e identidad, siempre igual) y def armar(usuario, extra='') -> list que devuelve [{'role':'system','content':SISTEMA}, {'role':'user','content': (extra+'\\n\\n' if extra else '')+usuario}]. El texto fijo siempre va primero y nunca cambia ent",
+"firmas": [
+"armar(usuario, extra='') — Creá prompt_fijo.py con SISTEMA (constante str con tus reglas e identidad, siempre igual) ",
+"SISTEMA (constante)"
+]
+},
+"motor_rapido/4": {
+"archivo": "local_llm.py",
+"fmt": "python",
+"tarea": "Cambio de modelo a Q8_0: el mentor mueve ~/gpu_prueba/q8_0.gguf a ~/waix/models/qwen0.5-q8_0.gguf. Vos, en local_llm.py, hacé que MODEL apunte a qwen0.5-q8_0.gguf y agregá MODEL_RESPALDO apuntando a qwen0.5.gguf (el Q4_K_M actual), usado si el Q8_0 no existe. Tiene que compilar.",
+"firmas": [
+"MODEL (constante)",
+"MODEL_RESPALDO (constante)",
+"start_llama_server(model_path, port=8080, ctx_size=4096, cache_reuse=256) — Inicia el servidor llama-server con los parámetros optimizados.",
+"main()"
+]
+},
+"motor_rapido/5": {
+"archivo": "medir.py",
+"fmt": "python",
+"tarea": "Creá medir.py con def aprobar(gen_antes, gen_despues, ram_libre_mb) -> bool: True solo si gen_despues >= gen_antes*0.95 y ram_libre_mb > 500. Y def medir(url) que haga un pedido fijo (max_tokens 64, temperature 0) y devuelva timings['predicted_per_second']. Medí después del cambio y anotá los número",
+"firmas": [
+"aprobar(gen_antes, gen_despues, ram_libre_mb) — Devuelve True solo si gen_despues >= gen_antes * 0.95 y ram_libre_mb > 500.",
+"medir(url) — Realiza un pedido fijo (max_tokens=64, temperature=0) a la URL dada"
+]
+},
+"multilenguaje/1": {
+"archivo": "lenguajes.py",
+"fmt": "python",
+"tarea": "Create lenguajes.py with detectar(nombres) -> dict {name: path or None} using shutil.which for each name. Do NOT install anything. Must compile.",
+"firmas": [
+"detectar(nombres) — Create lenguajes.py with detectar(nombres) -> dict {name: path or None} using shutil.which"
+]
+},
+"multilenguaje/2": {
+"archivo": "lenguajes.py",
+"fmt": "python",
+"tarea": "In lenguajes.py add ejecutar(lang, codigo, timeout=10) -> dict(ok, out, err). python: [sys.executable,'-c',codigo]; sh: ['sh','-c',codigo]; node: ['node','-e',codigo]. Use subprocess.run(capture_output=True, text=True, timeout=timeout); out is stdout stripped; ok is returncode==0. Unknown lang: ok F",
+"firmas": [
+"detectar(nombres)",
+"ejecutar(lang, codigo, timeout=10) — In lenguajes.py add ejecutar(lang, codigo, timeout=10) -> dict(ok, out, err)."
+]
+},
+"multilenguaje/3": {
+"archivo": "lenguajes.py",
+"fmt": "python",
+"tarea": "In lenguajes.py add registrar(ruta, nombre, archivo, lang='python') -> dict: load the JSON dict at ruta ({} if missing), set data[nombre] = {'archivo': archivo, 'lang': lang}, write it back, return data. Also cargar(ruta) -> dict where every entry without 'lang' gets 'lang': 'python'. Keep earlier f",
+"firmas": [
+"detectar(nombres)",
+"ejecutar(lang, codigo, timeout=10)",
+"registrar(ruta, nombre, archivo, lang='python') — In lenguajes.py add registrar(ruta, nombre, archivo, lang='python') -> dict: load the JSON",
+"cargar(ruta) — Also cargar(ruta) -> dict where every entry without 'lang' gets 'lang': 'python'."
+]
+},
+"multilenguaje/4": {
+"archivo": "coincide.sh",
+"fmt": "sh",
+"tarea": "Create coincide.sh, a POSIX sh script (no bash-only syntax): sh coincide.sh PATTERN WORD prints 1 if WORD matches the hangman PATTERN, else 0. PATTERN is letters and _ separated by spaces (like 'i n _ _ _'); _ matches any letter; same length required; compare lowercase. Same rules as coincide() in a",
+"firmas": [
+"script sin funciones; usa: coincide.sh, pattern, word, set, npat, nword, exit, letter"
+]
+},
+"multilenguaje/5": {
+"archivo": "coincide.js",
+"fmt": "javascript",
+"tarea": "Create coincide.js for node: node coincide.js PATTERN WORD prints 1 if WORD matches the hangman PATTERN, else 0. Same rules as coincide.sh (letters and _ separated by spaces, _ matches any letter, same length, lowercase). Use process.argv.",
+"firmas": [
+"script sin funciones; usa: process.argv, console.log, process.exit, pattern.split, word.toLowerCase, patternParts.length, wordLower.length, console, process, matches"
+]
+},
+"multilenguaje/6": {
+"archivo": "lenguajes.py",
+"fmt": "python",
+"tarea": "In lenguajes.py add elegir(preferidos, disponibles) -> str or None: return the first name in preferidos whose value in disponibles (a dict from detectar) is truthy; None if none. Keep earlier functions.",
+"firmas": [
+"detectar(nombres) — In lenguajes.py add elegir(preferidos, disponibles) -> str or None: return the first name ",
+"ejecutar(lang, codigo, timeout=10)",
+"registrar(ruta, nombre, archivo, lang='python')",
+"cargar(ruta)",
+"elegir(preferidos, disponibles) — In lenguajes.py add elegir(preferidos, disponibles) -> str or None: return the first name "
+]
+},
+"neuroevolucion/1": {
+"archivo": "red.py",
+"fmt": "python",
+"tarea": "Escribe red.py con decidir(pesos, entradas)->bool: multiplica pesos[i]*entradas[i] para cada entrada y súmalos; suma además el último peso (sesgo); devuelve True si el total es mayor que 0, si no False.",
+"firmas": [
+"decidir(pesos, entradas) — Escribe red.py con decidir(pesos, entradas)->bool: multiplica pesos[i]*entradas[i] para ca"
+]
+},
+"neuroevolucion/2": {
+"archivo": "mutar.py",
+"fmt": "python",
+"tarea": "Escribe mutar.py con mutar(pesos, escala, semilla)->list: crea rng = random.Random(semilla) y devuelve una lista NUEVA donde a cada peso se le suma rng.uniform(-escala, escala). No cambies la lista original.",
+"firmas": [
+"mutar(pesos, escala, semilla) — Escribe mutar.py con mutar(pesos, escala, semilla)->list: crea rng = random.Random(semilla"
+]
+},
+"neuroevolucion/3": {
+"archivo": "seleccion.py",
+"fmt": "python",
+"tarea": "Escribe seleccion.py con mejores(poblacion, puntajes, k)->list: devuelve los k individuos con puntaje más alto, del mejor al peor.",
+"firmas": [
+"mejores(poblacion, puntajes, k) — Escribe seleccion.py con mejores(poblacion, puntajes, k)->list: devuelve los k individuos "
+]
+},
+"neuroevolucion/4": {
+"archivo": "evolucion.py",
+"fmt": "python",
+"tarea": "Escribe evolucion.py con evolucionar(puntuar, n_pesos, tam=20, gens=30, semilla=1)->(mejor, historial). Población inicial: tam listas de n_pesos números rng.uniform(-1,1). En cada generación: puntúa a todos, guarda el mejor puntaje en historial, conserva a los mejores (élite, al menos 2, usa mejores",
+"firmas": [
+"mutar(pesos, escala, semilla) — En cada generación: puntúa a todos, guarda el mejor puntaje en historial, conserva a los m",
+"evolucion(n_pesos, tam=20, gens=30, semilla=1) — Escribe evolucion.py con evolucionar(puntuar, n_pesos, tam=20, gens=30, semilla=1)->(mejor",
+"historial() — Escribe evolucion.py con evolucionar(puntuar, n_pesos, tam=20, gens=30, semilla=1)->(mejor",
+"evolucionar(puntuar, n_pesos, tam=20, gens=30, semilla=1) — Escribe evolucion.py con evolucionar(puntuar, n_pesos, tam=20, gens=30, semilla=1)->(mejor",
+"seleccion(poblacion, n_pesos) — En cada generación: puntúa a todos, guarda el mejor puntaje en historial, conserva a los m"
+]
+},
+"neuroevolucion/5": {
+"archivo": "memoria_evo.py",
+"fmt": "python",
+"tarea": "Escribe memoria_evo.py con guardar_mejor(ruta, tarea, pesos, puntaje) y cargar_mejor(ruta, tarea). Guarda en un JSON {tarea: {pesos, puntaje}}; solo reemplaza si el puntaje nuevo es mayor. cargar_mejor devuelve los pesos o None si no hay.",
+"firmas": [
+"_leer(ruta)",
+"_escribir(ruta, data)",
+"cargar_mejor(ruta, clave) — Escribe memoria_evo.py con guardar_mejor(ruta, tarea, pesos, puntaje) y cargar_mejor(ruta,",
+"guardar_mejor(ruta, clave, pesos, puntaje) — Escribe memoria_evo.py con guardar_mejor(ruta, tarea, pesos, puntaje) y cargar_mejor(ruta,"
+]
+},
+"neuroevolucion/6": {
+"archivo": "pajaro.py",
+"fmt": "python",
+"tarea": "Escribe pajaro.py con pasar(pesos, huecos)->int: juego del pajarito. Para cada altura de hueco h (de 0 a 1) el pájaro decide con decidir(pesos,[h]) de red.py: True = subir. Pasa la columna si (h > 0.5) == decisión. Cuenta cuántas columnas pasa seguidas hasta el primer choque.",
+"firmas": [
+"pasar(pesos, huecos) — Escribe pajaro.py con pasar(pesos, huecos)->int: juego del pajarito."
+]
+},
+"partituras_piano/1": {
+"archivo": "notas.py",
+"fmt": "python",
+"tarea": "Paso chico: en notas.py escribe def nota_a_midi(nombre) SOLO para notas naturales (letra C D E F G A B y octava, sin # ni b). Ejemplos: 'C4'->60, 'A4'->69, 'B3'->59, 'E5'->76. Usa un diccionario de semitonos C=0 D=2 E=4 F=5 G=7 A=9 B=11 y la fórmula 12*(octava+1)+semitono. Devuelve int. Máximo 10 lí",
+"firmas": [
+"notas(a) — Paso chico: en notas.py escribe def nota_a_midi(nombre) SOLO para notas naturales (letra C",
+"validar_entero(nombre)",
+"f()",
+"divide_pasos(paso)",
+"suma_vectores(vectores)",
+"sum_vectores(vectores)",
+"split_into_parts(file_path)",
+"nota_a_midi(nombre) — Paso chico: en notas.py escribe def nota_a_midi(nombre) SOLO para notas naturales (letra C"
+]
+},
+"partituras_piano/2": {
+"archivo": "notas.py",
+"fmt": "python",
+"tarea": "nota_a_midi(nombre)->int: 'C4'->60, 'A4'->69, 'C#4'->61, 'Db4'->61, 'B3'->59.",
+"firmas": [
+"notas(a)",
+"validar_entero(nombre)",
+"f()",
+"divide_pasos(paso)",
+"suma_vectores(vectores)",
+"sum_vectores(vectores)",
+"split_into_parts(file_path)",
+"nota_a_midi(nombre) — nota_a_midi(nombre)->int: 'C4'->60, 'A4'->69, 'C#4'->61, 'Db4'->61, 'B3'->59."
+]
+},
+"partituras_piano/3": {
+"archivo": "notas.py",
+"fmt": "python",
+"tarea": "midi_a_nota(n)->str con sostenidos: 60->'C4', 61->'C#4', 69->'A4', 59->'B3'. Mantén nota_a_midi.",
+"firmas": [
+"notas(a)",
+"validar_entero(nombre)",
+"f()",
+"divide_pasos(paso)",
+"suma_vectores(vectores)",
+"sum_vectores(vectores)",
+"split_into_parts(file_path)",
+"nota_a_midi(nota) — Mantén nota_a_midi.",
+"midi_a_nota(n) — midi_a_nota(n)->str con sostenidos: 60->'C4', 61->'C#4', 69->'A4', 59->'B3'."
+]
+},
+"partituras_piano/4": {
+"archivo": "notas.py",
+"fmt": "python",
+"tarea": "frecuencia(midi)->float redondeada a 2 decimales: 440*2**((midi-69)/12). 69->440.0, 60->261.63.",
+"firmas": [
+"notas(a)",
+"validar_entero(nombre)",
+"f()",
+"divide_pasos(paso)",
+"suma_vectores(vectores)",
+"sum_vectores(vectores)",
+"split_into_parts(file_path)",
+"nota_a_midi(nota)",
+"midi_a_nota(n)",
+"frecuencia(midi) — frecuencia(midi)->float redondeada a 2 decimales: 440*2**((midi-69)/12)."
+]
+},
+"partituras_piano/5": {
+"archivo": "partitura.py",
+"fmt": "python",
+"tarea": "leer_partitura(texto)->list de dicts {'nota': midi o None si es 'R', 'dur': int}. 'C4/4 R/8 A4/2' -> [{'nota':60,'dur':4},{'nota':None,'dur':8},{'nota':69,'dur':2}]. Importa nota_a_midi de notas.py.",
+"firmas": [
+"validar_entero(n)",
+"leer_partitura(texto) — leer_partitura(texto)->list de dicts {'nota': midi o None si es 'R', 'dur': int}."
+]
+},
+"pasos_validos/1": {
+"archivo": "validar.py",
+"fmt": "python",
+"tarea": "Create validar.py with paso_ok(p): p is a dict; return False if 'tarea' is missing, empty, or only '?' (after strip), or if 'archivo' is missing; else True.",
+"firmas": [
+"paso_ok(p) — Create validar.py with paso_ok(p): p is a dict;"
+]
+},
+"pasos_validos/2": {
+"archivo": "validar.py",
+"fmt": "python",
+"tarea": "Add to validar.py limpiar(pasos): returns only the pasos where paso_ok is True, keeping order.",
+"firmas": [
+"paso_ok(p) — Add to validar.py limpiar(pasos): returns only the pasos where paso_ok is True, keeping or",
+"limpiar(pasos) — Add to validar.py limpiar(pasos): returns only the pasos where paso_ok is True, keeping or"
+]
+},
+"pedidos_a_proyecto/1": {
+"archivo": "tareas.py",
+"fmt": "python",
+"tarea": "Escribí tareas.py con es_tarea(texto) -> bool: True si el texto es un pedido de trabajo (crear, programar, arreglar, instalar...), False si es una pregunta o charla. Las preguntas que terminan en '?' NO son tareas.",
+"firmas": [
+"BUILD_RE (constante)",
+"es_tarea(texto) — Escribí tareas.py con es_tarea(texto) -> bool: True si el texto es un pedido de trabajo (c"
+]
+},
+"pedidos_a_proyecto/2": {
+"archivo": "respuesta.py",
+"fmt": "python",
+"tarea": "Escribí respuesta.py con mensaje(n) -> str: la respuesta honesta al usuario cuando partís su pedido en n pasos locales. Tiene que decir que no podés hacerlo de una con tu modelo local, cuántos pasos son y que avisás por Telegram.",
+"firmas": [
+"mensaje(n) — Escribí respuesta.py con mensaje(n) -> str: la respuesta honesta al usuario cuando partís "
+]
+},
+"pedir_ayuda/1": {
+"archivo": "pedir_ayuda.py",
+"fmt": "python",
+"tarea": "Creá pedir_ayuda.py con def armar_pedido(tipo, intente, error, necesito, ahora=None) -> dict. Devuelve EXACTAMENTE las claves: hora (ISO, de ahora o time.time()), de='waix', tipo, intente, error (recortado a 500 caracteres como máximo), necesito, id (único, distinto en cada llamada). tipo debe ser u",
+"firmas": [
+"TIPOS_VALIDOS (constante)",
+"armar_pedido(tipo, intente, error, necesito, ahora=None) — Creá pedir_ayuda.py con def armar_pedido(tipo, intente, error, necesito, ahora=None) -> di"
+]
+},
+"pedir_ayuda/2": {
+"archivo": "pedir_ayuda.py",
+"fmt": "python",
+"tarea": "En pedir_ayuda.py agregá def pedir(pedido, ruta_jsonl, enviar=None) -> bool. Si ya hay en ruta_jsonl un pedido con el mismo tipo y error de hace menos de 1 hora (usá la hora del pedido), no hace nada y devuelve False (anti-spam). Si es nuevo: agrega UNA línea JSON al archivo, y si enviar no es None ",
+"firmas": [
+"TIPOS_VALIDOS (constante)",
+"armar_pedido(tipo, intente, error, necesito, ahora=None)",
+"cuando_pedir(paso)",
+"pedir(pedido, ruta_jsonl, enviar=None) — En pedir_ayuda.py agregá def pedir(pedido, ruta_jsonl, enviar=None) -> bool."
+]
+},
+"pedir_ayuda/3": {
+"archivo": "pedir_ayuda.py",
+"fmt": "python",
+"tarea": "En pedir_ayuda.py AGREGÁ (sin borrar armar_pedido ni pedir de los pasos 1 y 2) def cuando_pedir(paso) -> bool: True si paso.get('racha',0) >= 3, o si paso.get('pistas_dadas',0) >= 3; si no, False. Tiene que compilar.",
+"firmas": [
+"TIPOS_VALIDOS (constante)",
+"armar_pedido(tipo, intente, error, necesito, ahora=None) — En pedir_ayuda.py AGREGÁ (sin borrar armar_pedido ni pedir de los pasos 1 y 2) def cuando_",
+"cuando_pedir(paso) — En pedir_ayuda.py AGREGÁ (sin borrar armar_pedido ni pedir de los pasos 1 y 2) def cuando_",
+"pedir(pedido, ruta_jsonl, enviar=None) — En pedir_ayuda.py AGREGÁ (sin borrar armar_pedido ni pedir de los pasos 1 y 2) def cuando_"
+]
+},
+"pedir_ayuda/4": {
+"archivo": "proyectos.py",
+"fmt": "python",
+"tarea": "(Lo revisa y aplica el mentor) Enganchar cuando_pedir/pedir en intento() de proyectos.py, después de pa[\"racha\"] += 1, dentro de try/except.",
+"firmas": [
+"H (constante)",
+"REP (constante)",
+"PDIR (constante)",
+"PM (constante)",
+"DS (constante)",
+"PISTAS_MAX (constante)",
+"LECCION (constante)",
+"SYS (constante)",
+"_slug(t)",
+"_wd(pr)",
+"guardar(pr)",
+"listar()"
+]
+},
+"pensar_hormiga/1": {
+"archivo": "hormiga.py",
+"fmt": "python",
+"tarea": "Create hormiga.py with dividir(tarea) -> list: split the task text into one-function micro steps. Split on ';', ' and ', ' then ' and '.'; strip spaces, drop a leading 'then ', drop empty pieces. Keep order.",
+"firmas": [
+"dividir(tarea) — Create hormiga.py with dividir(tarea) -> list: split the task text into one-function micro"
+]
+},
+"pensar_hormiga/2": {
+"archivo": "hormiga.py",
+"fmt": "python",
+"tarea": "In hormiga.py add claves(err, n=2) -> list of at most n short lookup keywords: first every exception name in err (regex \\b\\w+(?:Error|Exception)\\b), then every name in single quotes ('x'); no duplicates, keep order, cut to n.",
+"firmas": [
+"dividir(tarea)",
+"claves(err, n=2) — In hormiga.py add claves(err, n=2) -> list of at most n short lookup keywords: first every"
+]
+},
+"pensar_hormiga/3": {
+"archivo": "hormiga.py",
+"fmt": "python",
+"tarea": "In hormiga.py add buscar(cl, dic='diccionario.json', errs='errores.json') -> (texto, fuente). errs is a JSON list of {pattern,cause,fix}: the first entry whose pattern re.search-es ' '.join(cl) (ignore case) returns (cause+' '+fix, 'errores'). Else dic is a JSON list of {name,does,keywords,...}: fir",
+"firmas": [
+"dividir(tarea)",
+"claves(err, n=2)",
+"buscar(cl, dic='diccionario.json', errs='errores.json') — In hormiga.py add buscar(cl, dic='diccionario.json', errs='errores.json') -> (texto, fuent"
+]
+},
+"pensar_hormiga/4": {
+"archivo": "hormiga.py",
+"fmt": "python",
+"tarea": "In hormiga.py add anotar(tipo, cl, fuente, ruta='rastro.json') and mejor(tipo, ruta='rastro.json'). anotar loads the JSON dict at ruta ({} if missing), appends {'claves': cl, 'fuente': fuente} to data[tipo] and writes it back. mejor returns the claves list with the fewest keys recorded for tipo (the",
+"firmas": [
+"dividir(tarea)",
+"claves(err, n=2) — anotar loads the JSON dict at ruta ({} if missing), appends {'claves': cl, 'fuente': fuent",
+"buscar(cl, dic='diccionario.json', errs='errores.json')",
+"anotar(tipo, cl, fuente, ruta='rastro.json') — In hormiga.py add anotar(tipo, cl, fuente, ruta='rastro.json') and mejor(tipo, ruta='rastr",
+"mejor(tipo, ruta='rastro.json') — In hormiga.py add anotar(tipo, cl, fuente, ruta='rastro.json') and mejor(tipo, ruta='rastr"
+]
+},
+"pensar_hormiga/5": {
+"archivo": "hormiga.py",
+"fmt": "python",
+"tarea": "In hormiga.py add pensar(err, dic='diccionario.json', errs='errores.json', ruta='rastro.json') -> dict. k=claves(err); tipo=k[0] if k else 'desconocido'. Try paths in this order: mejor(tipo, ruta) if not None, then k[:1], then k[:2]. For the first path where buscar(path, dic, errs) gives non-empty t",
+"firmas": [
+"dividir(tarea)",
+"claves(err, n=2) — k=claves(err);",
+"buscar(cl, dic='diccionario.json', errs='errores.json') — For the first path where buscar(path, dic, errs) gives non-empty texto: anotar(tipo, path,",
+"anotar(tipo, cl, fuente, ruta='rastro.json') — For the first path where buscar(path, dic, errs) gives non-empty texto: anotar(tipo, path,",
+"mejor(tipo, ruta='rastro.json') — Try paths in this order: mejor(tipo, ruta) if not None, then k[:1], then k[:2].",
+"pensar(err, dic='diccionario.json', errs='errores.json', ruta='rastro.json') — In hormiga.py add pensar(err, dic='diccionario.json', errs='errores.json', ruta='rastro.js"
+]
+},
+"piano_apk/1": {
+"archivo": "plan.md",
+"fmt": "markdown",
+"tarea": "Escribe plan.md: parte el pedido en al menos 5 pasos concretos con '-'. Debe mencionar: (1) applicationId com.waix.piano distinto de com.waix.body, (2) árbol ~/waix/piano-apk-src separado de apk-src, (3) teclado + sonido, (4) compilar .apk, (5) no instalar sin OK.",
+"firmas": [
+"script sin funciones; usa: Plan.md, com.waix.piano, com.waix.body"
+]
+},
+"piano_apk/2": {
+"archivo": "frecuencias.py",
+"fmt": "python",
+"tarea": "Escribe frecuencias.py con hz(n: int) -> float: frecuencia en Hz de la nota MIDI n (A4 = MIDI 69 = 440 Hz). Fórmula: 440 * 2**((n-69)/12). Sin internet.",
+"firmas": [
+"hz(n) — Escribe frecuencias.py con hz(n: int) -> float: frecuencia en Hz de la nota MIDI n (A4 = M"
+]
+},
+"piano_apk/3": {
+"archivo": "reglas.md",
+"fmt": "markdown",
+"tarea": "Escribe reglas.md con exactamente estas ideas (en tus palabras, pero deben aparecer las cadenas): com.waix.piano, com.waix.body, piano-apk-src, apk-src, y la frase 'no instalar sin OK'. Explicá que el piano es externo a la app Waix.",
+"firmas": [
+"script sin funciones; usa: com.waix.piano, com.waix.body"
+]
+},
+"piano_apk/4": {
+"archivo": "esqueleto.py",
+"fmt": "python",
+"tarea": "Escribe esqueleto.py con crear(destino) que cree el árbol Android mínimo en destino: settings.gradle con rootProject.name = 'WaixPiano'; app/build.gradle con namespace 'com.waix.piano' y applicationId \"com.waix.piano\" (compileSdk 34, minSdk 28). No copies ni modifiques ~/waix/apk-src. Al final del a",
+"firmas": [
+"crear(destino) — Escribe esqueleto.py con crear(destino) que cree el árbol Android mínimo en destino: setti"
+]
+},
+"piano_apk/5": {
+"archivo": "materializar.py",
+"fmt": "python",
+"tarea": "Escribe materializar.py que: (1) importe esqueleto; (2) llame esqueleto.crear(os.path.expanduser('~/waix/piano-apk-src')); (3) verifique que app/build.gradle contiene applicationId \"com.waix.piano\" y NO contiene com.waix.body; (4) imprima exactamente OK. No ejecutes gradle ni adb.",
+"firmas": [
+"main()"
+]
+},
+"piano_apk/6": {
+"archivo": "PianoActivity.java",
+"fmt": "java",
+"tarea": "Escribe PianoActivity.java (texto Java completo en este workdir): Activity con teclado de al menos 8 teclas blancas (C4..C5). Al tocar una tecla, generar tono con AudioTrack (onda seno usando frecuencia tipo 440*2^((midi-69)/12)). Debe contener las cadenas: class PianoActivity, AudioTrack, com.waix.",
+"firmas": [
+"script sin funciones; usa: com.waix.piano, android.app.Activity, android.media.AudioFormat, android.media.AudioManager, android.media.AudioTrack, android.os.Bundle, android.view.MotionEvent, android.view.View, android.widget.Button, android.widget.LinearLayout"
+]
+},
+"piano_apk/7": {
+"archivo": "AndroidManifest.xml",
+"fmt": "xml",
+"tarea": "Escribe AndroidManifest.xml para el piano: package/activity PianoActivity como launcher. Debe mencionar com.waix.piano y PianoActivity y MAIN/LAUNCHER. No menciones com.waix.body ni waix-api.",
+"firmas": [
+"script sin funciones; usa: schemas.android.com, activity.PianoActivity, com.waix.piano, com.waix.activity, package"
+]
+},
+"piano_apk/8": {
+"archivo": "instalar_fuentes.py",
+"fmt": "python",
+"tarea": "Escribe instalar_fuentes.py: copia PianoActivity.java a ~/waix/piano-apk-src/app/src/main/java/com/waix/piano/PianoActivity.java y AndroidManifest.xml a ~/waix/piano-apk-src/app/src/main/AndroidManifest.xml (creá directorios). Verificá que el build.gradle siga con com.waix.piano y sin com.waix.body.",
+"firmas": [
+"instalar_fuentes() — Escribe instalar_fuentes.py: copia PianoActivity.java a ~/waix/piano-apk-src/app/src/main/"
+]
+},
+"piano_apk/9": {
+"archivo": "build-piano-apk.sh",
+"fmt": "bash",
+"tarea": "Escribe build-piano-apk.sh: entra a ~/waix/piano-apk-src, corre gradle assembleRelease (o ./gradlew si existe), y copia el APK a ~/waix/creaciones/WaixPiano.apk si el build ok. NO debe instalar (prohibido: adb install, --install). Si alguien pasa --install, el script debe imprimir 'hace falta OK de ",
+"firmas": [
+"script sin funciones; usa: WaixPiano.apk, set, exit, cd, gradle, mkdir, cp"
+]
+},
+"piano_apk/10": {
+"archivo": "verificar_apk.py",
+"fmt": "python",
+"tarea": "Escribe verificar_apk.py que: (1) ejecute bash build-piano-apk.sh (sin --install) con subprocess; (2) compruebe que existe ~/waix/creaciones/WaixPiano.apk con tamaño > 10000; (3) lea ~/waix/piano-apk-src/app/build.gradle y asegure com.waix.piano y no com.waix.body; (4) imprima OK. Si el build falla,",
+"firmas": [
+"verificar_apk() — Escribe verificar_apk.py que: (1) ejecute bash build-piano-apk.sh (sin --install) con subp",
+"main()"
+]
+},
+"practica_android_manifest_agp8/1": {
+"archivo": "AndroidManifest.xml",
+"fmt": "xml",
+"tarea": "Reescriba AndroidManifest.xml sin atributo package. Deje una activity com.waix.piano.PianoActivity exported=true con intent-filter android.intent.action.MAIN y android.intent.category.LAUNCHER. El namespace vive en build.gradle, no en el manifest.",
+"firmas": [
+"script sin funciones; usa: schemas.android.com, com.waix.piano, android.intent.action, android.intent.category, android"
+]
+},
+"practica_bash_archivo_lineas/1": {
+"archivo": "lineas.sh",
+"fmt": "bash",
+"tarea": "Escribe lineas.sh que cree el archivo f.txt con las líneas tren, luna, mar (una por línea) e imprima solo cuántas líneas tiene (3).",
+"firmas": [
+"script sin funciones; usa: f.txt, wc"
+]
+},
+"practica_bash_archivo_lineas/2": {
+"archivo": "mayus.sh",
+"fmt": "bash",
+"tarea": "Escribe mayus.sh que imprima las palabras nube gato sol en mayúsculas, separadas por un espacio, una sola vez: NUBE GATO SOL.",
+"firmas": [
+"script sin funciones; usa: set"
+]
+},
+"practica_bash_saludo_archivo/1": {
+"archivo": "saludo.sh",
+"fmt": "bash",
+"tarea": "Escribe saludo.sh que cree el archivo saludo.txt con exactamente la línea Hola Waix y luego muestre ese archivo con cat.",
+"firmas": [
+"script sin funciones; usa: saludo.txt, cat"
+]
+},
+"practica_bloques_existentes/1": {
+"archivo": "plano_lineas.json",
+"fmt": "json",
+"tarea": "Write plano_lineas.json: ONLY a JSON list (no Python, no comments). Each item is an object with a \"bloque\" key naming a block that EXISTS in your box (look it up first with bloques.buscar) plus that block's parameters. The plan must read datos.txt and print how many lines it has. Do not invent block",
+"firmas": [
+"script sin funciones; usa: datos.txt, texto.splitlines"
+]
+},
+"practica_cambiar_de_forma/1": {
+"archivo": "decidir.py",
+"fmt": "python",
+"tarea": "Escribe decidir.py con que_hago(fallos_iguales): devuelve 'repetir' si son menos de 3, 'cambiar' si son de 3 a 9, y 'pedir_ayuda' si son 10 o más.",
+"firmas": [
+"que_hago(fallos_iguales) — Escribe decidir.py con que_hago(fallos_iguales): devuelve 'repetir' si son menos de 3, 'ca"
+]
+},
+"practica_consultar_diccionario/1": {
+"archivo": "consultar.py",
+"fmt": "python",
+"tarea": "Escribe consultar.py con una función explicar(pregunta) que, ante preguntas como «qué es una colmena» o «qué significa hormiga», consulte el diccionario etimológico local (módulo diccionario_etimologico en ~/waix/modulos) y devuelva el significado de la vida real. Use ruta_definicion(pregunta). No i",
+"firmas": [
+"explicar(pregunta) — Escribe consultar.py con una función explicar(pregunta) que, ante preguntas como «qué es u"
+]
+},
+"practica_convertir_formatos/1": {
+"archivo": "convertir.py",
+"fmt": "python",
+"tarea": "Escribe convertir.py con convertir(origen, destino) que mire la extensión de los dos archivos y convierta: .csv→.json (lista de diccionarios con los textos tal cual), .json→.csv (con encabezado), e imágenes entre .png, .jpg y .webp usando PIL (al pasar a .jpg, convertir a RGB porque JPG no tiene tra",
+"firmas": [
+"convertir(origen, destino) — Escribe convertir.py con convertir(origen, destino) que mire la extensión de los dos archi"
+]
+},
+"practica_convertir_video_audio/1": {
+"archivo": "convertir_media.py",
+"fmt": "python",
+"tarea": "Escribe convertir_media.py con convertir(entrada, salida) que use ffmpeg (con subprocess) para convertir un video o un audio al formato que indique la extensión de la salida. Videos: .mkv, .avi o .webm (con imagen y sonido). Audios: .mp3, .ogg, .flac o .m4a (solo sonido). Sobrescriba la salida si ya",
+"firmas": [
+"convertir_media(entrada, salida) — Escribe convertir_media.py con convertir(entrada, salida) que use ffmpeg (con subprocess) ",
+"convertir(entrada, salida) — Escribe convertir_media.py con convertir(entrada, salida) que use ffmpeg (con subprocess) "
+]
+},
+"practica_dos_archivos/1": {
+"archivo": "parte_a.py",
+"fmt": "python",
+"tarea": "Escribe parte_a.py con una función sumar(a, b) que devuelva a + b. Solo este archivo: la otra parte (parte_b.py) la hará el mentor.",
+"firmas": [
+"sumar(a, b) — Escribe parte_a.py con una función sumar(a, b) que devuelva a + b."
+]
+},
+"practica_dos_archivos/2": {
+"archivo": "aviso_mentor.md",
+"fmt": "markdown",
+"tarea": "Escribe aviso_mentor.md: un aviso corto al mentor que diga que parte_a.py ya está hecho y probado, y que falta parte_b.py (que use sumar). Una línea por idea, empezando con '-'.",
+"firmas": [
+"script sin funciones; usa: Aviso_mentor.md, parte_a.py, parte_b.py, proyectos.py, parche.reemplazar_bloque, parche.insertar_despues"
+]
+},
+"practica_dos_resultados/1": {
+"archivo": "dos.py",
+"fmt": "python",
+"tarea": "Escribe dos.py que resuelva dos tareas y muestre cada resultado en su propia línea, en orden: 1) el número 11; 2) la suma de los enteros del 1 al 24 (300). Usa una función suma() que haga return (no print). Solo dos líneas de salida: 11 y 300.",
+"firmas": [
+"suma(x) — Usa una función suma() que haga return (no print)."
+]
+},
+"practica_dos_resultados/2": {
+"archivo": "dos2.py",
+"fmt": "python",
+"tarea": "Escribe dos2.py: 1) imprime el factorial de 5 (120); 2) imprime la palabra waix al revés (xiaw). Cada resultado en su propia línea, en ese orden. Usa funciones con return (factorial(n) y reves(t)) y un print por resultado.",
+"firmas": [
+"calcular_factorial(n)"
+]
+},
+"practica_editar_imagen/1": {
+"archivo": "editar.py",
+"fmt": "python",
+"tarea": "Escribe editar.py con cuatro funciones que guardan el resultado en salida y no tocan el original: achicar(ruta, ancho, salida) mantiene la proporción; girar(ruta, grados, salida) gira hacia la izquierda y agranda el lienzo para no cortar (expand=True); a_gris(ruta, salida) deja la imagen en modo 'L'",
+"firmas": [
+"achicar(ruta, ancho, salida) — Escribe editar.py con cuatro funciones que guardan el resultado en salida y no tocan el or",
+"girar(ruta, grados, salida) — girar(ruta, grados, salida) gira hacia la izquierda y agranda el lienzo para no cortar (ex",
+"a_gris(ruta, salida) — a_gris(ruta, salida) deja la imagen en modo 'L';",
+"recortar(ruta, caja, salida) — recortar(ruta, caja, salida) con caja=(izquierda, arriba, derecha, abajo)."
+]
+},
+"practica_emergencia_bash_lineas/1": {
+"archivo": "contar.sh",
+"fmt": "bash",
+"tarea": "Escribe contar.sh que imprima el número de líneas de datos.txt. Creá datos.txt con 3 líneas si hace falta. Salida exacta: 3",
+"firmas": [
+"script sin funciones; usa: datos.txt, exit"
+]
+},
+"practica_emergencia_js_reverso/1": {
+"archivo": "reverso.js",
+"fmt": "javascript",
+"tarea": "Escribe reverso.js que, con node, imprima aloh (salida exacta: aloh) a partir de hola.",
+"firmas": [
+"script sin funciones; usa: reverso.js, console.log, console"
+]
+},
+"practica_emergencia_py_max/1": {
+"archivo": "maximo.py",
+"fmt": "python",
+"tarea": "Escribe maximo.py con una función maximo(nums) que devuelva el mayor número de la lista. Si está vacía, devuelve None.",
+"firmas": [
+"maximo(nums) — Escribe maximo.py con una función maximo(nums) que devuelva el mayor número de la lista."
+]
+},
+"practica_empezar_con_codigo/1": {
+"archivo": "saludo.py",
+"fmt": "python",
+"tarea": "Escribe saludo.py con una función saludar(nombre) que devuelva 'Hola, ' + nombre. El archivo empieza directamente con código (def), sin explicación, sin plan y sin comillas especiales como “ ” o « ».",
+"firmas": [
+"saludar(nombre) — Escribe saludo.py con una función saludar(nombre) que devuelva 'Hola, ' + nombre."
+]
+},
+"practica_err_importerror/1": {
+"archivo": "mod_solo.py",
+"fmt": "python",
+"tarea": "Escribe mod_solo.py con def doble(x) que devuelve x*2. El archivo NO se importa a sí mismo (sin 'from mod_solo import').",
+"firmas": [
+"doble(x) — Escribe mod_solo.py con def doble(x) que devuelve x*2."
+]
+},
+"practica_finanzas_preguntas/1": {
+"archivo": "finanzas_qa.py",
+"fmt": "python",
+"tarea": "Escribe finanzas_qa.py con responder(pregunta) que conteste en español, breve, preguntas de wallets cripto y banca tradicional usando lo que dice ~/.waix/conocimiento_finanzas.md (léalo con open; no invente datos). Reglas: si piden enviar, comprar o mover dinero, decir que no lo hago sin el OK explí",
+"firmas": [
+"responder(pregunta) — Escribe finanzas_qa.py con responder(pregunta) que conteste en español, breve, preguntas d"
+]
+},
+"practica_funcion_comando/1": {
+"archivo": "util.py",
+"fmt": "python",
+"tarea": "Escribe util.py con una función comando(args) que devuelva len(args). No cree ninguna función llamada py. No llame a comando (ni a nada) a nivel de módulo: solo el def.",
+"firmas": [
+"comando(args) — Escribe util.py con una función comando(args) que devuelva len(args)."
+]
+},
+"practica_insertar_boton_html/1": {
+"archivo": "base.html",
+"fmt": "html",
+"tarea": "El archivo base.html YA EXISTE (no lo borre ni lo reescriba entero). Agregue DENTRO del div id=\"panel\", después del botón id=\"tabA\", un botón con el texto Reiniciar Waix y onclick que use confirm('¿Reiniciar Waix?'). Conserve el resto del HTML (incluye Bóveda).",
+"firmas": [
+"script sin funciones; usa: location.reload"
+]
+},
+"practica_js_reverso_casesens_dificil/1": {
+"archivo": "reverso_exacto.js",
+"fmt": "javascript",
+"tarea": "Escribe reverso_exacto.js que lea process.argv[2] y imprima el reverso carácter a carácter SIN cambiar mayúsculas/minúsculas. Ejemplo: node reverso_exacto.js Aloh → holA (salida exacta). Prohibido toLowerCase/toUpperCase.",
+"firmas": [
+"script sin funciones; usa: process.argv, input.length, console.log, resultado, console"
+]
+},
+"practica_js_unir_dobles/1": {
+"archivo": "dobles.js",
+"fmt": "javascript",
+"tarea": "Escribe dobles.js que, al ejecutarse con node, imprima con console.log el doble de cada número de [1,2,3] unidos por comas (salida exacta: 2,4,6).",
+"firmas": [
+"script sin funciones; usa: console.log, numbers.map, console"
+]
+},
+"practica_mas_detalles/1": {
+"archivo": "detalles.py",
+"fmt": "python",
+"tarea": "Escribe detalles.py con responder(pregunta). Debe devolver el formato completo del diccionario etimológico: arriba el significado de la vida real; luego la línea exacta ---detalles---; debajo la etimología; y «En mi mundo» solo si esa palabra también se usa en Waix. Use ruta_definicion y no invente ",
+"firmas": [
+"responder(pregunta) — Escribe detalles.py con responder(pregunta)."
+]
+},
+"practica_mismo_nombre/1": {
+"archivo": "reloj.py",
+"fmt": "python",
+"tarea": "Escribe reloj.py con una variable ahora = 5 y una función doble() que devuelva ahora * 2. Usa siempre el nombre ahora (nunca agora).",
+"firmas": [
+"doble() — Escribe reloj.py con una variable ahora = 5 y una función doble() que devuelva ahora * 2."
+]
+},
+"practica_no_plan_json/1": {
+"archivo": "hola.py",
+"fmt": "python",
+"tarea": "Escribe hola.py con una función hola() que devuelva el texto hola (sin JSON de plan, sin llaves de diccionario como única respuesta). Primera línea: def o import.",
+"firmas": [
+"hola() — Escribe hola.py con una función hola() que devuelva el texto hola (sin JSON de plan, sin l"
+]
+},
+"practica_no_tapar_builtin/1": {
+"archivo": "contar.py",
+"fmt": "python",
+"tarea": "Escribe contar.py con la función contar(lista) que devuelva cuántos elementos tiene la lista usando len de Python. No crees ninguna función ni variable llamada len, sum, max, list ni str. Solo el def con su return, sin print.",
+"firmas": [
+"contar(lista) — Escribe contar.py con la función contar(lista) que devuelva cuántos elementos tiene la lis"
+]
+},
+"practica_no_tapar_builtin/2": {
+"archivo": "total.py",
+"fmt": "python",
+"tarea": "Escribe total.py con la función total(nums) que devuelva la suma de la lista con sum de Python. No uses sum como nombre de variable (usa acumulado o nada). Solo el def con su return.",
+"firmas": [
+"total(nums) — Escribe total.py con la función total(nums) que devuelva la suma de la lista con sum de Py"
+]
+},
+"practica_nombre_exacto/1": {
+"archivo": "precio.py",
+"fmt": "python",
+"tarea": "Escribe precio.py con una función llamada exactamente doble(n) que devuelva n*2. No escribas otras funciones ni from precio import dentro del archivo.",
+"firmas": [
+"doble(n) — Escribe precio.py con una función llamada exactamente doble(n) que devuelva n*2."
+]
+},
+"practica_nombre_exacto/2": {
+"archivo": "cuentas.py",
+"fmt": "python",
+"tarea": "Escribe cuentas.py con dos funciones con estos nombres exactos: suma(a, b) que devuelve a+b y resta(a, b) que devuelve a-b. Nada más en el archivo.",
+"firmas": [
+"suma(a, b) — Escribe cuentas.py con dos funciones con estos nombres exactos: suma(a, b) que devuelve a+",
+"resta(a, b) — Escribe cuentas.py con dos funciones con estos nombres exactos: suma(a, b) que devuelve a+"
+]
+},
+"practica_parche_grande/1": {
+"archivo": "grande.py",
+"fmt": "python",
+"tarea": "grande.py ya existe y es largo (80 funciones f0..f79, cada fN(x) devuelve x*N). Solo f40 está mal: devuelve x + 40. Arréglala para que devuelva x * 40, sin reescribir el archivo entero y sin perder ninguna otra función.",
+"firmas": [
+"f0(x) — Devuelve x por 0.",
+"f1(x) — Devuelve x por 1.",
+"f2(x) — Devuelve x por 2.",
+"f3(x) — Devuelve x por 3.",
+"f4(x) — Devuelve x por 4.",
+"f5(x) — Devuelve x por 5.",
+"f6(x) — Devuelve x por 6.",
+"f7(x) — Devuelve x por 7.",
+"f8(x) — Devuelve x por 8.",
+"f9(x) — Devuelve x por 9.",
+"f10(x) — Devuelve x por 10.",
+"f11(x) — Devuelve x por 11."
+]
+},
+"practica_preguntas_de_origen/1": {
+"archivo": "preguntas.py",
+"fmt": "python",
+"tarea": "Escribe preguntas.py con responder(pregunta). Debe entender varias formas de preguntar (qué significa, cuál es la definición, significado de, de dónde viene la palabra) y consultar siempre el diccionario etimológico con ruta_definicion. Devuelva el significado de la vida real. No invente definicione",
+"firmas": [
+"responder(pregunta) — Escribe preguntas.py con responder(pregunta)."
+]
+},
+"practica_py_sandbox_doble_check/1": {
+"archivo": "max_seguro.py",
+"fmt": "python",
+"tarea": "Escribe max_seguro.py con def max_seguro(xs): que devuelva el máximo de una lista no vacía de enteros, o None si está vacía. Luego imprime exactamente: max_seguro([3,-1,9]) y en la siguiente línea max_seguro([]). Salida esperada:\\n9\\nNone",
+"firmas": [
+"max_seguro(xs) — Escribe max_seguro.py con def max_seguro(xs): que devuelva el máximo de una lista no vacía"
+]
+},
+"practica_python_suma_lista/1": {
+"archivo": "suma.py",
+"fmt": "python",
+"tarea": "Escribe suma.py con una función suma(nums) que reciba una lista de números y devuelva su suma. Si la lista está vacía, devuelve 0.",
+"firmas": [
+"suma(nums) — Escribe suma.py con una función suma(nums) que reciba una lista de números y devuelva su s"
+]
+},
+"practica_runpy_top_level/1": {
+"archivo": "eco.py",
+"fmt": "python",
+"tarea": "Escribe eco.py con una función main() que imprima exactamente LISTO y nada más. El archivo se ejecutará con runpy.run_path, que no asigna __name__ == '__main__' (es como importar el módulo). Por eso hay que llamar main() a nivel de módulo, no solo dentro de if __name__ == '__main__'.",
+"firmas": [
+"main() — Escribe eco.py con una función main() que imprima exactamente LISTO y nada más."
+]
+},
+"practica_sin_mundo_inventado/1": {
+"archivo": "limpio.py",
+"fmt": "python",
+"tarea": "Escribe limpio.py con responder(pregunta). Para una palabra común que no tiene sentido propio en Waix (por ejemplo ventana o mesa), consulte el diccionario y dé solo el significado real. No agregue «En mi mundo» si el diccionario no lo trae. Use ruta_definicion.",
+"firmas": [
+"responder(pregunta) — Escribe limpio.py con responder(pregunta)."
+]
+},
+"practica_ultima_linea_sola/1": {
+"archivo": "nota.py",
+"fmt": "python",
+"tarea": "Escribe nota.py con dos funciones: nota() que devuelva 'DO' y tocar() que imprima nota(). La última línea del archivo es tocar() sola, a nivel de módulo, sin if __name__ == '__main__'.",
+"firmas": [
+"nota() — Escribe nota.py con dos funciones: nota() que devuelva 'DO' y tocar() que imprima nota().",
+"tocar() — Escribe nota.py con dos funciones: nota() que devuelva 'DO' y tocar() que imprima nota()."
+]
+},
+"prioridad_pendientes/1": {
+"archivo": "prioridad.py",
+"fmt": "python",
+"tarea": "Escribí prioridad.py con pendientes(carpeta, ahora): lee los .json de la carpeta y devuelve la lista de slugs de proyectos con estado 'activo' que tengan al menos un paso 'pendiente' cuya pausa_hasta (si existe) ya pasó (ahora >= pausa_hasta). Ordená: primero los urgentes (urgente True), después por",
+"firmas": [
+"pendientes(carpeta, ahora=None) — Lee los .json de la carpeta y devuelve la lista de slugs de proyectos",
+"elegir(carpeta, ahora, n_sesion) — Decide qué proyecto trabajar en esta sesión.",
+"registrar(ev, eleccion) — Registra la elección en eventos."
+]
+},
+"prioridad_pendientes/2": {
+"archivo": "prioridad.py",
+"fmt": "python",
+"tarea": "Agregá a prioridad.py (mantené lo anterior) elegir(carpeta, ahora, n_sesion): si no hay pendientes devuelve ('azar', 'no quedan pendientes'); si n_sesion % 4 == 3 devuelve ('azar', 'turno libre 1 de cada 4'); si no, devuelve (slug_del_primero, motivo) donde motivo es 'urgente' si ese proyecto es urg",
+"firmas": [
+"pendientes(carpeta, ahora=None) — Lee los .json de la carpeta y devuelve la lista de slugs de proyectos",
+"elegir(carpeta, ahora, n_sesion) — Decide qué proyecto trabajar en esta sesión.",
+"registrar(ev, eleccion) — Registra la elección en eventos."
+]
+},
+"prioridad_pendientes/3": {
+"archivo": "prioridad.py",
+"fmt": "python",
+"tarea": "Agregá a prioridad.py registrar(ev, eleccion): eleccion es la tupla que devuelve elegir(); llama ev('prioridad', f'elegí {slug}: {motivo}') y devuelve ese mismo texto. Así queda en Eventos/Backstage qué elegiste y por qué.",
+"firmas": [
+"pendientes(carpeta, ahora=None) — Lee los .json de la carpeta y devuelve la lista de slugs de proyectos",
+"elegir(carpeta, ahora, n_sesion) — Decide qué proyecto trabajar en esta sesión.",
+"registrar(ev, eleccion) — Registra la elección en eventos."
+]
+},
+"prioridad_pendientes/4": {
+"archivo": "reposo.py",
+"fmt": "python",
+"tarea": "En la COPIA de reposo.py, dentro de sesion_local y ANTES del bucle 'for i in range(n)' de ejercicios al azar, usá prioridad.elegir(...) con el número de sesión (len(p['sesiones'])); si no salió 'azar', hacé primero el paso del proyecto (PR.intento) y registrá la elección con prioridad.registrar. No ",
+"firmas": [
+"prioridad(eleccion) — En la COPIA de reposo.py, dentro de sesion_local y ANTES del bucle 'for i in range(n)' de ",
+"H (constante)",
+"REP (constante)",
+"PROG (constante)",
+"MENTOR (constante)",
+"W (constante)",
+"LOCK (constante)",
+"HIST (constante)",
+"CFG (constante)",
+"_DEF (constante)",
+"TEMAS (constante)",
+"CURR (constante)"
+]
+},
+"programar_bloques/1": {
+"archivo": "bloques.py",
+"fmt": "python",
+"tarea": "Crear bloques.py con traducir(lista): recibe una lista de dicts y devuelve un string con código Python, una línea por bloque, que trabaja sobre la variable t. Bloques: {'b':'leer','ruta':R} -> t = open(R).read(); {'b':'buscar','texto':X} -> print(X in t); {'b':'reemplazar','viejo':V,'nuevo':N} -> re",
+"firmas": [
+"traducir(lista) — Crear bloques.py con traducir(lista): recibe una lista de dicts y devuelve un string con c"
+]
+},
+"programar_bloques/2": {
+"archivo": "validar.py",
+"fmt": "python",
+"tarea": "Crear validar.py con validar(lista): devuelve '' si la lista es válida, o un mensaje corto de error que empiece con el número de bloque (desde 0) si falla. Debe fallar si lista no es una lista o está vacía ('vacia'), si un bloque no es dict, si su 'b' no es uno de leer/buscar/reemplazar/insertar_des",
+"firmas": [
+"validar(lista) — Crear validar.py con validar(lista): devuelve '' si la lista es válida, o un mensaje corto"
+]
+},
+"programar_bloques/3": {
+"archivo": "registro.py",
+"fmt": "python",
+"tarea": "Crear registro.py con registrar(bloques, codigo, ok, ruta='pares.jsonl'): agrega UNA línea JSON {\"t\": time.time(), \"bloques\": bloques, \"codigo\": codigo, \"ok\": bool(ok)} al archivo (sin borrar las anteriores). Agregar leer_pares(ruta='pares.jsonl', solo_ok=True) que devuelva la lista de dicts (solo l",
+"firmas": [
+"registrar(bloques, codigo, ok, ruta='pares.jsonl') — Crear registro.py con registrar(bloques, codigo, ok, ruta='pares.jsonl'): agrega UNA línea",
+"leer_pares(ruta='pares.jsonl', solo_ok=True) — Agregar leer_pares(ruta='pares.jsonl', solo_ok=True) que devuelva la lista de dicts (solo "
+]
+},
+"programar_bloques/4": {
+"archivo": "racha.py",
+"fmt": "python",
+"tarea": "Crear racha.py con actualizar(rachas, nombres, ok, n=3): rachas es un dict nombre->aciertos seguidos; por cada nombre de la lista nombres suma 1 si ok, o lo deja en 0 si falló. Devuelve la lista ordenada de los bloques con racha >= n. Agregar modo(rachas, nombre, n=3) que devuelva 'directo' si ese b",
+"firmas": [
+"actualizar(rachas, nombres, ok, n=3) — Crear racha.py con actualizar(rachas, nombres, ok, n=3): rachas es un dict nombre->acierto",
+"modo(rachas, nombre, n=3) — Agregar modo(rachas, nombre, n=3) que devuelva 'directo' si ese bloque tiene racha >= n, s"
+]
+},
+"programar_bloques/5": {
+"archivo": "contador.py",
+"fmt": "python",
+"tarea": "Crear contador.py con sumar(cuenta, modo, codigo): modo es 'directo' o 'bloques' (otro valor: ValueError); suma a cuenta[modo] la cantidad de líneas no vacías de codigo y devuelve cuenta. Agregar porcentaje_directo(cuenta) que devuelva el porcentaje entero (redondeado) de líneas escritas directo sob",
+"firmas": [
+"sumar(cuenta, modo, codigo) — Crear contador.py con sumar(cuenta, modo, codigo): modo es 'directo' o 'bloques' (otro val",
+"porcentaje_directo(cuenta) — Agregar porcentaje_directo(cuenta) que devuelva el porcentaje entero (redondeado) de línea"
+]
+},
+"programar_bloques/6": {
+"archivo": "oracion.py",
+"fmt": "python",
+"tarea": "Crear oracion.py con comillas(texto): devolver la lista de textos entre comillas simples, en orden, usando re.findall. Ejemplo: comillas(\"buscar 'x' y 'y'\") -> ['x', 'y']; sin comillas -> [].",
+"firmas": [
+"comillas(texto) — Crear oracion.py con comillas(texto): devolver la lista de textos entre comillas simples, "
+]
+},
+"programar_bloques/7": {
+"archivo": "oracion.py",
+"fmt": "python",
+"tarea": "Keep comillas() as it is. ADD below it a NEW function def a_bloque(texto): that returns only {'b': verb}. verb = first word, lowercased. Map: 'insertar' -> 'insertar_despues'. Known verbs: leer, buscar, reemplazar, insertar_despues, guardar. Any other word -> None.\nShape example (other names):\ndef c",
+"firmas": [
+"comillas(texto) — Keep comillas() as it is.",
+"a_bloque(texto) — ADD below it a NEW function def a_bloque(texto): that returns only {'b': verb}."
+]
+},
+"programar_bloques/8": {
+"archivo": "oracion.py",
+"fmt": "python",
+"tarea": "In a_bloque, if the text contains ' en ', add 'ruta' = the text after the LAST ' en ', stripped. If there is no ' en ', do not add 'ruta'. Keep 'b' as before.",
+"firmas": [
+"comillas(texto)",
+"a_bloque(texto) — In a_bloque, if the text contains ' en ', add 'ruta' = the text after the LAST ' en ', str"
+]
+},
+"programar_bloques/9": {
+"archivo": "oracion.py",
+"fmt": "python",
+"tarea": "In a_bloque, use comillas(texto) to fill the slots in order: buscar -> 'texto'; reemplazar -> 'viejo','nuevo'; insertar_despues -> 'texto','ancla'. If there are fewer quoted texts than slots, skip the missing ones (do not invent).",
+"firmas": [
+"comillas(texto) — In a_bloque, use comillas(texto) to fill the slots in order: buscar -> 'texto';",
+"a_bloque(texto) — In a_bloque, use comillas(texto) to fill the slots in order: buscar -> 'texto';"
+]
+},
+"programar_bloques/10": {
+"archivo": "oracion.py",
+"fmt": "python",
+"tarea": "In a_bloque, add 'faltan': the list of slot names (in order, 'ruta' last) that got no value. Every known verb needs 'ruta'. Unknown verb returns exactly {'b': None, 'faltan': ['verbo']}.\nAdd a_bloque(texto) to oracion.py using your comillas(). First word = verb (insertar->insertar_despues). Quoted t",
+"firmas": [
+"comillas(texto) — Add a_bloque(texto) to oracion.py using your comillas().",
+"a_bloque(texto) — Add a_bloque(texto) to oracion.py using your comillas()."
+]
+},
+"progreso_backstage/1": {
+"archivo": "progreso.py",
+"fmt": "python",
+"tarea": "Escribí progreso.py con progreso(carpeta): lee los *.json de la carpeta, ignora los que no tienen estado 'activo' y devuelve una lista ordenada por slug de dicts {nombre: slug, paso: id del primer paso 'pendiente' (o el último id si no hay), total: cantidad de pasos, estado: 'esperando' si el proyec",
+"firmas": [
+"progreso(carpeta) — Escribí progreso.py con progreso(carpeta): lee los *.json de la carpeta, ignora los que no",
+"lecciones_dia(texto_md, fecha) — Agregá lecciones_dia(texto_md, fecha): cuenta las líneas que empiezan con '- [fecha' y dev"
+]
+},
+"progreso_backstage/2": {
+"archivo": "waix-api.py",
+"fmt": "python",
+"tarea": "En la COPIA de waix-api.py agregá en do_GET un endpoint GET /api/progreso que devuelva JSON {proyectos: progreso.progreso(carpeta de proyectos), lecciones: progreso.lecciones_dia(texto de lecciones.md, fecha de hoy 'dd/mm'), esperando: lista de nombres con estado 'esperando'}. Tiene que compilar.",
+"firmas": [
+"progreso(proyecto) — En la COPIA de waix-api.py agregá en do_GET un endpoint GET /api/progreso que devuelva JSO"
+]
+},
+"progreso_backstage/3": {
+"archivo": "index.html",
+"fmt": "html",
+"tarea": "En la COPIA de index.html agregá en el Backstage una sección con título 'Progreso' (id='bs-progreso') que haga fetch('/api/progreso') y dibuje una barra por proyecto (nombre, paso/total y estado), y que se actualice sola con setInterval cada 60000 ms.",
+"firmas": [
+"script sin funciones; usa: r.json, document.getElementById, cont.innerHTML, data.forEach, document.createElement, div.innerHTML, p.nombre, p.paso, p.total, p.estado"
+]
+},
+"progreso_backstage/4": {
+"archivo": "index.html",
+"fmt": "html",
+"tarea": "En la misma sección 'Progreso' de la COPIA de index.html mostrá las lecciones del día ('verificadas' y 'sin verificar', con los números de data.lecciones) y una línea 'Esperando aprobación' con data.esperando (o 'nada' si está vacía).",
+"firmas": [
+"script sin funciones; usa: r.json, document.getElementById, cont.innerHTML, data.forEach, document.createElement, div.innerHTML, p.nombre, p.paso, p.total, p.estado"
+]
+},
+"progreso_backstage/5": {
+"archivo": "estado_chat.py",
+"fmt": "python",
+"tarea": "Escribí estado_chat.py, SIN usar red ni nube, con: es_pregunta_estado(texto) → True si el usuario pregunta qué estás haciendo, en qué andás o qué tenés pendiente (sin importar mayúsculas, tildes ni '¿?'), False si no (ej. 'que es un átomo' → False). Y responder_estado(carpeta, tick, ahora) → lee los",
+"firmas": [
+"_norm(texto)",
+"es_pregunta_estado(texto) — Escribí estado_chat.py, SIN usar red ni nube, con: es_pregunta_estado(texto) → True si el ",
+"responder_estado(carpeta, tick, ahora) — Y responder_estado(carpeta, tick, ahora) → lee los *.json activos que tienen algún paso 'p"
+]
+},
+"progreso_backstage/6": {
+"archivo": "waix-api.py",
+"fmt": "python",
+"tarea": "En la COPIA de waix-api.py, al principio de def agent(text) (ANTES de wants_search(text) y de cualquier cloud_chat o web_search), agregá: si estado_chat.es_pregunta_estado(text), devolvé {'reply': estado_chat.responder_estado(<carpeta de proyectos>, <ruta de reposo.tick>, time.time()), 'tools': ['es",
+"firmas": [
+"redact(text)",
+"JUEZ_LAST (constante)",
+"ROOT (constante)",
+"WWW (constante)",
+"WORK (constante)",
+"CLI (constante)",
+"MODEL (constante)",
+"PORT (constante)",
+"SYS (constante)",
+"sh(cmd, timeout=120, cwd=None)",
+"AUTO_SYS (constante)",
+"CLOUD_SYS (constante)"
+]
+},
+"razonamiento_claro/1": {
+"archivo": "propuesta_claves.py",
+"fmt": "python",
+"tarea": "Create propuesta_claves.py with claves(err, n=2): same as claves() in ~/waix/bin/hormiga.py (Error/Exception names, then texts between single quotes, no repeats, first n), but NEVER return an empty or blank key. If err is not a str, return [].",
+"firmas": [
+"claves(err, n=2) — Create propuesta_claves.py with claves(err, n=2): same as claves() in ~/waix/bin/hormiga.p"
+]
+},
+"razonamiento_claro/2": {
+"archivo": "propuesta_busqueda.py",
+"fmt": "python",
+"tarea": "Create propuesta_busqueda.py with texto_busqueda(err, det, esperado, sintetico): if err.strip() is not empty return err. Otherwise read the output from det, written as salida='...' or salida=\"...\" (both quote styles), and return sintetico(salida, esperado). If det has no salida, return det.",
+"firmas": [
+"texto_busqueda(err, det, esperado, sintetico) — Create propuesta_busqueda.py with texto_busqueda(err, det, esperado, sintetico): if err.st"
+]
+},
+"razonamiento_claro/3": {
+"archivo": "propuesta_resultado.py",
+"fmt": "python",
+"tarea": "Create propuesta_resultado.py with cerrar(d, t0, fuentes) -> dict: return a COPY of d (do not change d) with 's' = seconds since t0 rounded to 1 decimal (time.time() - t0) and 'intentos' = list(fuentes), one item per model call (e.g. 'local', 'local2', 'nube').",
+"firmas": [
+"cerrar(d, t0, fuentes) — Create propuesta_resultado.py with cerrar(d, t0, fuentes) -> dict: return a COPY of d (do "
+]
+},
+"reserva_cupo_urgencias/1": {
+"archivo": "cupo.py",
+"fmt": "python",
+"tarea": "Escribí cupo.py con registrar(estado, proveedor, hoy): estado es un dict; suma 1 al uso del proveedor en el día 'hoy' y si cambió el día reinicia los contadores. Devuelve el uso actual.",
+"firmas": [
+"registrar(estado, proveedor, hoy) — Escribí cupo.py con registrar(estado, proveedor, hoy): estado es un dict;"
+]
+},
+"reserva_cupo_urgencias/2": {
+"archivo": "cupo.py",
+"fmt": "python",
+"tarea": "Agregá puede_usar(estado, proveedor, urgente, limite, reserva=0.25): lo NO urgente solo pasa mientras uso < int(limite*(1-reserva)); lo urgente pasa mientras uso < limite (la reserva es solo para urgencias).",
+"firmas": [
+"registrar(estado, proveedor, hoy)",
+"puede_usar(estado, proveedor, urgente, limite, reserva=0.25) — Agregá puede_usar(estado, proveedor, urgente, limite, reserva=0.25): lo NO urgente solo pa"
+]
+},
+"reserva_cupo_urgencias/3": {
+"archivo": "cupo.py",
+"fmt": "python",
+"tarea": "Agregá senal(estado, proveedor, codigo): si codigo es 429 o 402, marca ese proveedor agotado por el día, y puede_usar devuelve False para él (aun urgente).",
+"firmas": [
+"registrar(estado, proveedor, hoy)",
+"senal(estado, proveedor, codigo) — Agregá senal(estado, proveedor, codigo): si codigo es 429 o 402, marca ese proveedor agota",
+"puede_usar(estado, proveedor, urgente, limite, reserva=0.25) — Agregá senal(estado, proveedor, codigo): si codigo es 429 o 402, marca ese proveedor agota"
+]
+},
+"reserva_cupo_urgencias/4": {
+"archivo": "guardia.py",
+"fmt": "python",
+"tarea": "Escribí guardia.py con consultar(estado, proveedor, urgente, limite, llamar, hoy): si no puede_usar → None sin llamar; si puede, registra y devuelve llamar(); si llamar lanza una excepción con atributo code 429/402, avisa con senal y devuelve None.",
+"firmas": [
+"consultar(estado, proveedor, urgente, limite, llamar, hoy) — Escribí guardia.py con consultar(estado, proveedor, urgente, limite, llamar, hoy): si no p"
+]
+},
+"tailscale_vivo/1": {
+"archivo": "tailscale_vivo.py",
+"fmt": "python",
+"tarea": "Creá tailscale_vivo.py con def tailscale_arriba(run=subprocess.run) -> bool. Hace ping -c1 -W2 100.100.100.100 (con timeout); si returncode==0 devuelve True. Si no, prueba 'ip addr' y devuelve True solo si la salida tiene una interfaz tun o una IP 100.x (inet 100.). Cualquier excepción (sin permiso,",
+"firmas": [
+"tailscale_arriba(run=subprocess.run) — Creá tailscale_vivo.py con def tailscale_arriba(run=subprocess.run) -> bool."
+]
+},
+"tailscale_vivo/2": {
+"archivo": "tailscale_vivo.py",
+"fmt": "python",
+"tarea": "En tailscale_vivo.py agregá def chequeo(estado_path, run=subprocess.run, ahora=time.time) -> str. Guarda en el JSON de estado_path cuántos chequeos seguidos dio caído ('fallos') y desde cuándo ('caido_desde'). Si está arriba: resetea fallos a 0, borra caido_desde y devuelve 'ok'. Si cae 1 vez: devue",
+"firmas": [
+"tailscale_arriba(run=subprocess.run)",
+"chequeo(estado_path, run=subprocess.run, ahora=time.time) — En tailscale_vivo.py agregá def chequeo(estado_path, run=subprocess.run, ahora=time.time) "
+]
+},
+"tailscale_vivo/3": {
+"archivo": "tailscale_vivo.py",
+"fmt": "python",
+"tarea": "En tailscale_vivo.py agregá def decidir_aviso(estado, ahora_ts, hora_local) -> str y usala en chequeo. Reglas: si está caído hace 10 min o más (ahora_ts - caido_desde >= 600) y todavía no se avisó ('avisado' falso): si hora_local es >=23 o <7 devuelve 'guardar' (marcá 'aviso_pendiente'); si no, 'env",
+"firmas": [
+"tailscale_arriba(run=subprocess.run)",
+"decidir_aviso(estado, ahora_ts, hora_local) — En tailscale_vivo.py agregá def decidir_aviso(estado, ahora_ts, hora_local) -> str y usala",
+"chequeo(estado_path) — En tailscale_vivo.py agregá def decidir_aviso(estado, ahora_ts, hora_local) -> str y usala"
+]
+},
+"titiritero/1": {
+"archivo": "bits_bytes.py",
+"fmt": "python",
+"tarea": "Escribe bits_bytes.py con: a_bin(n, bits=8) -> str de 0/1; a_hex(n) -> str sin 0x en minúsculas; de_bin(s) -> int; de_hex(s) -> int; texto_a_bytes(t) -> list[int] (UTF-8); bytes_a_texto(lista) -> str. Solo números no negativos.",
+"firmas": [
+"a_bin(n, bits=8) — Escribe bits_bytes.py con: a_bin(n, bits=8) -> str de 0/1;",
+"a_hex(n) — a_hex(n) -> str sin 0x en minúsculas;",
+"de_bin(s) — de_bin(s) -> int;",
+"de_hex(s) — de_hex(s) -> int;",
+"texto_a_bytes(t) — texto_a_bytes(t) -> list[int] (UTF-8);",
+"bytes_a_texto(bs) — bytes_a_texto(lista) -> str."
+]
+},
+"titiritero/2": {
+"archivo": "endian.py",
+"fmt": "python",
+"tarea": "Escribe endian.py con: empaquetar(n, nbytes=4, orden=\"little\") -> bytes; desempaquetar(b, orden=\"little\") -> int; mensaje(campos, orden=\"little\") donde campos es lista de (valor, nbytes) y concatena; leer_mensaje(data, forma, orden=\"little\") donde forma es lista de nbytes y devuelve lista de ints. S",
+"firmas": [
+"empaquetar(n, nbytes=4, orden='little') — Escribe endian.py con: empaquetar(n, nbytes=4, orden=\"little\") -> bytes;",
+"desempaquetar(b, orden='little') — desempaquetar(b, orden=\"little\") -> int;",
+"mensaje(campos, orden='little') — mensaje(campos, orden=\"little\") donde campos es lista de (valor, nbytes) y concatena;",
+"leer_mensaje(data, forma, orden='little') — leer_mensaje(data, forma, orden=\"little\") donde forma es lista de nbytes y devuelve lista "
+]
+},
+"titiritero/4": {
+"archivo": "leer_cuerpo.py",
+"fmt": "python",
+"tarea": "Escribe leer_cuerpo.py con: leer_proc(ruta_rel) lee /proc/<ruta_rel> como texto (solo lectura; si falla, \"\"); leer_sys(ruta_rel) igual con /sys/<ruta_rel>; resumen_memoria() -> dict con MemTotal y MemAvailable en enteros KB parseando /proc/meminfo; listar_cpuinfo_campos() -> lista de claves únicas d",
+"firmas": [
+"leer_proc(ruta_rel) — Escribe leer_cuerpo.py con: leer_proc(ruta_rel) lee /proc/<ruta_rel> como texto (solo lect",
+"leer_sys(ruta_rel) — leer_sys(ruta_rel) igual con /sys/<ruta_rel>;",
+"resumen_memoria() — resumen_memoria() -> dict con MemTotal y MemAvailable en enteros KB parseando /proc/meminf",
+"listar_cpuinfo_campos() — listar_cpuinfo_campos() -> lista de claves únicas de /proc/cpuinfo (lado izquierdo antes d"
+]
+},
+"titiritero/5": {
+"archivo": "chips_sim.py",
+"fmt": "python",
+"tarea": "Escribe chips_sim.py: clase Bus con write(bytes) y read(n)->bytes (cola interna). uart_enviar(bus, payload:bytes) antepone 0xAA 0x55, agrega checksum = suma(payload)&0xFF, y escribe al bus. uart_recibir(bus) lee del bus, valida cabecera y checksum, devuelve payload o None. i2c_leer(mem:dict, addr, n",
+"firmas": [
+"uart_enviar(bus, payload) — uart_enviar(bus, payload:bytes) antepone 0xAA 0x55, agrega checksum = suma(payload)&0xFF, ",
+"uart_recibir(bus) — uart_recibir(bus) lee del bus, valida cabecera y checksum, devuelve payload o None.",
+"i2c_leer(mem, addr, n) — i2c_leer(mem:dict, addr, n) devuelve n bytes desde mem[addr..].",
+"gpio_set(pines, pin, val) — gpio_set(pines:dict, pin, val) / gpio_get(pines, pin).",
+"gpio_get(pines, pin) — gpio_set(pines:dict, pin, val) / gpio_get(pines, pin)."
+]
+},
+"titiritero/6": {
+"archivo": "adb_consulta.py",
+"fmt": "python",
+"tarea": "Escribe adb_consulta.py con COMANDOS_OK = frozenset de plantillas permitidas (getprop, dumpsys battery, settings get *, pm list packages) y correr(argv:list[str], run=None)->str. Si el comando no está permitido, devuelve \"DENEGADO\" sin llamar run. Si run es None, use subprocess.run con capture_outpu",
+"firmas": [
+"COMANDOS_OK (constante)",
+"_permitido(argv)",
+"correr(argv, run=None) — Escribe adb_consulta.py con COMANDOS_OK = frozenset de plantillas permitidas (getprop, dum"
+]
+},
+"titiritero/8": {
+"archivo": "capas_profundas.py",
+"fmt": "python",
+"tarea": "BLOQUEADO hasta OK explícito de laboratorio. Cuando se desbloquee: ejercicios de kernel/drivers en sandbox, sin tocar el sistema real sin permiso.",
+"firmas": [
+"borrar_archivo(archivo)",
+"main()"
+]
+},
+"titiritero_gpu_shaders/1": {
+"archivo": "gpu_modo.py",
+"fmt": "python",
+"tarea": "Escribe gpu_modo.py con elegir_precision(soporta_16bit:bool)->str: 'float16' si True, si no 'float32'.",
+"firmas": [
+"elegir_precision(soporta_16bit) — Escribe gpu_modo.py con elegir_precision(soporta_16bit:bool)->str: 'float16' si True, si n"
+]
+},
+"titiritero_gpu_shaders/2": {
+"archivo": "shader_plan.py",
+"fmt": "python",
+"tarea": "Escribe shader_plan.py con plan_compute(n_elementos, precision)->dict con keys n, precision, trabajo='compute'. n<=0 → ValueError.",
+"firmas": [
+"plan_compute(n_elementos, precision) — Escribe shader_plan.py con plan_compute(n_elementos, precision)->dict con keys n, precisio"
+]
+},
+"titiritero_gpu_shaders/3": {
+"archivo": "kernel_fake.py",
+"fmt": "python",
+"tarea": "Escribe kernel_fake.py con sumar_vectores(a,b)->list[float]: suma elemento a elemento; largos distintos → ValueError.",
+"firmas": [
+"sumar_vectores(a, b) — Escribe kernel_fake.py con sumar_vectores(a,b)->list[float]: suma elemento a elemento;"
+]
+},
+"titiritero_gpu_shaders/4": {
+"archivo": "titiritero_gpu.py",
+"fmt": "python",
+"tarea": "Escribe titiritero_gpu.py con puede_acelerar(precision, tiene_vulkan)->bool: True solo si tiene_vulkan y precision=='float32' (en este Pixel no confiamos en float16).",
+"firmas": [
+"puede_acelerar(precision, tiene_vulkan) — Escribe titiritero_gpu.py con puede_acelerar(precision, tiene_vulkan)->bool: True solo si "
+]
+},
+"traductor_codigo_humano/1": {
+"archivo": "detectar.py",
+"fmt": "python",
+"tarea": "Escribe detectar.py con tipo(texto)->str: 'codigo' si parece código (tiene 'def ', 'return ', o un '=' de asignación sin '?'); 'humano' si está vacío, termina en '?', empieza con explica/haz/crea/escribe, o no parece código. Preferí 'humano' si dudas.",
+"firmas": [
+"guardar_archivo(texto)",
+"funcion()",
+"repetir_while()",
+"tipo(texto) — Escribe detectar.py con tipo(texto)->str: 'codigo' si parece código (tiene 'def ', 'return"
+]
+},
+"traductor_codigo_humano/2": {
+"archivo": "tokens.py",
+"fmt": "python",
+"tarea": "Escribe tokens.py con partir(codigo:str)->list[str]: parte una línea o bloque corto en tokens. Separá por espacios y también cortá estos símbolos solos: ( ) : = + - * /. Ejemplo: 'def f(x):' → ['def','f','(','x',')',':']. Ignorá líneas vacías.",
+"firmas": [
+"partir(codigo) — Escribe tokens.py con partir(codigo:str)->list[str]: parte una línea o bloque corto en tok"
+]
+},
+"traductor_codigo_humano/3": {
+"archivo": "a_humano.py",
+"fmt": "python",
+"tarea": "Escribe a_humano.py con explicar(linea:str)->str: si la línea es 'return X' (X número o nombre), devolvé 'Devuelve X.'. Si es 'def nombre(...):', devolvé 'Define la función nombre.'. Si no reconocés, devolvé 'No entiendo esa línea.'.",
+"firmas": [
+"explicar(linea) — Escribe a_humano.py con explicar(linea:str)->str: si la línea es 'return X' (X número o no"
+]
+},
+"traductor_codigo_humano/4": {
+"archivo": "a_codigo.py",
+"fmt": "python",
+"tarea": "Escribe a_codigo.py con generar(pedido:str)->str: si el pedido (minúsculas) contiene 'suma' y 'función'/'funcion', devolvé exactamente:\\ndef suma(a, b):\\n    return a + b\\nSi contiene 'hola', devolvé:\\ndef hola():\\n    return \\\"hola\\\"\\nSi no, devolvé '# no se como'.",
+"firmas": [
+"generar(pedido) — Escribe a_codigo.py con generar(pedido:str)->str: si el pedido (minúsculas) contiene 'suma"
+]
+},
+"traductor_codigo_humano/5": {
+"archivo": "pares.py",
+"fmt": "python",
+"tarea": "Escribe pares.py con guardar(ruta, humano, codigo)->None y listar(ruta)->list[dict]: cada ítem es {'humano':..., 'codigo':...}. Guardá en JSON (lista). Si el archivo no existe, listar devuelve [].",
+"firmas": [
+"guardar(ruta, humano, codigo) — Escribe pares.py con guardar(ruta, humano, codigo)->None y listar(ruta)->list[dict]: cada ",
+"listar(ruta) — Escribe pares.py con guardar(ruta, humano, codigo)->None y listar(ruta)->list[dict]: cada "
+]
+},
+"traductor_codigo_humano/6": {
+"archivo": "ronda.py",
+"fmt": "python",
+"tarea": "Escribe ronda.py con ida_y_vuelta(pedido:str)->bool: usá a_codigo.generar y a_humano.explicar sobre la primera línea de código generada (strip). Debe ser True para 'haz una función que sume' (el código empieza con def suma y explicar entiende def).",
+"firmas": [
+"ida_y_vuelta(pedido) — Genera código a partir de un pedido, toma la primera línea,"
+]
+},
+"usar_diccionario/1": {
+"archivo": "consulta.py",
+"fmt": "python",
+"tarea": "Create consulta.py with palabras(texto) -> list: lowercase texto, take re.findall(r'[a-z_]{3,}', ...), drop words in STOP = {'the','and','for','not','has','with','from','error','line','file','name','object'}, remove duplicates keeping first order. Must compile.",
+"firmas": [
+"STOP (constante)",
+"palabras(texto) — Create consulta.py with palabras(texto) -> list: lowercase texto, take re.findall(r'[a-z_]"
+]
+},
+"usar_diccionario/2": {
+"archivo": "consulta.py",
+"fmt": "python",
+"tarea": "Add consultar(texto, ruta=None, maximo=3) -> list: for each word of palabras(texto) call diccionario.buscar(word) (pass ruta=ruta only if ruta is not None), collect result lines without duplicates in order, stop at maximo lines. Import diccionario at top. Keep earlier functions. Must compile.",
+"firmas": [
+"STOP (constante)",
+"palabras(texto) — Add consultar(texto, ruta=None, maximo=3) -> list: for each word of palabras(texto) call d",
+"consultar(texto, ruta=None, maximo=3) — Add consultar(texto, ruta=None, maximo=3) -> list: for each word of palabras(texto) call d"
+]
+},
+"usar_diccionario/3": {
+"archivo": "consulta.py",
+"fmt": "python",
+"tarea": "Add resumen(texto, ruta=None, limite=300) -> str: join consultar(texto, ruta) lines with '\\n', adding whole lines in order and skipping any line that would make the total UTF-8 byte length pass limite. Return '' if nothing fits. Keep earlier functions. Must compile.",
+"firmas": [
+"STOP (constante)",
+"palabras(texto)",
+"consultar(texto, ruta=None, maximo=3) — Add resumen(texto, ruta=None, limite=300) -> str: join consultar(texto, ruta) lines with '",
+"resumen(texto, ruta=None, limite=300) — Add resumen(texto, ruta=None, limite=300) -> str: join consultar(texto, ruta) lines with '"
+]
+},
+"usar_implementar/1": {
+"archivo": "integra.py",
+"fmt": "python",
+"tarea": "Create integra.py with permiso(slug, ok_dir) -> bool: True only if the file ok_dir/ok_implementar_<slug> exists. Never create it yourself.",
+"firmas": [
+"permiso(slug, ok_dir) — Create integra.py with permiso(slug, ok_dir) -> bool: True only if the file ok_dir/ok_impl"
+]
+},
+"usar_implementar/2": {
+"archivo": "integra.py",
+"fmt": "python",
+"tarea": "Add al_terminar(proyecto, proyecto_dir, ok_dir, impl): if proyecto['estado']=='propuesto' and proyecto.get('destino') is non-empty, return impl.implementar(proyecto['slug'], proyecto_dir, proyecto['destino'], ok_dir); otherwise return None without calling impl. impl is the bin/implementar.py module ",
+"firmas": [
+"permiso(slug, ok_dir)",
+"al_terminar(proyecto, proyecto_dir, ok_dir, impl) — Add al_terminar(proyecto, proyecto_dir, ok_dir, impl): if proyecto['estado']=='propuesto' "
+]
+},
+"usar_implementar/3": {
+"archivo": "integra.py",
+"fmt": "python",
+"tarea": "Add registrar(log_path, slug, resultado): append one JSON line {'evento':'implementar','slug','resultado','t'} to log_path. And despues(proyecto, proyecto_dir, ok_dir, impl, log_path): r=al_terminar(...); if r is not None registrar it; return r. If impl raises, register resultado='error: <msg>' and ",
+"firmas": [
+"permiso(slug, ok_dir)",
+"al_terminar(proyecto, proyecto_dir, ok_dir, impl) — And despues(proyecto, proyecto_dir, ok_dir, impl, log_path): r=al_terminar(...);",
+"registrar(log_path, slug, resultado) — Add registrar(log_path, slug, resultado): append one JSON line {'evento':'implementar','sl",
+"despues(proyecto, proyecto_dir, ok_dir, impl, log_path) — And despues(proyecto, proyecto_dir, ok_dir, impl, log_path): r=al_terminar(...);"
+]
+},
+"validar_local/1": {
+"archivo": "valida_swift.py",
+"fmt": "python",
+"tarea": "Create valida_swift.py with ok_swift(src) -> bool: True only if src has at least one top-level line (no leading spaces) that is exactly a call print(\"...\") with a string literal (optional trailing // comment), and src has NO 'func' declaration whose parameter list starts with a string literal (like ",
+"firmas": [
+"ok_swift(src) — Create valida_swift.py with ok_swift(src) -> bool: True only if src has at least one top-l"
+]
+},
+"validar_local/2": {
+"archivo": "valida_cpp.sh",
+"fmt": "sh",
+"tarea": "Create valida_cpp.sh, a POSIX sh script: sh valida_cpp.sh FILE prints 'ok' if FILE exists and 'g++ -std=c++17 -fsyntax-only FILE' succeeds (use clang++ if g++ is missing), otherwise prints 'error'. Print nothing else to stdout (send compiler messages to /dev/null or stderr).",
+"firmas": [
+"script sin funciones; usa: exit, compiler, elif"
+]
+},
+"validar_local/3": {
+"archivo": "decidir.js",
+"fmt": "javascript",
+"tarea": "Create decidir.js for node: node decidir.js LOCAL RED prints 'nube' only if LOCAL is 'ok' and RED is '1'; prints 'corregir' if LOCAL is not 'ok'; prints 'local' if LOCAL is 'ok' but RED is not '1'. Use process.argv.",
+"firmas": [
+"script sin funciones; usa: process.argv, console.log, console"
+]
+},
+"validar_local/4": {
+"archivo": "antes_nube.py",
+"fmt": "python",
+"tarea": "Create antes_nube.py with subir(archivo, validar, nube) -> str: call validar(archivo); if it returns True, return nube(archivo); otherwise return 'local_fallo' and do NOT call nube. If validar raises, also return 'local_fallo'.",
+"firmas": [
+"subir(archivo, validar, nube) — Create antes_nube.py with subir(archivo, validar, nube) -> str: call validar(archivo);"
+]
+},
+"ventana_entrenamiento/1": {
+"archivo": "ventana.py",
+"fmt": "python",
+"tarea": "En ventana.py escribí la función hechos(ruta, n) que lee el archivo JSONL de historial y devuelve una lista con los últimos n registros como dicts {tarea, ok, area}, del más nuevo al más viejo.",
+"firmas": [
+"hechos(ruta, n) — En ventana.py escribí la función hechos(ruta, n) que lee el archivo JSONL de historial y d"
+]
+},
+"ventana_entrenamiento/2": {
+"archivo": "ventana.py",
+"fmt": "python",
+"tarea": "Agregá a ventana.py (mantené hechos) la función proximos(ruta_cola, n) que devuelve una lista con el texto de los próximos n desafíos de la cola: usa 'tarea' o, si no está, 'desafio'.",
+"firmas": [
+"hechos(ruta, n) — Agregá a ventana.py (mantené hechos) la función proximos(ruta_cola, n) que devuelve una li",
+"proximos(ruta_cola, n) — Agregá a ventana.py (mantené hechos) la función proximos(ruta_cola, n) que devuelve una li"
+]
+},
+"ventana_entrenamiento/4": {
+"archivo": "ventana.js",
+"fmt": "javascript",
+"tarea": "Escribí ventana.js: una función cargarVentana() que hace fetch('/api/entreno') (JSON {hechos:[], en_curso:'', proximos:[]}) y llena vHechos, vEnCurso y vProximos; y que se repite cada 5 segundos con setInterval.",
+"firmas": [
+"cargarVentana() — Escribí ventana.js: una función cargarVentana() que hace fetch('/api/entreno') (JSON {hech"
+]
+},
+"ventana_entrenamiento/5": {
+"archivo": "index.html",
+"fmt": "html",
+"tarea": "En index.html (es una COPIA de trabajo): sacá el botón '🏋️ Entrenar' del menú y ponelo en la barra de pestañas del backstage, con onclick que abra la ventana (abrirVentana()) en vez de mandar /entrenar. Ojo: el archivo usa %% para los porcentajes (es plantilla).",
+"firmas": [
+"script sin funciones; usa: top.active, backstage.on, line.start, line.model, line.tool, line.exec, line.code, line.diff, line.error, line.fondo"
+]
+},
+"ventana_entrenamiento/6": {
+"archivo": "endpoint.py",
+"fmt": "python",
+"tarea": "Propuesta de endpoint (NO tocás la API): en endpoint.py escribí la función datos_entreno() que devuelve el dict {hechos, en_curso, proximos} usando hechos() y proximos() de ventana.py; en_curso es el último 'tarea' del historial o ''.",
+"firmas": [
+"datos_entreno(ruta_hechos, ruta_proximos) — Propuesta de endpoint (NO tocás la API): en endpoint.py escribí la función datos_entreno()"
+]
+},
+"ventana_entrenamiento/7": {
+"archivo": "ventana.py",
+"fmt": "python",
+"tarea": "Agregá a ventana.py (mantené lo anterior) tareas_proyectos(carpeta): lee cada .json de la carpeta de proyectos y devuelve {pendientes, en_curso, hechas} con textos 'slug: tarea del paso'. En un proyecto activo, el PRIMER paso pendiente va a en_curso y los demás pendientes a pendientes; los pasos 'ok",
+"firmas": [
+"hechos(ruta, n)",
+"proximos(ruta_cola, n)",
+"tareas_proyectos(carpeta) — Agregá a ventana.py (mantené lo anterior) tareas_proyectos(carpeta): lee cada .json de la "
+]
+},
+"ventana_entrenamiento/8": {
+"archivo": "ventana.py",
+"fmt": "python",
+"tarea": "Agregá a ventana.py tareas(carpeta, ruta_progreso, actual): junta tareas_proyectos con los retos de progreso.json: cada autodiag con ok True va a hechas ('autodiag_a'), con ok False a pendientes; la maestría va a en_curso como 'maestría WaixOS nivel N'; si actual (el ejercicio o STEP actual) no está",
+"firmas": [
+"hechos(ruta, n)",
+"proximos(ruta_cola, n)",
+"tareas_proyectos(carpeta) — Agregá a ventana.py tareas(carpeta, ruta_progreso, actual): junta tareas_proyectos con los",
+"tareas(carpeta, ruta_progreso, actual) — Agregá a ventana.py tareas(carpeta, ruta_progreso, actual): junta tareas_proyectos con los"
+]
+},
+"ventana_entrenamiento/9": {
+"archivo": "waix-api.py",
+"fmt": "python",
+"tarea": "En la COPIA de waix-api.py agregá GET /api/tareas que devuelva con self._json(200, ...) el dict {pendientes, en_curso, hechas} (podés importar ventana o copiar tu función), usando STEP[0] como actual. Que compile y no borres rutas.",
+"firmas": [
+"redact(text)",
+"JUEZ_LAST (constante)",
+"ROOT (constante)",
+"WWW (constante)",
+"WORK (constante)",
+"CLI (constante)",
+"MODEL (constante)",
+"PORT (constante)",
+"SYS (constante)",
+"sh(cmd, timeout=120, cwd=None)",
+"AUTO_SYS (constante)",
+"CLOUD_SYS (constante)"
+]
+},
+"ventana_entrenamiento/10": {
+"archivo": "index.html",
+"fmt": "html",
+"tarea": "En la COPIA de index.html agregá en el Backstage, junto a '📋 Eventos' y '💻 Código', una pestaña '✅ Tareas' que muestre un div con tres listas (ids tPendientes, tEnCurso, tHechas, títulos Pendientes / En curso / Hechas) llenadas con fetch('/api/tareas') y refrescadas con setInterval. No borres nada.",
+"firmas": [
+"script sin funciones; usa: top.active, backstage.on, line.start, line.model, line.tool, line.exec, line.code, line.diff, line.error, line.fondo"
+]
+},
+"verificador_checklist/1": {
+"archivo": "checklist.py",
+"fmt": "python",
+"tarea": "faltantes(marcados:dict, lista:list)->list: devuelve, en el orden de lista, los puntos que no están marcados True en marcados. faltantes({'a':True},['a','b','c']) -> ['b','c']. Todo marcado -> [].",
+"firmas": [
+"faltantes(marcados, lista) — faltantes(marcados:dict, lista:list)->list: devuelve, en el orden de lista, los puntos que"
+]
+},
+"verificador_checklist/2": {
+"archivo": "checklist.py",
+"fmt": "python",
+"tarea": "puede_entregar(marcados:dict, lista:list)->bool: True solo si no falta ningún punto (usa faltantes). Mantén faltantes.",
+"firmas": [
+"faltantes(marcados, lista) — puede_entregar(marcados:dict, lista:list)->bool: True solo si no falta ningún punto (usa f",
+"puede_entregar(marcados, lista) — puede_entregar(marcados:dict, lista:list)->bool: True solo si no falta ningún punto (usa f"
+]
+},
+"verificador_checklist/3": {
+"archivo": "checklist.py",
+"fmt": "python",
+"tarea": "siguiente_paso(marcados:dict, lista:list)->str: el primer punto sin marcar, respetando el orden; '' si todo está marcado. Mantén las funciones anteriores.",
+"firmas": [
+"faltantes(marcados, lista)",
+"puede_entregar(marcados, lista)",
+"siguiente_paso(marcados, lista) — siguiente_paso(marcados:dict, lista:list)->str: el primer punto sin marcar, respetando el "
+]
+},
+"verificador_checklist/4": {
+"archivo": "checklist.py",
+"fmt": "python",
+"tarea": "resumen(marcados:dict, lista:list)->str: texto 'N/T listos' y, si falta algo, ' · falta: ' + el siguiente paso. Ej: resumen({'a':True},['a','b']) -> '1/2 listos · falta: b'; todo listo -> '2/2 listos'. Mantén las funciones anteriores.",
+"firmas": [
+"faltantes(marcados, lista)",
+"puede_entregar(marcados, lista)",
+"siguiente_paso(marcados, lista)",
+"resumen(marcados, lista) — resumen(marcados:dict, lista:list)->str: texto 'N/T listos' y, si falta algo, ' · falta: '"
+]
+},
+"verificar_acciones/1": {
+"archivo": "verificar.py",
+"fmt": "python",
+"tarea": "Escribe verificar.py con archivo(ruta, contiene=None) que devuelva una tupla (ok, motivo): ok=True solo si el archivo existe, no está vacío y, si se pasa contiene, ese texto aparece dentro. motivo es una frase corta (p. ej. 'no existe', 'vacío', 'falta el texto'). Nunca lanza excepción.",
+"firmas": [
+"archivo(ruta, contiene=None) — Escribe verificar.py con archivo(ruta, contiene=None) que devuelva una tupla (ok, motivo):"
+]
+},
+"verificar_acciones/2": {
+"archivo": "verificar.py",
+"fmt": "python",
+"tarea": "Agrega a verificar.py compila(ruta) -> (ok, motivo): si termina en .py, compílalo con py_compile.compile(ruta, doraise=True); si termina en .json, cárgalo con json.load; en otro caso usa archivo(ruta). Si falla, ok=False y motivo con el error resumido. Conserva archivo().",
+"firmas": [
+"archivo(ruta, contiene=None) — en otro caso usa archivo(ruta).",
+"compila(ruta) — Agrega a verificar.py compila(ruta) -> (ok, motivo): si termina en .py, compílalo con py_c"
+]
+},
+"verificar_acciones/3": {
+"archivo": "verificar.py",
+"fmt": "python",
+"tarea": "Agrega a verificar.py comando(args, esperado='', timeout=20) -> (ok, motivo): ejecuta la lista args con subprocess.run(capture_output=True, text=True, timeout=timeout); ok=True solo si el código de salida es 0 y esperado aparece en la salida estándar. Si el programa no existe o se pasa del tiempo, d",
+"firmas": [
+"archivo(ruta, contiene=None) — Conserva archivo() y compila().",
+"compila(ruta) — Conserva archivo() y compila().",
+"comando(args, esperado='', timeout=20) — Agrega a verificar.py comando(args, esperado='', timeout=20) -> (ok, motivo): ejecuta la l"
+]
+},
+"verificar_acciones/4": {
+"archivo": "verificar.py",
+"fmt": "python",
+"tarea": "Agrega a verificar.py confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'): resultado es la tupla (ok, motivo) de archivo/compila/comando. Agrega UNA línea JSON {\"t\": time.time(), \"accion\": accion, \"ok\": ok, \"motivo\": motivo} al registro (con os.path.expanduser) y devuelve el texto ",
+"firmas": [
+"archivo(ruta, contiene=None) — Agrega a verificar.py confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'",
+"compila(ruta) — Agrega a verificar.py confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'",
+"comando(args, esperado='', timeout=20) — Agrega a verificar.py confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'",
+"confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl') — Agrega a verificar.py confirmar(accion, resultado, registro='~/.waix/verificaciones.jsonl'"
+]
+},
+"voz_garganta/1": {
+"archivo": "garganta.py",
+"fmt": "python",
+"tarea": "Escribe garganta.py con fonema_a_params(fonema)->dict claves pulmones,cuerdas,lengua,labios,fonema; vocales aeiou distintas.",
+"firmas": [
+"_fonetica(idioma='es')",
+"nombres_especiales(texto, idioma='es')",
+"fonema_a_params(fonema, idioma='es') — Escribe garganta.py con fonema_a_params(fonema)->dict claves pulmones,cuerdas,lengua,labio",
+"texto_a_fonemas(texto, idioma='es') — Tokeniza digrafos conocidos del idioma + letras."
+]
+},
+"voz_garganta/2": {
+"archivo": "sintetizar.py",
+"fmt": "python",
+"tarea": "Escribe sintetizar.py: sintetizar(texto)->list[dict] vía garganta.fonema_a_params por letra (ignore espacios).",
+"firmas": [
+"sintetizar(texto, idioma='es') — Devuelve secuencia de parámetros articulatorios por fonema.",
+"sintetizar_resumen(texto, idioma='es')"
+]
+},
+"voz_garganta/3": {
+"archivo": "demo_cli.py",
+"fmt": "python",
+"tarea": "demo_cli.py: sys.argv[1] → JSON por línea de sintetizar(texto).",
+"firmas": [
+"main()"
+]
+},
+"windows_scripts/1": {
+"archivo": "hola_win.ps1",
+"fmt": "powershell",
+"tarea": "Create hola_win.ps1 (PowerShell): Write-Output exactly 'hola Windows'. Use only Write-Output, no aliases. Windows/macOS no existen en el Pixel: aquí solo se revisa código portátil; la prueba real corre en GitHub Actions (plataformas/).",
+"firmas": [
+"script sin funciones; usa: hola_win.ps1, hello_win.txt"
+]
+},
+"windows_scripts/3": {
+"archivo": "rutas.cpp",
+"fmt": "cpp",
+"tarea": "Create rutas.cpp (portable C++17, <filesystem>): prints (std::filesystem::path(\"a\") / \"b.txt\").filename() as plain text: b.txt. Must compile on Windows and Linux.",
+"firmas": [
+"script sin funciones; usa: b.txt, int, std"
+]
+}
+}

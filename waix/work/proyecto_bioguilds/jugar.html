@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BioGuilds</title>
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b1220;touch-action:none;font-family:sans-serif}
+canvas{display:block;width:100vw;height:100vh;background:#0b1220}
+#err{position:fixed;left:0;right:0;bottom:0;background:#7f1d1d;color:#fff;font:12px sans-serif;padding:4px 8px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<canvas id="juego"></canvas>
+<div id="err"></div>
+<script>
+// BioGuilds (Pokémon + Sims + WoW) - versión jugable de una sola pieza, sin CDN. 25/11 GROK.
+window.addEventListener('error', function(e){ var d=document.getElementById('err'); if(d){ d.style.display='block'; d.textContent='Error: '+e.message; } });
+var canvas = document.getElementById('juego');
+var ctx = canvas.getContext('2d');
+var W = 360, H = 640;
+function ajustar(){
+  var dpr = window.devicePixelRatio || 1;
+  var cw = window.innerWidth || 360, ch = window.innerHeight || 640;
+  canvas.width = Math.floor(cw * dpr); canvas.height = Math.floor(ch * dpr);
+  var s = Math.min(canvas.width / W, canvas.height / H);
+  ESC.s = s; ESC.ox = (canvas.width - W * s) / 2; ESC.oy = (canvas.height - H * s) / 2;
+}
+var ESC = { s: 1, ox: 0, oy: 0 };
+
+// ---------- datos ----------
+var TIPOS = {
+  fuego:  { nombre: 'Fuego',  color: '#f97316', fuerte: 'planta', debil: 'agua' },
+  agua:   { nombre: 'Agua',   color: '#3b82f6', fuerte: 'fuego',  debil: 'planta' },
+  planta: { nombre: 'Planta', color: '#22c55e', fuerte: 'agua',   debil: 'fuego' }
+};
+var ESPECIES = [
+  { n: 'Brasito',  t: 'fuego',  vida: 30, atq: 8 },
+  { n: 'Gotín',    t: 'agua',   vida: 25, atq: 10 },
+  { n: 'Hojita',   t: 'planta', vida: 35, atq: 6 }
+];
+var COLS = 9, FILAS = 12, TILE = 40, OFFY = 80;
+var MAPA = [];
+(function(){
+  var f = ['222222222','211111111','211131111','211111221','111111221','111111111','111311111','211111111','211111131','222111111','222211111','222222222'];
+  for (var y = 0; y < FILAS; y++) { MAPA.push(f[y].split('').map(Number)); }
+})();
+// 1 hierba, 2 agua(bloquea), 3 casa (entrada al hogar)
+
+// ---------- estado y guardado ----------
+var estado = { escena: 'mapa', x: 4, y: 5, equipo: [], hambre: 80, energia: 80, monedas: 10, mensaje: '', salvaje: null, turno: 'jugador', bloqueo: false };
+var CLAVE = 'bioguilds_v1';
+function guardarPartida(){
+  try { localStorage.setItem(CLAVE, JSON.stringify({ x: estado.x, y: estado.y, equipo: estado.equipo, hambre: estado.hambre, energia: estado.energia, monedas: estado.monedas })); } catch (e) {}
+}
+function cargarPartida(){
+  try {
+    var d = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    if (d) { estado.x = d.x; estado.y = d.y; estado.equipo = d.equipo || []; estado.hambre = d.hambre; estado.energia = d.energia; estado.monedas = d.monedas; }
+  } catch (e) {}
+  if (!estado.equipo.length) estado.equipo.push(nuevoBicho(ESPECIES[0]));
+}
+function nuevoBicho(e){ return { n: e.n, t: e.t, vidaMax: e.vida + 20, vida: e.vida + 20, atq: e.atq + 4 }; }
+
+// ---------- utilidades ----------
+function msg(t){ estado.mensaje = t; }
+function companero(){ for (var i = 0; i < estado.equipo.length; i++) if (estado.equipo[i].vida > 0) return estado.equipo[i]; return estado.equipo[0]; }
+function mult(a, b){ if (TIPOS[a].fuerte === b) return 1.5; if (TIPOS[a].debil === b) return 0.6; return 1; }
+
+// ---------- mapa ----------
+function mover(dx, dy){
+  var nx = estado.x + dx, ny = estado.y + dy;
+  if (nx < 0 || ny < 0 || nx >= COLS || ny >= FILAS) return;
+  var c = MAPA[ny][nx];
+  if (c === 2) { msg('El agua bloquea el paso.'); return; }
+  estado.x = nx; estado.y = ny;
+  estado.hambre = Math.max(0, estado.hambre - 0.5);
+  estado.energia = Math.max(0, estado.energia - 0.5);
+  if (c === 3) { estado.escena = 'hogar'; msg('Bienvenido a casa.'); guardarPartida(); return; }
+  if (c === 1 && Math.random() < 0.2) iniciarEncuentro();
+  else msg('');
+}
+function iniciarEncuentro(){
+  var e = ESPECIES[Math.floor(Math.random() * ESPECIES.length)];
+  var b = nuevoBicho(e); b.vidaMax = e.vida; b.vida = e.vida; b.atq = e.atq;
+  estado.salvaje = b; estado.escena = 'combate'; estado.turno = 'jugador'; estado.bloqueo = false;
+  msg('¡Apareció un ' + b.n + ' salvaje!');
+}
+
+// ---------- combate y captura ----------
+function atacar(){
+  if (estado.turno !== 'jugador' || estado.bloqueo) return;
+  var c = companero(), s = estado.salvaje; if (!s) return;
+  var d = Math.round(c.atq * mult(c.t, s.t) * (0.8 + Math.random() * 0.4));
+  s.vida = Math.max(0, s.vida - d);
+  msg(c.n + ' ataca: -' + d);
+  if (s.vida <= 0) { estado.monedas += 5; msg('¡Ganó! +5 monedas'); terminarCombate(true); return; }
+  turnoSalvaje();
+}
+function turnoSalvaje(){
+  estado.turno = 'salvaje'; estado.bloqueo = true;
+  setTimeout(function(){
+    var c = companero(), s = estado.salvaje; if (!s) return;
+    var d = Math.round(s.atq * mult(s.t, c.t) * (0.8 + Math.random() * 0.4));
+    c.vida = Math.max(0, c.vida - d);
+    msg(s.n + ' ataca: -' + d);
+    estado.turno = 'jugador'; estado.bloqueo = false;
+    var vivo = estado.equipo.some(function(b){ return b.vida > 0; });
+    if (!vivo) { msg('Todos cayeron. Vuelve a casa.'); estado.equipo.forEach(function(b){ b.vida = Math.ceil(b.vidaMax / 2); }); terminarCombate(false, true); }
+  }, 500);
+}
+function capturar(){
+  if (estado.turno !== 'jugador' || estado.bloqueo) return;
+  var s = estado.salvaje; if (!s) return;
+  var prob = Math.min(0.95, 1 - s.vida / s.vidaMax + 0.1);
+  if (Math.random() < prob) {
+    s.vida = s.vidaMax; estado.equipo.push(s); msg('¡Capturó a ' + s.n + '!'); guardarPartida(); terminarCombate(true);
+  } else { msg('Se escapó de la captura.'); turnoSalvaje(); }
+}
+function huir(){ if (estado.bloqueo) return; msg('Huyó del combate.'); terminarCombate(false); }
+function terminarCombate(ok, casa){
+  estado.salvaje = null; estado.escena = casa ? 'hogar' : 'mapa'; estado.turno = 'jugador'; estado.bloqueo = false; guardarPartida();
+}
+
+// ---------- hogar (Sims) ----------
+function comer(){ if (estado.monedas < 2) { msg('Faltan monedas (2).'); return; } estado.monedas -= 2; estado.hambre = Math.min(100, estado.hambre + 40); msg('Comió. Hambre llena.'); guardarPartida(); }
+function dormir(){ estado.energia = 100; estado.equipo.forEach(function(b){ b.vida = b.vidaMax; }); msg('Descansó. Equipo curado.'); guardarPartida(); }
+function salirCasa(){ estado.escena = 'mapa'; msg(''); }
+
+// ---------- dibujo ----------
+function boton(x, y, w, h, t, color){
+  ctx.fillStyle = color || '#334155'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h);
+  ctx.fillStyle = '#fff'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(t, x + w / 2, y + h / 2); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+}
+function barra(x, y, w, v, m, color){
+  ctx.fillStyle = '#450a0a'; ctx.fillRect(x, y, w, 10);
+  ctx.fillStyle = color; ctx.fillRect(x, y, Math.max(0, w * v / m), 10);
+}
+var BOTONES = [];
+function reg(x, y, w, h, fn){ BOTONES.push({ x: x, y: y, w: w, h: h, fn: fn }); }
+function bicho(b, x, y, r){
+  ctx.fillStyle = TIPOS[b.t].color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x - r / 3, y - r / 4, r / 6, 0, Math.PI * 2); ctx.arc(x + r / 3, y - r / 4, r / 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(x - r / 3, y - r / 4, r / 12, 0, Math.PI * 2); ctx.arc(x + r / 3, y - r / 4, r / 12, 0, Math.PI * 2); ctx.fill();
+}
+function hud(){
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '13px sans-serif';
+  ctx.fillText('Hambre', 10, 20); barra(70, 11, 100, estado.hambre, 100, '#f59e0b');
+  ctx.fillText('Energía', 10, 40); barra(70, 31, 100, estado.energia, 100, '#38bdf8');
+  ctx.fillText('💰 ' + estado.monedas + '   Equipo: ' + estado.equipo.length, 200, 20);
+  ctx.fillStyle = '#fde68a'; ctx.fillText(estado.mensaje || '', 10, 66);
+}
+function dibujar(){
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(ESC.s, 0, 0, ESC.s, ESC.ox, ESC.oy);
+  BOTONES = [];
+  var e = estado.escena;
+  hud();
+  if (e === 'mapa') {
+    for (var y = 0; y < FILAS; y++) for (var x = 0; x < COLS; x++) {
+      var c = MAPA[y][x];
+      ctx.fillStyle = c === 2 ? '#1d4ed8' : (c === 3 ? '#a16207' : ((x + y) % 2 ? '#15803d' : '#16a34a'));
+      ctx.fillRect(x * TILE, OFFY + y * TILE, TILE, TILE);
+      if (c === 3) { ctx.fillStyle = '#fff'; ctx.font = '22px sans-serif'; ctx.fillText('🏠', x * TILE + 8, OFFY + y * TILE + 28); }
+    }
+    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(estado.x * TILE + TILE / 2, OFFY + estado.y * TILE + TILE / 2, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#000'; ctx.fillRect(estado.x * TILE + 12, OFFY + estado.y * TILE + 14, 4, 4); ctx.fillRect(estado.x * TILE + 24, OFFY + estado.y * TILE + 14, 4, 4);
+    reg(0, OFFY, W, FILAS * TILE, function(px, py){
+      var cx = estado.x * TILE + TILE / 2, cy = OFFY + estado.y * TILE + TILE / 2, dx = px - cx, dy = py - cy;
+      if (Math.abs(dx) > Math.abs(dy)) mover(dx > 0 ? 1 : -1, 0); else mover(0, dy > 0 ? 1 : -1);
+    });
+    ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif'; ctx.fillText('Toque el mapa para moverse. La hierba esconde criaturas. 🏠 = casa.', 10, 626);
+  } else if (e === 'hogar') {
+    ctx.fillStyle = '#44403c'; ctx.fillRect(0, 80, W, 300);
+    ctx.fillStyle = '#78350f'; ctx.fillRect(30, 300, 140, 60); ctx.fillStyle = '#fff'; ctx.font = '13px sans-serif'; ctx.fillText('cama', 80, 335);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '16px sans-serif'; ctx.fillText('Hogar', 10, 110);
+    var cp = companero(); bicho(cp, 250, 220, 36);
+    ctx.fillStyle = '#fff'; ctx.font = '13px sans-serif'; ctx.fillText(cp.n + '  ' + cp.vida + '/' + cp.vidaMax, 205, 275);
+    boton(20, 400, 150, 48, 'Comer (2💰)', '#b45309'); reg(20, 400, 150, 48, comer);
+    boton(190, 400, 150, 48, 'Dormir', '#1d4ed8'); reg(190, 400, 150, 48, dormir);
+    boton(20, 464, 320, 48, 'Salir al mapa', '#15803d'); reg(20, 464, 320, 48, salirCasa);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '13px sans-serif'; ctx.fillText('Equipo:', 20, 540);
+    estado.equipo.slice(0, 8).forEach(function(b, i){ bicho(b, 40 + i * 40, 575, 14); });
+  } else if (e === 'combate' && estado.salvaje) {
+    var s = estado.salvaje, c2 = companero();
+    ctx.fillStyle = '#1f2937'; ctx.fillRect(0, 80, W, 300);
+    bicho(s, 250, 160, 40); ctx.fillStyle = '#fff'; ctx.font = '14px sans-serif'; ctx.fillText(s.n + ' (' + TIPOS[s.t].nombre + ')', 190, 220); barra(190, 228, 140, s.vida, s.vidaMax, '#22c55e');
+    bicho(c2, 90, 310, 40); ctx.fillStyle = '#fff'; ctx.fillText(c2.n + ' (' + TIPOS[c2.t].nombre + ')', 20, 365); barra(20, 372, 140, c2.vida, c2.vidaMax, '#22c55e');
+    boton(20, 410, 150, 48, 'Atacar', '#b91c1c'); reg(20, 410, 150, 48, atacar);
+    boton(190, 410, 150, 48, 'Capturar', '#7c3aed'); reg(190, 410, 150, 48, capturar);
+    boton(20, 474, 320, 48, 'Huir', '#475569'); reg(20, 474, 320, 48, huir);
+  }
+}
+function toque(ev){
+  ev.preventDefault();
+  var p = (ev.changedTouches && ev.changedTouches[0]) || ev;
+  var r = canvas.getBoundingClientRect();
+  var dpr = canvas.width / (r.width || 1);
+  var px = ((p.clientX - r.left) * dpr - ESC.ox) / ESC.s, py = ((p.clientY - r.top) * dpr - ESC.oy) / ESC.s;
+  for (var i = BOTONES.length - 1; i >= 0; i--) {
+    var b = BOTONES[i];
+    if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) { b.fn(px, py); dibujar(); return; }
+  }
+}
+canvas.addEventListener('touchstart', toque, { passive: false });
+canvas.addEventListener('mousedown', toque);
+window.addEventListener('resize', function(){ ajustar(); dibujar(); });
+function bucle(){ dibujar(); requestAnimationFrame(bucle); }
+cargarPartida(); ajustar(); bucle();
+</script>
+</body>
+</html>

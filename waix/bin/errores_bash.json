@@ -1,0 +1,1762 @@
+[
+ {
+  "pattern": "syntax error: unexpected end of file",
+  "cause": "A block was not closed (missing fi/done/esac/}).",
+  "fix": "Check every if/for/while/case has its closing word.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: -c: line 2: syntax error: unexpected end of file from `if' command on line 1"
+ },
+ {
+  "pattern": "syntax error near unexpected token",
+  "cause": "A keyword or symbol is out of place (often missing ; before then/do).",
+  "fix": "Look at the token shown and the line before it.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: -c: line 1: syntax error near unexpected token `fi'"
+ },
+ {
+  "pattern": "command not found",
+  "cause": "The command or function name does not exist or was not defined yet.",
+  "fix": "Check spelling, PATH, and define functions before calling them.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: line 1: noexiste_cmd_xyz: command not found"
+ },
+ {
+  "pattern": "unbound variable",
+  "cause": "A variable was used before being set while set -u is on.",
+  "fix": "Assign it first or use ${var:-default}.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: line 1: nada_xyz: unbound variable"
+ },
+ {
+  "pattern": "No such file or directory",
+  "cause": "The path does not exist from the current directory.",
+  "fix": "Check the path and the cwd.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "cat: /no/existe_xyz: No such file or directory"
+ },
+ {
+  "pattern": "Permission denied",
+  "cause": "The file is not executable or not readable.",
+  "fix": "Run it with bash archivo.sh or chmod +x.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: line 1: ./_dpd: Permission denied"
+ },
+ {
+  "pattern": "integer (expression )?expected",
+  "cause": "-eq/-lt compared something that is not a number.",
+  "fix": "Make sure both sides are integers; use = for strings.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: line 1: [: abc: integer expected"
+ },
+ {
+  "pattern": "unary operator expected|binary operator expected",
+  "cause": "An empty unquoted variable inside [ ].",
+  "fix": "Quote variables: [ \"$x\" = a ].",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: line 1: [: =: unary operator expected"
+ },
+ {
+  "pattern": "bad substitution",
+  "cause": "Invalid ${...} expression for this shell.",
+  "fix": "Check the ${} syntax; sh does not support bash-only forms.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: line 1: ${a b}: bad substitution"
+ },
+ {
+  "pattern": ": =: command not found|: x: command not found",
+  "cause": "Spaces around = in an assignment run the name as a command.",
+  "fix": "Write x=1 with no spaces.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: line 1: x: command not found"
+ },
+ {
+  "pattern": "unexpected EOF while looking for matching",
+  "cause": "A quote was opened and never closed.",
+  "fix": "Close every ' and \".",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: -c: line 1: unexpected EOF while looking for matching `\"'"
+ },
+ {
+  "pattern": "division by 0",
+  "cause": "Arithmetic divided by zero.",
+  "fix": "Check the divisor before $(( )).",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/usr/bin/bash: line 1: 1/0: division by 0 (error token is \"0\")"
+ },
+ {
+  "pattern": "LangMismatch",
+  "cause": "The answer was written in another language (e.g. Python code in a JS/bash step).",
+  "fix": "Rewrite using only this step's language syntax and runner.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "Output\\w*Error.*got ('\\\"|\\\"')",
+  "cause": "Output has extra quotes around the expected text.",
+  "fix": "Print the bare value, without wrapping it in quotes.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "```|stray '`'|unexpected EOF while looking for matching `` ?`'",
+  "cause": "The file starts with a ``` markdown fence copied from the answer.",
+  "fix": "Save only the code; drop the ``` lines.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "no\\ se\\ guardó:\\ el\\ contenido\\ es\\ un\\ plan\\ JSON,\\ no\\ código",
+  "cause": "no se guardó: el contenido es un plan JSON, no código",
+  "fix": "Para contar: wc -l < f.txt",
+  "probado": "aprendido 17/11"
+ },
+ {
+  "pattern": "respuesta\\ cortada\\ por\\ límite\\ de\\ tokens\\ \\(500/500\\):\\ no\\ se\\ guardó;\\ dividir\\ el\\ archi",
+  "cause": "respuesta cortada por límite de tokens (500/500): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque",
+  "fix": "Diccionario: archivo_lineas_contar.",
+  "probado": "aprendido 17/11"
+ },
+ {
+  "pattern": "error=\"no\\ se\\ guardó:\\ no\\ compila\\ \\(build\\-piano\\-apk\\.sh:\\ line\\ 1:\\ syntax\\ error\\ near\\ u",
+  "cause": "salida='' error=\"no se guardó: no compila (build-piano-apk.sh: line 1: syntax error near unexpected token `piano_apk/1",
+  "fix": "Podés reutilizar el SDK de local.properties como en Waix, pero el proyecto es piano-apk-src.",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "sobra:\\ \\[\\];\\ falta:\\ \\['piano\\-apk\\-src',\\ 'assembleRelease',\\ 'WaixPiano\\\\\\\\\\.apk',\\ 'hace",
+  "cause": "sobra: []; falta: ['piano-apk-src', 'assembleRelease', 'WaixPiano\\\\.apk', 'hace falta OK de FitoGF', 'BUILD_OK']",
+  "fix": "set -euo pipefail ayuda.",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "sobra:\\ \\[\\];\\ falta:\\ \\['hace\\ falta\\ OK\\ de\\ FitoGF',\\ 'BUILD_OK'\\]",
+  "cause": "sobra: []; falta: ['hace falta OK de FitoGF', 'BUILD_OK']",
+  "fix": "set -euo pipefail ayuda.",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "sobra:\\ \\[\\];\\ falta:\\ \\['WaixPiano\\\\\\\\\\.apk',\\ 'hace\\ falta\\ OK\\ de\\ FitoGF',\\ 'BUILD_OK'\\]",
+  "cause": "sobra: []; falta: ['WaixPiano\\\\.apk', 'hace falta OK de FitoGF', 'BUILD_OK']",
+  "fix": "set -euo pipefail ayuda.",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "sobra:\\ \\[\\];\\ falta:\\ \\['piano\\-apk\\-src',\\ 'assembleRelease',\\ 'hace\\ falta\\ OK\\ de\\ FitoGF'",
+  "cause": "sobra: []; falta: ['piano-apk-src', 'assembleRelease', 'hace falta OK de FitoGF', 'BUILD_OK']",
+  "fix": "set -euo pipefail ayuda.",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "sobra:\\ \\['com\\\\\\\\\\.waix\\\\\\\\\\.body',\\ '\\\\\\\\badb\\\\\\\\s\\+install\\\\\\\\b'\\];\\ falta:\\ \\['WaixPiano\\\\\\\\\\.apk',",
+  "cause": "sobra: ['com\\\\.waix\\\\.body', '\\\\badb\\\\s+install\\\\b']; falta: ['WaixPiano\\\\.apk', 'BUILD_OK']",
+  "fix": "set -euo pipefail ayuda.",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "sobra:\\ \\[\\];\\ falta:\\ \\['piano\\-apk\\-src',\\ 'hace\\ falta\\ OK\\ de\\ FitoGF',\\ 'BUILD_OK'\\]",
+  "cause": "sobra: []; falta: ['piano-apk-src', 'hace falta OK de FitoGF', 'BUILD_OK']",
+  "fix": "set -euo pipefail ayuda.",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "sobra:\\ \\[\\];\\ falta:\\ \\['BUILD_OK'\\]",
+  "cause": "sobra: []; falta: ['BUILD_OK']",
+  "fix": "set -euo pipefail ayuda.",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "respuesta\\ cortada:\\ el\\ bloque\\ de\\ código\\ no\\ se\\ cerró\\ \\(falta\\ ```\\):\\ no\\ se\\ guardó;\\ di",
+  "cause": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque",
+  "fix": "set -euo pipefail ayuda.",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": ".+?: command not found",
+  "cause": "El comando no existe, está mal escrito o no está en el PATH. Caso visto: una asignación con espacios (x = 5) hace que bash tome x como comando.",
+  "fix": "Revise la ortografía y el PATH; defina las funciones antes de usarlas; en asignaciones no ponga espacios alrededor de = (x=5). No instale nada sin OK.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "x: command not found",
+  "provocado_con": "x = 5"
+ },
+ {
+  "pattern": "ls: cannot access '[^'\\\"`’]*': No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: ls de algo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ls: cannot access 'no_existe': No such file or directory",
+  "provocado_con": "ls no_existe"
+ },
+ {
+  "pattern": ".+?: Permission denied",
+  "cause": "El archivo no tiene permiso de ejecución o lectura. Caso visto: ejecutar script sin permiso.",
+  "fix": "Ejecute con bash archivo.sh o pida OK para chmod +x.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "./s.sh: Permission denied",
+  "provocado_con": "printf 'echo a' > s.sh; ./s.sh"
+ },
+ {
+  "pattern": "\\[: too many arguments",
+  "cause": "La prueba o el comando recibió más palabras de las que espera. Caso visto: demasiadas palabras en [ ].",
+  "fix": "Ponga las variables entre comillas dobles.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "[: too many arguments",
+  "provocado_con": "[ a b = c ]"
+ },
+ {
+  "pattern": ".+?: division by \\d+ \\(error token is \"[^'\\\"`’]*\"\\)",
+  "cause": "División por cero en $(( )). Caso visto: dividir por cero.",
+  "fix": "Compruebe que el divisor no sea 0.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "1/0: division by 0 (error token is \"0\")",
+  "provocado_con": "echo $((1/0))"
+ },
+ {
+  "pattern": ".+?: unbound variable",
+  "cause": "Con set -u se usó una variable sin valor. Caso visto: usar variable sin valor con set -u.",
+  "fix": "Dele valor o use ${var:-defecto}.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "NO_DEFINIDA_WAIX: unbound variable",
+  "provocado_con": "set -u; echo $NO_DEFINIDA_WAIX"
+ },
+ {
+  "pattern": ".+?: readonly variable",
+  "cause": "Se cambió una variable readonly. Caso visto: cambiar variable readonly.",
+  "fix": "Use otro nombre.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "r: readonly variable",
+  "provocado_con": "readonly r=1; r=2"
+ },
+ {
+  "pattern": ".+?: bad substitution",
+  "cause": "La expansión ${...} está mal escrita. Caso visto: nombre inválido en ${}.",
+  "fix": "Revise llaves y nombre: ${nombre}.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "${1x}: bad substitution",
+  "provocado_con": "echo ${1x}"
+ },
+ {
+  "pattern": ".+?: bad array subscript",
+  "cause": "Índice de array no válido. Caso visto: índice negativo fuera de rango.",
+  "fix": "Use un índice entero >= 0.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "a: bad array subscript",
+  "provocado_con": "a=(1 2); echo ${a[-5]}"
+ },
+ {
+  "pattern": ".+?: ambiguous redirect",
+  "cause": "La redirección > apunta a una variable vacía o con espacios. Caso visto: redirigir a variable con espacio.",
+  "fix": "Ponga la ruta entre comillas y compruebe que tenga valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "$v: ambiguous redirect",
+  "provocado_con": "v='a b'; echo hola > $v"
+ },
+ {
+  "pattern": ".+?: value too great for base \\(error token is \"[^'\\\"`’]*\"\\)",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: número con 0 inicial.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "08: value too great for base (error token is \"08\")",
+  "provocado_con": "echo $((08))"
+ },
+ {
+  "pattern": ".+?: arithmetic syntax error: operand expected \\(error token is \"\\+\"\\)",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: suma incompleta.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "1 +: arithmetic syntax error: operand expected (error token is \"+\")",
+  "provocado_con": "echo $((1 +))"
+ },
+ {
+  "pattern": ".+?: arithmetic syntax error in expression \\(error token is \"[^'\\\"`’]*\"\\)",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: aritmética con dos palabras.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "a b: arithmetic syntax error in expression (error token is \"b\")",
+  "provocado_con": "echo $((a b))"
+ },
+ {
+  "pattern": ".+?: exponent less than \\d+ \\(error token is \"[^'\\\"`’]*\"\\)",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: exponente negativo.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "1 ** -1: exponent less than 0 (error token is \"1\")",
+  "provocado_con": "echo $((1 ** -1))"
+ },
+ {
+  "pattern": "export: .+?: not a valid identifier",
+  "cause": "Nombre de variable no válido. Caso visto: export con nombre inválido.",
+  "fix": "Use letras, números y _, sin empezar con número ni espacios alrededor de =.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "export: `1a=b': not a valid identifier",
+  "provocado_con": "export 1a=b"
+ },
+ {
+  "pattern": "declare: .+?: not a valid identifier",
+  "cause": "Nombre de variable no válido. Caso visto: declare con nombre inválido.",
+  "fix": "Use letras, números y _, sin empezar con número ni espacios alrededor de =.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "declare: `2x=1': not a valid identifier",
+  "provocado_con": "declare 2x=1"
+ },
+ {
+  "pattern": "read: .+?: not a valid identifier",
+  "cause": "Nombre de variable no válido. Caso visto: read con nombre inválido.",
+  "fix": "Use letras, números y _, sin empezar con número ni espacios alrededor de =.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "read: `1a': not a valid identifier",
+  "provocado_con": "read 1a <<< x"
+ },
+ {
+  "pattern": "exit: .+?: numeric argument required",
+  "cause": "exit/return/shift recibió texto en vez de número. Caso visto: exit con texto.",
+  "fix": "Pase un número entero.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "exit: abc: numeric argument required",
+  "provocado_con": "exit abc"
+ },
+ {
+  "pattern": "return: .+?: numeric argument required",
+  "cause": "exit/return/shift recibió texto en vez de número. Caso visto: return con texto.",
+  "fix": "Pase un número entero.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "return: abc: numeric argument required",
+  "provocado_con": "f() { return abc; }; f"
+ },
+ {
+  "pattern": "shift: .+?: numeric argument required",
+  "cause": "exit/return/shift recibió texto en vez de número. Caso visto: shift con texto.",
+  "fix": "Pase un número entero.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "shift: abc: numeric argument required",
+  "provocado_con": "shift abc"
+ },
+ {
+  "pattern": "local: can only be used in a function",
+  "cause": "local fuera de una función. Caso visto: local fuera de función.",
+  "fix": "Use local solo dentro de una función.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "local: can only be used in a function",
+  "provocado_con": "local x=1"
+ },
+ {
+  "pattern": "return: can only `[^'\\\"`’]*' from a function or sourced script",
+  "cause": "return fuera de una función. Caso visto: return fuera de función.",
+  "fix": "Use exit en el script; return solo dentro de funciones.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "return: can only `return' from a function or sourced script",
+  "provocado_con": "return 1"
+ },
+ {
+  "pattern": "break: only meaningful in a `for', `while', or `until' loop",
+  "cause": "break/continue fuera de un bucle. Caso visto: break fuera de bucle.",
+  "fix": "Úselos dentro de for/while/until.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "break: only meaningful in a `for', `while', or `until' loop",
+  "provocado_con": "break"
+ },
+ {
+  "pattern": "continue: only meaningful in a `for', `while', or `until' loop",
+  "cause": "break/continue fuera de un bucle. Caso visto: continue fuera de bucle.",
+  "fix": "Úselos dentro de for/while/until.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "continue: only meaningful in a `for', `while', or `until' loop",
+  "provocado_con": "continue"
+ },
+ {
+  "pattern": "warning: here\\-document at line \\d+ delimited by end\\-of\\-file \\(wanted `[^'\\\"`’]*'\\)",
+  "cause": "Un here-document << no encontró su palabra de cierre. Caso visto: here-document sin cierre.",
+  "fix": "La palabra final debe estar sola en su línea, sin espacios.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "warning: here-document at line 1 delimited by end-of-file (wanted `EOF')",
+  "provocado_con": "cat <<EOF\nhola"
+ },
+ {
+  "pattern": "cat: .+?: Is a directory",
+  "cause": "Se usó una carpeta como si fuera archivo. Caso visto: cat de una carpeta.",
+  "fix": "Agregue el nombre del archivo a la ruta.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cat: .: Is a directory",
+  "provocado_con": "cat ."
+ },
+ {
+  "pattern": "cd: .+?: Not a directory",
+  "cause": "Una parte de la ruta es un archivo. Caso visto: cd a un archivo.",
+  "fix": "Revise la ruta.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cd: f: Not a directory",
+  "provocado_con": "touch f; cd f"
+ },
+ {
+  "pattern": "ls: cannot access '[^'\\\"`’]*': Not a directory",
+  "cause": "Una parte de la ruta es un archivo. Caso visto: archivo usado como carpeta.",
+  "fix": "Revise la ruta.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ls: cannot access 'f/x': Not a directory",
+  "provocado_con": "touch f; ls f/x"
+ },
+ {
+  "pattern": "mkdir: cannot create directory ‘[^'\\\"`’]*’: File exists",
+  "cause": "Lo que se quiere crear ya existe. Caso visto: crear carpeta que ya existe.",
+  "fix": "Use mkdir -p o compruebe con [ -e ].",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "mkdir: cannot create directory ‘d’: File exists",
+  "provocado_con": "mkdir d; mkdir d"
+ },
+ {
+  "pattern": "read: .+?: read \\[\\-Eers\\] \\[\\-a array\\] \\[\\-d delim\\] \\[\\-i text\\] \\[\\-n nchars\\] \\[\\-N nchars\\] \\[\\-p prompt\\] \\[\\-t timeout\\] \\[\\-u fd\\] \\[name \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: opción inválida en read.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "read: usage: read [-Eers] [-a array] [-d delim] [-i text] [-n nchars] [-N nchars] [-p prompt] [-t timeout] [-u fd] [name ...]",
+  "provocado_con": "read -Z"
+ },
+ {
+  "pattern": "printf: .+?: invalid number",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: printf %d con texto.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "printf: abc: invalid number",
+  "provocado_con": "printf '%d' abc"
+ },
+ {
+  "pattern": "printf: .+?: printf \\[\\-v var\\] format \\[arguments\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: printf sin argumentos.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "printf: usage: printf [-v var] format [arguments]",
+  "provocado_con": "printf"
+ },
+ {
+  "pattern": ".+?: \\-e expression \\#\\d+, char \\d+: unterminated `s' command",
+  "cause": "La orden de sed está mal escrita. Caso visto: sed sin la última barra.",
+  "fix": "Use sed 's/viejo/nuevo/' con las tres barras.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/sed: -e expression #1, char 5: unterminated `s' command",
+  "provocado_con": "sed 's/a/b' <<< a"
+ },
+ {
+  "pattern": ".+?: \\-e expression \\#\\d+, char \\d+: unknown option to `s'",
+  "cause": "El comando no acepta esa opción. Caso visto: sed con bandera inválida.",
+  "fix": "Mire las opciones con comando --help o help comando.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/sed: -e expression #1, char 7: unknown option to `s'",
+  "provocado_con": "sed 's/a/b/z' <<< a"
+ },
+ {
+  "pattern": ".+?: \\-e expression \\#\\d+, char \\d+: unknown command: `[^'\\\"`’]*'",
+  "cause": "La orden de sed está mal escrita. Caso visto: sed con orden desconocida.",
+  "fix": "Use sed 's/viejo/nuevo/' con las tres barras.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/sed: -e expression #1, char 1: unknown command: `k'",
+  "provocado_con": "sed 'k' <<< a"
+ },
+ {
+  "pattern": "awk: cmd\\. line:\\d+:          \\^ unexpected newline or end of string",
+  "cause": "El programa de awk está mal escrito. Caso visto: awk sin cerrar llave.",
+  "fix": "Ponga el programa entre comillas simples: awk '{print $1}'.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "awk: cmd. line:1:          ^ unexpected newline or end of string",
+  "provocado_con": "awk '{print $1' <<< a"
+ },
+ {
+  "pattern": "awk: cmd\\. line:\\d+:             \\^ syntax error",
+  "cause": "El programa de awk está mal escrito. Caso visto: awk incompleto.",
+  "fix": "Ponga el programa entre comillas simples: awk '{print $1}'.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "awk: cmd. line:1:             ^ syntax error",
+  "provocado_con": "awk 'BEGIN { x = }'"
+ },
+ {
+  "pattern": "date: invalid date ‘[^'\\\"`’]*’",
+  "cause": "date no entiende ese texto de fecha. Caso visto: date con fecha inválida.",
+  "fix": "Use formato AAAA-MM-DD.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "date: invalid date ‘ayer no’",
+  "provocado_con": "date -d 'ayer no'"
+ },
+ {
+  "pattern": "Try '[^'\\\"`’]*' for more information\\.",
+  "cause": "Error de Bash al ejecutar. Caso visto: seq con texto.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Try 'bin/seq --help' for more information.",
+  "provocado_con": "seq a"
+ },
+ {
+  "pattern": "expr: non\\-integer argument",
+  "cause": "Se pasó texto donde el comando espera un número. Caso visto: expr con texto.",
+  "fix": "Compruebe que la variable sea número.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "expr: non-integer argument",
+  "provocado_con": "expr 1 + a"
+ },
+ {
+  "pattern": "expr: syntax error: missing argument after ‘/’",
+  "cause": "Error de Bash al ejecutar. Caso visto: expr incompleto.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "expr: syntax error: missing argument after ‘/’",
+  "provocado_con": "expr 1 /"
+ },
+ {
+  "pattern": "head: invalid number of lines: ‘[^'\\\"`’]*’",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: head con número inválido.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "head: invalid number of lines: ‘abc’",
+  "provocado_con": "head -n abc < /dev/null"
+ },
+ {
+  "pattern": "tail: invalid number of lines: ‘[^'\\\"`’]*’",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: tail con número inválido.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "tail: invalid number of lines: ‘x’",
+  "provocado_con": "tail -n x < /dev/null"
+ },
+ {
+  "pattern": "sort: invalid number at field start: invalid count at start of ‘[^'\\\"`’]*’",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: sort con clave inválida.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "sort: invalid number at field start: invalid count at start of ‘x’",
+  "provocado_con": "sort -k x < /dev/null"
+ },
+ {
+  "pattern": "grep: Invalid regular expression",
+  "cause": "Expresión regular mal escrita. Caso visto: grep con corchete abierto.",
+  "fix": "Escape los signos especiales con \\ o use grep -F.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "grep: Invalid regular expression",
+  "provocado_con": "grep '[' <<< a"
+ },
+ {
+  "pattern": "grep: Unmatched \\( or \\\\\\(",
+  "cause": "Expresión regular mal escrita. Caso visto: grep con paréntesis abierto.",
+  "fix": "Escape los signos especiales con \\ o use grep -F.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "grep: Unmatched ( or \\(",
+  "provocado_con": "grep -E '(' <<< a"
+ },
+ {
+  "pattern": "grep: Trailing backslash",
+  "cause": "Expresión regular mal escrita. Caso visto: grep con barra final.",
+  "fix": "Escape los signos especiales con \\ o use grep -F.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "grep: Trailing backslash",
+  "provocado_con": "grep 'a\\' <<< a"
+ },
+ {
+  "pattern": "grep: Invalid range end",
+  "cause": "Expresión regular mal escrita. Caso visto: grep con rango al revés.",
+  "fix": "Escape los signos especiales con \\ o use grep -F.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "grep: Invalid range end",
+  "provocado_con": "grep -E '[b-a]' <<< a"
+ },
+ {
+  "pattern": "find: unknown predicate `[^'\\\"`’]*'",
+  "cause": "find recibió una opción mal escrita. Caso visto: find con predicado inválido.",
+  "fix": "Ejemplo: find . -name '*.py'.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "find: unknown predicate `-nombre'",
+  "provocado_con": "find . -nombre x"
+ },
+ {
+  "pattern": "find: missing argument to `[^'\\\"`’]*'",
+  "cause": "find recibió una opción mal escrita. Caso visto: find sin valor.",
+  "fix": "Ejemplo: find . -name '*.py'.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "find: missing argument to `-name'",
+  "provocado_con": "find -name"
+ },
+ {
+  "pattern": "cp: cannot stat '[^'\\\"`’]*': No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: copiar archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cp: cannot stat 'no_existe': No such file or directory",
+  "provocado_con": "cp no_existe a"
+ },
+ {
+  "pattern": "mv: cannot stat '[^'\\\"`’]*': No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: mover archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "mv: cannot stat 'no_existe': No such file or directory",
+  "provocado_con": "mv no_existe a"
+ },
+ {
+  "pattern": "mkdir: cannot create directory ‘[^'\\\"`’]*’: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: mkdir con carpetas intermedias inexistentes.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "mkdir: cannot create directory ‘nod’: No such file or directory",
+  "provocado_con": "mkdir no/existe/d"
+ },
+ {
+  "pattern": "kill: .+?: invalid signal specification",
+  "cause": "Nombre o número de señal inexistente. Caso visto: kill -l con señal inexistente.",
+  "fix": "Vea las señales válidas con kill -l.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "kill: 999: invalid signal specification",
+  "provocado_con": "kill -l 999"
+ },
+ {
+  "pattern": "trap: .+?: invalid signal specification",
+  "cause": "Nombre o número de señal inexistente. Caso visto: trap con señal inexistente.",
+  "fix": "Vea las señales válidas con kill -l.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "trap: SENAL_NO: invalid signal specification",
+  "provocado_con": "trap 'echo' SENAL_NO"
+ },
+ {
+  "pattern": ".+?: .+?: invalid number",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: ulimit con texto.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ulimit: abc: invalid number",
+  "provocado_con": "ulimit -n abc"
+ },
+ {
+  "pattern": "cd: too many arguments",
+  "cause": "La prueba o el comando recibió más palabras de las que espera. Caso visto: cd con dos argumentos.",
+  "fix": "Ponga las variables entre comillas dobles.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cd: too many arguments",
+  "provocado_con": "cd a b"
+ },
+ {
+  "pattern": "type: .+?: not found",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: type de comando inexistente.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "type: comando_waix_no: not found",
+  "provocado_con": "type comando_waix_no"
+ },
+ {
+  "pattern": ".+?: maximum function nesting level exceeded \\(\\d+\\)",
+  "cause": "Una función se llama a sí misma sin caso que la detenga. Caso visto: función que se llama sin fin.",
+  "fix": "Ponga una condición que termine la recursión.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "f: maximum function nesting level exceeded (40)",
+  "provocado_con": "FUNCNEST=40; f() { f; }; f"
+ },
+ {
+  "pattern": "declare: .+?: nameref variable self references not allowed",
+  "cause": "Referencia de nombre (declare -n) a sí misma. Caso visto: referencia circular.",
+  "fix": "Use otro nombre para la referencia.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "declare: r: nameref variable self references not allowed",
+  "provocado_con": "declare -n r=r; echo $r"
+ },
+ {
+  "pattern": ".+?: cannot execute binary file: Exec format error",
+  "cause": "Se ejecutó algo que no es un script válido. Caso visto: ejecutar archivo binario inválido.",
+  "fix": "Revise la primera línea #! y que sea texto.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "./b: cannot execute binary file: Exec format error",
+  "provocado_con": "printf '\\x00\\x01\\x02\\x7fELF' > b; chmod +x b; ./b"
+ },
+ {
+  "pattern": ".+?: existe: bad interpreter: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: shebang con intérprete inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "./s: existe: bad interpreter: No such file or directory",
+  "provocado_con": "printf '#!/no/existe\\necho a' > s; chmod +x s; ./s"
+ },
+ {
+  "pattern": "getopts: .+?: getopts optstring name \\[arg \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: getopts sin argumentos.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "getopts: usage: getopts optstring name [arg ...]",
+  "provocado_con": "getopts"
+ },
+ {
+  "pattern": "mapfile: .+?: invalid line count",
+  "cause": "Se pasó texto donde el comando espera un número. Caso visto: mapfile con número inválido.",
+  "fix": "Compruebe que la variable sea número.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "mapfile: x: invalid line count",
+  "provocado_con": "mapfile -n x a < /dev/null"
+ },
+ {
+  "pattern": "set: .+?: invalid option name",
+  "cause": "El comando no acepta esa opción. Caso visto: set -o inexistente.",
+  "fix": "Mire las opciones con comando --help o help comando.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "set: no_existe: invalid option name",
+  "provocado_con": "set -o no_existe"
+ },
+ {
+  "pattern": "shopt: .+?: invalid shell option name",
+  "cause": "Error de Bash al ejecutar. Caso visto: shopt inexistente.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "shopt: no_existe: invalid shell option name",
+  "provocado_con": "shopt -s no_existe"
+ },
+ {
+  "pattern": "hash: .+?: not found",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: hash de comando inexistente.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "hash: comando_waix_no: not found",
+  "provocado_con": "hash comando_waix_no"
+ },
+ {
+  "pattern": "alias: .+?: alias \\[\\-p\\] \\[name\\[=value\\] \\.\\.\\. \\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: alias con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "alias: usage: alias [-p] [name[=value] ... ]",
+  "provocado_con": "alias -x"
+ },
+ {
+  "pattern": "popd: directory stack empty",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: popd con pila vacía.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "popd: directory stack empty",
+  "provocado_con": "popd"
+ },
+ {
+  "pattern": "fg: no job control",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: fg sin trabajos.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "fg: no job control",
+  "provocado_con": "fg"
+ },
+ {
+  "pattern": "disown: .+?: no such job",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: disown de trabajo inexistente.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "disown: 99: no such job",
+  "provocado_con": "disown 99"
+ },
+ {
+  "pattern": "enable: .+?: not a shell builtin",
+  "cause": "Error de Bash al ejecutar. Caso visto: enable inexistente.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "enable: no_existe: not a shell builtin",
+  "provocado_con": "enable no_existe"
+ },
+ {
+  "pattern": "printf: .+?: missing format character",
+  "cause": "Error de Bash al ejecutar. Caso visto: formato printf inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "printf: `%z': missing format character",
+  "provocado_con": "printf '%z' 1"
+ },
+ {
+  "pattern": ".+?: cannot statx '[^'\\\"`’]*': No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: stat de algo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "stat: cannot statx 'no_existe': No such file or directory",
+  "provocado_con": "stat no_existe"
+ },
+ {
+  "pattern": "tar: Error is not recoverable: exiting now",
+  "cause": "Error de Bash al ejecutar. Caso visto: listar tar inexistente.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "tar: Error is not recoverable: exiting now",
+  "provocado_con": "tar -tf no_existe.tar"
+ },
+ {
+  "pattern": "base\\d+: invalid input",
+  "cause": "Error de Bash al ejecutar. Caso visto: base64 inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "base64: invalid input",
+  "provocado_con": "base64 -d <<< '!!!'"
+ },
+ {
+  "pattern": "od: invalid \\-j argument '[^'\\\"`’]*'",
+  "cause": "Error de Bash al ejecutar. Caso visto: od con número inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "od: invalid -j argument 'x'",
+  "provocado_con": "od -j x < /dev/null"
+ },
+ {
+  "pattern": ".+?: invalid number of lines: ‘[^'\\\"`’]*’",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: split con número inválido.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "split: invalid number of lines: ‘x’",
+  "provocado_con": "split -l x < /dev/null"
+ },
+ {
+  "pattern": ".+?: invalid number: ‘[^'\\\"`’]*’",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: numfmt de texto.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "numfmt: invalid number: ‘abc’",
+  "provocado_con": "numfmt abc"
+ },
+ {
+  "pattern": "factor: ‘[^'\\\"`’]*’ is not a valid positive integer",
+  "cause": "Error de Bash al ejecutar. Caso visto: factor de texto.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "factor: ‘abc’ is not a valid positive integer",
+  "provocado_con": "factor abc"
+ },
+ {
+  "pattern": "shuf: invalid line count: ‘[^'\\\"`’]*’",
+  "cause": "Se pasó texto donde el comando espera un número. Caso visto: shuf con número inválido.",
+  "fix": "Compruebe que la variable sea número.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "shuf: invalid line count: ‘x’",
+  "provocado_con": "shuf -n x < /dev/null"
+ },
+ {
+  "pattern": ".+?: invalid number of columns: ‘[^'\\\"`’]*’: Math result not representable",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: fold con ancho cero.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "fold: invalid number of columns: ‘0’: Math result not representable",
+  "provocado_con": "fold -w 0 <<< a"
+ },
+ {
+  "pattern": "nl: invalid line number field width: ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: nl con ancho inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "nl: invalid line number field width: ‘x’",
+  "provocado_con": "nl -w x < /dev/null"
+ },
+ {
+  "pattern": ".+?: can't open file '[^'\\\"`’]*': \\[Errno \\d+\\] No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: python3 con archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/python3: can't open file 'tmpno_existe.py': [Errno 2] No such file or directory",
+  "provocado_con": "python3 no_existe.py"
+ },
+ {
+  "pattern": "nice: invalid adjustment ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: nice con número inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "nice: invalid adjustment ‘x’",
+  "provocado_con": "nice -n x true"
+ },
+ {
+  "pattern": ".+?: Bad file descriptor",
+  "cause": "Se usó un descriptor (>&9) que no está abierto. Caso visto: redirigir a descriptor cerrado.",
+  "fix": "Abra el descriptor con exec 9>archivo antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "9: Bad file descriptor",
+  "provocado_con": "echo a >&9"
+ },
+ {
+  "pattern": ".+?: invalid arithmetic base \\(error token is \"[^'\\\"`’]*\"\\)",
+  "cause": "Error de Bash al ejecutar. Caso visto: base demasiado grande.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "65#1: invalid arithmetic base (error token is \"65#1\")",
+  "provocado_con": "echo $((65#1))"
+ },
+ {
+  "pattern": ".+?: arithmetic syntax error: invalid arithmetic operator \\(error token is \"[^'\\\"`’]*\"\\)",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: aritmética con decimal.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "1.5: arithmetic syntax error: invalid arithmetic operator (error token is \".5\")",
+  "provocado_con": "x=1.5; echo $((x + 1))"
+ },
+ {
+  "pattern": "unexpected argument to conditional binary operator",
+  "cause": "Prueba [ ] o [[ ]] mal escrita o incompleta. Caso visto: regex inválida en [[ =~ ]].",
+  "fix": "Use espacios y dos valores: [ \"$a\" = \"$b\" ].",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "unexpected argument to conditional binary operator",
+  "provocado_con": "[[ a =~ ( ]]"
+ },
+ {
+  "pattern": "cd: null directory",
+  "cause": "Error de Bash al ejecutar. Caso visto: cd a ruta vacía.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cd: null directory",
+  "provocado_con": "cd ''"
+ },
+ {
+  "pattern": "read: .+?: invalid timeout specification",
+  "cause": "Error de Bash al ejecutar. Caso visto: read con tiempo inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "read: x: invalid timeout specification",
+  "provocado_con": "read -t x a < /dev/null"
+ },
+ {
+  "pattern": "printf: .+?: not a valid identifier",
+  "cause": "Nombre de variable no válido. Caso visto: printf -v con nombre inválido.",
+  "fix": "Use letras, números y _, sin empezar con número ni espacios alrededor de =.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "printf: `1x': not a valid identifier",
+  "provocado_con": "printf -v 1x a"
+ },
+ {
+  "pattern": "printf: .+?: Math result not representable",
+  "cause": "Error de Bash al ejecutar. Caso visto: printf %d con número enorme.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "printf: 99999999999999999999: Math result not representable",
+  "provocado_con": "printf '%d' 99999999999999999999"
+ },
+ {
+  "pattern": ".+?: `[^'\\\"`’]*': not a valid identifier",
+  "cause": "Nombre de variable no válido. Caso visto: readonly con nombre inválido.",
+  "fix": "Use letras, números y _, sin empezar con número ni espacios alrededor de =.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "readonly: `1x': not a valid identifier",
+  "provocado_con": "readonly 1x"
+ },
+ {
+  "pattern": "declare: .+?: declare \\[\\-aAfFgiIlnrtux\\] \\[name\\[=value\\] \\.\\.\\.\\] or declare \\-p \\[\\-aAfFilnrtux\\] \\[name \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: declare con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "declare: usage: declare [-aAfFgiIlnrtux] [name[=value] ...] or declare -p [-aAfFilnrtux] [name ...]",
+  "provocado_con": "declare -Z x"
+ },
+ {
+  "pattern": "trap: .+?: trap \\[\\-Plp\\] \\[\\[action\\] signal_spec \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: trap con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "trap: usage: trap [-Plp] [[action] signal_spec ...]",
+  "provocado_con": "trap -Z"
+ },
+ {
+  "pattern": "wait: .+?: wait \\[\\-fn\\] \\[\\-p var\\] \\[id \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: wait con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "wait: usage: wait [-fn] [-p var] [id ...]",
+  "provocado_con": "wait -Z"
+ },
+ {
+  "pattern": "ulimit: .+?: ulimit \\[\\-SHabcdefiklmnpqrstuvxPRT\\] \\[limit\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: ulimit con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ulimit: usage: ulimit [-SHabcdefiklmnpqrstuvxPRT] [limit]",
+  "provocado_con": "ulimit -Z"
+ },
+ {
+  "pattern": "umask: .+?: octal number out of range",
+  "cause": "Error de Bash al ejecutar. Caso visto: umask con modo inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "umask: 999: octal number out of range",
+  "provocado_con": "umask 999"
+ },
+ {
+  "pattern": "umask: .+?: invalid symbolic mode operator",
+  "cause": "Error de Bash al ejecutar. Caso visto: umask con texto.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "umask: `b': invalid symbolic mode operator",
+  "provocado_con": "umask abc"
+ },
+ {
+  "pattern": "set: .+?: set \\[\\-abefhkmnptuvxBCEHPT\\] \\[\\-o option\\-name\\] \\[\\-\\-\\] \\[\\-\\] \\[arg \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: set con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "set: usage: set [-abefhkmnptuvxBCEHPT] [-o option-name] [--] [-] [arg ...]",
+  "provocado_con": "set -Z"
+ },
+ {
+  "pattern": "source: .+?: source \\[\\-p path\\] filename \\[arguments\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: source sin archivo.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "source: usage: source [-p path] filename [arguments]",
+  "provocado_con": "source"
+ },
+ {
+  "pattern": "\\.: .+?: \\. \\[\\-p path\\] filename \\[arguments\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: punto sin archivo.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": ".: usage: . [-p path] filename [arguments]",
+  "provocado_con": ". "
+ },
+ {
+  "pattern": "exec: .+?: not found",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: exec de comando inexistente.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "exec: comando_waix_no: not found",
+  "provocado_con": "exec comando_waix_no"
+ },
+ {
+  "pattern": "command: .+?: command \\[\\-pVv\\] command \\[arg \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: command con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "command: usage: command [-pVv] command [arg ...]",
+  "provocado_con": "command -Z"
+ },
+ {
+  "pattern": "builtin: .+?: not a shell builtin",
+  "cause": "Error de Bash al ejecutar. Caso visto: builtin inexistente.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "builtin: no_existe: not a shell builtin",
+  "provocado_con": "builtin no_existe"
+ },
+ {
+  "pattern": "bind: .+?: bind \\[\\-lpsvPSVX\\] \\[\\-m keymap\\] \\[\\-f filename\\] \\[\\-q name\\] \\[\\-u name\\] \\[\\-r keyseq\\] \\[\\-x keyseq:shell\\-command\\] \\[keyseq:readline\\-function or readline\\-command\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: bind con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bind: usage: bind [-lpsvPSVX] [-m keymap] [-f filename] [-q name] [-u name] [-r keyseq] [-x keyseq:shell-command] [keyseq:readline-function or readline-command]",
+  "provocado_con": "bind -Z"
+ },
+ {
+  "pattern": "complete: .+?: complete \\[\\-abcdefgjksuv\\] \\[\\-pr\\] \\[\\-DEI\\] \\[\\-o option\\] \\[\\-A action\\] \\[\\-G globpat\\] \\[\\-W wordlist\\] \\[\\-F function\\] \\[\\-C command\\] \\[\\-X filterpat\\] \\[\\-P prefix\\] \\[\\-S suffix\\] \\[name \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: complete con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "complete: usage: complete [-abcdefgjksuv] [-pr] [-DEI] [-o option] [-A action] [-G globpat] [-W wordlist] [-F function] [-C command] [-X filterpat] [-P prefix] [-S suffix] [name ...]",
+  "provocado_con": "complete -Z"
+ },
+ {
+  "pattern": "compgen: .+?: compgen \\[\\-V varname\\] \\[\\-abcdefgjksuv\\] \\[\\-o option\\] \\[\\-A action\\] \\[\\-G globpat\\] \\[\\-W wordlist\\] \\[\\-F function\\] \\[\\-C command\\] \\[\\-X filterpat\\] \\[\\-P prefix\\] \\[\\-S suffix\\] \\[word\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: compgen con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "compgen: usage: compgen [-V varname] [-abcdefgjksuv] [-o option] [-A action] [-G globpat] [-W wordlist] [-F function] [-C command] [-X filterpat] [-P prefix] [-S suffix] [word]",
+  "provocado_con": "compgen -Z"
+ },
+ {
+  "pattern": "help: no help topics match `[^'\\\"`’]*'\\.  Try `[^'\\\"`’]*' or `[^'\\\"`’]*' or `[^'\\\"`’]*'\\.",
+  "cause": "Error de Bash al ejecutar. Caso visto: help de tema inexistente.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "help: no help topics match `no_existe_waix'.  Try `help help' or `man -k no_existe_waix' or `info no_existe_waix'.",
+  "provocado_con": "help no_existe_waix"
+ },
+ {
+  "pattern": "jobs: .+?: no such job",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: jobs de trabajo inexistente.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "jobs: %9: no such job",
+  "provocado_con": "jobs %9"
+ },
+ {
+  "pattern": "logout: not login shell: use `[^'\\\"`’]*'",
+  "cause": "Error de Bash al ejecutar. Caso visto: logout fuera de sesión.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "logout: not login shell: use `exit'",
+  "provocado_con": "logout"
+ },
+ {
+  "pattern": "dirs: directory stack empty",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: dirs fuera de rango.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "dirs: directory stack empty",
+  "provocado_con": "dirs +9"
+ },
+ {
+  "pattern": "pushd: directory stack empty",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: pushd fuera de rango.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "pushd: directory stack empty",
+  "provocado_con": "pushd +9"
+ },
+ {
+  "pattern": "warning: .+?: circular name reference",
+  "cause": "Referencia de nombre (declare -n) a sí misma. Caso visto: nameref circular local.",
+  "fix": "Use otro nombre para la referencia.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "warning: r2: circular name reference",
+  "provocado_con": "f() { local -n r=x; local -n r2=r2; }; f"
+ },
+ {
+  "pattern": ".+?: expression expected \\(error token is \"\\? \"\\)",
+  "cause": "Error de Bash al ejecutar. Caso visto: ternario incompleto.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "1 ? : expression expected (error token is \"? \")",
+  "provocado_con": "echo {1..3..0}x; echo $(( 1 ? ))"
+ },
+ {
+  "pattern": ".+?: attempted assignment to non\\-variable \\(error token is \"[^'\\\"`’]*\"\\)",
+  "cause": "Error de Bash al ejecutar. Caso visto: asignar a número en aritmética.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "1 = 2 : attempted assignment to non-variable (error token is \"= 2 \")",
+  "provocado_con": "echo $(( 1 = 2 ))"
+ },
+ {
+  "pattern": ".+?: arithmetic syntax error: operand expected \\(error token is \"\\+ \"\\)",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: incremento doble.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "x++ ++ : arithmetic syntax error: operand expected (error token is \"+ \")",
+  "provocado_con": "echo $(( x++ ++ ))"
+ },
+ {
+  "pattern": ".+?: \\-e expression \\#\\d+, char \\d+: unmatched `\\{'",
+  "cause": "La orden de sed está mal escrita. Caso visto: sed con llave abierta.",
+  "fix": "Use sed 's/viejo/nuevo/' con las tres barras.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/sed: -e expression #1, char 0: unmatched `{'",
+  "provocado_con": "sed -n '/a/{p' <<< a"
+ },
+ {
+  "pattern": ".+?: \\-e expression \\#\\d+, char \\d+: Unmatched \\( or \\\\\\(",
+  "cause": "La orden de sed está mal escrita. Caso visto: sed -E con paréntesis abierto.",
+  "fix": "Use sed 's/viejo/nuevo/' con las tres barras.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/sed: -e expression #1, char 6: Unmatched ( or \\(",
+  "provocado_con": "sed 's/(/x/' <<< a; sed -E 's/(/x/' <<< a"
+ },
+ {
+  "pattern": ".+?: \\-e expression \\#\\d+, char \\d+: strings for `y' command are different lengths",
+  "cause": "La orden de sed está mal escrita. Caso visto: sed y con largos distintos.",
+  "fix": "Use sed 's/viejo/nuevo/' con las tres barras.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/sed: -e expression #1, char 7: strings for `y' command are different lengths",
+  "provocado_con": "sed 'y/ab/c/' <<< a"
+ },
+ {
+  "pattern": ".+?: can't read no_existe: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: sed -i en archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/sed: can't read no_existe: No such file or directory",
+  "provocado_con": "sed -i 's/a/b/' no_existe"
+ },
+ {
+  "pattern": "awk: .+?: cannot open file `[^'\\\"`’]*' for reading: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: awk con archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "awk: fatal: cannot open file `no_existe' for reading: No such file or directory",
+  "provocado_con": "awk '{print $1}' no_existe"
+ },
+ {
+  "pattern": "awk: .+?: `[^'\\\"`’]*' is not a legal variable name",
+  "cause": "El programa de awk está mal escrito. Caso visto: awk -v con nombre inválido.",
+  "fix": "Ponga el programa entre comillas simples: awk '{print $1}'.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "awk: fatal: `1x' is not a legal variable name",
+  "provocado_con": "awk -v 1x=2 'BEGIN{}'"
+ },
+ {
+  "pattern": "awk: cmd\\. line:\\d+: error: division by zero attempted",
+  "cause": "El programa de awk está mal escrito. Caso visto: awk divide por cero.",
+  "fix": "Ponga el programa entre comillas simples: awk '{print $1}'.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "awk: cmd. line:1: error: division by zero attempted",
+  "provocado_con": "awk 'BEGIN { print 1/0 }'"
+ },
+ {
+  "pattern": "awk: cmd\\. line:\\d+:                                           \\^ \\d+ is invalid as number of arguments for substr",
+  "cause": "El programa de awk está mal escrito. Caso visto: awk substr sin argumentos.",
+  "fix": "Ponga el programa entre comillas simples: awk '{print $1}'.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "awk: cmd. line:1:                                           ^ 0 is invalid as number of arguments for substr",
+  "provocado_con": "awk 'BEGIN { getline < \"no_existe\"; x = substr() }'"
+ },
+ {
+  "pattern": "\\^ ran out for this one",
+  "cause": "Error de Bash al ejecutar. Caso visto: awk printf sin valor.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "^ ran out for this one",
+  "provocado_con": "awk 'BEGIN { printf \"%d\" }'"
+ },
+ {
+  "pattern": "grep: .+?: invalid context length argument",
+  "cause": "Error de Bash al ejecutar. Caso visto: grep -A con texto.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "grep: x: invalid context length argument",
+  "provocado_con": "grep -A x a <<< a"
+ },
+ {
+  "pattern": "grep: invalid max count",
+  "cause": "Error de Bash al ejecutar. Caso visto: grep -m con texto.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "grep: invalid max count",
+  "provocado_con": "grep -m x a <<< a"
+ },
+ {
+  "pattern": "sort: multi\\-character tab ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: sort con separador de dos letras.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "sort: multi-character tab ‘ab’",
+  "provocado_con": "sort -t ab < /dev/null"
+ },
+ {
+  "pattern": "sort: cannot read: no_existe: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: sort de archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "sort: cannot read: no_existe: No such file or directory",
+  "provocado_con": "sort no_existe"
+ },
+ {
+  "pattern": "head: invalid number of bytes: ‘[^'\\\"`’]*’",
+  "cause": "Expresión aritmética no válida (número con 0 inicial, texto o signo de más). Caso visto: head -c con texto.",
+  "fix": "Use solo números enteros; 08 y 09 se leen como octal: use 10#08.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "head: invalid number of bytes: ‘x’",
+  "provocado_con": "head -c x < /dev/null"
+ },
+ {
+  "pattern": "tr: invalid character class ‘[^'\\\"`’]*’",
+  "cause": "Expresión regular mal escrita. Caso visto: tr con clase inválida.",
+  "fix": "Escape los signos especiales con \\ o use grep -F.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "tr: invalid character class ‘nada’",
+  "provocado_con": "tr 'a-' 'b' <<< a; tr '[:nada:]' a <<< a"
+ },
+ {
+  "pattern": "seq: format ‘[^'\\\"`’]*’ has unknown %d directive",
+  "cause": "Error de Bash al ejecutar. Caso visto: seq con formato %d.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "seq: format ‘%d’ has unknown %d directive",
+  "provocado_con": "seq -f '%d' 1"
+ },
+ {
+  "pattern": "expr: syntax error: missing argument after ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: expr length sin texto.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "expr: syntax error: missing argument after ‘length’",
+  "provocado_con": "expr length"
+ },
+ {
+  "pattern": "expr: division by zero",
+  "cause": "Error de Bash al ejecutar. Caso visto: expr divide por cero.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "expr: division by zero",
+  "provocado_con": "expr 5 / 0"
+ },
+ {
+  "pattern": "ln: failed to access '[^'\\\"`’]*': No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: ln de archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ln: failed to access 'no_existe': No such file or directory",
+  "provocado_con": "ln no_existe l"
+ },
+ {
+  "pattern": "ln: failed to create symbolic link '[^'\\\"`’]*': File exists",
+  "cause": "Lo que se quiere crear ya existe. Caso visto: ln -s sobre sí mismo.",
+  "fix": "Use mkdir -p o compruebe con [ -e ].",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ln: failed to create symbolic link 'a': File exists",
+  "provocado_con": "touch a; ln -s a a"
+ },
+ {
+  "pattern": "ln: failed to create hard link '[^'\\\"`’]*': File exists",
+  "cause": "Lo que se quiere crear ya existe. Caso visto: ln sobre sí mismo.",
+  "fix": "Use mkdir -p o compruebe con [ -e ].",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ln: failed to create hard link 'a': File exists",
+  "provocado_con": "touch a; ln a a"
+ },
+ {
+  "pattern": "mv: cannot stat '[^'\\\"`’]*': Not a directory",
+  "cause": "Una parte de la ruta es un archivo. Caso visto: mover a un archivo como carpeta.",
+  "fix": "Revise la ruta.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "mv: cannot stat 'b/c': Not a directory",
+  "provocado_con": "touch a b; mv a b/c"
+ },
+ {
+  "pattern": "cp: \\-r not specified; omitting directory '[^'\\\"`’]*'",
+  "cause": "Error de Bash al ejecutar. Caso visto: cp de carpeta sin -r.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cp: -r not specified; omitting directory 'd'",
+  "provocado_con": "mkdir d; cp d e"
+ },
+ {
+  "pattern": "mv: cannot move '[^'\\\"`’]*' to a subdirectory of itself, '[^'\\\"`’]*'",
+  "cause": "Error de Bash al ejecutar. Caso visto: mover carpeta dentro de sí misma.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "mv: cannot move 'd' to a subdirectory of itself, 'd/e'",
+  "provocado_con": "mkdir d; mv d d/e"
+ },
+ {
+  "pattern": "cp: '[^'\\\"`’]*' and '[^'\\\"`’]*' are the same file",
+  "cause": "Error de Bash al ejecutar. Caso visto: copiar archivo sobre sí mismo.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cp: 'a' and 'a' are the same file",
+  "provocado_con": "touch a; cp a a"
+ },
+ {
+  "pattern": "chown: invalid user: ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: chown a usuario inexistente.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "chown: invalid user: ‘nadie_waix’",
+  "provocado_con": "touch a; chown nadie_waix a"
+ },
+ {
+  "pattern": "find: Expected a positive decimal integer argument to \\-maxdepth, but got ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: find -maxdepth con texto.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "find: Expected a positive decimal integer argument to -maxdepth, but got ‘x’",
+  "provocado_con": "find . -maxdepth x"
+ },
+ {
+  "pattern": "find: Unknown argument to \\-type: z",
+  "cause": "Error de Bash al ejecutar. Caso visto: find -type inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "find: Unknown argument to -type: z",
+  "provocado_con": "find . -type z"
+ },
+ {
+  "pattern": "find: invalid \\-size type `[^'\\\"`’]*'",
+  "cause": "Error de Bash al ejecutar. Caso visto: find -size inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "find: invalid -size type `x'",
+  "provocado_con": "find . -size x"
+ },
+ {
+  "pattern": "find: invalid mode ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: find -perm inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "find: invalid mode ‘x’",
+  "provocado_con": "find . -perm x"
+ },
+ {
+  "pattern": "Try '[^'\\\"`’]*' or '[^'\\\"`’]*' for more information\\.",
+  "cause": "Error de Bash al ejecutar. Caso visto: tar -cf sin nombre.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Try 'tar --help' or 'tar --usage' for more information.",
+  "provocado_con": "tar -cf"
+ },
+ {
+  "pattern": "tar: Exiting with failure status due to previous errors",
+  "cause": "Error de Bash al ejecutar. Caso visto: extraer archivo que no es tar.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "tar: Exiting with failure status due to previous errors",
+  "provocado_con": "echo x > f; tar -xf f"
+ },
+ {
+  "pattern": "sha\\d+sum: .+?: no properly formatted checksum lines found",
+  "cause": "Error de Bash al ejecutar. Caso visto: sha256sum -c sin líneas.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "sha256sum: null: no properly formatted checksum lines found",
+  "provocado_con": "sha256sum -c /dev/null"
+ },
+ {
+  "pattern": ".+?: cannot access '[^'\\\"`’]*': No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: du de algo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "du: cannot access 'no_existe': No such file or directory",
+  "provocado_con": "du no_existe"
+ },
+ {
+  "pattern": ".+?: failed to create file via template ‘[^'\\\"`’]*’: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: mktemp en carpeta inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "mktemp: failed to create file via template ‘no_existe/tmp.XXXXXXXXXX’: No such file or directory",
+  "provocado_con": "mktemp -p no_existe"
+ },
+ {
+  "pattern": "mktemp: too few X's in template ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: mktemp con plantilla corta.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "mktemp: too few X's in template ‘XX’",
+  "provocado_con": "mktemp XX"
+ },
+ {
+  "pattern": "id: .+?: no such user",
+  "cause": "Error de Bash al ejecutar. Caso visto: id de usuario inexistente.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "id: ‘nadie_waix’: no such user",
+  "provocado_con": "id nadie_waix"
+ },
+ {
+  "pattern": ".+?: failed to run command ‘[^'\\\"`’]*’: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: timeout con comando inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "timeout: failed to run command ‘comando_waix_no’: No such file or directory",
+  "provocado_con": "timeout 1 comando_waix_no"
+ },
+ {
+  "pattern": ".+?: cannot open no_existe: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: rev de archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "rev: cannot open no_existe: No such file or directory",
+  "provocado_con": "rev no_existe"
+ },
+ {
+  "pattern": ".+?: failed to open '[^'\\\"`’]*' for reading: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: tac de archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "tac: failed to open 'no_existe' for reading: No such file or directory",
+  "provocado_con": "tac no_existe"
+ },
+ {
+  "pattern": "expand: tab size contains invalid character\\(s\\): ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: expand con tabulador inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "expand: tab size contains invalid character(s): ‘x’",
+  "provocado_con": "expand -t x < /dev/null"
+ },
+ {
+  "pattern": "expand: tab size cannot be \\d+",
+  "cause": "Error de Bash al ejecutar. Caso visto: expand con tabulador cero.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "expand: tab size cannot be 0",
+  "provocado_con": "expand -t 0 < /dev/null"
+ },
+ {
+  "pattern": ".+?: cannot open '[^'\\\"`’]*' for reading: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: split de archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "split: cannot open 'no_existe' for reading: No such file or directory",
+  "provocado_con": "split no_existe"
+ },
+ {
+  "pattern": "shuf: invalid input range: ‘[^'\\\"`’]*’",
+  "cause": "Error de Bash al ejecutar. Caso visto: shuf con rango inválido.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "shuf: invalid input range: ‘x-y’",
+  "provocado_con": "shuf -i x-y"
+ },
+ {
+  "pattern": ".+?: No module named '[^'\\\"`’]*'",
+  "cause": "Error de Bash al ejecutar. Caso visto: python3 -c con módulo inexistente.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ModuleNotFoundError: No module named 'nada_waix'",
+  "provocado_con": "python3 -c 'import nada_waix'"
+ },
+ {
+  "pattern": "Try `[^'\\\"`’]*' for more information\\.",
+  "cause": "Error de Bash al ejecutar. Caso visto: python3 con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Try `python -h' for more information.",
+  "provocado_con": "python3 -Z"
+ },
+ {
+  "pattern": ".+?: bad option: \\-\\-nada",
+  "cause": "Error de Bash al ejecutar. Caso visto: node con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/node: bad option: --nada",
+  "provocado_con": "node --nada"
+ },
+ {
+  "pattern": "\\-abefhkmnptuvxBCEHPT or \\-o option",
+  "cause": "Error de Bash al ejecutar. Caso visto: bash con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "-abefhkmnptuvxBCEHPT or -o option",
+  "provocado_con": "bash -Z"
+ },
+ {
+  "pattern": "option requires an argument",
+  "cause": "A la opción le falta su valor. Caso visto: bash -c sin comando.",
+  "fix": "Agregue el valor después de la opción.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "option requires an argument",
+  "provocado_con": "bash -c"
+ },
+ {
+  "pattern": "readarray: .+?: readarray \\[\\-d delim\\] \\[\\-n count\\] \\[\\-O origin\\] \\[\\-s count\\] \\[\\-t\\] \\[\\-u fd\\] \\[\\-C callback\\] \\[\\-c quantum\\] \\[array\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar readarray con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "readarray: usage: readarray [-d delim] [-n count] [-O origin] [-s count] [-t] [-u fd] [-C callback] [-c quantum] [array]",
+  "provocado_con": "readarray -Z"
+ },
+ {
+  "pattern": "alias: .+?: not found",
+  "cause": "No existe ese trabajo, entrada o elemento. Caso visto: usar alias con argumentos raros.",
+  "fix": "Revise con jobs/dirs/type antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "alias: e: not found",
+  "provocado_con": "alias 1a b c d e"
+ },
+ {
+  "pattern": "exec: .+?: exec \\[\\-cl\\] \\[\\-a name\\] \\[command \\[argument \\.\\.\\.\\]\\] \\[redirection \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar exec con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "exec: usage: exec [-cl] [-a name] [command [argument ...]] [redirection ...]",
+  "provocado_con": "exec -Z"
+ },
+ {
+  "pattern": "test: too many arguments",
+  "cause": "La prueba o el comando recibió más palabras de las que espera. Caso visto: usar test con argumentos raros.",
+  "fix": "Ponga las variables entre comillas dobles.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "test: too many arguments",
+  "provocado_con": "test 1a b c d e"
+ },
+ {
+  "pattern": ".+?: \\-e expression \\#\\d+, char \\d+: extra characters after command",
+  "cause": "La orden de sed está mal escrita. Caso visto: usar sed con archivo inexistente.",
+  "fix": "Use sed 's/viejo/nuevo/' con las tres barras.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "bin/sed: -e expression #1, char 2: extra characters after command",
+  "provocado_con": "sed no_existe_waix < /dev/null"
+ },
+ {
+  "pattern": "builtin: .+?: builtin \\[shell\\-builtin \\[arg \\.\\.\\.\\]\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar builtin con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "builtin: usage: builtin [shell-builtin [arg ...]]",
+  "provocado_con": "builtin -Z"
+ },
+ {
+  "pattern": "sort: cannot read: no_existe_waix: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: usar sort con archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "sort: cannot read: no_existe_waix: No such file or directory",
+  "provocado_con": "sort no_existe_waix < /dev/null"
+ },
+ {
+  "pattern": ".+?: e: no key sequence terminator",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar bind con argumentos raros.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "readline: e: no key sequence terminator",
+  "provocado_con": "bind 1a b c d e"
+ },
+ {
+  "pattern": ".+?: .+?: numeric argument required",
+  "cause": "exit/return/shift recibió texto en vez de número. Caso visto: usar history con argumentos raros.",
+  "fix": "Pase un número entero.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "history: 1a: numeric argument required",
+  "provocado_con": "history 1a b c d e"
+ },
+ {
+  "pattern": "wait: .+?: not a pid or valid job spec",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar wait con argumentos raros.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "wait: `1a': not a pid or valid job spec",
+  "provocado_con": "wait 1a b c d e"
+ },
+ {
+  "pattern": "dirs: .+?: dirs \\[\\-clpv\\] \\[\\+N\\] \\[\\-N\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar dirs con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "dirs: usage: dirs [-clpv] [+N] [-N]",
+  "provocado_con": "dirs -Z"
+ },
+ {
+  "pattern": ".+?: <https:/gethelp/>\\.",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar sed con opción inexistente.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "General help using GNU software: <https:/gethelp/>.",
+  "provocado_con": "sed --opcion-waix-no < /dev/null"
+ },
+ {
+  "pattern": ".+?: cannot open no_existe_waix: No such file or directory",
+  "cause": "El archivo o carpeta no existe en esa ruta. Caso visto: usar rev con archivo inexistente.",
+  "fix": "Compruebe con [ -e ruta ] antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "rev: cannot open no_existe_waix: No such file or directory",
+  "provocado_con": "rev no_existe_waix < /dev/null"
+ },
+ {
+  "pattern": "gzip: Unknown option '[^'\\\"`’]*' \\(see \"[^'\\\"`’]*\"\\)",
+  "cause": "El comando no acepta esa opción. Caso visto: usar gzip con opción inexistente.",
+  "fix": "Mire las opciones con comando --help o help comando.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "gzip: Unknown option 'opcion-waix-no' (see \"gzip --help\")",
+  "provocado_con": "gzip --opcion-waix-no < /dev/null"
+ },
+ {
+  "pattern": "pushd: .+?: pushd \\[\\-n\\] \\[\\+N \\| \\-N \\| dir\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar pushd con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "pushd: usage: pushd [-n] [+N | -N | dir]",
+  "provocado_con": "pushd -Z"
+ },
+ {
+  "pattern": "eval: .+?: eval \\[arg \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar eval con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "eval: usage: eval [arg ...]",
+  "provocado_con": "eval -Z"
+ },
+ {
+  "pattern": "jobs: .+?: jobs \\[\\-lnprs\\] \\[jobspec \\.\\.\\.\\] or jobs \\-x command \\[args\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar jobs con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "jobs: usage: jobs [-lnprs] [jobspec ...] or jobs -x command [args]",
+  "provocado_con": "jobs -Z"
+ },
+ {
+  "pattern": "umask: .+?: umask \\[\\-p\\] \\[\\-S\\] \\[mode\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar umask con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "umask: usage: umask [-p] [-S] [mode]",
+  "provocado_con": "umask -Z"
+ },
+ {
+  "pattern": "shopt: .+?: shopt \\[\\-pqsu\\] \\[\\-o\\] \\[optname \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar shopt con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "shopt: usage: shopt [-pqsu] [-o] [optname ...]",
+  "provocado_con": "shopt -Z"
+ },
+ {
+  "pattern": "type: .+?: type \\[\\-afptP\\] name \\[name \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar type con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "type: usage: type [-afptP] name [name ...]",
+  "provocado_con": "type -Z"
+ },
+ {
+  "pattern": "help: .+?: help \\[\\-dms\\] \\[pattern \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar help con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "help: usage: help [-dms] [pattern ...]",
+  "provocado_con": "help -Z"
+ },
+ {
+  "pattern": "kill: .+?: not a pid or valid job spec",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar kill con argumentos raros.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "kill: `e': not a pid or valid job spec",
+  "provocado_con": "kill 1a b c d e"
+ },
+ {
+  "pattern": "popd: .+?: popd \\[\\-n\\] \\[\\+N \\| \\-N\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar popd con argumentos raros.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "popd: usage: popd [-n] [+N | -N]",
+  "provocado_con": "popd 1a b c d e"
+ },
+ {
+  "pattern": "unset: .+?: unset \\[\\-f\\] \\[\\-v\\] \\[\\-n\\] \\[name \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar unset con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "unset: usage: unset [-f] [-v] [-n] [name ...]",
+  "provocado_con": "unset -Z"
+ },
+ {
+  "pattern": "export: .+?: export \\[\\-fn\\] \\[name\\[=value\\] \\.\\.\\.\\] or export \\-p \\[\\-f\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar export con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "export: usage: export [-fn] [name[=value] ...] or export -p [-f]",
+  "provocado_con": "export -Z"
+ },
+ {
+  "pattern": "hash: .+?: hash \\[\\-lr\\] \\[\\-p pathname\\] \\[\\-dt\\] \\[name \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar hash con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "hash: usage: hash [-lr] [-p pathname] [-dt] [name ...]",
+  "provocado_con": "hash -Z"
+ },
+ {
+  "pattern": "enable: .+?: enable \\[\\-a\\] \\[\\-dnps\\] \\[\\-f filename\\] \\[name \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar enable con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "enable: usage: enable [-a] [-dnps] [-f filename] [name ...]",
+  "provocado_con": "enable -Z"
+ },
+ {
+  "pattern": "disown: .+?: disown \\[\\-h\\] \\[\\-ar\\] \\[jobspec \\.\\.\\. \\| pid \\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar disown con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "disown: usage: disown [-h] [-ar] [jobspec ... | pid ...]",
+  "provocado_con": "disown -Z"
+ },
+ {
+  "pattern": "mapfile: .+?: mapfile \\[\\-d delim\\] \\[\\-n count\\] \\[\\-O origin\\] \\[\\-s count\\] \\[\\-t\\] \\[\\-u fd\\] \\[\\-C callback\\] \\[\\-c quantum\\] \\[array\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar mapfile con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "mapfile: usage: mapfile [-d delim] [-n count] [-O origin] [-s count] [-t] [-u fd] [-C callback] [-c quantum] [array]",
+  "provocado_con": "mapfile -Z"
+ },
+ {
+  "pattern": "pushd: too many arguments",
+  "cause": "La prueba o el comando recibió más palabras de las que espera. Caso visto: usar pushd con argumentos raros.",
+  "fix": "Ponga las variables entre comillas dobles.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "pushd: too many arguments",
+  "provocado_con": "pushd 1a b c d e"
+ },
+ {
+  "pattern": "df: Unknown option '[^'\\\"`’]*' \\(see \"[^'\\\"`’]*\"\\)",
+  "cause": "El comando no acepta esa opción. Caso visto: usar df con opción inexistente.",
+  "fix": "Mire las opciones con comando --help o help comando.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "df: Unknown option 'opcion-waix-no' (see \"df --help\")",
+  "provocado_con": "df --opcion-waix-no < /dev/null"
+ },
+ {
+  "pattern": "history: .+?: history \\[\\-c\\] \\[\\-d offset\\] \\[n\\] or history \\-anrw \\[filename\\] or history \\-ps arg \\[arg\\.\\.\\.\\]",
+  "cause": "Error de Bash al ejecutar. Caso visto: usar history con opción inválida.",
+  "fix": "Lea el comando y la línea indicada en el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "history: usage: history [-c] [-d offset] [n] or history -anrw [filename] or history -ps arg [arg...]",
+  "provocado_con": "history -Z"
+ }
+]

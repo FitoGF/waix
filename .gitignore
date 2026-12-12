@@ -1,0 +1,9 @@
+*.gguf
+*.apk
+*.mp3
+*.sqlite
+*.env
+*_enlace.txt
+keys*
+*token*
+logs/

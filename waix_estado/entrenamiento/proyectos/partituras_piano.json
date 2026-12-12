@@ -1,0 +1,505 @@
+{
+ "slug": "partituras_piano",
+ "nombre": "Partituras: leer y escribir (piano)",
+ "urgente": false,
+ "creado": "2026-12-05T15:25-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2.6,
+ "dir": "~/waix/work/proyecto_partituras_piano",
+ "chat_claves": [
+  "partitura",
+  "partituras",
+  "piano",
+  "música",
+  "nota musical",
+  "nuevo proyecto"
+ ],
+ "leccion": "Una partitura es una lista de notas con duración: si la sé leer y escribir como texto, el piano la puede tocar.",
+ "pedido": "FitoGF 05/12 15:16-15:20: Nuevo proyecto para Waix: leer y escribir partituras de música, integrado al piano APK. Al terminar, Waix también debe poder leer partituras con el detector VR.",
+ "nota_mentor": "2026-12-05T15:25-03:00 GROK: fase 1 (este proyecto): notación en texto -> MIDI/frecuencias -> tonos para el piano. Al aprobarse, GROK integra al piano APK (cargar/tocar/guardar partitura) y compila. Fase 2 (proyecto siguiente, al terminar): partitura_vr = leer partituras con la cámara del detector VR. | 07/12 00:00 GROK: paso 1 nuevo más chico (solo notas naturales); el de #/b pasa a paso 2.",
+ "siguiente": "partitura_vr",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "grok-bot",
+ "proyecto_base": "piano_apk",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Paso chico: en notas.py escribe def nota_a_midi(nombre) SOLO para notas naturales (letra C D E F G A B y octava, sin # ni b). Ejemplos: 'C4'->60, 'A4'->69, 'B3'->59, 'E5'->76. Usa un diccionario de semitonos C=0 D=2 E=4 F=5 G=7 A=9 B=11 y la fórmula 12*(octava+1)+semitono. Devuelve int. Máximo 10 líneas, sin clases ni textos de prueba dentro del código.",
+   "archivo": "notas.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from notas import nota_a_midi as f\nok=(f('C4')==60 and f('A4')==69 and f('B3')==59 and f('E5')==76 and f('C5')==72)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Notación simple: nota = letra C D E F G A B, opcional # o b, y octava (C4 = do central = MIDI 60, A4 = 69). Partitura en texto: tokens separados por espacio 'nota/duración' (4 = negra, 8 = corchea, 2 = blanca, 1 = redonda); 'R/4' es silencio.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-12-06 23:59",
+   "mochila_palabras": "notebooks, semitonos, octava",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal\nvalidar.paso_ok(p): p is a dict; return False if 'tarea' is missing, empty, or only '?' (after strip), or if 'archivo' is missing; else Tru e.g. paso_ok(p)\nERRORES: nota_a_midi('C4') esperado 60 (int); obtuvo 'Invalid note fo: nota_a_midi('C4') esperado 60 (int); obtuvo 'Invalid note format.' Arreglo: nota_a_midi: separa la letra (nombre[0]) de la octava (el resto); usa una tabla de semitonos ",
+   "firma_n": 1,
+   "firma": "NameError: name 'pasos' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef validar_entero(nombre): \n    tokens = nombre.split()\n    \n    if len(tokens) != 5: \n        return 'Invalid note format.' \n\n    for i in range(len(tokens)): \n        try:\n            float(tokens[i]) \n        except ValueError: \n            return 'Invalid note format.'\n\n    pasos = [int(token[:-1]) for token in tokens[2:]]\n\n    suma_vectores(pasos)\n\n    if len(set(pasos)) != 5:\n        return 'Invalid note format.'\n        \n    return sum_vectores(pasos) * 60 + int(tokens[-1][:-1])\n\ndef f():\n    salida = divide_pasos(\"C4\")\n    print(salida)\n\ndef divide_pasos(paso):\n    if len(salto) > 40:\n        return \"El archivo supera el límite de 700 líneas.\"\n    \n    salida = max(midi_values)\n    \n    return salida\n\ndef suma_vectores(vectores):\n    if len(vectores) != 4:\n        return \"Vector length must be four.\"\n    \n    v = [0] * 4\n    \n    for i, nota in enumerate(vectores):\n        try:\n            int(nota)\n        except ValueError:\n            return f\"Invalid note format: {v[i]}\"\n        \n        if not (1 <= int(nota) <= 7):\n            return \"Note value out of range.\"\n    \n    v[0] = i + 4\n    v[3] = i\n    \n    return tuple(v)\n\ndef sum_vectores(vectores):\n    if len(vectores) == 5:\n        return vectors\n    else:\n        return 'Invalid note format.'\n\ndef split_into_parts(file_path): \n    with open(file_path, 'r') as file: \n        lines = file.readlines()[:500]\n    \n    for i in range(len(lines)): \n        try:\n            float(lines[i].strip())\n        except ValueError: \n            return False\n\n    pasos = [int(token.strip()) for token in lines[2:]]\n\n    suma_vectores(pasos)\n\n    if len(set(pasos)) != 5:\n        return False\n    \n    return True\n\n\ndef nota_a_midi(nombre):\n    partes = []\n    \n    while i < len(pasos)-1:\n        partes.append(int(pasos[i:i+2]))\n        i += 3\n    \n    return partes\n\n# Paso chico: en notas.py escribe def nota_a_midi(nombre) SOLO para notas naturales (letra C D E F G A B y octava, sin # ni b)\ndef nota_a_midi(nombre):\n    if len(pasos) < 4:\n        return 'Invalid note format.'\n    \n    partes = []\n    \n    while i < len(pasos)-1:\n        partes.append(int(pasos[i:i+2]))\n        i += 3\n    \n    return partes\n\n# Paso grande: tras 3 fallos o archivo >~40 líneas, divídelo tú (norma «dividir pasos grandes»).\ndef notas():\n    while True:\n        try:\n            nombre = input(\"Ingrese la nota natural: \")\n            \n            if len(nombre) < 2 or not nombre[0].isalpha() or not nombre[-1].isdigit():\n                print(\"La nota debe contener al menos un lettere y una cifra.\")\n                \n            else:\n                partes = []\n                \n                while i < len(pasos)-1:\n                    partes.append(int(pasos[i:i+2]))\n                    \n                    if len(partes) == 3:\n                        nombre_partido = ''.join(map(str, partes))\n                        \n                        if not nombre_partido.isdigit():\n                            print(\"La nota no puede contener solo letras.\")\n                            \n                        else:\n                            i += 1\n                                \n                return partes\n\n        except ValueError:\n            print(\"Error: Solo se aceptan numeros en la entrada.\")\n\nif __name__ == \"__main__\":\n    notas()\n",
+     "firma": "NameError: name 'pasos' is not defined"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 2,
+   "tarea": "nota_a_midi(nombre)->int: 'C4'->60, 'A4'->69, 'C#4'->61, 'Db4'->61, 'B3'->59.",
+   "archivo": "notas.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from notas import nota_a_midi as f\nok=(f('C4')==60 and f('A4')==69 and f('C#4')==61 and f('Db4')==61 and f('B3')==59 and f('C5')==72)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Notación simple: nota = letra C D E F G A B, opcional # o b, y octava (C4 = do central = MIDI 60, A4 = 69). Partitura en texto: tokens separados por espacio 'nota/duración' (4 = negra, 8 = corchea, 2 = blanca, 1 = redonda); 'R/4' es silencio.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 353,
+   "mochila_hecha": "2026-12-06 08:52",
+   "mochila_palabras": "note, scale, value",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nwaix-api.agent(mensaje): si respondió local agregá 'modelo local' a notes y registrá ev('modelo', 'local'); si respondió la nube agregá 'nube:' e.g. agent(mensaje)",
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef notas(a):\n    tokens = a.split()\n    \n    if len(tokens) != 2:\n        return \"Invalid note format.\"\n        \n    try:\n        pasos, notes = map(int, tokens)\n        if not (0 <= pasos < 13 and 0 <= notes < 7): \n            return \"Not a valid interval or note number.\"\n            \n        for nota in notes:\n            if not isinstance(nota, str):\n                return \"Invalid note format.\"\n                \n    except ValueError as e:\n        return f\"Error: {e}.\"\n\ndef validar_entero(nombre): \n    tokens = nombre.split()\n    \n    if len(tokens) != 5: \n        return 'Invalid note format.' \n\n    for i in range(len(tokens)): \n        try:\n            float(tokens[i]) \n        except ValueError: \n            return 'Invalid note format.'\n\n    pasos = [int(token[:-1]) for token in tokens[2:]]\n\n    suma_vectores(pasos)\n\n    if len(set(pasos)) != 5:\n        return 'Invalid note format.'\n        \n    return sum_vectores(pasos) * 60 + int(tokens[-1][:-1])\n\ndef f():\n    salida = divide_pasos(\"C4\")\n    print(salida)\n\ndef divide_pasos(paso):\n    if len(salto) > 40:\n        return \"El archivo supera el límite de 700 líneas.\"\n    \n    salida = max(midi_values)\n    \n    return salida\n\ndef sum_vectores(vectores):\n    if len(vectores) == 5:\n        return vectors\n    else:\n        return 'Invalid note format.'\n\ndef split_into_parts(file_path): \n    with open(file_path, 'r') as file: \n        lines = file.readlines()[:500]\n    \n    for i in range(len(lines)): \n        try:\n            float(lines[i].strip())\n        except ValueError: \n            return False\n\n    pasos = [int(token.strip()) for token in lines[2:]]\n\n    suma_vectores(pasos)\n\n    if len(set(pasos)) != 5:\n        return False\n    \n    return True\n\n\ndef nota_a_midi(nombre):\n    if len(nombre) != 3:\n        raise ValueError(\"El nombre debe ser una cadena de tres letras.\")\n    \n    return int(nombre[0]) + (int(nombre[1]) * 4) + int(nombre[2])\n\n# Función para sumar vectores\ndef suma_vectores(vectores):\n    if len(vectores) == 5:\n        return vectors\n    else:\n        return 'Invalid note format.'\n",
+     "firma": "ValueError: El nombre debe ser una cadena de tres letras."
+    },
+    {
+     "codigo": "import re\n\ndef notas(a):\n    tokens = a.split()\n    \n    if len(tokens) != 2:\n        return \"Invalid note format.\"\n        \n    try:\n        pasos, notes = map(int, tokens)\n        if not (0 <= pasos < 13 and 0 <= notes < 7): \n            return \"Not a valid interval or note number.\"\n            \n        for nota in notes:\n            if not isinstance(nota, str):\n                return \"Invalid note format.\"\n                \n    except ValueError as e:\n        return f\"Error: {e}.\"\n\ndef f():\n    salida = divide_pasos(\"C4\")\n    print(salida)\n\ndef divide_pasos(paso):\n    if len(salto) > 40:\n        return \"El archivo supera el límite de 700 líneas.\"\n    \n    salida = max(midi_values)\n    \n    return salida\n\ndef suma_vectores(vectores):\n    if len(vectores) != 4:\n        return \"Vector length must be four.\"\n    \n    v = [0] * 4\n    \n    for i, nota in enumerate(vectores):\n        try:\n            int(nota)\n        except ValueError:\n            return f\"Invalid note format: {v[i]}\"\n        \n        if not (1 <= int(nota) <= 7):\n            return \"Note value out of range.\"\n    \n    v[0] = i + 4\n    v[3] = i\n    \n    return tuple(v)\n\n\ndef nota_a_midi(nombre):\n    if len(str(name)) != 3:\n        raise ValueError(\"Name must be exactly three characters long.\")\n    \n    return int(f\"{name[0]}{notas['C'][0]}.{notas['A'][1].lower()}.\")\n\n\n# notas.py stub\n# def nota_a_midi(nombre):  # 'C4'->60, 'A4'->69, 'C#4'/'Db4'->61, 'B3'->59\n\n\ndef sum_vectores(vectores):\n    if len(vectores) == 5:\n        return vectores\n    else:\n        return 'Invalid note format.'\n\n\ndef split_into_parts(pasos):\n    pasos = pasos.split(',')\n    \n    for i, p in enumerate(pasos):\n        if not (p.isdigit() and len(p) == 2): \n            return 'no se guardó: el paso no es válido'\n        \n    partes = []\n    \n    while i < len(pasos)-1:\n        partes.append(int(pasos[i:i+2]))\n        i += 3\n    \n    return partes\n\n\ndef validar_entero(dato):\n    try:\n        int(dato)\n    except ValueError:\n        return 'Invalid note format.'\n\n\n# notas.py stub\n# def nota_a_midi(nombre):  # 'C4'->60, 'A4'->69, 'C#4'/'Db4'->61, 'B3'->59\n\ndef sum_vectores(vectores):\n    if len(vectores) == 5:\n        return vectores\n    else:\n        return 'Invalid note format.'\n\n\ndef split_into_parts(pasos):\n    pasos = pasos.split(',')\n    \n    for i, p in enumerate(pasos):\n        if not (p.isdigit() and len(p) == 2): \n            return 'no se guardó: el paso no es válido'\n        \n    partes = []\n    \n    while i < len(pasos)-1:\n        partes.append(int(pasos[i:i+2]))\n        i += 3\n    \n    return partes\n\n\ndef validar_entero(dato):\n    try:\n        int(dato)\n    except ValueError:\n        return 'Invalid note format.'\n",
+     "firma": "NameError: name 'name' is not defined"
+    },
+    {
+     "codigo": "import re\n\ndef notas(a):\n    tokens = a.split()\n    \n    if len(tokens) != 2:\n        return \"Invalid note format.\"\n        \n    try:\n        pasos, notes = map(int, tokens)\n        if not (0 <= pasos < 13 and 0 <= notes < 7): \n            return \"Not a valid interval or note number.\"\n            \n        for nota in notes:\n            if not isinstance(nota, str):\n                return \"Invalid note format.\"\n                \n    except ValueError as e:\n        return f\"Error: {e}.\"\n\ndef f():\n    salida = divide_pasos(\"C4\")\n    print(salida)\n\ndef divide_pasos(paso):\n    if len(salto) > 40:\n        return \"El archivo supera el límite de 700 líneas.\"\n    \n    salida = max(midi_values)\n    \n    return salida\n\ndef suma_vectores(vectores):\n    if len(vectores) != 4:\n        return \"Vector length must be four.\"\n    \n    v = [0] * 4\n    \n    for i, nota in enumerate(vectores):\n        try:\n            int(nota)\n        except ValueError:\n            return f\"Invalid note format: {v[i]}\"\n        \n        if not (1 <= int(nota) <= 7):\n            return \"Note value out of range.\"\n    \n    v[0] = i + 4\n    v[3] = i\n    \n    return tuple(v)\n\n\ndef nota_a_midi(nombre):\n    if not validar_entero(nombre):\n        return 'FALLA'\n    \n    pasos = split_into_parts(nombre)\n    suma_vectores(pasos, lambda x: sum(x))\n    \n    return max(suma_vectores(pasos), key=summa_vectores.__getitem__)\n\ndef sum_vectores(vectores):\n    if len(vectores) == 5:\n        return vectores\n    else:\n        return 'Invalid note format.'\n\ndef split_into_parts(pasos):\n    pasos = pasos.split(',')\n    \n    for i, p in enumerate(pasos):\n        if not (p.isdigit() and len(p) == 2): \n            return 'no se guardó: el paso no es válido'\n        \n    partes = []\n    \n    while i < len(pasos)-1:\n        partes.append(int(pasos[i:i+2]))\n        i += 3\n    \n    return partes\n\ndef validar_entero(nombre):\n    try:\n        int(nombre)\n    except ValueError:\n        return 'FALLA'\n\n# notas.py stub\n# def nota_a_midi(nombre):  # 'C4'->60, 'A4'->69, 'C#4'/'Db4'->61, 'B3'->59\n\ndef sum_vectores(vectores):\n    if len(vectores) == 5:\n        return vectores\n    else:\n        return 'Invalid note format.'\n\ndef split_into_parts(pasos):\n    pasos = pasos.split(',')\n    \n    for i, p in enumerate(pasos):\n        if not (p.isdigit() and len(p) == 2): \n            return 'no se guardó: el paso no es válido'\n        \n    partes = []\n    \n    while i < len(pasenos)-1:\n        partes.append(int(pasos[i:i+2]))\n        i += 3\n    \n    return partes\n\ndef validar_entero(nombre):\n    try:\n        int(nombre)\n    except ValueError:\n        return 'FALLA'\n",
+     "firma": "TypeError: suma_vectores() takes N positional argument but N were given"
+    },
+    {
+     "codigo": "import re\n\ndef notas(a):\n    tokens = a.split()\n    \n    if len(tokens) != 2:\n        return \"Invalid note format.\"\n        \n    try:\n        pasos, notes = map(int, tokens)\n        if not (0 <= pasos < 13 and 0 <= notes < 7): \n            return \"Not a valid interval or note number.\"\n            \n        for nota in notes:\n            if not isinstance(nota, str):\n                return \"Invalid note format.\"\n                \n    except ValueError as e:\n        return f\"Error: {e}.\"\n\ndef validar_entero(nombre): \n    tokens = nombre.split()\n    \n    if len(tokens) != 5: \n        return 'Invalid note format.' \n\n    for i in range(len(tokens)): \n        try:\n            float(tokens[i]) \n        except ValueError: \n            return 'Invalid note format.'\n\n    pasos = [int(token[:-1]) for token in tokens[2:]]\n\n    suma_vectores(pasos)\n\n    if len(set(pasos)) != 5:\n        return 'Invalid note format.'\n        \n    return sum_vectores(pasos) * 60 + int(tokens[-1][:-1])\n\ndef f():\n    salida = divide_pasos(\"C4\")\n    print(salida)\n\ndef divide_pasos(paso):\n    if len(salto) > 40:\n        return \"El archivo supera el límite de 700 líneas.\"\n    \n    salida = max(midi_values)\n    \n    return salida\n\ndef suma_vectores(vectores):\n    if len(vectores) != 4:\n        return \"Vector length must be four.\"\n    \n    v = [0] * 4\n    \n    for i, nota in enumerate(vectores):\n        try:\n            int(nota)\n        except ValueError:\n            return f\"Invalid note format: {v[i]}\"\n        \n        if not (1 <= int(nota) <= 7):\n            return \"Note value out of range.\"\n    \n    v[0] = i + 4\n    v[3] = i\n    \n    return tuple(v)\n\ndef split_into_parts(file_path): \n    with open(file_path, 'r') as file: \n        lines = file.readlines()[:500]\n    \n    for i in range(len(lines)): \n        try:\n            float(lines[i].strip())\n        except ValueError: \n            return False\n\n    pasos = [int(token.strip()) for token in lines[2:]]\n\n    suma_vectores(pasos)\n\n    if len(set(pasos)) != 5:\n        return False\n    \n    return True\n\n\ndef nota_a_midi(nombre):\n    if len(nombre) != 3:\n        raise ValueError(\"El nombre debe ser una cadena de tres letras.\")\n    \n    return sum_vectores([int(pasos[i]) for i, p in enumerate(split_into_parts(nombre))])\n\n# notas.py stub\n# def nota_a_midi(nombre):  # 'C4'->60, 'A4'->69, 'C#4'/'Db4'->61, 'B3'->59\n\n\ndef sum_vectores(vectores):\n    if len(vectores) == 5:\n        return vectors\n    else:\n        return 'Invalid note format.'\n",
+     "firma": "ValueError: El nombre debe ser una cadena de tres letras."
+    },
+    {
+     "codigo": "import os\ndef notas(a):\n    tokens = a.split()\n    \n    if len(tokens) != 2:\n        return \"Invalid note format.\"\n        \n    try:\n        pasos, notes = map(int, tokens)\n        if not (0 <= pasos < 13 and 0 <= notes < 7): \n            return \"Not a valid interval or note number.\"\n            \n        for nota in notes:\n            if not isinstance(nota, str):\n                return \"Invalid note format.\"\n                \n    except ValueError as e:\n        return f\"Error: {e}.\"\n\n\ndef validar_entero(nota):\n    if len(str(nota)) != 3:\n        return 'no se guardó: el nombre tiene más de tres digitos'\n\n\ndef f():\n    salida = divide_pasos(\"C4\")\n    print(salida)\n\n\nimport re\n\ndef divide_pasos(paso):\n    if len(salto) > 40:\n        return \"El archivo supera el límite de 700 líneas.\"\n    \n    salida = max(midi_values)\n    \n    return salida\n\ndef suma_vectores(notas_a_midi, paso, valor):\n    for i in range(len(notas_a_midi)):\n        if not (paso.isdigit() and len(paso) == 1): \n            return 'no se guardó: el paso no es válido'\n        \n        try:\n            notas_a_midi[i] += int(paso)\n        except ValueError:\n            return 'no se guardó: el valor del paso debe ser un número'\n\n    return sum(notas_a_midi)\n\ndef nota_a_midi(nombre):\n    try:\n        # Divide pasos and split into parts, then return an integer value for each note.\n        result = divide_pasos(*split_into_parts(f\"{nombre}\"))\n        \n        if len(result) != 34: \n            raise ValueError(\"The number of notes does not match the expected length.\")\n        \n        return int(divide_pasos(*result))\n    except TypeError:\n        return \"File ~waix/work/proyecto_partituras_piano/notas.py\", line_number, 'nota_a_midi', divide_pasos * result\n\n\n# notas.py stub\n# def nota_a_midi(nombre):  # 'C4'->60, 'A4'->69, 'C#4'/'Db4'->61, 'B3'->59\n\n\ndef sum_vectores(vectores):\n    if len(vectores) == 5:\n        return vectors\n    else:\n        return 'Invalid note format.'\n\n\ndef split_into_parts(pasos):\n    pasos = pasos.split(',')\n    \n    for i, p in enumerate(pasos):\n        if not (p.isdigit() and len(p) == 2): \n            return 'no se guardó: el paso no es válido'\n        \n    partes = []\n    \n    while i < len(pasos)-1:\n        partes.append(int(pasos[i:i+2]))\n        i += 3\n    \n    return partes\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-super-vl:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:respuesta cortada: el bloque de código n",
+   "pistas": [],
+   "micro_plan": [
+    "Dividir pasos grandes y leer cuantistas.json if exists; Crear el archivo quatrigo.json"
+   ],
+   "micro_on": false,
+   "micro_sig": "nota_a_midi",
+   "micro_hechas": [
+    "nota_a_midi"
+   ],
+   "micro_vuelta": 257,
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-06 19:17",
+   "micro_div_vuelta": 255,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Dividir pasos grandes y leer cuantistas.json if exists",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Crear el archivo quatrigo.json",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "subpasos_previos": [
+    [
+     {
+      "id": 1,
+      "tarea": "Validar entrada de la notación simple.",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Realizar la función nota_a_midi() con validada entrada.",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "Realizar la función nota_a_midi() con validada entrada.",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Validar entrada de la notación simple.",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "Realizar la función nota_a_midi() con validada entrada.",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Validar entrada de la notación simple.",
+      "estado": "ok"
+     }
+    ]
+   ],
+   "redivisiones": 15
+  },
+  {
+   "id": 3,
+   "tarea": "midi_a_nota(n)->str con sostenidos: 60->'C4', 61->'C#4', 69->'A4', 59->'B3'. Mantén nota_a_midi.",
+   "archivo": "notas.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from notas import midi_a_nota as f, nota_a_midi as g\nok=(f(60)=='C4' and f(61)=='C#4' and f(69)=='A4' and f(59)=='B3' and all(g(f(n))==n for n in range(48,84)))\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Notación simple: nota = letra C D E F G A B, opcional # o b, y octava (C4 = do central = MIDI 60, A4 = 69). Partitura en texto: tokens separados por espacio 'nota/duración' (4 = negra, 8 = corchea, 2 = blanca, 1 = redonda); 'R/4' es silencio.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 6,
+   "mochila_hecha": "2026-12-07 00:06",
+   "mochila_palabras": "Melodia, Sostenidos y NoteAmidi.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str\nregistro.registrar(bloques, codigo, ok, ruta='pares.jsonl'): Append one JSON line with blocks, code and result. e.g. registrar(b,c,True)\nracha.actualizar(rachas, nombres, ok, n=3): Update per-name success streaks. e.g. actualizar(r,['leer'],True)\nERRORES: nota_a_midi('C4') esperado 60 (int); obtuvo 'Invalid note fo: nota_a_midi('C4') esperado 60 (int); obtuvo 'Invalid note format.' Arreglo: nota_a_midi: separa la letra (nombre[0]) de la octava (el resto); usa una tabla de semitonos ",
+   "micro_on": false,
+   "micro_sig": "midi_a_nota",
+   "micro_hechas": [
+    "midi_a_nota"
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-super-vl:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:respuesta cortada por límite de tokens (",
+   "micro_vuelta": 2,
+   "pistas": []
+  },
+  {
+   "id": 4,
+   "tarea": "frecuencia(midi)->float redondeada a 2 decimales: 440*2**((midi-69)/12). 69->440.0, 60->261.63.",
+   "archivo": "notas.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from notas import frecuencia as f\nok=(f(69)==440.0 and f(60)==261.63 and f(81)==880.0)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Notación simple: nota = letra C D E F G A B, opcional # o b, y octava (C4 = do central = MIDI 60, A4 = 69). Partitura en texto: tokens separados por espacio 'nota/duración' (4 = negra, 8 = corchea, 2 = blanca, 1 = redonda); 'R/4' es silencio.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "mochila_hecha": "2026-12-07 00:17",
+   "mochila_palabras": "midi, redondeada, decimales",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA verificar sintaxis: Antes de decir que el código está listo, comprobarlo: python3 -m py_compile archivo.py. Si da SyntaxError, lee\nfrecuencias.hz(n: int): int) -> float: frecuencia en Hz de la nota MIDI n (A4 = MIDI 69 = 440 Hz). Fórmula: 440 * 2**((n-69)/12). Sin internet. e.g. hz(n: int)\nERRORES: 440.0 261.63 880.0: 440.0 261.63 880.0 Arreglo: La nube lo resolvió en el paso: Escribe frecuencias.py con hz(n: int) -> float: frecuencia en Hz de la nota MIDI n (A4 = MIDI 69 = 440 Hz). Fórmula: 440",
+   "firma_n": 1,
+   "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o ",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef notas(a):\n    tokens = a.split()\n    \n    if len(tokens) != 2:\n        return \"Invalid note format.\"\n        \n    try:\n        pasos, notes = map(int, tokens)\n        if not (0 <= pasos < 13 and 0 <= notes < 7): \n            return \"Not a valid interval or note number.\"\n            \n        for nota in notes:\n            if not isinstance(nota, str):\n                return \"Invalid note format.\"\n                \n    except ValueError as e:\n        return f\"Error: {e}.\"\n\ndef validar_entero(nombre): \n    tokens = nombre.split()\n    \n    if len(tokens) != 5: \n        return 'Invalid note format.' \n\n    for i in range(len(tokens)): \n        try:\n            float(tokens[i]) \n        except ValueError: \n            return 'Invalid note format.'\n\n    pasos = [int(token[:-1]) for token in tokens[2:]]\n\n    suma_vectores(pasos)\n\n    if len(set(pasos)) != 5:\n        return 'Invalid note format.'\n        \n    return sum_vectores(pasos) * 60 + int(tokens[-1][:-1])\n\ndef f():\n    salida = divide_pasos(\"C4\")\n    print(salida)\n\ndef divide_pasos(paso):\n    if len(salto) > 40:\n        return \"El archivo supera el límite de 700 líneas.\"\n    \n    salida = max(midi_values)\n    \n    return salida\n\ndef suma_vectores(vectores):\n    if len(vectores) != 4:\n        return \"Vector length must be four.\"\n    \n    v = [0] * 4\n    \n    for i, nota in enumerate(vectores):\n        try:\n            int(nota)\n        except ValueError:\n            return f\"Invalid note format: {v[i]}\"\n        \n        if not (1 <= int(nota) <= 7):\n            return \"Note value out of range.\"\n    \n    v[0] = i + 4\n    v[3] = i\n    \n    return tuple(v)\n\ndef sum_vectores(vectores):\n    if len(vectores) == 5:\n        return vectors\n    else:\n        return 'Invalid note format.'\n\ndef split_into_parts(file_path): \n    with open(file_path, 'r') as file: \n        lines = file.readlines()[:500]\n    \n    for i in range(len(lines)): \n        try:\n            float(lines[i].strip())\n        except ValueError: \n            return False\n\n    pasos = [int(token.strip()) for token in lines[2:]]\n\n    suma_vectores(pasos)\n\n    if len(set(pasos)) != 5:\n        return False\n    \n    return True\n\n\ndef nota_a_midi(nota: str) -> int:\n    notas_orden = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']\n    if len(nota) < 2:\n        raise ValueError(\"Nota inválida\")\n    nombre = nota[:-1]\n    octava = int(nota[-1])\n    if nombre not in notas_orden:\n        raise ValueError(f\"Nota {nombre} no reconocida\")\n    indice = notas_orden.index(nombre)\n    return (octava + 1) * 12 + indice\n\n\ndef midi_a_nota(n):  # returns str con sostenidos\n    nombres = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']\n    if not isinstance(n, int) or n < 0 or n > 127:\n        raise ValueError('Número MIDI fuera de rango')\n    indice = n % 12\n    octava = n // 12 - 1\n    return f'{nombres[indice]}{octava}'\n",
+     "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    }
+   ],
+   "micro_plan": [
+    "Dividir pasos grandes si caen con fallos o archivos >~40 líneas, divídelo tú (norma «dividir pasos grandes»)."
+   ],
+   "ult": "salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:motivo: checker FALLA sin detalle",
+   "micro_on": false,
+   "micro_sig": "frecuencia",
+   "micro_hechas": [
+    "frecuencia"
+   ],
+   "micro_vuelta": 1
+  },
+  {
+   "id": 5,
+   "tarea": "leer_partitura(texto)->list de dicts {'nota': midi o None si es 'R', 'dur': int}. 'C4/4 R/8 A4/2' -> [{'nota':60,'dur':4},{'nota':None,'dur':8},{'nota':69,'dur':2}]. Importa nota_a_midi de notas.py.",
+   "archivo": "partitura.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from partitura import leer_partitura as f\nok=(f('C4/4 R/8 A4/2')==[{'nota':60,'dur':4},{'nota':None,'dur':8},{'nota':69,'dur':2}] and f('')==[] and f('  D4/1 ')==[{'nota':62,'dur':1}])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Notación simple: nota = letra C D E F G A B, opcional # o b, y octava (C4 = do central = MIDI 60, A4 = 69). Partitura en texto: tokens separados por espacio 'nota/duración' (4 = negra, 8 = corchea, 2 = blanca, 1 = redonda); 'R/4' es silencio.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 258,
+   "mochila_hecha": "2026-12-07 00:19",
+   "mochila_palabras": "musique, notes, midi",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\nwaix-api.agent(mensaje): si respondió local agregá 'modelo local' a notes y registrá ev('modelo', 'local'); si respondió la nube agregá 'nube:' e.g. agent(mensaje)\nERRORES: nota_a_midi('C4') esperado 60 (int); obtuvo 'Invalid note fo: nota_a_midi('C4') esperado 60 (int); obtuvo 'Invalid note format.' Arreglo: nota_a_midi: separa la letra (nombre[0]) de la octava (el resto); usa una tabla de semitonos ",
+   "firma_n": 2,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "hist_apr": [
+    {
+     "codigo": "# Notación simple: nota = letra C D E F G A B, opcional # o b, y octava (C4 = do central = MIDI 60, A4 = 69). Partitura en texto: tokens separados por espacio 'nota/duración' (4 = negra, 8 = corchea, 2 = blanca, 1 = redonda); 'R/4' es silencio.\n\n# REQUIRED NAMES:\n",
+     "firma": "falta leer_partitura en partitura.py; tu archivo define: nada; escribe def leer_partitura( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "from notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    try:\n        n = int(n)\n        return True, n\n    except ValueError:\n        return False, None\n\ndef leer_partitura(texto):\n    try:\n        return [validar_entero(n) for n in texto.split(\",\")]\n    except FileNotFoundError as e:\n        print(e)\n        raise ValueError(\"File not found: \", str(e))\n",
+     "firma": "SyntaxError: illegal target for annotation)"
+    },
+    {
+     "codigo": "# blocks first: build the code from these tested blocks (caja de bloques); write by hand only what is missing:\nvalidar_entero = lambda n: int(n) if isinstance(n, str) else None\n\n\ninvertir_texto = al_reves = texto[::-1]\n",
+     "firma": "NameError: name 'texto' is not defined. Did you mean: 'next'?"
+    },
+    {
+     "codigo": "from notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    try:\n        n = int(n)\n        return True, n\n    except ValueError:\n        return False, None\n\ndef leer_partitura(texto): \n    try:\n        return [valida_entero(n) for n in texto.split(\",\")]\n    except ValueError as e: # salida='FALLA'\n        error = str(e)\n        if \"not a number\" in error or \"invalid integer\" in error:\n            return [\"R\"] * len(texto)\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "from notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    try:\n        n = int(n)\n        return True, n\n    except ValueError:\n        return False, None\n\ndef leer_partitura(texto): # returns list of dicts {'nota': midi or None if 'R', 'dur': int}\n    partes = texto.split('/')\n    return [{'nota': nota_a_midi(partida[i]), 'dur': i} for i, partida in enumerate(partes) if len(partida)>0]\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-super-vl:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:respuesta cortada por límite de tokens (",
+   "micro_on": false,
+   "pistas": [],
+   "micro_sig": "leer_partitura",
+   "micro_hechas": [
+    "leer_partitura"
+   ],
+   "micro_vuelta": 181,
+   "micro_div_vuelta": 180,
+   "firma_pedida": "falta leer_partitura en partitura.py; tu archivo define: ['leer_archivo']; escribe def leer_partitura( arriba del todo, ",
+   "web_firma": "TypeError: validar_entero() takes N positional argument but N were given"
+  },
+  {
+   "id": 6,
+   "tarea": "escribir_partitura(lista)->str: lo inverso de leer_partitura, tokens unidos por un espacio; silencio como 'R'. Mantén leer_partitura.",
+   "archivo": "partitura.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _falla(m):\n    print('FALLA: '+m); raise SystemExit\ntry:\n    from partitura import escribir_partitura as w, leer_partitura as r\nexcept Exception as e:\n    _falla('no se pudo importar de partitura.py: %s: %s' % (type(e).__name__, e))\nt='C4/4 R/8 A4/2 C#5/16'\nfor ent,e in [([],''),([{'nota':60,'dur':4}],'C4/4'),(r(t),t)]:\n    try: o=w(ent)\n    except Exception as x: _falla('escribir_partitura(%r) dio error %s: %s' % (ent,type(x).__name__,x))\n    if o!=e: _falla('escribir_partitura(%r) esperado %r; obtuvo %r' % (ent,e,o))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Notación simple: nota = letra C D E F G A B, opcional # o b, y octava (C4 = do central = MIDI 60, A4 = 69). Partitura en texto: tokens separados por espacio 'nota/duración' (4 = negra, 8 = corchea, 2 = blanca, 1 = redonda); 'R/4' es silencio.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 8,
+   "intentos": 598,
+   "mochila_hecha": "2026-12-09 01:49",
+   "mochila_palabras": "music, notation, tools.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA checklist antes de actuar: Orden: 1) Releo tarea y prueba. 2) Busco en mis diccionarios. 3) Conservo lo que ya pasó. 4) Nombres exactos. 5) py_compile. 6) Corro la prueba. 7) Mismo error\nwaix-api.ev(kind, msg=\"\", body=None, lang=None): ' + LAST_MODEL[0] y registrá ev('modelo', 'nube:' + LAST_MODEL[0]). Las 'tools' de la respuesta tienen que decir qué se e.g. ev(kind, msg=\"\", body=None, lang=None)",
+   "micro_on": false,
+   "web_firma": "salida=\"FALLA: escribir_partitura([{'nota': N, 'dur': N}]) esperado 'CN/N'; obtuvo 'NOMBRE/N'\" error=",
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "pistas": [],
+   "firma_n": 1,
+   "firma": "NameError: name 'line' is not defined. Did you mean: 'linea'?",
+   "hist_apr": [
+    {
+     "codigo": "from notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    try:\n        n = int(n)\n        return True, n\n    except ValueError:\n        return False, None\n\ndef leer_partitura(texto):\n    resultado = []\n    for token in texto.split():\n        nota_str, dur_str = token.split('/')\n        try:\n            dur = int(dur_str)\n            if nota_str == 'R':\n                resultado.append({'nota': None, 'dur': dur})\n            else:\n                resultado.append({'nota': nota_a_midi(nota_str), 'dur': dur})\n        except ValueError:\n            return False\n    return resultado\n\n\ndef escribir_partitura(lista):\n    # Return the list as is, without changing it\n    return lista\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "from notas import nota_a_midi\nfrom notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    if n is None:\n        return \"R\"\n    else:\n        nombre = str(n).strip().lower()\n        tokens = []\n        for i in range(len(nombre)):\n            token = nombre[i]\n            if token.isdigit():\n                tokens.append(token)\n            elif token == '.' or token == ',':\n                break\n            else:\n                raise ValueError(f\"Invalid character: {token}\")\n        return ' '.join(tokens)\n\ndef leer_partitura(texto):\n    texto = validar_entero(n) + \"4\"\n    tokens = []\n    for i in range(len(texto)):\n        if texto[i] != \".\" and texto[i] != \",\":\n            token = str(i).lower()\n            tokens.append(token)\n        else:\n            break\n    return ' '.join(tokens)\n\n\ndef escribir_partitura(lista):\n    if not lista:\n        return ''\n    tokens = []\n    for d in lista:\n        nota = d.get('nota')\n        dur = d.get('dur')\n        if nota is None:\n            nombre = 'R'\n        else:\n            nombre = nota_a_midi(nota)\n        tokens.append(f\"{nombre}/{dur}\")\n    return ' '.join(tokens)\n\n\ndef filtrar_vacios(lista):\n    return [x for x in lista if not isinstance(x, str)]\n\n\ndef repetir_for():\n    for i in range(3):\n        print(i)\n",
+     "firma": "NameError: name 'n' is not defined"
+    },
+    {
+     "codigo": "from notas import nota_a_midi\nfrom notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    if n is None:\n        return \"R\"\n    else:\n        return str(n)\n\ndef leer_partitura(texto):\n    resultado = []\n    for token in texto.split():\n        nota_str, dur_str = token.split('/')\n        dur = int(dur_str)\n        if nota_str == 'R':\n            resultado.append({'nota': None, 'dur': dur})\n        else:\n            resultado.append({'nota': nota_a_midi(nota_str), 'dur': dur})\n    return resultado\n\n\ndef escribir_partitura(lista):\n    if not lista:\n        return ''\n    tokens = []\n    for d in lista:\n        nota = d.get('nota')\n        dur = d.get('dur')\n        if nota is None:\n            nombre = 'R'\n        else:\n            nombre = nota_a_midi(nota)\n        tokens.append(f\"{nombre}/{dur}\")\n    return ' '.join(tokens)\n\n\ndef filtrar_vacios(texto):\n    return [x for x in texto.strip().split(\",\") if x]\n\n\ndef repetir_for(x, y):\n    print(x)\n    for i in range(y):\n        print(i)\n",
+     "firma": "salida=\"FALLA: escribir_partitura([{'nota': N, 'dur': N}]) dio error TypeError: object of type 'int' has no len()\" error="
+    },
+    {
+     "codigo": "from notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    try:\n        n = int(n)\n        return True, n\n    except ValueError:\n        return False, None\n\ndef leer_partitura(texto):\n    resultado = []\n    for token in texto.split():\n        nota_str, dur_str = token.split('/')\n        dur = int(dur_str)\n        if nota_str == 'R':\n            resultado.append({'nota': None, 'dur': dur})\n        else:\n            resultado.append({'nota': nota_a_midi(nota_str), 'dur': dur})\n    return resultado\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "from notas import notas\nfrom notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    if n is None:\n        return 'R'\n    else:\n        return notas(n)\n\ndef leer_partitura(texto):\n    lista = []\n    for linea in texto.splitlines():\n        tokens = line.strip().split(' ')\n        duracion = int(tokens[1])\n        nota_midi = tokens[0]\n        if nota_midi is None:\n            nombre = 'R'\n        else:\n            nombre = notas(nota_midi)\n        partes.append(f\"{nombre}/{duración}\")\n    return ' '.join(partes)\n\n\ndef escribir_partitura(lista):\n    if not lista:\n        return ''\n    partes = []\n    for item in lista:\n        nota_midi = item['nota']\n        dur = item['dur']\n        if nota_midi is None:\n            nombre = 'R'\n        else:\n            nombre = notas(nota_midi)\n        partes.append(f\"{nombre}/{dur}\")\n    return ' '.join(partes)\n\n\ndef filtrar_vacios(lista):\n    lista = [x for x in lista if str(x).strip()]\n    return lista\n\n\ndef repetir_for(x, y):\n    print(x)\n    for i in range(y):\n        print(i)\n",
+     "firma": "NameError: name 'line' is not defined. Did you mean: 'linea'?"
+    }
+   ],
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-11 17:17",
+   "firma_pedida": "",
+   "subpasos_previos": [
+    [
+     {
+      "id": 1,
+      "tarea": "filtrar_vacios",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "invertir_texto",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "filtrar_vacios",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "repetir_for",
+      "estado": "ok"
+     },
+     {
+      "id": 3,
+      "tarea": "leer_archivo",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "_midi_a_notas: dict int->str",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "_nota_a_midi: dict str->int",
+      "estado": "ok"
+     },
+     {
+      "id": 3,
+      "tarea": "_token_para: dict->str",
+      "estado": "ok"
+     },
+     {
+      "id": 4,
+      "tarea": "escribir_partitura: lista->str",
+      "estado": "ok"
+     }
+    ]
+   ],
+   "redivisiones": 4,
+   "nube_pistas": 7,
+   "nube_mentor_dia": "2026-12-11",
+   "fallos_ciclo": 0,
+   "nota_restauracion": "11/12 grok: archivo vuelto al paso 5 aprobado; nuevo ciclo de 30 intentos",
+   "tope_clave": "AttributeError",
+   "micro_sig": "escribir_partitura",
+   "micro_hechas": [
+    "escribir_partitura"
+   ],
+   "micro_vuelta": 30,
+   "micro_div_vuelta": 30,
+   "pausa_motivo": "11/12 22:52: 30 intentos fallidos; último error: AttributeError: 'list' object has no attribute 'split",
+   "pausas_intentos_n": 1,
+   "reactivado": true
+  },
+  {
+   "id": 7,
+   "tarea": "a_tonos(lista, bpm)->list de (frecuencia, ms): ms = int(240000/(bpm*dur)); silencio = frecuencia 0. Con bpm 60: negra (4) = 1000 ms. Mantén lo anterior.",
+   "archivo": "partitura.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from partitura import a_tonos as f\nok=(f([{'nota':69,'dur':4},{'nota':None,'dur':8}],60)==[(440.0,1000),(0,500)] and f([{'nota':60,'dur':2}],120)==[(261.63,1000)])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Notación simple: nota = letra C D E F G A B, opcional # o b, y octava (C4 = do central = MIDI 60, A4 = 69). Partitura en texto: tokens separados por espacio 'nota/duración' (4 = negra, 8 = corchea, 2 = blanca, 1 = redonda); 'R/4' es silencio.",
+   "estado": "pendiente",
+   "racha": 20,
+   "pistas_dadas": 0,
+   "intentos": 170,
+   "pausa_hasta": 0,
+   "mochila_hecha": "2026-12-12 01:10",
+   "mochila_palabras": "listas, bpm, frecuencia",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA checklist antes de actuar: Orden: 1) Releo tarea y prueba. 2) Busco en mis diccionarios. 3) Conservo lo que ya pasó. 4) Nombres exactos. 5) py_compile. 6) Corro la prueba. 7) Mismo error",
+   "firma_n": 1,
+   "firma": "TypeError: f() takes N positional arguments but N was given",
+   "hist_apr": [
+    {
+     "codigo": "from notas import validar_entero\nimport numpy as np\nfrom notas import midi_a_nota\nfrom notas import notas\nfrom notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    try:\n        n = int(n)\n        return True, n\n    except ValueError:\n        return False, None\n\ndef leer_partitura(texto):\n    resultado = []\n    for token in texto.split():\n        nota_str, dur_str = token.split('/')\n        dur = int(dur_str)\n        if nota_str == 'R':\n            resultado.append({'nota': None, 'dur': dur})\n        else:\n            resultado.append({'nota': nota_a_midi(nota_str), 'dur': dur})\n    return resultado\n\n\ndef escribir_partitura(lista):\n    if not lista:\n        return ''\n    tokens = []\n    for item in lista:\n        nota = item['nota']\n        dur = item['dur']\n        if nota is None:\n            nombre = 'R'\n        else:\n            nombre = midi_a_nota(nota)\n        tokens.append(f\"{nombre}/{dur}\")\n    return ' '.join(tokens)\n\n\ndef a_tonos(lista, bpm):\n    # Returns list of tuples (frecuencia, ms)\n    if len(lista) < 3:\n        raise ValueError(\"lista must be at least three elements long\")\n    \n    frecuencia = [0] * len(lista)\n    ms = int(240000 / (bpm * 1.6))\n    \n    for i in range(len(lista)):\n        f_reciente = lista[i]\n        if f_reciente != 0:\n            frecuencia[i] += 1\n            ms -= divide_pasos(frecuencia[i], paso)\n        \n        if ms <= 0:\n            raise ValueError(\"lista must be at least three elements long\")\n    \n    return list(zip(frecuencia, ms))\n\n\ndef test_function():\n    print(a_tonos(['sample_data.csv'], 60))\n",
+     "firma": "ValueError: lista must be at least three elements long"
+    },
+    {
+     "codigo": "from notas import validar_entero\nimport numpy as np\nfrom notas import midi_a_nota\nfrom notas import notas\nfrom notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    if not isinstance(n, int) or n <= 0:\n        raise ValueError(\"nota must be a valid integer\")\n    return True\n\ndef leer_partitura(texto):\n    tokens = []\n    \n    for linea in texto.split('\\n'):\n        if len(linea.strip()) == 0:\n            continue\n        nota_a_midi, duracion = map(int, linea.strip().split())\n        \n        if not validar_entero(nota_a_midi) or not duracion <= 0:\n            raise ValueError(\"nota must be a valid integer and duración must be greater than zero\")\n        \n        tokens.append((f\"{nota_a_midi}/{duracion}\", True))\n    \n    return tokens\n\n\ndef escribir_partitura(lista):\n    if not lista:\n        return ''\n    tokens = []\n    for item in lista:\n        nota = item['nota']\n        dur = item['dur']\n        if nota is None:\n            nombre = 'R'\n        else:\n            nombre = midi_a_nota(nota)\n        tokens.append(f\"{nombre}/{dur}\")\n    return ' '.join(tokens)\n\n\ndef a_tonos(lista, bpm):\n    # Validate input: ensure that 'lista' has at least three elements and all entries are integers or floats.\n    if len(lista) < 3:\n        raise ValueError(\"lista must be at least three elements long\")\n    \n    frecuencia = []\n    ms = int(240000 / (bpm * 16))\n    silencio = [0] * ms\n    \n    for i, nota in enumerate(nota_a_midi(lista)):\n        if not validar_entero(nota):\n            raise ValueError(\"nota must be a valid integer\")\n        \n        frecuencia.append(f(240000 / (bpm * 16) + i))\n    \n    return frecuencia\n\n\ndef test_function():\n    texto = \"\"\"\nsample_data.csv\n\"\"\"\n    try:\n        print(leer_partitura_texto(texto))\n    except ValueError as e:\n        print(e)\n\n\ndef leer_partitura_texto(texto):\n    tokens = []\n    \n    for linea in texto.split('\\n'):\n        if len(linea.strip()) == 0:\n            continue\n        nota_a_midi, duracion = map(int, linea.strip().split())\n        \n        if not validar_entero(nota_a_midi) or not duracion <= 0:\n            raise ValueError(\"nota must be a valid integer and duración must be greater than zero\")\n        \n        tokens.append((f\"{nota_a_midi}/{duracion}\", True))\n    \n    return tokens\n",
+     "firma": "ValueError: lista must be at least three elements long"
+    },
+    {
+     "codigo": "from notas import validar_entero\nimport numpy as np\nfrom notas import midi_a_nota\nfrom notas import notas\nfrom notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    if not n:\n        raise ValueError(\"n must be a valid integer\")\n    \n    return n\n\ndef leer_partitura(texto):\n    datos = []\n    for linea in texto.splitlines():\n        nota, dur = linea.strip().split(',')\n        try:\n            nota = int(nota)\n            dur = int(dur)\n        except ValueError:\n            raise ValueError(\"Invalid value(s): n must be a valid integer\")\n        \n        if not (0 <= nota < 128):\n            raise ValueError(\"n must be between 0 and 127 inclusive\")\n\n        datos.append({'nota': nota, 'dur': dur})\n    return lista\n\n\ndef escribir_partitura(lista):\n    if not lista:\n        return ''\n    tokens = []\n    for item in lista:\n        nota = item['nota']\n        dur = item['dur']\n        if nota is None:\n            nombre = 'R'\n        else:\n            nombre = midi_a_nota(nota)\n        tokens.append(f\"{nombre}/{dur}\")\n    return ' '.join(tokens)\n\n\ndef a_tonos(lista, bpm):\n    if len(lista) < 3:\n        raise ValueError(\"lista must be at least three elements long\")\n    \n    frecuencia = []\n    ms = int(240000 / (bpm * 60))\n    \n    for i in range(len(lista)):\n        frecuencia.append(i + 1)\n        \n    return lista, frecuencia\n\n\ndef test_function():\n    print(a_tonos(['sample_data.csv'], 60))\n",
+     "firma": "ValueError: lista must be at least three elements long"
+    },
+    {
+     "codigo": "from notas import validar_entero\nfrom notas import validar_entero\nimport numpy as np\nfrom notas import midi_a_nota\nfrom notas import notas\nfrom notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    if not isinstance(n, float) and not isinstance(n, int):\n        raise ValueError(\"n must be an integer or a floating-point number\")\n    return n\n\ndef leer_partitura(texto):\n    tokens = texto.split(',')\n    lista = []\n    \n    for token in tokens:\n        if len(token) > 0 and token[0] == '-':\n            nota, dur = token.strip().split(' ', maxsplit=1)\n            try:\n                nota = float(nota)\n            except ValueError:\n                raise ValueError(\"Invalid note: \" + str(nota))\n            \n            lista.append({'nota': nota, 'dur': int(dur)})\n        else:\n            lista.append(None)\n\n    return lista\n\n\ndef escribir_partitura(lista):\n    if not lista:\n        return ''\n    tokens = []\n    for item in lista:\n        nota = item['nota']\n        dur = item['dur']\n        if nota is None:\n            nombre = 'R'\n        else:\n            nombre = midi_a_nota(nota)\n        tokens.append(f\"{nombre}/{dur}\")\n    return ' '.join(tokens)\n\n\ndef a_tonos(lista, bpm):\n    # Validate input: ensure that 'lista' is at least three elements long and all entries are integers or floats.\n    if len(lista) < 3:\n        raise ValueError(\"lista must be at least three elements long\")\n    \n    frecuencia = []\n    ms = int(240000 / (bpm * 60))\n    silencio = [frecuencia] * ms\n    \n    for i, nota in enumerate(lista):\n        if not isinstance(nota, float) and not isinstance(nota, int):\n            raise ValueError(\"lista must contain only floats or integers\")\n        \n        frecuencia.append(divide_pasos(paso(nota)) / 240000)\n    \n    return lista + silencio\n\n\ndef test_function():\n    print(a_tonos(['sample_data.csv'], 60))\n",
+     "firma": "ValueError: lista must be at least three elements long"
+    },
+    {
+     "codigo": "import numpy as np\nfrom notas import midi_a_nota\nfrom notas import notas\nfrom notas import validar_entero as entrada_valida\nfrom notas import validar_entero, split_into_parts\nfrom notas import validar_entero as f\nfrom notas import notas, validar_entero\nfrom notas import validar_entero, divide_pasos, suma_vectores, sum_vectores, split_into_parts\nfrom notas import validar_entero, nota_a_midi\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts, nota_a_midi\nfrom notas import nota_a_midi, validar_entero\nfrom notas import validar_entero, f, divide_pasos, suma_vectores, sum_vectores, split_into_parts\n# parteitura.py - Define, en el archivo top level y con sus nombres exactos, las funciones necesarias.\nimport os\n\ndef validar_entero(n):\n    if not isinstance(n, int):\n        raise ValueError(\"n must be an integer\")\n    \n    return n\n\ndef leer_partitura(texto):\n    tokens = texto.split()\n    valid_frequencies = [f(x) for x in range(4, 9)]\n    \n    if len(tokens) != len(valid_frequencies):\n        raise ValueError(\"Tokens and frequencies lists do not match\")\n\n    return [(valid_freq / ms).round(2) for valid_freq in valid_frequencies]\n\n\ndef escribir_partitura(lista):\n    if not lista:\n        return ''\n    tokens = []\n    for item in lista:\n        nota = item['nota']\n        dur = item['dur']\n        if nota is None:\n            nombre = 'R'\n        else:\n            nombre = midi_a_nota(nota)\n        tokens.append(f\"{nombre}/{dur}\")\n    return ' '.join(tokens)\n\n\ndef a_tonos(lista, bpm):\n    # Convert BPM to milliseconds for easier calculation\n    ms = int(240000 / (bpm * 60))\n    \n    # Validate and convert frequencies if necessary\n    valid_frequencies = [f(x) for x in lista]\n    if not all(isinstance(freq, float) or isinstance(freq, int) for freq in valid_frequencies):\n        raise ValueError(\"All elements must be integers.\")\n        \n    return [(valid_freq / ms).round(2) for valid_freq in valid_frequencies]\n\n\ndef main():\n    n = int(input(\"Enter a note (e.g., 'C4'): \"))\n    \n    if validar_entero(n):\n        print(leer_partitura(texto))\n    else:\n        raise ValueError(\"Invalid note\")\n",
+     "firma": "TypeError: f() takes N positional arguments but N was given"
+    }
+   ],
+   "ult": "salida='' error='no se guardó: falta la función a_tonos(...) en la respuesta'",
+   "fallos_ciclo": 20,
+   "tope_n": 1,
+   "tope_clave": "checker:no se guardó: falta la función a_tonos(.",
+   "est_n": 1,
+   "est_clase": "checker:no se guardó: falta la función a_tonos(.",
+   "micro_on": true,
+   "micro_sig": "a_tonos",
+   "micro_hechas": [],
+   "web_firma": "no se guardó: falta la función a_tonos(...) en la respuesta",
+   "pistas": [],
+   "micro_vuelta": 123,
+   "micro_div_vuelta": 120,
+   "estrategia": "nube_otro_enfoque",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada",
+    "nube_otro_enfoque"
+   ],
+   "est_desde": "2026-12-12 13:05",
+   "est_vistas": [
+    "NORMA modelo local: Mi motor local es Qwen2.5-0.5B (~/waix/models/qwen0.5.gguf) ",
+    "Error tip: motivo: checker FALLA sin detalle Fix: Esc.1 mejora_detector_vr_2 pas",
+    "modulos.listar(ruta='modulos.json'): ruta='modulos.json') -> sorted list of name",
+    "Error tip: A dict key does not exist. Fix: Use d.get(key, default) or check 'key"
+   ],
+   "pausa_motivo": "12/12 11:19: 30 intentos fallidos; último error: ValueError: lista must be at least three elements long",
+   "pausas_intentos_n": 5,
+   "firma_pedida": "ValueError: lista must be at least three elements long",
+   "autopista_pista": "TypeError: object of type 'int' has no len()?: > ># Logistic Regression # Importing the libraries import numpy as np import matplotlib.pyplot as plt import pandas as pd # Importing the dataset dataset = pd.read_csv('Loan",
+   "autopista_ultima": "TypeError: object of type 'int' has no len()?: > ># Logistic Regression # Importing the libraries import numpy as np import matplotlib.pyplot as plt import pandas as pd # Importing the dataset dataset = pd.read_csv('Loan",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "hist_err": [
+    "ValueError: lista must be at least three elements long",
+    "ValueError: lista must be at least three elements long",
+    "ValueError: lista must be at least three elements long",
+    "ValueError: lista must be at least three elements long",
+    "ValueError: lista must be at least three elements long",
+    "TypeError: f() takes N positional arguments but N was given"
+   ],
+   "tope_ultimo": "2026-12-12 13:00",
+   "est_nube_dia": "2026-12-12",
+   "est_nube_desde": "2026-12-12 13:05|0"
+  }
+ ],
+ "ult_t": 1797092797.146008
+}

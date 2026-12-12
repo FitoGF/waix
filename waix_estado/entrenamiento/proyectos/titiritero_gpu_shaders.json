@@ -1,0 +1,167 @@
+{
+ "slug": "titiritero_gpu_shaders",
+ "nombre": "Titiritero GPU: shaders propios (float32)",
+ "urgente": false,
+ "creado": "2026-11-29T09:14:39-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.8,
+ "dir": "~/waix/work/proyecto_titiritero_gpu_shaders",
+ "chat_claves": [
+  "controladores",
+  "titiritero",
+  "GPU",
+  "shaders",
+  "float32",
+  "Vulkan"
+ ],
+ "leccion": "No puedo cambiar el driver del sistema sin root; sí puedo escribir mis propios programas de GPU en float32, como un titiritero.",
+ "pedido": "FitoGF 29/11 09:07 (sin Para=ambos): Entonces WAIX va a tener que crear sus propios controladores como buen titiritero",
+ "nota_mentor": "2026-11-29T09:14:39-03:00 COMPOSER: proyecto de aprendizaje (no root). Alineado con respuesta grok 09:09. Sin UI.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe gpu_modo.py con elegir_precision(soporta_16bit:bool)->str: 'float16' si True, si no 'float32'.",
+   "archivo": "gpu_modo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from gpu_modo import elegir_precision as e\nok=(e(True)=='float16' and e(False)=='float32')\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "El Pixel no tiene float16 Vulkan; hay que caer a float32.",
+   "pistas": [
+    "if soporta_16bit: return 'float16'"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-12-06 00:38",
+   "mochila_palabras": "Precision, Soporte y_16bit, float16.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\nbuiltins.round(number, ndigits=None): Round a number to a given precision in decimal digits. e.g. round(4)  # -> 4",
+   "firma_n": 1,
+   "firma": "falta elegir_precision en gpu_modo.py; tu archivo define: nada; escribe def elegir_precision( arriba del todo, sin clase",
+   "hist_apr": [
+    {
+     "codigo": "# gpu_modo.py\n\nimport os  # Guardo_archivo importamos os y lo guardo como archivo nuevo 'salida.txt'\nexiste = os.path.isfile('datos.txt')\n\nif not existe:\n    with open('salida.txt', 'w', encoding='utf-8') as _f:\n        _f.write(\"Escribo en la salida.txt\")\nelse:\n    print(\"El archivo datos.txt ya está cargado.\")\n",
+     "firma": "falta elegir_precision en gpu_modo.py; tu archivo define: nada; escribe def elegir_precision( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-super-vl:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe shader_plan.py con plan_compute(n_elementos, precision)->dict con keys n, precision, trabajo='compute'. n<=0 → ValueError.",
+   "archivo": "shader_plan.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from shader_plan import plan_compute as p\nok=(p(8,'float32')=={'n':8,'precision':'float32','trabajo':'compute'})\ntry:\n p(0,'float32'); ok=False\nexcept ValueError:\n pass\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Titiritero: planificar un programita de GPU antes de ejecutarlo.",
+   "pistas": [
+    "if n<=0: raise ValueError"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-12-06 00:42",
+   "mochila_palabras": "python, dictionary, search",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "ult": "salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe kernel_fake.py con sumar_vectores(a,b)->list[float]: suma elemento a elemento; largos distintos → ValueError.",
+   "archivo": "kernel_fake.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from kernel_fake import sumar_vectores as s\nok=(s([1,2],[3,4])==[4.0,6.0])\ntry:\n s([1],[1,2]); ok=False\nexcept ValueError:\n pass\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Simular en CPU lo que haría un compute shader 32-bit (sin root, sin tocar el driver del sistema).",
+   "pistas": [
+    "float(x)+float(y)"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-12-06 00:46",
+   "mochila_palabras": "python,suma,list float ,ValueError",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "# kernel_fake.py\n\ndef sumar_vectores(a,b):\n    return [a[i] + b[i] for i in range(len(a))]\n\ndef suma_elemento_a_elemento(lista):\n    return list(map(lambda x: x[0], lista))\n\nif __name__ == \"__main__\":\n    print(sumar_vectores([1,2],[3,4]))\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-lightning:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 4,
+   "tarea": "Escribe titiritero_gpu.py con puede_acelerar(precision, tiene_vulkan)->bool: True solo si tiene_vulkan y precision=='float32' (en este Pixel no confiamos en float16).",
+   "archivo": "titiritero_gpu.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from titiritero_gpu import puede_acelerar as p\nok=(p('float32',True) is True and p('float16',True) is False and p('float32',False) is False)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Regla del teléfono: sin root no cambiamos el driver; sí usamos compute 32-bit si hay Vulkan.",
+   "pistas": [
+    "return bool(tiene_vulkan) and precision=='float32'"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-12-06 00:50",
+   "mochila_palabras": "precision, tiene_vulkan, acelerar",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cuerpo: Mi cuerpo es el Pixel 4 XL: batería, temperatura, RAM y disco. Lo cuido: entreno solo en reposo, con batería y RAM suficientes, y paro si se calienta.\nNORMA lora: No entreno ni activo un LoRA por mi cuenta. lora_local.py solo guarda ejemplos candidatos en lora_local_candidatos.jsonl.\nbuiltins.round(number, ndigits=None): Round a number to a given precision in decimal digits. e.g. round(4)  # -> 4",
+   "firma_n": 1,
+   "firma": "ModuleNotFoundError: No module named 'puede_acelerar",
+   "hist_apr": [
+    {
+     "codigo": "# Titiritero_gpu.py\n\nimport os, sys\nsys.path.append('titiritero_gpu_shaders')\n\nfrom puede_acelerar import elegir_precision, float16\n\n\ndef elegir_precision(soporta_16bit):\n    if soporta_16bit:\n        return 'float16'\n    else:\n        return None\n",
+     "firma": "ModuleNotFoundError: No module named 'puede_acelerar"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-lightning:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  }
+ ],
+ "ult_t": 1796529041.4200244,
+ "completado_t": 1796529096.7383397,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1796529217.0423114,
+  "nota": "4 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1796529217.0490196,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ }
+}

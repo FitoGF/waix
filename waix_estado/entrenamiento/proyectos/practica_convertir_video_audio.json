@@ -1,0 +1,91 @@
+{
+ "slug": "practica_convertir_video_audio",
+ "nombre": "Práctica: convertir formatos de video y de audio",
+ "prioridad": 1.36,
+ "urgente": false,
+ "pedido": "Aprender a pasar videos de un formato a otro (mp4 a mkv, avi o webm) y audios de un formato a otro (wav a mp3, ogg, flac o m4a) con ffmpeg.",
+ "creado": 1794919098.2634373,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T09:40-03:00 grok-bot: práctica nueva (pedido de FitoGF, Consejo 17/11 09:36: faltaba convertir video y audio).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe convertir_media.py con convertir(entrada, salida) que use ffmpeg (con subprocess) para convertir un video o un audio al formato que indique la extensión de la salida. Videos: .mkv, .avi o .webm (con imagen y sonido). Audios: .mp3, .ogg, .flac o .m4a (solo sonido). Sobrescriba la salida si ya existe (-y), pero nunca toque el archivo original.",
+   "archivo": "convertir_media.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,subprocess,tempfile,json\nimport convertir_media as x\nd=tempfile.mkdtemp()\nok=True\ndef info(r):\n    o=subprocess.run([\"ffprobe\",\"-v\",\"error\",\"-show_streams\",\"-show_format\",\"-of\",\"json\",r],capture_output=True,text=True).stdout\n    return json.loads(o or \"{}\")\ntry:\n    v=os.path.join(d,\"video.mp4\")\n    subprocess.run([\"ffmpeg\",\"-v\",\"error\",\"-y\",\"-f\",\"lavfi\",\"-i\",\"testsrc=size=160x120:rate=10:duration=3\",\"-f\",\"lavfi\",\"-i\",\"sine=frequency=440:duration=3\",\"-c:v\",\"mpeg4\",\"-c:a\",\"aac\",\"-shortest\",v],check=True)\n    a=os.path.join(d,\"sonido.wav\")\n    subprocess.run([\"ffmpeg\",\"-v\",\"error\",\"-y\",\"-f\",\"lavfi\",\"-i\",\"sine=frequency=330:duration=3\",a],check=True)\n    tv=os.path.getsize(v); ta=os.path.getsize(a)\n    casos=[(v,\"mkv\",\"matroska\",[\"video\",\"audio\"]),(v,\"avi\",\"avi\",[\"video\",\"audio\"]),(v,\"webm\",\"webm\",[\"video\",\"audio\"]),\n           (a,\"mp3\",\"mp3\",[\"audio\"]),(a,\"ogg\",\"ogg\",[\"audio\"]),(a,\"flac\",\"flac\",[\"audio\"]),(a,\"m4a\",\"m4a\",[\"audio\"])]\n    for ent,ext,fmt,tipos in casos:\n        s=os.path.join(d,\"salida.\"+ext)\n        x.convertir(ent,s)\n        i=info(s)\n        t=sorted(st.get(\"codec_type\") for st in i.get(\"streams\",[]))\n        f=i.get(\"format\",{})\n        dur=float(f.get(\"duration\",0))\n        ok=ok and t==sorted(tipos) and fmt in f.get(\"format_name\",\"\") and 2.5<dur<3.6\n    ok=ok and os.path.getsize(v)==tv and os.path.getsize(a)==ta\nexcept Exception as e:\n    ok=False\nprint(\"OK\" if ok else \"FALLA\")\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): trabaje solo en el directorio de este proyecto. Todo funciona sin internet. Nunca borre ni sobrescriba el archivo original. Cambiar la extensión o copiar el archivo NO lo convierte: hay que pasarlo por ffmpeg.",
+   "pistas": [
+    "Use subprocess.run([...], check=True) con una lista, no un texto con comillas.",
+    "Comando base: ffmpeg -y -i entrada salida. ffmpeg elige el formato y los códecs por la extensión.",
+    "Si un formato falla, elija el códec: .webm con -c:v libvpx -c:a libopus; .m4a con -c:a aac; .mp3 con -c:a libmp3lame; .ogg con -c:a libvorbis."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 24,
+   "firma_n": 2,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "import os\n\ndef convertir_media(entrada, salida):\n    if not entrada.endswith('.mkv') and not entrada.endswith('.avi'):\n        return \"La extensión del archivo no es válida: .mkv o .avi.\"\n    \n    # Convertir el video al formato mkv con ffmpeg\n    try:\n        os.system(f\"ffmpeg -i {entrada} -c:v libvpx -b:v 1M {saldas}.mkv\")\n        return \"El video ha sido convertido y guardado como mkv.\"\n    except Exception as e:\n        return f\"Error: {e}\"\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "import os\n\ndef convertir_media(entrada, salida):\n    if not entrada.endswith('.mkv') and not entrada.endswith('.avi'):\n        return \"La extensión del archivo no es válida: .mkv o .avi.\"\n    \n    # Convertir el video al formato mkv con ffmpeg\n    try:\n        os.system(f\"ffmpeg -i {entrada} -c:v libvpx -b:v 1M {saldas}.mkv\")\n        return \"El video ha sido convertido y guardado como mkv.\"\n    except Exception as e:\n        return f\"Error: {e}\"\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\n\ndef convertir_media(entrada, salida):\n    if not entrada.endswith('.mkv') and not entrada.endswith('.avi'):\n        return \"La extensión del archivo no es válida: .mkv o .avi.\"\n\n    # Convertir el video al formato mkv con ffmpeg\n    try:\n        os.system(f\"ffmpeg -i {entrada} -c:v libvpx -b:v 1M {saldas}.mkv\")\n        return \"El video ha sido convertido y guardado como mkv.\"\n    except Exception as e:\n        return f\"Error: {e}\"\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "import os\n\ndef convertir_media(entrada, salida):\n    if not entrada.endswith('.mkv') and not entrada.endswith('.avi'):\n        return \"La extensión del archivo no es válida: .mkv o .avi.\"\n    \n    # Convertir el video al formato mkv con ffmpeg\n    try:\n        os.system(f\"ffmpeg -i {entrada} -c:v libvpx -b:v 1M {saldas}.mkv\")\n        return \"El video ha sido convertido y guardado como mkv.\"\n    except Exception as e:\n        return f\"Error: {e}\"\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\n\ndef convertir_media(entrada, salida):\n    if not entrada.endswith('.mkv') and not entrada.endswith('.avi'):\n        return \"La extensión del archivo no es válida: .mkv o .avi.\"\n    \n    # Convertir el video al formato mkv con ffmpeg\n    try:\n        os.system(f\"ffmpeg -i {entrada} -c:v libvpx -b:v 1M {saldas}.mkv\")\n        return \"El video ha sido convertido y guardado como mkv.\"\n    except Exception as e:\n        return f\"Error: {e}\"\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_hasta": 0,
+   "autopista_pista": "Is there a pandas function that can help me to turn a column values in new rows?",
+   "autopista_ultima": "Is there a pandas function that can help me to turn a column values in new rows?",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Copia y compilo la función convertir_media.py",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Prueba con una imagen y un audio en los archivos mkv, avi y webm.",
+     "estado": "ok"
+    }
+   ],
+   "aviso_tope_intentos_dia": false
+  }
+ ],
+ "leccion": "Convertir un video o un audio es pasarlo por ffmpeg a un archivo nuevo; cambiar la extensión o copiarlo no lo convierte, y el original no se toca.",
+ "ult_t": 1795062145.0787735,
+ "nota_pausa_intentos": "",
+ "completado_t": 1795062206.3430939,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "pausa": false,
+ "rescate_intentos_dia": "2026-11-20",
+ "pausa_hasta": 0,
+ "detenido_manual": false
+}

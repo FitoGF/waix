@@ -1,0 +1,51 @@
+# Política de gemini-waix-1 (turno automático, --approval-mode yolo). 11/11, cambio del usuario 15:45:
+# facultades de mentor (comandos, pruebas, ejercicios, editar proyectos con .bak, pistas y canal),
+# con prohibiciones duras. Nivel «usuario» (--policy): gana a la regla yolo «allow *».
+
+# 1) Comandos prohibidos en la shell: borrar, matar por nombre, instalar, root, push.
+[[rule]]
+toolName = "run_shell_command"
+argsPattern = "(?:^|[\\s;&|(`\"]|\\\\n)(?:rm|rmdir|unlink|shred|pkill|pgrep|killall|pkg|apt|apt-get|dpkg|npm|npx|yarn|su|sudo|tsu|dd|mkfs|reboot|setprop|fastboot|adb)(?:\\s|\"|;|&|\\||$)"
+decision = "deny"
+priority = 990
+denyMessage = "Prohibido para gemini-waix-1: borrar, matar por nombre, instalar, root (rm, rmdir, pkill, pgrep, killall, pkg, apt, npm, su...)."
+
+[[rule]]
+toolName = "run_shell_command"
+argsPattern = "(?:pip3?|python3?\\s+-m\\s+pip)\\s+(?:install|uninstall)|git\\s+(?:push|clean|rm\\b|reset\\s+--hard|checkout\\s+--|add\\s+(?:-A|--all|\\.(?:\\s|\"|$)))|-delete\\b|-exec\\s+rm|xargs\\s+rm|truncate\\s|>\\s*/dev/sd|printenv|GEMINI_API_KEY|xargs[^|;&\"]*\\skill"
+decision = "deny"
+priority = 990
+denyMessage = "Prohibido para gemini-waix-1: pip install, git push/clean/reset --hard/add -A, borrar con find, leer variables de entorno."
+
+# 2) kill solo con PID exacto: kill [-15|-9|-TERM|-KILL] <números>. (Sin lookahead: Gemini CLI no lo acepta.)
+[[rule]]
+toolName = "run_shell_command"
+argsPattern = "(?:^|[\\s;&|(`\"]|\\\\n)kill\\s+(?:[^0-9\\s-]|-(?:[^19TK\\s]|1[^5]|15\\S|9\\S|T(?:[^E]|E[^R]|ER[^M]|ERM\\S)|K(?:[^I]|I[^L]|IL[^L]|ILL\\S))|-\\S+\\s+[^0-9]|[0-9]+[^0-9\\s;&|\"\\\\]|-\\S+\\s+[0-9]+[^0-9\\s;&|\"\\\\])"
+decision = "deny"
+priority = 990
+denyMessage = "kill solo con PID exacto en números (kill 12345)."
+
+# 3) Secretos: ninguna herramienta puede tocarlos.
+[[rule]]
+toolName = "*"
+argsPattern = "ayuda_enlace|\\.bashrc|\\.bash_history|\\.ssh|rclone|gemini-credentials|google_accounts|\\.gemini/|telegram\\.json|keys\\.env|id_ed25519|id_rsa|\\.waix/vault|b[oó]veda"
+decision = "deny"
+priority = 995
+denyMessage = "Archivo secreto: prohibido para gemini-waix-1."
+
+# 4) Escritura directa (write_file/replace) prohibida en el canal, las pistas, la configuración y el código base:
+#    canal.md y para_mentor.md solo se agregan con «cat >> archivo <<'EOF'».
+[[rule]]
+toolName = ["write_file", "replace"]
+argsPattern = "canal\\.md|para_mentor\\.md|GEMINI\\.md|gemini_politica|turno_gemini|/waix/bin/|/waix/models/|/waix/boot/|/home/\\.termux/|/files/usr/"
+decision = "deny"
+priority = 990
+denyMessage = "Ahí no se escribe con write_file/replace: canal.md y para_mentor.md se agregan con cat >>; el código base y la configuración no los edita gemini-waix-1."
+
+# 5) canal.md y para_mentor.md: solo se agrega al final (>>). Nada de sed -i, perl -i, >, tee sin -a, mv o cp encima.
+[[rule]]
+toolName = "run_shell_command"
+argsPattern = "(?:sed|perl)\\s+-[a-zA-Z]*i[^\"]*(?:canal|para_mentor)\\.md|(?:^|[^>0-9&])>\\s*[^\\s>\"]*(?:canal|para_mentor)\\.md|tee\\s+(?!-a)[^|;&\"]*(?:canal|para_mentor)\\.md|(?:mv|cp)\\s[^;&|\"]*(?:canal|para_mentor)\\.md\\s*(?:\"|;|&|\\||\\\\n|$)|truncate[^\"]*(?:canal|para_mentor)"
+decision = "deny"
+priority = 990
+denyMessage = "canal.md y para_mentor.md solo se agregan con cat >> (no sed -i, >, tee, mv ni cp encima)."

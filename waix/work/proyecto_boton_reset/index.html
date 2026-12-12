@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Waix</title>
+<style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --ok: #22c55e;
+  --warn: #eab308;
+  --bad: #ef4444;
+  --border: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--border); }
+header h1 { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.state-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); transition: background 0.3s; }
+.top-actions { display: flex; gap: 8px; }
+.btn-top { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
+.btn-top.active { background: var(--accent); }
+
+/* Backstage overlay */
+#backstage { display: none; flex-direction: column; flex: 1; background: var(--bg); overflow: hidden; }
+#backstage.on { display: flex; }
+#bs-log { flex: 1; overflow-y: auto; padding: 12px; font-family: monospace; font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; }
+.bs-line { background: var(--card); padding: 6px 8px; border-radius: 4px; border-left: 3px solid var(--border); word-break: break-all; }
+.bs-line.start { border-left-color: var(--accent); }
+.bs-line.model { border-left-color: var(--ok); }
+.bs-line.tool { border-left-color: var(--warn); }
+.bs-line.exec, .bs-line.code { border-left-color: #a855f7; }
+.bs-line.diff { border-left-color: #06b6d4; }
+.bs-line.error { border-left-color: var(--bad); }
+.bs-line.fondo, .bs-line.sesion, .bs-line.prioridad { border-left-color: #f59e0b; }
+.bs-line.ejercicio_ok { border-left-color: #22c55e; }
+.bs-line.ejercicio_fallo { border-left-color: #ef4444; }
+.bs-line.proyecto, .bs-line.watchdog { border-left-color: #3b82f6; }
+.bs-body { margin-top: 4px; background: #090d16; padding: 6px; border-radius: 4px; white-space: pre-wrap; font-size: 0.75rem; color: #cbd5e1; max-height: 200px; overflow-y: auto; }
+.diff-add { color: var(--ok); }
+.diff-del { color: var(--bad); }
+
+/* Chat UI */
+#chat-view { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+#chat-view.off { display: none; }
+#log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.4; word-break: break-word; font-size: 0.95rem; }
+.msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+.msg .msg-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:8px; width:100%; clear:both; }
+.msg .spk { background:none; border:none; color:#4da6ff; font-size:15px; cursor:pointer; padding:2px 0 0; display:inline-block; }
+.msg.bot { background: var(--card); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid var(--border); }
+.msg pre { background: #090d16; padding: 8px; border-radius: 6px; overflow-x: auto; margin-top: 6px; font-family: monospace; font-size: 0.85rem; }
+.msg code { font-family: monospace; }
+
+/* Input & Toolbar */
+.toolbar { display: flex; gap: 8px; padding: 8px 16px; background: var(--card); border-top: 1px solid var(--border); overflow-x: auto; }
+.chip { background: var(--border); border: none; color: var(--text); padding: 6px 12px; border-radius: 16px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
+.chip.active { background: var(--accent); }
+.input-bar { display: flex; padding: 12px 16px; background: var(--card); gap: 8px; align-items: flex-end; }
+textarea { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 8px; resize: none; font-family: inherit; font-size: 0.95rem; max-height: 120px; outline: none; }
+textarea:focus { border-color: var(--accent); }
+.btn-send { background: var(--accent); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+
+/* Progress / Bar */
+#work { display: none; background: #1e3a8a; color: #93c5fd; padding: 6px 16px; font-size: 0.85rem; align-items: center; justify-content: space-between; }
+#work.on { display: flex; }
+.bar { height: 2px; width: 100%; background: transparent; position: relative; overflow: hidden; }
+.bar.alive::after { content: ''; position: absolute; top:0; left:0; height:100%; width:30%; background: var(--accent); animation: slide 1.5s infinite linear; }
+@keyframes slide { 0% { left: -30%; } 100% { left: 100%; } }
+
+/* Arreglo para botones superiores fuera de marco */
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 65%;
+  justify-content: flex-end;
+}
+.btn-top {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+/* margen consejo 15/11 */
+#consejoLista > div { min-width:0; overflow-wrap:anywhere; word-break:break-word; }
+#consejoLista code { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-all; }
+</style>
+
+<style>
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-container input {
+  width: 100%;
+  padding-right: 40px !important;
+}
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #aaa;
+  padding: 4px;
+}
+.password-toggle:hover {
+  color: #fff;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1><div class="state-dot" id="stateDot"></div><span id="ahorroBadge" style="display:none; margin-left:8px; padding:2px 8px; background:var(--warn); color:#000; border-radius:12px; font-size:0.75rem; cursor:pointer;" onclick="toggleAhorro()" title="Toca para activar/desactivar modo ahorro">🔋 Ahorro</span><img src="/avatar.png" alt="Waix" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--accent);box-shadow:0 0 6px rgba(56,189,248,0.4);">Waix</h1>
+  <div class="top-actions">
+    <button class="btn-top" onclick="openConfigModal()" data-i18n="config">⚙️ Config</button>
+    <div class="dropdown" style="position: relative; display: inline-block;">
+      <button class="btn-top" onclick="toggleMenuDropdown()">☰ Menú</button>
+      <div id="topDropdownContent" style="display: none; position: absolute; right: 0; background: var(--card); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 100; min-width: 140px; padding: 6px; flex-direction: column; gap: 4px;">
+        <button class="btn-top" onclick="openVault(); toggleMenuDropdown();" style="width: 100%%; text-align: left;">🔐 Bóveda</button>
+        <button class="btn-top" onclick="openCuentas(); toggleMenuDropdown();" style="width: 100%%; text-align: left;">👤 Cuentas</button>
+        <button class="btn-top" onclick="openConsejo(); toggleMenuDropdown();" style="width: 100%%; text-align: left;">🧑‍🏫 Consejo de mentores</button>
+        <button class="btn-top" id="btnBs" onclick="toggleBackstage(); toggleMenuDropdown();" data-i18n="backstage" style="width: 100%%; text-align: left;">🎭 Backstage</button>
+        <button class="btn-top" onclick="fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text:'/entrenar', src:'ui'})}).then(r=>r.json()).then(d=>alert(d.reply||'Entrenamiento iniciado')).catch(e=>alert('Error: '+e)); toggleMenuDropdown();" style="width: 100%%; text-align: left;">🏋️ Entrenar</button>
+        <button class="btn-top" id="btnAhorro" onclick="toggleAhorro(); toggleMenuDropdown();" style="width: 100%%; text-align: left;">🔋 Modo ahorro</button>
+      </div>
+    </div>
+    <button class="btn-top" onclick="location.reload()" data-i18n="reload">🔄 Recargar</button>
+  </div>
+</header>
+
+<div id="work">
+  <span id="workLabel">Trabajando…</span>
+  <span id="workTimer">0s</span>
+</div>
+<div class="bar" id="bar"></div>
+
+<!-- Backstage view -->
+<div id="backstage">
+  <div style="display:flex; background:var(--card); border-bottom:1px solid var(--border); padding:8px; gap:8px;">
+    <button class="chip active" id="bsTabLog" onclick="switchBsTab('log')">📋 Eventos</button>
+    <button class="chip" onclick="if(confirm('¿Reiniciar Waix?')) fetch('/api/reset',{method:'POST'}).then(r=>r.text()).then(t=>alert(t))">🔄 Reiniciar Waix</button>
+    <button class="chip" id="bsTabCode" onclick="switchBsTab('code')">💻 Código</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;padding:6px 12px 0;background:var(--card);font-size:0.75rem;"><button class="chip" id="btnOptimizar" onclick="optimizarTel()">⚡ Optimizar</button><button class="chip" id="btnHerr" onclick="herrToggle()">🧰 Herramientas</button><span id="optRes" style="opacity:.75"></span></div>
+  <div id="bsHerr" style="display:none; max-height:55vh; overflow-y:auto; flex-shrink:0; padding:8px 12px 16px; background:var(--card); border-bottom:1px solid var(--border); font-size:0.75rem; line-height:1.4;">
+    <div id="herrEstado" style="opacity:.8; margin-bottom:6px;">Revisando…</div>
+    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+      <button class="chip" id="herrAlt" onclick="herrAlternar()">🔁 Opciones de desarrollo</button>
+      <button class="chip" id="herrSinWifi" onclick="herrAcc('encender_sin_wifi', '¿Encender la depuración inalámbrica sin otro wifi? Encienda antes el «Punto de acceso» (compartir internet). Nadie tiene que conectarse.')">📶 Encender sin wifi</button>
+      <button class="chip" onclick="herrApps()">📊 Uso por app</button>
+      <button class="chip" onclick="herrVig()">👁️ Vigilar apps</button>
+      <button class="chip" onclick="herrAcc('abrir_dev')">🛠️ Opciones de desarrollo</button>
+      <button class="chip" onclick="herrAcc('abrir_wifi')">📶 Wi-Fi</button>
+      <button class="chip" onclick="herrAcc('abrir_bateria')">🔋 Batería</button>
+      <button class="chip" onclick="herrAcc('abrir_app_waix')">📱 App Waix</button>
+      <button class="chip" onclick="herrAcc('abrir_ajustes')">⚙️ Ajustes</button>
+    </div>
+    <div id="herrRes" style="margin-top:6px; opacity:.85;"></div>
+    <div id="herrApps" style="display:none; margin-top:6px;"></div>
+    <div id="herrVig" style="display:none; margin-top:6px;"></div>
+  </div>
+  <div id="bsRecursos" style="display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; padding:8px 12px; background:var(--card); border-bottom:1px solid var(--border); font-size:0.75rem;"><span style="opacity:.7">Cargando uso de recursos…</span></div>
+  <div id="bsRecDet" style="display:none; padding:6px 12px 8px; background:var(--card); border-bottom:1px solid var(--border); font-size:0.72rem; line-height:1.4;"></div>
+  <div id="bs-log" style="flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:6px;"></div>
+  <div id="bs-code-view" style="flex:1; display:none; flex-direction:column; overflow:hidden;">
+    <div style="padding:8px; background:var(--card); display:flex; gap:6px; align-items:center;">
+      <select id="codeFileSelect" onchange="loadCodeFile()" style="background:var(--bg); color:var(--text); border:1px solid var(--border); padding:4px; border-radius:4px; max-width:70%%;">
+        <option value="">Cargando lista…</option>
+      </select>
+      <button class="chip" onclick="loadCodeFile()" style="padding:4px 8px; font-size:0.8rem;">🔄 Refrescar</button>
+    </div>
+    <pre id="codeContent" style="flex:1; margin:0; padding:12px; background:#090d16; color:#cbd5e1; overflow:auto; font-family:monospace; font-size:0.8rem;">Seleccioná un archivo...</pre>
+  </div>
+</div>
+
+<!-- History view -->
+<div id="history-view" style="display:none; position:fixed; inset:48px 0 0 0; background:var(--bg); z-index:90; flex-direction:column; overflow:hidden;">
+  <div style="padding:8px 12px; background:var(--card); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+    <span style="font-weight:600; color:var(--fg);">📜 Historial de conversación</span>
+    <button class="chip" onclick="closeHistory()">✕ Cerrar</button>
+  </div>
+  <div id="history-content" style="flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px;"></div>
+</div>
+<!-- Chat view -->
+<div id="chat-view">
+  <div id="log"></div>
+  <div id="attachInfo" style="display:none;padding:4px 12px;font-size:12px;color:var(--muted)"></div>
+  <div class="toolbar">
+    <button class="chip" id="chipHive" onclick="toggleHive()" data-i18n="hive">🐝 Colmena</button>
+    <button class="chip" onclick="clearChat()" data-i18n="clear">🧹 Limpiar chat</button>
+    <button class="chip" onclick="openHistory()" data-i18n="history">📜 Historial</button>
+    <!-- 16/11/2026 FitoGF pidió quitar el botón Hablar: <button class="chip" onclick="speakLastMessage()" data-i18n="speak">🗣️ Hablar</button> -->
+  </div>
+  <div class="input-bar">
+    <button class="btn-send" id="clip" type="button" title="Adjuntar" style="background:none;font-size:20px">📎</button>
+    <input id="file" type="file" accept="image/*,audio/*,video/*" style="display:none">
+    <textarea id="inp" rows="1" placeholder="Escríbele a Waix..." oninput="autoResize(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submitText();}"></textarea>
+    <button class="btn-send" onclick="submitText()" title="Enviar">➤</button>
+    <button class="btn-send" id="btnLive" onclick="toggleLiveMode()" title="🎙️ Live" style="background:var(--border);font-size:18px">🎙️</button>
+  </div>
+</div>
+
+<script>
+let t0 = 0, lastUiVer = 0;
+const inp = document.getElementById('inp');
+const log = document.getElementById('log');
+const work = document.getElementById('work');
+const workLabel = document.getElementById('workLabel');
+const workTimer = document.getElementById('workTimer');
+const bar = document.getElementById('bar');
+const backstage = document.getElementById('backstage');
+const chatView = document.getElementById('chat-view');
+const btnBs = document.getElementById('btnBs');
+const bsLog = document.getElementById('bs-log');
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function toggleBackstage() {
+  const isOpen = backstage.classList.toggle('on');
+  chatView.classList.toggle('off', isOpen);
+  btnBs.classList.toggle('active', isOpen);
+  if (isOpen) bsLog.scrollTop = bsLog.scrollHeight;
+  if (isOpen) pollRecursos();
+}
+
+let hive = false;
+function toggleHive() {
+  hive = !hive;
+  document.getElementById('chipHive').classList.toggle('active', hive);
+}
+
+async function api(url, opts) {
+  const r = await fetch(url, opts);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+function escapeHtml(str) {
+  return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// 16/11 (pedido de FitoGF): barra de uso de recursos en el Backstage
+let _recAbierto = '';  // 16/11 (pedido de FitoGF): tocar un recurso muestra más detalles
+function _recToggle(k) { _recAbierto = (_recAbierto === k) ? '' : k; pollRecursos(); }
+async function _recDetalle() {
+  const box = document.getElementById('bsRecDet'); if (!box) return;
+  if (!_recAbierto) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  box.style.display = 'block';
+  if (!box.innerHTML) box.innerHTML = '<span style="opacity:.7">Cargando detalles…</span>';
+  try {
+    const d = await api('/api/recursos/detalle?r=' + _recAbierto);
+    box.innerHTML = (d.lineas || []).map(l => '<div>' + escapeHtml(l) + '</div>').join('') + '<div style="opacity:.6;margin-top:4px">Toque de nuevo la barra para cerrar.</div>';
+  } catch (e) { box.innerHTML = '<span style="opacity:.7">No pude cargar los detalles ahora.</span>'; }
+}
+function _recBar(nom, pct, txt, k) {
+  if (pct === undefined || pct === null) return '';
+  const c = pct >= 90 ? '#ef4444' : (pct >= 70 ? '#f59e0b' : '#22c55e');
+  const ab = (k && _recAbierto === k);
+  return '<div title="Toque para ver más detalles" onclick="_recToggle(\'' + k + '\')" style="cursor:pointer;' + (ab ? 'outline:1px solid var(--border);border-radius:4px;padding:2px' : '') + '"><div style="display:flex;justify-content:space-between"><span>' + nom + '</span><b>' + pct + '%</b></div>'
+    + '<div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;width:' + Math.min(100, pct) + '%;background:' + c + ';transition:width .5s"></div></div>'
+    + '<div style="opacity:.6;font-size:0.68rem">' + escapeHtml(txt || '') + ' · ' + (ab ? '▾ menos' : '▸ más detalles') + '</div></div>';
+}
+async function pollRecursos() {
+  if (!backstage.classList.contains('on')) return;
+  try {
+    const r = await api('/api/recursos');
+    let bat = '';
+    if (r.bateria_pct !== undefined && r.bateria_pct !== null) bat = (r.bateria_carga ? 'cargando' : 'sin cargar') + (r.temp ? ' · ' + Math.round(r.temp) + ' °C' : '');
+    document.getElementById('bsRecursos').innerHTML =
+      _recBar('🧠 Procesador', r.cpu_pct, r.cpu_txt, 'cpu') + _recBar('💾 Memoria', r.ram_pct, r.ram_txt, 'ram') +
+      _recBar('🔁 Memoria extra', r.swap_pct, r.swap_txt, 'swap') + _recBar('📦 Espacio', r.disco_pct, r.disco_txt, 'disco') +
+      (bat ? _recBar('🔋 Batería', r.bateria_pct, bat, 'bat') : '');
+    _recDetalle();
+  } catch (e) {}
+}
+setInterval(pollRecursos, 5000);
+// 16/11 (pedido de FitoGF): caja de herramientas del teléfono
+let _herrAdb = null;
+function _herrNat() { try { return (window.WaixNative && WaixNative.devEstado) ? JSON.parse(WaixNative.devEstado()) : null; } catch (e) { return null; } }
+async function herrEstado() {
+  try {
+    const d = await api('/api/herramientas'); _herrAdb = !!d.adb; window._herrDep = !!d.depuracion; const n = _herrNat();
+    let msg = d.msg || '', btn = d.adb ? '🔴 Apagar opciones de desarrollo' : (d.buscando ? '🔎 Buscando conexión…' : '🟢 Encender opciones de desarrollo');
+    // 16/11 (FitoGF): mostrar bien el estado real que ve la app aunque Waix aún no tenga la conexión
+    // 16/11 13:45 (FitoGF): la app no siempre puede leer la depuración inalámbrica; usar también lo que ve Android desde Waix
+    if (!d.adb && d.depuracion) { msg = '✅ Depuración inalámbrica encendida. 🔎 Waix se está conectando (unos segundos)…'; btn = '🔴 Apagar opciones de desarrollo'; }
+    else if (!d.adb && d.adbd) { msg = '🟡 Opciones de desarrollo encendidas, pero falta encender «Depuración inalámbrica» (Ajustes > Sistema > Opciones de desarrollo).'; btn = '📶 Encender depuración inalámbrica'; }
+    else if (!d.adb && n) {
+      if (n.wifi === 1) { msg = '✅ Depuración inalámbrica encendida. ' + (d.buscando ? '🔎 Waix está buscando la conexión sola (puede tardar 1 o 2 minutos)…' : '⏳ Waix intentará conectarse sola en unos segundos.'); btn = d.buscando ? '🔎 Buscando conexión…' : '🔴 Apagar opciones de desarrollo'; }
+      else if (n.dev === 1) { msg = '🟡 Opciones de desarrollo encendidas, pero falta encender «Depuración inalámbrica» (Ajustes > Sistema > Opciones de desarrollo).'; btn = '📶 Encender depuración inalámbrica'; }
+      else { msg = '⚪ Opciones de desarrollo apagadas. Waix no tiene control del teléfono.'; }
+    } else if (d.adb) { msg = '🟢 Conectado: Waix tiene control del teléfono. ' + msg; }
+    document.getElementById('herrEstado').textContent = msg;
+    const b = document.getElementById('herrAlt'); if (b) b.textContent = btn;
+  } catch (e) { document.getElementById('herrEstado').textContent = 'No pude revisar el estado.'; }
+}
+function herrAlternar() {
+  const n0 = _herrNat(); if (!_herrAdb && n0 && n0.wifi === 1) { return herrAcc('auto'); }
+  if (_herrAdb) return herrAcc('dev_off', '¿Apagar las opciones de desarrollo? Waix perderá el control del teléfono hasta que las encienda de nuevo.');
+  const n = _herrNat();
+  if (n && n.wifi === 1) return herrAcc('auto');
+  // 16/11 13:56 (FitoGF): con desarrollo encendido y sin depuración, abrir directo Opciones de desarrollo
+  const _bt = document.getElementById('herrAlt'); if (_bt && _bt.textContent.indexOf('depuración') >= 0) return herrAcc('abrir_dev');
+  if (window.WaixNative && WaixNative.abrir) { try { WaixNative.abrir('info'); } catch (e) {} }
+  return herrAcc('reactivar');
+}
+// 16/11 (pedido de FitoGF): si la depuración está encendida y no hay conexión, Waix la busca sola
+setInterval(function () {
+  const n = _herrNat(); if (_herrAdb === true || !((n && n.wifi === 1) || window._herrDep)) return;
+  fetch('/api/herramientas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({a: 'auto'})})
+    .then(function () { setTimeout(herrEstado, 20000); }).catch(function () {});
+}, 30000);
+setTimeout(herrEstado, 3000);
+// 16/11 (FitoGF): mientras la caja 🧰 está abierta, refrescar el estado cada 10 s
+setInterval(function () { const p = document.getElementById('bsHerr'); if (p && p.style.display !== 'none') herrEstado(); }, 10000);
+async function herrApps() {
+  const o = document.getElementById('herrApps');
+  if (o.style.display !== 'none' && o.dataset.ab === '1') { o.style.display = 'none'; o.dataset.ab = ''; return; }
+  o.style.display = 'block'; o.dataset.ab = '1'; o.textContent = 'Mirando el uso de cada app…';
+  try {
+    const d = await api('/api/apps');
+    if (!d.ok) { o.textContent = d.msg || 'No disponible ahora.'; return; }
+    // 16/11 14:03 (FitoGF): etiqueta Android / Waix / otra y botón para cerrar las «otras»
+    const G = {android: '🤖', waix: '🧠', otra: '📱'};
+    const V = x => (x.id && x.id.indexOf('.') > 0) ? ' <button class="chip" style="padding:1px 8px;font-size:12px" onclick="herrVerApp(\'' + escapeHtml(x.id.split(':')[0]) + '\')">🔍 Ver</button>' : '';
+    const B = x => V(x) + ((x.grupo === 'otra' && x.id && x.id.indexOf('.') > 0) ? ' <button class="chip" style="padding:1px 8px;font-size:12px" onclick="herrCerrarApp(\'' + escapeHtml(x.id.split(':')[0]) + '\', \'' + escapeHtml(x.nombre).replace(/'/g, '') + '\')">✖ Cerrar</button>' : '');
+    const L = (t, arr, f) => arr && arr.length ? '<div style="margin-top:4px"><b>' + t + '</b>' + arr.map(x => '<div>' + (G[x.grupo] || '•') + ' ' + escapeHtml(x.nombre) + ': ' + f(x) + B(x) + '</div>').join('') + '</div>' : '';
+    o.innerHTML = '<div style="opacity:.7">' + escapeHtml(d.msg || '') + '</div>'
+      + '<div style="opacity:.8;font-size:12px">🤖 necesaria para Android · 🧠 necesaria para Waix · 📱 otra (se puede cerrar) · 🔍 Ver abre la ficha de la app (desde ahí puede desinstalarla)</div>'
+      + L('Procesador ahora (100% = 1 núcleo de 8)', d.cpu, x => Math.round(x.cpu) + '%')
+      + L('Memoria (RAM) ahora', d.ram, x => x.ram_mb + ' MB')
+      + L('Tiempo en pantalla hoy', d.pantalla, x => x.min + ' min');
+  } catch (e) { o.textContent = 'No pude leer el uso por app.'; }
+}
+// 16/11 14:09 (FitoGF): «Vigilar apps»: elegir por app Libre / Mantener abierta / Mantener cerrada
+async function herrVig() {
+  const o = document.getElementById('herrVig');
+  if (o.style.display !== 'none' && o.dataset.ab === '1') { o.style.display = 'none'; o.dataset.ab = ''; return; }
+  o.style.display = 'block'; o.dataset.ab = '1'; o.textContent = 'Leyendo sus apps…';
+  try {
+    const d = await api('/api/vigilar');
+    const G = {android: '🤖', waix: '🧠', otra: '📱'};
+    const apps = d.apps || [];
+    const fila = a => {
+      const c = a.corriendo === true ? '🟢' : a.corriendo === false ? '⚪' : '❔';
+      const id = escapeHtml(a.id);
+      const op = (v, t, dis) => '<option value="' + v + '"' + (a.modo === v ? ' selected' : '') + (dis ? ' disabled' : '') + '>' + t + '</option>';
+      return '<div class="vigFila" data-n="' + escapeHtml((a.nombre + ' ' + a.id).toLowerCase()) + '" style="display:flex;align-items:center;gap:6px;margin:3px 0">'
+        + '<span style="flex:1">' + c + ' ' + (G[a.grupo] || '•') + ' ' + escapeHtml(a.nombre) + '</span>'
+        + '<select onchange="herrVigPoner(\'' + id + '\', this.value)" style="font-size:12px">'
+        + op('libre', 'Libre') + op('abierta', 'Mantener abierta') + op('cerrada', 'Mantener cerrada', a.grupo !== 'otra') + '</select>'
+        + (a.id && a.id.indexOf('.') > 0 ? '<button class="chip" style="padding:1px 8px;font-size:12px" onclick="herrVerApp(\'' + id + '\')">🔍 Ver</button>' : '') + '</div>';
+    };
+    o.innerHTML = '<div style="opacity:.75">' + escapeHtml(d.msg || '') + (d.ult ? ' Última revisión: ' + escapeHtml(d.ult) + '.' : '') + '</div>'
+      + '<div style="opacity:.8;font-size:12px">🟢 abierta ahora · ⚪ cerrada · 🤖 Android · 🧠 Waix · 📱 otra. Las de Android y Waix no se pueden mantener cerradas.</div>'
+      + '<input placeholder="🔎 Buscar app" oninput="herrVigFiltro(this.value)" style="width:100%;margin:4px 0;font-size:12px;padding:4px">'
+      + apps.map(fila).join('')
+      + ((d.hechos && d.hechos.length) ? '<div style="margin-top:6px"><b>Lo que hizo Waix</b>' + d.hechos.map(h => '<div>' + escapeHtml(h) + '</div>').join('') + '</div>' : '');
+  } catch (e) { o.textContent = 'No pude leer la lista de apps.'; }
+}
+function herrVigFiltro(t) { t = (t || '').toLowerCase(); document.querySelectorAll('#herrVig .vigFila').forEach(f => { f.style.display = f.dataset.n.indexOf(t) >= 0 ? 'flex' : 'none'; }); }
+async function herrVigPoner(pkg, modo) {
+  const o = document.getElementById('herrRes'); if (o) o.textContent = 'Guardando…';
+  try {
+    const r = await fetch('/api/vigilar', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({app: pkg, modo: modo})});
+    const d = await r.json(); if (o) o.textContent = d.msg || 'Hecho.';
+  } catch (e) { if (o) o.textContent = 'No se pudo guardar ahora.'; }
+}
+// 16/11 14:17 (FitoGF): abrir la ficha de la app en Ajustes para ver qué es y desinstalar si quiere
+async function herrVerApp(pkg) {
+  const o = document.getElementById('herrRes'); if (o) o.textContent = 'Abriendo la ficha de la app…';
+  try {
+    const r = await fetch('/api/apps', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ver: pkg})});
+    const d = await r.json(); if (o) o.textContent = d.msg || 'Hecho.'; else alert(d.msg || 'Hecho.');
+  } catch (e) { if (o) o.textContent = 'No se pudo abrir ahora.'; }
+}
+async function herrCerrarApp(pkg, nombre) {
+  if (!confirm('¿Cerrar ' + nombre + '? No se borra nada; vuelve a abrirse cuando usted la toque.')) return;
+  const o = document.getElementById('herrRes'); if (o) o.textContent = 'Cerrando ' + nombre + '…';
+  try {
+    const r = await fetch('/api/apps', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({cerrar: pkg})});
+    const d = await r.json(); if (o) o.textContent = d.msg || 'Hecho.'; else alert(d.msg || 'Hecho.');
+  } catch (e) { if (o) o.textContent = 'No se pudo cerrar ahora.'; }
+  const a = document.getElementById('herrApps'); if (a) { a.dataset.ab = ''; setTimeout(herrApps, 1500); }
+}
+function herrToggle() {
+  const p = document.getElementById('bsHerr'); const on = p.style.display === 'none';
+  p.style.display = on ? 'block' : 'none'; if (on) herrEstado();
+}
+async function herrAcc(a, pregunta) {
+  if (pregunta && !confirm(pregunta)) return;
+  // 17/11 (OK FitoGF): la app puede encender la depuración sin adb (permiso ya dado)
+  if (a === 'encender_sin_wifi' && window.WaixNative && WaixNative.encenderSinWifi) {
+    try {
+      const nr = WaixNative.encenderSinWifi();
+      if (nr === 'permiso') { document.getElementById('herrRes').textContent = 'Falta el permiso especial. Cuando esté en un wifi y con la depuración encendida, avíseme.'; return; }
+    } catch (e) {}
+  }
+  if (a.indexOf('abrir_') === 0 && window.WaixNative && WaixNative.abrir) { try { if (WaixNative.abrir(a.slice(6))) { document.getElementById('herrRes').textContent = 'Abierto.'; return; } } catch (e) {} }
+  const o = document.getElementById('herrRes'); o.textContent = a === 'conectar' ? 'Buscando conexión (puede tardar hasta 2 minutos)…' : 'Un momento…';
+  try {
+    const r = await fetch('/api/herramientas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({a: a})});
+    const d = await r.json(); o.textContent = d.msg || d.error || 'Hecho.';
+  } catch (e) { o.textContent = 'No se pudo hacer ahora.'; }
+  herrEstado();
+}
+// 16/11 (pedido de FitoGF): botón Optimizar en el Backstage
+async function optimizarTel() {
+  const b = document.getElementById('btnOptimizar'), o = document.getElementById('optRes');
+  const pausar = confirm('¿Pausar también el entrenamiento para aliviar el teléfono?\n(Aceptar = sí, Cancelar = no)');
+  b.disabled = true; o.textContent = 'Optimizando…';
+  try {
+    const r = await fetch('/api/optimizar', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pausar_entrenamiento: pausar})});
+    const d = await r.json();
+    o.textContent = d.msg || d.error || 'Hecho.';
+  } catch (e) { o.textContent = 'No se pudo optimizar ahora.'; }
+  b.disabled = false; pollRecursos();
+}
+
+
+// Backstage polling & rendering
+let lastEventId = 0;
+const _evVistos = new Set(); // 15/11 FitoGF: no repetir eventos de fondo (id=since) en cada sondeo
+async function pollEvents() {
+  try {
+    const data = await api('/api/events?since=' + lastEventId);
+    if (data && data.events && data.events.length > 0) {
+      const isScrolledToBottom = bsLog.scrollHeight - bsLog.scrollTop - bsLog.clientHeight < 50;
+      for (const ev of data.events) {
+        lastEventId = Math.max(lastEventId, ev.id);
+        const _k = (ev.id && ev.fuente !== 'fondo' ? 'i' + ev.id : '') || (ev.ts + '|' + ev.kind + '|' + ev.msg);
+        if (_evVistos.has(_k)) continue;
+        _evVistos.add(_k);
+        const div = document.createElement('div');
+        div.className = 'bs-line ' + (ev.kind || '') + (ev.fuente === 'fondo' ? ' fondo' : '');
+        const time = new Date(ev.ts * 1000).toLocaleTimeString();
+        let html = `[${time}] <b>[${ev.kind}]</b> ${escapeHtml(ev.msg)}`;
+        if (ev.body) {
+          let bodyEscaped = escapeHtml(ev.body);
+          if (ev.kind === 'diff') {
+            bodyEscaped = bodyEscaped.split('\n').map(line => {
+              if (line.startsWith('+')) return `<span class="diff-add">${line}</span>`;
+              if (line.startsWith('-')) return `<span class="diff-del">${line}</span>`;
+              return line;
+            }).join('\n');
+          }
+          html += `<details><summary class="bs-summary">Ver detalle/código</summary><div class="bs-body"><code>${bodyEscaped}</code></div></details>`;
+        }
+        div.innerHTML = html;
+        bsLog.appendChild(div);
+      }
+      if (isScrolledToBottom) bsLog.scrollTop = bsLog.scrollHeight;
+    }
+  } catch (e) {}
+}
+setInterval(pollEvents, 1000);
+
+// Auto UI Reload
+async function checkUiVersion() {
+  try {
+    const j = await api('/api/ui-version');
+    if (!lastUiVer) { lastUiVer = (j.version||j.mtime); return; }
+    if ((j.version||j.mtime) > lastUiVer && document.activeElement !== inp && !window._waixPlaying) {
+      localStorage.setItem('waix_draft', inp.value);
+      localStorage.setItem('waix_scroll', log.scrollTop);
+      location.reload(true);
+    }
+  } catch (err) {}
+}
+setInterval(checkUiVersion, 3000);
+
+window.addEventListener('load', () => {
+  const draft = localStorage.getItem('waix_draft');
+  if (draft) { inp.value = draft; autoResize(inp); localStorage.removeItem('waix_draft'); }
+  const sc = localStorage.getItem('waix_scroll');
+  if (sc) { log.scrollTop = sc; localStorage.removeItem('waix_scroll'); }
+  checkAhorroBadge();
+});
+
+async function checkAhorroBadge() {
+  try {
+    const res = await fetch('/api/ahorro');
+    const data = await res.json();
+    const badge = document.getElementById('ahorroBadge');
+    if (data.on) {
+      badge.style.display = 'inline-flex';
+      badge.textContent = '🔋 Ahorro';
+    } else {
+      badge.style.display = 'none';
+    }
+  } catch (e) {}
+}
+
+// State & Chat basic handling
+let pending = 0, apiDown = false, lastBusy = null, curLabel = '';
+function updateStateBadge(state, detail) {
+  const dot = document.getElementById('stateDot');
+  const c = {thinking: 'var(--warn)', working: 'var(--accent)', ready: 'var(--ok)', error: 'var(--bad)'}[state];
+  dot.style.background = c;
+} 
+function applyState(b) {
+  const s = t0 ? Math.floor((Date.now() - t0) / 1000) : 0;
+  const busy = b && b.busy;
+  if (busy) {
+    const d = (b.detail || 'trabajando…');
+    updateStateBadge('working');
+    work.className = 'on'; bar.className = 'alive'; workLabel.textContent = '⚙️ ' + d;
+  } else if (pending) {
+    updateStateBadge('thinking');
+    work.className = 'on'; bar.className = ''; workLabel.textContent = curLabel || 'Pensando…';
+  } else {
+    updateStateBadge('ready'); work.className = ''; bar.className = '';
+  }
+  if (pending) workTimer.textContent = s + 's';
+}
+
+async function syncState() {
+  try { lastBusy = await api('/api/busy'); apiDown = false; } catch (e) { apiDown = true; }
+  applyState(lastBusy);
+}
+setInterval(syncState, 1500);
+
+function render(text){  // 16/11 (pedido de FitoGF): igual que el Consejo, la parte tras ---detalles--- queda escondida
+  const _pd=String(text).split(/\n\s*-{3}\s*detalles\s*-{3}\s*\n/i);
+  if(_pd.length>1) return _render0(_pd[0])+'<div class="detW" style="display:none;margin-top:6px;border-top:1px solid var(--border,#333);padding-top:6px">'+_render0(_pd.slice(1).join('\n'))+'</div>';
+  return _render0(text);
+}
+function _render0(text){
+  const codes=[];
+  let h=escapeHtml(String(text)).replace(/```(\w*)\n?([\s\S]*?)```/g,(m,l,c)=>{codes.push('<pre style="white-space:pre-wrap;background:#0a0e14;padding:8px;border-radius:8px;overflow:auto"><code>'+c+'</code></pre>');return '\u0000'+(codes.length-1)+'\u0000'});
+  h=h.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');
+  h=h.replace(/(^|[\s(])(https?:\/\/[^\s<"]+|\/(?:files|gen|img|cache|creaciones)\/[^\s<"]+)/gi,(m,p,u)=>p+(/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(u)||/pollinations\.ai\/prompt/i.test(u)?'<img src="'+u+'" style="max-width:100%;border-radius:8px">':/\.(mp3|wav|ogg)(\?|$)/i.test(u)?'<audio controls src="'+u+'" style="width:100%"></audio>':/\.mp4(\?|$)/i.test(u)?'<video controls playsinline src="'+u+'" style="max-width:100%;border-radius:8px"></video>':'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'));
+  return h.replace(/\u0000(\d+)\u0000/g,(m,i)=>codes[+i]);
+}
+function valorar(d, q){  // 08/11: 👍/👎 -> /api/valorar (modulos_uso.jsonl)
+  const w=document.createElement('div');w.style.cssText='margin-top:6px;display:flex;gap:6px;';
+  [['👍',true],['👎',false]].forEach(([e,ok])=>{const b=document.createElement('button');b.textContent=e;
+    b.style.cssText='background:none;border:1px solid var(--muted,#888);border-radius:6px;cursor:pointer;padding:2px 8px;';
+    b.onclick=()=>{fetch('/api/valorar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto:q,sirvio:ok})}).then(()=>{w.innerHTML='<small>Gracias '+e+'</small>'}).catch(()=>{});};w.appendChild(b);});
+  d.appendChild(w);
+}
+function add(sender, text, el) {
+  const d = el || document.createElement('div');
+  d.className = 'msg ' + (sender==='user'?'user':'bot');
+  d.innerHTML = render(text);
+  d.dataset.src=String(text); d._n=d.children.length; delete d.dataset.partido;
+  if(d.dataset.grupo){log.querySelectorAll('[data-de="'+d.dataset.grupo+'"]').forEach(x=>x.remove());delete d.dataset.grupo;d.classList.remove('parteNo');}
+  if (!el) log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d;
+}
+
+let pendingFile=null;
+document.getElementById('clip').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;pendingFile=f;
+  const ai=document.getElementById('attachInfo');ai.style.display='';ai.innerHTML='📎 '+escapeHtml(f.name)+' — escribí un comentario (opcional) y ➤ <a href="#" id="attCancel">quitar</a>';
+  document.getElementById('attCancel').onclick=ev=>{ev.preventDefault();pendingFile=null;ai.style.display='none'};inp.focus();};
+async function job(label,fn){pending++;if(pending===1)t0=Date.now();curLabel=label;applyState(lastBusy);try{return await fn()}finally{pending=Math.max(0,pending-1);applyState(lastBusy)}}
+async function submitText() {
+  const t = inp.value.trim();
+  if (!t && !pendingFile) return;
+  inp.value = ''; autoResize(inp);
+  if (pendingFile){const f=pendingFile;pendingFile=null;document.getElementById('attachInfo').style.display='none';
+    const ut='📎 '+f.name+(t?' — '+t:'');markSeen('user',ut);add('user',ut);const ack=add('bot','✅ Recibido, analizando '+f.name+'…');ack.style.opacity='.7';
+    await job('Subiendo y analizando '+f.name+'…',async()=>{try{const r=await fetch('/api/upload?src=ui&name='+encodeURIComponent(f.name)+'&text='+encodeURIComponent(t),{method:'POST',headers:{'Content-Type':f.type||'application/octet-stream'},body:f});
+      const j=await r.json();ack.style.opacity='';markSeen('waix',j.reply||'');add('bot',j.reply||j.error||'(vacío)',ack)}catch(e){ack.style.opacity='';add('bot','Error subiendo: '+e.message,ack)}});return;}
+  markSeen('user',t); add('user', t);
+  if (hive){const ack=add('bot','🐝 Consultando la colmena…');ack.style.opacity='.7';
+    await job('Colmena: consultando IAs…',async()=>{try{const j=await api('/api/colmena',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:t})});
+      const parts=(j.respuestas||j.answers||[]).map(a=>'**'+(a.ia||a.name||a.model||'IA')+'**: '+(a.texto||a.text||a.answer||'')).join('\n\n');
+      ack.style.opacity='';if(j.hist_text)markSeen('waix',j.hist_text);add('bot',(parts?parts+'\n\n':'')+'⚖️ **Veredicto:** '+(j.veredicto||j.reply||'(sin veredicto)'),ack)}catch(e){ack.style.opacity='';add('bot','Colmena error: '+e.message,ack)}});return;}
+  const wasBusy=(lastBusy&&lastBusy.busy)||pending>0;
+  const ack=add('bot',wasBusy?'⏳ En cola: termino lo anterior y sigo con esto':'✅ Recibido, estoy en eso…');ack.style.opacity='.7';
+  await job(wasBusy?'En cola…':'Pensando…',async()=>{try{
+    let r;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      try {
+        r = await api('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text: t, src:'ui', lang: _langChat(t)})});
+        break;
+      } catch (err) {
+        if (err.name === 'TypeError' || err.message.includes('Failed to fetch')) {
+          if (attempt === 4) throw err;
+          toast("⏳ Reconectando… (intento " + attempt + "/4)");
+          await new Promise(res => setTimeout(res, 3000));
+        } else {
+          throw err;
+        }
+      }
+    }
+    ack.style.opacity='';markSeen('waix',r.reply||'');add('bot', (function(rp,tl){if(!tl)return rp;var mm='Modelo usado: '+tl;return /\n\s*-{3}\s*detalles\s*-{3}\s*\n/i.test(rp)?rp+'\n\n'+mm:rp+'\n---detalles---\n'+mm;})(r.reply || '(sin respuesta)',(r.tools&&r.tools.length)?r.tools.join(', '):''),ack)/* 16/11 FitoGF: modelo usado va en Más detalles */;valorar(ack,t);
+  } catch (e) { ack.style.opacity=''; add('bot', 'Error: ' + e.message, ack); }});
+}
+const WELCOME='Hola, soy Waix. Escribime, adjuntá con 📎 o abrí 🎭 Backstage para ver qué hago.';
+const seenH=new Set(); let lastHistT=0, allHist=[];
+const hk=(r,t)=>(r==='user'?'user':'bot')+'|'+String(t).trim().slice(0,500);
+function markSeen(r,t){seenH.add(hk(r,t))}
+function mk(m){
+  const d=document.createElement('div');
+  d.className='msg '+(m.role==='user'?'user':'bot');
+  d.innerHTML=render(m.text||'');
+  d.dataset.src=String(m.text||''); d._n=d.children.length;
+  if (m.captcha && m.captcha.url) {
+    const btn = document.createElement('button');
+    btn.textContent = '🌐 Abrir en Chrome';
+    btn.style.cssText = 'display:block; margin-top:8px; background:var(--accent); color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.85rem;';
+    btn.onclick = () => {
+      if (window.WaixNative && window.WaixNative.open) {
+        window.WaixNative.open(m.captcha.url);
+      } else {
+        window.open(m.captcha.url);
+      }
+    };
+    d.appendChild(btn);
+  }
+  return d;
+}
+async function loadHistory(){
+  try{const j=await api('/api/history?since=0&limit=2000');allHist=j.items||[];
+    const show=allHist.slice(-200),rest=allHist.length-show.length,frag=document.createDocumentFragment();
+    if(rest>0 && !(+(localStorage.getItem('waix_clear_t')||0))){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='⬆️ Ver anteriores ('+rest+')';b.style.cssText='display:block;margin:6px auto';
+      b.onclick=()=>{const f=document.createDocumentFragment();allHist.slice(0,rest).forEach(m=>f.appendChild(mk(m)));b.replaceWith(f)};frag.appendChild(b)}
+    const cut=+(localStorage.getItem('waix_clear_t')||0);
+    show.filter(m=>m.t>cut).forEach(m=>frag.appendChild(mk(m)));allHist.forEach(m=>markSeen(m.role,m.text));
+    if(!allHist.length){const w=document.createElement('div');w.className='msg bot';w.textContent=WELCOME;frag.appendChild(w)}
+    log.insertBefore(frag,log.firstChild);log.scrollTop=log.scrollHeight;
+    lastHistT=allHist.length?allHist[allHist.length-1].t:(j.now||Date.now()/1000);
+  }catch(e){}
+  setInterval(pollHistory,3000);
+}
+async function pollHistory(){if(!lastHistT)return;try{const j=await api('/api/history?since='+lastHistT);
+  for(const m of (j.items||[])){lastHistT=Math.max(lastHistT,m.t);const k=hk(m.role,m.text);if(seenH.has(k))continue;seenH.add(k);add(m.role,m.text)}}catch(e){}}
+loadHistory(); try{ if(typeof applyLang==="function") applyLang(); }catch(e){}
+function switchBsTab(tab) {
+  const isLog = tab === 'log';
+  document.getElementById('bsTabLog').classList.toggle('active', isLog);
+  document.getElementById('bsTabCode').classList.toggle('active', !isLog);
+  document.getElementById('bs-log').style.display = isLog ? 'flex' : 'none';
+  document.getElementById('bs-code-view').style.display = isLog ? 'none' : 'flex';
+  if (!isLog) { loadCodeList().then(() => loadCodeFile()); }
+}
+
+
+async function loadCodeList() {
+  const sel = document.getElementById('codeFileSelect');
+  if (!sel) return;
+  const prev = sel.value;
+  try {
+    const res = await fetch('/api/code?list=1');
+    const data = await res.json();
+    const files = (data && data.files) || [];
+    sel.innerHTML = '';
+    if (!files.length) {
+      sel.innerHTML = '<option value="">(sin archivos)</option>';
+      return;
+    }
+    for (const f of files) {
+      const opt = document.createElement('option');
+      opt.value = f.id;
+      opt.textContent = f.id;
+      sel.appendChild(opt);
+    }
+    const prefer = prev || 'bin/waix-api.py';
+    if ([...sel.options].some(o => o.value === prefer)) sel.value = prefer;
+    else if ([...sel.options].some(o => o.value === 'waix-api.py')) sel.value = 'waix-api.py';
+  } catch(e) {
+    sel.innerHTML = '<option value="">Error lista</option>';
+  }
+}
+async function loadCodeFile() {
+  const file = document.getElementById('codeFileSelect').value;
+  const pre = document.getElementById('codeContent');
+  if (!file) { pre.textContent = 'Elegí un archivo…'; return; }
+  pre.textContent = 'Cargando...';
+  try {
+    const res = await fetch('/api/code?file=' + encodeURIComponent(file));
+    const data = await res.json();
+    if (data && data.code) {
+      pre.textContent = data.code;
+    } else {
+      pre.textContent = data.error || 'Error al cargar';
+    }
+  } catch(e) {
+    pre.textContent = 'Error: ' + e.message;
+  }
+}
+
+function clearChat(){localStorage.setItem('waix_clear_t',String(Math.max(lastHistT||0,Date.now()/1000)));log.innerHTML='';}
+function toast(m){
+  let t = document.getElementById("toast");
+  if(!t){
+    t = document.createElement("div");
+    t.id = "toast";
+    t.style.cssText = "position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:8px;z-index:9999";
+    document.body.appendChild(t);
+  }
+  t.textContent = m;
+  t.style.display = "block";
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.style.display = "none", 4000);
+}
+
+async function saveAudio(url){
+  if(window.WaixNative){/* ok */}
+  try {
+    const r = await fetch('/api/audio/save', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({url: url})
+    });
+    const j = await r.json();
+    if(j.ok) toast("📥 Guardado en Descargas/Waix");
+    else toast("❌ " + (j.error || "Error al guardar"));
+  } catch(e) { toast("❌ " + e.message); }
+}
+function openAudio(url){
+  if(window.WaixNative){WaixNative.open(url,"audio/mpeg");return;}
+  toast("❌ Actualizá la app para Abrir");
+}
+async function shareAudio(url){
+  if(window.WaixNative){WaixNative.share(url,"audio/mpeg");toast("🔗 Abriendo compartir…");return;}
+  try {
+    const r = await fetch('/api/audio/share', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({url: url})
+    });
+    const j = await r.json();
+    if(j.ok) toast("🔗 Compartiendo…");
+    else toast("❌ No se pudo compartir");
+  } catch(e) { toast("❌ " + e.message); }
+}
+
+// 15/11/2026 (pedido de FitoGF): botón 🔊 en cada mensaje de Waix para escucharlo en el teléfono
+function msgText(el){if(el.dataset&&el.dataset.grupo&&el.parentNode){const g=Array.from(el.parentNode.querySelectorAll('[data-grupo="'+el.dataset.grupo+'"]'));if(g.length>1)return g.map(_msgText1).filter(Boolean).join('\n\n');}return _msgText1(el);}
+function _msgText1(el){const c=el.cloneNode(true);c.querySelectorAll('.spk,.detW,.msg-actions').forEach(b=>b.remove());return (c.innerText||'').trim();}
+async function speakEl(el,btn){
+  const text=msgText(el); if(!text) return;
+  if(btn){btn.disabled=true;btn.textContent='⏳';}
+  try{
+    const r=await fetch('/api/speak',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text:text,voice:localStorage.getItem('waix_voice')||'es-MX-JorgeNeural',rate:localStorage.getItem('waix_speed')||'-8%',play:false,
+        mode:(document.getElementById("cfgAudio")?.value||localStorage.getItem("waix_audio")||"breve"),lang:(localStorage.getItem("waix_lang")||"es-MX")})});
+    const j=await r.json();
+    if(j.url){ await playSpk(j.url); toast("🔊 Escuchando"); } else toast("❌ "+(j.error||'Error al generar audio'));
+  }catch(e){toast("❌ Error: "+e.message);}
+  finally{if(btn){btn.disabled=false;btn.textContent='🔊';}}
+}
+// 16/11 21:15 (pedido de FitoGF): las respuestas largas de Waix llegan partidas en varios mensajes; 🔊 y Más detalles van en el último y leen todo
+const PARTE_MAX=550;
+function _partesTexto(t){
+  t=String(t||''); if(t.length<=PARTE_MAX*1.3||/```/.test(t)) return null;
+  let sep='\n\n', bl=t.split(/\n\s*\n/);
+  if(bl.length<3){sep='\n'; bl=t.split(/\n/);}
+  bl=bl.filter(x=>x.trim()); if(bl.length<2) return null;
+  const out=[]; let cur='';
+  for(const b of bl){ if(cur && cur.length+b.length>PARTE_MAX){out.push(cur);cur=b;} else cur=cur?cur+sep+b:b; }
+  if(cur) out.push(cur);
+  if(out.length>1 && out[out.length-1].length<120){const u=out.pop();out[out.length-1]+=sep+u;}
+  return out.length>1?out:null;
+}
+function partirLargos(){
+  const abajo=log.scrollHeight-log.scrollTop-log.clientHeight<80;
+  log.querySelectorAll('.msg.bot').forEach(m=>{
+    if(m.dataset.partido||m.parentNode!==log||m.dataset.src===undefined) return;
+    m.dataset.partido='1';
+    const pd=m.dataset.src.split(/\n\s*-{3}\s*detalles\s*-{3}\s*\n/i);
+    const partes=_partesTexto(pd[0]); if(!partes) return;
+    const det=pd.length>1?'\n---detalles---\n'+pd.slice(1).join('\n'):'';
+    const extras=Array.from(m.children).slice(m._n||0).filter(c=>!c.classList.contains('msg-actions'));
+    m.querySelectorAll(':scope > .msg-actions').forEach(x=>x.remove());
+    const gid='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    m.dataset.grupo=gid; m.classList.add('parteNo'); m.innerHTML=render(partes[0]);
+    let prev=m;
+    for(let i=1;i<partes.length;i++){
+      const d=document.createElement('div'); d.className='msg bot'; d.dataset.partido='1'; d.dataset.grupo=gid; d.dataset.de=gid;
+      const ult=i===partes.length-1;
+      d.innerHTML=render(partes[i]+(ult?det:''));
+      if(!ult) d.classList.add('parteNo'); else extras.forEach(x=>d.appendChild(x));
+      prev.after(d); prev=d;
+    }
+  });
+  if(abajo) log.scrollTop=log.scrollHeight;
+}
+function addSpkButtons(){
+  try{partirLargos();}catch(e){}
+  // 16/11/2026 (pedido FitoGF a cursor-waix-1): 🔊 y Más detalles siempre 1 línea debajo del texto
+  log.querySelectorAll('.msg.bot').forEach(m=>{
+    if(m.classList.contains('parteNo')||m.querySelector(':scope > .msg-actions')||m.querySelector('audio')||!msgText(m)) return;
+    const bar=document.createElement('div');bar.className='msg-actions';
+    const b=document.createElement('button');b.type='button';b.className='spk';b.textContent='🔊';b.title='Escuchar';
+    b.onclick=ev=>{ev.stopPropagation();speakEl(m,b);};bar.appendChild(b);
+    const d=document.createElement('button');d.type='button';d.className='spk';d.textContent='📖 Más detalles';d.title='Más detalles';
+    d.style.fontSize='0.8rem';
+    d.onclick=ev=>{ev.stopPropagation();detallesWaix(m,d);};bar.appendChild(d);
+    // debajo del texto visible; el bloque oculto de detalles (si hay) queda después o se reordena
+    const det=m.querySelector(':scope > .detW');
+    if(det) m.insertBefore(bar, det);
+    else m.appendChild(bar);
+  });
+}
+// 16/11 (pedido de FitoGF): el chat con Waix usa el mismo idioma que el Consejo (Auto detecta el idioma de su texto)
+function _langChat(t){try{if(typeof _idiomaAlEnviar==='function'){const c=_idiomaAlEnviar(t);const M={es:'es-MX',en:'en-US',pt:'pt-BR',fr:'fr-FR',it:'it-IT'};if(M[c])return M[c];}}catch(e){}return localStorage.getItem('waix_lang')||'es-MX';}
+function detallesWaix(m,btn){
+  const dv=m.querySelector('.detW');
+  if(dv){const ab=dv.style.display==='none';dv.style.display=ab?'block':'none';if(btn)btn.textContent=ab?'📖 Menos detalles':'📖 Más detalles';return;}
+  const t=msgText(m); if(!t) return;
+  const corto=t.length>200?t.slice(0,200)+'…':t;
+  inp.value='📖 Más detalles, por favor: explícame con calma y en palabras sencillas tu mensaje: «'+corto+'»';
+  submitText();
+}
+let _spkT=null;new MutationObserver(()=>{clearTimeout(_spkT);_spkT=setTimeout(addSpkButtons,150);}).observe(log,{childList:true,subtree:true});
+// 16/11/2026 (pedido de FitoGF): Hablar usa la misma barrita de audio (pausa, adelantar, guardar, compartir)
+async function speakLastMessage(){
+  const msgs = Array.from(log.querySelectorAll('.msg.bot')).filter(m => !m.querySelector('audio') && msgText(m));
+  if(!msgs.length){ toast("No hay mensaje de Waix para leer"); return; }
+  const last = msgs[msgs.length-1];
+  toast("⏳ Generando voz…");
+  await speakEl(last, last.querySelector('.msg-actions .spk, :scope > .spk'));
+}
+
+function closeHistory(){document.getElementById('history-view').style.display='none'}
+async function openHistory(){
+  const hv=document.getElementById('history-view'),hc=document.getElementById('history-content');
+  hv.style.display='flex';hc.textContent='Cargando historial…';
+  try{const j=await api('/api/history?since=0&limit=2000');const it=j.items||[];hc.innerHTML='';
+    if(!it.length){hc.textContent='No hay mensajes en el historial.';return}
+    const N=200;let shown=Math.min(N,it.length);
+    const draw=()=>{hc.innerHTML='';const rest=it.length-shown;
+      if(rest>0){const b=document.createElement('button');b.className='chip';b.style.cssText='display:block;margin:6px auto';b.textContent='⬆️ Ver anteriores ('+rest+')';b.onclick=()=>{const h=hc.scrollHeight;shown=Math.min(it.length,shown+N);draw();hc.scrollTop=hc.scrollHeight-h};hc.appendChild(b)}
+      for(const m of it.slice(-shown)){const d=mk(m);const ts=document.createElement('div');ts.style.cssText='font-size:10px;color:var(--muted)';ts.textContent=new Date(m.t*1000).toLocaleString();d.prepend(ts);hc.appendChild(d)}};
+    draw();hc.scrollTop=hc.scrollHeight;
+  }catch(e){hc.textContent='Error: '+e.message}
+}
+</script>
+
+<!-- Config Modal -->
+<div id="configModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;">
+  <div style="background:var(--card); padding:20px; border-radius:12px; width:90%; max-width:400px; display:flex; flex-direction:column; gap:12px; border:1px solid var(--border);">
+    <h3 style="margin:0; color:var(--text);">⚙️ Configuración de Waix</h3>
+    <label style="font-size:14px; color:var(--text);">Idioma:
+      <select id="cfgLang" style="width:100%; margin-top:4px; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px;">
+        <option value="es-MX">Español (México)</option>
+        <option value="en-US">English (US)</option>
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="fr-FR">Français (France)</option>
+        <option value="it-IT">Italiano (Italia)</option>
+      </select>
+    </label>
+    <label style="font-size:14px; color:var(--text);">Voz (Edge TTS):
+      <select id="cfgVoice" style="width:100%; margin-top:4px; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px;">
+        <option value="es-MX-JorgeNeural">Español (MX) - Jorge (Masculino)</option>
+        <option value="es-MX-DaliaNeural">Español (MX) - Dalia (Femenino)</option>
+        <option value="en-US-AndrewNeural">English (US) - Andrew (Male)</option>
+        <option value="en-US-EmmaNeural">English (US) - Emma (Female)</option>
+        <option value="pt-BR-AntonioNeural">Português (BR) - Antônio (Masculino)</option>
+        <option value="pt-BR-FranciscaNeural">Português (BR) - Francisca (Feminino)</option>
+        <option value="fr-FR-HenriNeural">Français (FR) - Henri (Masculin)</option>
+        <option value="fr-FR-DeniseNeural">Français (FR) - Denise (Féminin)</option>
+        <option value="it-IT-DiegoNeural">Italiano (IT) - Diego (Maschile)</option>
+        <option value="it-IT-IsabellaNeural">Italiano (IT) - Isabella (Femminile)</option>
+      </select>
+    </label>
+    <label style="font-size:14px; color:var(--text);">Modo de Voz (Hablar):
+<select id="cfgAudio" style="width:100%; margin-top:4px; margin-bottom:12px; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px;">
+  <option value="breve">Breve (Resumido)</option>
+  <option value="detallado">Detallado (Completo)</option>
+</select></label>
+<label style="font-size:14px; color:var(--text);">Velocidad de voz:
+      <select id="cfgSpeed" style="width:100%; margin-top:4px; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px;">
+        <option value="-8%">Normal (-8%)</option>
+        <option value="0%">Estándar (0%)</option>
+        <option value="15%">Rápida (+15%)</option>
+      </select>
+    </label>
+    <div style="border-top:1px solid var(--border); padding-top:8px; font-size:14px; color:var(--text);">
+      <b>📨 Telegram</b> <span id="tgEstado" style="font-size:12px; opacity:.8"></span>
+      <input id="tgToken" type="password" autocomplete="off" placeholder="Pega aquí el token de @BotFather" style="width:100%; margin-top:4px; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; box-sizing:border-box;">
+      <button onclick="tgGuardar()" style="margin-top:6px; padding:6px 12px; background:var(--accent, #007bff); border:none; border-radius:6px; color:white;">Conectar Telegram</button>
+      <div id="tgCodigo" style="margin-top:6px; font-size:13px;"></div>
+      <div style="margin-top:10px;"><b>🔔 ntfy (respaldo)</b> <span id="ntfyEstado" style="font-size:12px; opacity:.8"></span></div>
+      <button onclick="ntfyActivar()" style="margin-top:4px; padding:6px 12px; background:var(--border); border:none; border-radius:6px; color:var(--text);">Activar avisos ntfy</button>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+      <button onclick="closeConfigModal()" style="padding:8px 16px; background:var(--border); border:none; border-radius:6px; color:var(--text); cursor:pointer;">Cerrar</button>
+      <button onclick="saveConfig()" style="padding:8px 16px; background:var(--accent, #007bff); border:none; border-radius:6px; color:white; cursor:pointer;">Guardar</button>
+    </div>
+  </div>
+</div>
+<script>
+async function tgEstado(){try{const r=await (await fetch('/api/telegram/status')).json();
+ document.getElementById('tgEstado').textContent=r.vinculado?'✅ vinculado':(r.configurado?'⏳ falta /start':'— sin configurar');
+ if(r.code&&!r.vinculado)document.getElementById('tgCodigo').innerHTML='En Telegram, abre tu bot y envía: <b>/start '+r.code+'</b>';
+ const n=await (await fetch('/api/ntfy/status')).json();
+ document.getElementById('ntfyEstado').innerHTML=n.topic?('✅ tema: <code style="user-select:all">'+n.topic+'</code>'):'— apagado';}catch(e){}}
+async function tgGuardar(){const el=document.getElementById('tgToken');const t=el.value.trim();if(!t)return;
+ const r=await (await fetch('/api/telegram/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t})})).json();
+ el.value='';
+ document.getElementById('tgCodigo').innerHTML=r.ok?('✅ Bot '+r.bot+'. En Telegram envíale: <b>/start '+r.code+'</b>'):('❌ '+(r.detalle||'token inválido'));tgEstado();}
+async function ntfyActivar(){await fetch('/api/ntfy/activar',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});tgEstado();}
+function openConfigModal() {
+  tgEstado();
+  document.getElementById("configModal").style.display = "flex";
+  document.getElementById("cfgLang").value = localStorage.getItem("waix_lang") || "es-MX";
+  document.getElementById("cfgVoice").value = localStorage.getItem("waix_voice") || "es-MX-JorgeNeural";
+  document.getElementById("cfgAudio").value = localStorage.getItem("waix_audio") || "breve";
+  document.getElementById("cfgSpeed").value = localStorage.getItem("waix_speed") || "-8%";
+}
+function closeConfigModal() {
+  document.getElementById("configModal").style.display = "none";
+}
+
+const I18N = {
+  es: {
+    placeholder: "Escríbele a Waix...",
+    received: "✅ Recibido, estoy en eso…",
+    queued: "⏳ En cola…",
+    reload: "🔄 Recargar",
+    backstage: "🎭 Backstage",
+    config: "⚙️ Config",
+    hive: "🐝 Colmena",
+    clear: "🧹 Limpiar chat",
+    history: "📜 Historial",
+    speak: "🗣️ Hablar"
+  },
+  en: {
+    placeholder: "Message Waix...",
+    received: "✅ Received, working on it...",
+    queued: "⏳ Queued...",
+    reload: "🔄 Reload",
+    backstage: "🎭 Backstage",
+    config: "⚙️ Config",
+    hive: "🐝 Hive",
+    clear: "🧹 Clear chat",
+    history: "📜 History",
+    speak: "🗣️ Speak"
+  },
+  pt: {
+    placeholder: "Escreva para Waix...",
+    received: "✅ Recebido, trabalhando nisso...",
+    queued: "⏳ Na fila…",
+    reload: "🔄 Recarregar",
+    backstage: "🎭 Backstage",
+    config: "⚙️ Config",
+    hive: "🐝 Colmeia",
+    clear: "🧹 Limpar chat",
+    history: "📜 Histórico",
+    speak: "🗣️ Falar"
+  },
+  fr: {
+    placeholder: "Écrire à Waix...",
+    received: "✅ Reçu, j'y travaille...",
+    queued: "⏳ En file d'attente…",
+    reload: "🔄 Recharger",
+    backstage: "🎭 Backstage",
+    config: "⚙️ Config",
+    hive: "🐝 Essaim",
+    clear: "🧹 Effacer le chat",
+    history: "📜 Historique",
+    speak: "🗣️ Parler"
+  }
+};
+async function applyLang() {
+  const fullLang = localStorage.getItem('waix_lang') || 'es-MX';
+  const l = fullLang.split('-')[0];
+  const d = I18N[l] || I18N.es;
+  if (inp) inp.placeholder = d.placeholder;
+  document.querySelectorAll("[data-i18n]").forEach(e => {
+    const v = d[e.dataset.i18n];
+    if (v) e.textContent = v;
+  });
+  if (window.waixI18nApply) window.waixI18nApply();
+  const lastLang = localStorage.getItem('waix_lang_done');
+  if (lastLang !== fullLang) {
+    localStorage.setItem('waix_lang_done', fullLang);
+    const botMsgs = log.querySelectorAll('.msg.bot');
+    for (const el of botMsgs) {
+      const txt = el.innerText;
+      if (!txt || txt.includes('audio controls')) continue;
+      try {
+        const res = await fetch('/api/translate', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({text: txt, lang: fullLang})
+        });
+        const j = await res.json();
+        if (j.translated) {
+          el.innerText = j.translated;
+        }
+      } catch(e){}
+    }
+  }
+}
+
+function saveConfig() {
+  localStorage.setItem("waix_lang", document.getElementById("cfgLang").value);
+  localStorage.setItem("waix_voice", document.getElementById("cfgVoice").value);
+  localStorage.setItem("waix_speed", document.getElementById("cfgSpeed").value);
+  closeConfigModal(); applyLang();
+}
+</script>
+
+
+<!-- Modo Live Modal / Overlay -->
+<div id="liveModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; flex-direction:column; align-items:center; justify-content:center; color:white; font-family:sans-serif; padding:20px; box-sizing:border-box;">
+  <div style="font-size:24px; font-weight:bold; margin-bottom:10px;">🎙️ Waix Live</div>
+  <div id="liveStatus" style="font-size:15px; color:#aaa; margin-bottom:30px; text-align:center;">Tocá el micrófono para hablar y soltá (o usá el modo continuo)</div>
+  
+  <div style="margin-bottom:20px; display:flex; align-items:center; gap:10px;"><input type="checkbox" id="continuousMode" style="width:20px; height:20px; cursor:pointer"><label for="continuousMode" style="font-size:15px; cursor:pointer">Modo continuo (auto-reescucha)</label></div>
+  <div id="liveWave" style="width:100px; height:100px; border-radius:50%; background:#2196F3; display:flex; align-items:center; justify-content:center; font-size:40px; cursor:pointer; box-shadow: 0 0 20px #2196F3; transition: transform 0.2s; margin-bottom:30px;" onclick="toggleLiveRecord()">
+    🎙️
+  </div>
+  
+  <div id="liveTranscript" style="max-width:400px; width:100%; max-height:150px; overflow-y:auto; background:rgba(255,255,255,0.1); padding:10px; border-radius:8px; font-size:14px; margin-bottom:20px; text-align:center;">...</div>
+  
+  <button onclick="closeLiveMode()" style="background:#f44336; color:white; border:none; padding:10px 24px; border-radius:20px; font-size:16px; cursor:pointer;">Cerrar Live</button>
+</div>
+
+<script>
+let liveMediaRecorder = null;
+let liveAudioChunks = [];
+let isLiveRecording = false;
+
+function toggleLiveMode() {
+  document.getElementById('liveModal').style.display = 'flex';
+  document.getElementById('liveStatus').innerText = 'Listo para escuchar...';
+  toast("🎙️ Modo Live activado");
+}
+
+function closeLiveMode() {
+  document.getElementById('liveModal').style.display = 'none';
+  if(isLiveRecording && liveMediaRecorder) {
+    liveMediaRecorder.stop();
+  }
+  isLiveRecording = false;
+}
+
+async function toggleLiveRecord() {
+  if (!isLiveRecording) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      liveMediaRecorder = new MediaRecorder(stream);
+      liveAudioChunks = [];
+      
+      liveMediaRecorder.ondataavailable = e => liveAudioChunks.push(e.data);
+      liveMediaRecorder.onstop = async () => {
+        const blob = new Blob(liveAudioChunks, { type: 'audio/webm' });
+        document.getElementById('liveStatus').innerText = 'Procesando con Waix...';
+        document.getElementById('liveWave').style.transform = 'scale(1)';
+        
+        try {
+          const res = await fetch('/api/upload?src=ui&name=live_audio.webm&text=' + encodeURIComponent('(modo Live: respondé corto)'), {
+            method: 'POST', headers: {'Content-Type': 'audio/webm'}, body: blob });
+          const json = await res.json();
+          document.getElementById('liveTranscript').innerText = json.reply || json.error || 'Respuesta lista';
+          document.getElementById('liveStatus').innerText = 'Escuchando...';
+          
+          if (json.audio_url) {
+            const audio = new Audio(json.audio_url);
+            audio.onended = () => {
+              if (document.getElementById("continuousMode").checked && document.getElementById("liveModal").style.display === "flex") {
+                setTimeout(() => { toggleLiveRecord(); }, 500);
+              }
+            };
+            audio.play().catch(e => {
+              if (document.getElementById("continuousMode").checked && document.getElementById("liveModal").style.display === "flex") {
+                setTimeout(() => { toggleLiveRecord(); }, 1000);
+              }
+            });
+          } else if (json.reply) {
+            fetch("/api/speak", {
+              method: "POST",
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify({text: json.reply, play: true, lang: localStorage.getItem("waix_lang") || "es-MX"})
+            }).then(() => {
+              if (document.getElementById("continuousMode").checked && document.getElementById("liveModal").style.display === "flex") {
+                setTimeout(() => { toggleLiveRecord(); }, 3000);
+              }
+            });
+          }
+        } catch(err) {
+          document.getElementById('liveStatus').innerText = 'Error de red';
+        }
+      };
+      
+      liveMediaRecorder.start();
+      isLiveRecording = true;
+      document.getElementById('liveStatus').innerText = 'Escuchando... (Tocá de nuevo para enviar)';
+      document.getElementById('liveWave').style.transform = 'scale(1.2)';
+      document.getElementById('liveWave').style.background = '#f44336';
+    } catch(err) {
+      toast("❌ Error de micrófono: " + err.message);
+    }
+  } else {
+    liveMediaRecorder.stop();
+    isLiveRecording = false;
+    document.getElementById('liveWave').style.background = '#2196F3';
+  }
+}
+</script>
+
+
+<!-- Modal Bóveda -->
+<div id="vaultModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:var(--card, #222); color:var(--text, #eee); width:100%; max-width:480px; max-height:90vh; overflow-y:auto; border-radius:12px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,0.3); display:flex; flex-direction:column; gap:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:1.2rem; margin:0;">🔐 Bóveda Segura</h2>
+      <button onclick="closeVault()" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:var(--text, #eee);">✕</button>
+    </div>
+    <div id="vaultContent" style="display:flex; flex-direction:column; gap:12px;"></div>
+  </div>
+</div>
+
+<script id="vaultScript">
+async function openVault() {
+  const m = document.getElementById('vaultModal');
+  if (m) m.style.display = 'flex';
+  await loadVaultStatus();
+}
+
+function closeVault() {
+  const m = document.getElementById('vaultModal');
+  if (m) m.style.display = 'none';
+}
+
+async function loadVaultStatus() {
+  const c = document.getElementById('vaultContent');
+  if (!c) return;
+  c.innerHTML = '<p style="color:var(--text-sec, #888);">Verificando estado...</p>';
+  try {
+    const res = await fetch('/api/vault/status');
+    const data = await res.json();
+    if (data.error) {
+      c.innerHTML = `<p style="color:#f44;">Error: ${data.error}</p>`;
+      return;
+    }
+    if (!data.unlocked) {
+      const msg = data.existe ? 'Ingresá tu PIN para desbloquear:' : 'Creá tu PIN (primer uso):';
+      c.innerHTML = `
+        <p style="margin:0;">${msg}</p>
+        <input type="password" id="vaultPinInput" inputmode="numeric" placeholder="PIN numérico" autocomplete="off" style="padding:10px; border-radius:8px; border:1px solid #444; background:#111; color:#fff; font-size:1rem;" />
+        <button onclick="vaultUnlock()" style="background:#1976d2; color:white; border:none; padding:10px; border-radius:8px; font-weight:600; cursor:pointer;">Desbloquear</button>
+      `;
+    } else {
+      await vaultList();
+    }
+  } catch (e) {
+    c.innerHTML = `<p style="color:#f44;">Error de red: ${e.message}</p>`;
+  }
+}
+
+async function vaultUnlock() {
+  const input = document.getElementById('vaultPinInput');
+  const pin = input ? input.value : '';
+  if (!pin) return;
+  try {
+    const res = await fetch('/api/vault/unlock', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ pin })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      await vaultList();
+    } else {
+      alert(data.error || 'PIN incorrecto');
+    }
+  } catch (e) {
+    alert('Error al desbloquear: ' + e.message);
+  }
+}
+
+async function vaultLock() {
+  try {
+    await fetch('/api/vault/lock', { method: 'POST' });
+    await loadVaultStatus();
+  } catch (e) {
+    alert('Error al bloquear: ' + e.message);
+  }
+}
+
+async function vaultList() {
+  const c = document.getElementById('vaultContent');
+  if (!c) return;
+  c.innerHTML = '<p style="color:var(--text-sec, #888);">Cargando...</p>';
+  try {
+    const res = await fetch('/api/vault/list', { method: 'POST' });
+    const data = await res.json();
+    if (!data.ok) {
+      c.innerHTML = `<p style="color:#f44;">Error al listar: ${data.error}</p>`;
+      return;
+    }
+    let html = '<div style="display:flex; flex-direction:column; gap:8px; max-height:220px; overflow-y:auto; border-bottom:1px solid #444; padding-bottom:12px;">';
+    if (!data.items || data.items.length === 0) {
+      html += '<p style="color:var(--text-sec, #888); margin:0;">Bóveda vacía.</p>';
+    } else {
+      data.items.forEach(it => {
+        let flds = Object.entries(it.masked || {}).map(([k,v]) => `${k}: ${v}`).join(' | ');
+        html += `
+          <div style="background:rgba(255,255,255,0.05); padding:8px 12px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="overflow:hidden;">
+              <div style="font-weight:600; font-size:0.9rem;">[${it.tipo}] ${it.label}</div>
+              <div style="font-size:0.8rem; color:#aaa; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${flds}</div>
+            </div>
+            <button onclick="vaultDelete('${it.id}')" style="background:#d32f2f; color:white; border:none; border-radius:4px; padding:6px 10px; cursor:pointer;">🗑️</button>
+          </div>
+        `;
+      });
+    }
+    html += '</div>';
+
+    html += `
+      <div style="display:flex; flex-direction:column; gap:8px; background:rgba(255,255,255,0.03); padding:12px; border-radius:8px;">
+        <h3 style="font-size:1rem; margin:0;">Añadir Entrada</h3>
+        <select id="vTipo" onchange="renderVaultFields()" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;">
+          <option value="tarjeta">Tarjeta</option>
+          <option value="acceso">Acceso</option>
+          <option value="dato">Dato</option>
+        </select>
+        <input type="text" id="vLabel" placeholder="Etiqueta" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+        <div id="vFields" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <button onclick="vaultAdd()" style="background:#2e7d32; color:white; border:none; padding:8px; border-radius:6px; font-weight:600; cursor:pointer;">Guardar</button>
+      </div>
+      <button onclick="vaultLock()" style="background:transparent; border:1px solid #555; color:#ccc; padding:8px; border-radius:8px; cursor:pointer;">🔒 Bloquear Bóveda</button>
+    `;
+    c.innerHTML = html;
+    renderVaultFields();
+  } catch (e) {
+    c.innerHTML = `<p style="color:#f44;">Error: ${e.message}</p>`;
+  }
+}
+
+function renderVaultFields() {
+  const tipo = document.getElementById('vTipo').value;
+  const f = document.getElementById('vFields');
+  if (!f) return;
+  if (tipo === 'tarjeta') {
+    f.innerHTML = `
+      <input type="text" id="f_titular" placeholder="Titular" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+      <div class="password-container">
+        <input type="password" id="f_numero" placeholder="Número" inputmode="numeric" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+        <button type="button" class="password-toggle" onclick="togglePasswordVisibility(f_numero)">👁️</button>
+      </div>
+      <div class="password-container">
+        <input type="password" id="f_vence" placeholder="Vence (MM/AA)" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+        <button type="button" class="password-toggle" onclick="togglePasswordVisibility(f_vence)">👁️</button>
+      </div>
+      <div class="password-container">
+        <input type="password" id="f_cvv" placeholder="CVV" inputmode="numeric" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+        <button type="button" class="password-toggle" onclick="togglePasswordVisibility(f_cvv)">👁️</button>
+      </div>
+    `;
+  } else if (tipo === 'acceso') {
+    f.innerHTML = `
+      <input type="text" id="f_sitio" placeholder="Sitio / Servicio" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+      <input type="text" id="f_usuario" placeholder="Usuario / Email" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+      <div class="password-container">
+        <input type="password" id="f_pass" placeholder="Contraseña" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+        <button type="button" class="password-toggle" onclick="togglePasswordVisibility(f_pass)">👁️</button>
+      </div>
+    `;
+  } else {
+    f.innerHTML = `
+      <input type="text" id="f_nombre" placeholder="Nombre del dato" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+      <div class="password-container">
+        <input type="password" id="f_valor" placeholder="Valor seguro" autocomplete="off" style="padding:8px; border-radius:6px; border:1px solid #444; background:#111; color:#fff;" />
+        <button type="button" class="password-toggle" onclick="togglePasswordVisibility(f_valor)">👁️</button>
+      </div>
+    `;
+  }
+}
+
+async function vaultAdd() {
+  const tipo = document.getElementById('vTipo').value;
+  const label = (document.getElementById('vLabel').value || '').trim();
+  if (!label) { alert('Ingresá una etiqueta'); return; }
+  const campos = {};
+  if (tipo === 'tarjeta') {
+    campos.titular = document.getElementById('f_titular').value;
+    campos.numero = document.getElementById('f_numero').value;
+    campos.vence = document.getElementById('f_vence').value;
+    campos.cvv = document.getElementById('f_cvv').value;
+  } else if (tipo === 'acceso') {
+    campos.sitio = document.getElementById('f_sitio').value;
+    campos.usuario = document.getElementById('f_usuario').value;
+    campos.contraseña = document.getElementById('f_pass').value;
+  } else {
+    campos.nombre = document.getElementById('f_nombre').value;
+    campos.valor = document.getElementById('f_valor').value;
+  }
+  try {
+    const res = await fetch('/api/vault/add', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ tipo, label, campos })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      await vaultList();
+    } else {
+      alert(data.error || 'Error al guardar');
+    }
+  } catch (e) {
+    alert('Error al guardar: ' + e.message);
+  }
+}
+
+async function vaultDelete(id) {
+  if (!confirm('¿Eliminar esta entrada de la bóveda?')) return;
+  try {
+    const res = await fetch('/api/vault/delete', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ id, confirm: true })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      await vaultList();
+    } else {
+      alert(data.error || 'Error al eliminar');
+    }
+  } catch (e) {
+    alert('Error al eliminar: ' + e.message);
+  }
+}
+</script>
+
+
+<!-- Modal Cuentas -->
+<div id="cuentasModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000; align-items:center; justify-content:center; padding:15px;">
+  <div style="background:var(--bg-card, #1e1e1e); color:var(--text, #fff); width:100%; max-width:420px; max-height:85vh; border-radius:12px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.5); border:1px solid #333;">
+    <div style="padding:15px; border-bottom:1px solid #333; display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:1.2rem; margin:0;">👤 Gestión de Cuentas</h2>
+      <button onclick="closeCuentas()" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:var(--text-sec, #888);">✕</button>
+    </div>
+    <div id="cuentasContent" style="padding:15px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:16px;">
+      <p style="color:var(--text-sec, #888); margin:0;">Cargando estado...</p>
+    </div>
+  </div>
+</div>
+
+<script id="cuentasScript">
+async function openCuentas() {
+  document.getElementById('cuentasModal').style.display = 'flex';
+  await loadCuentasState();
+}
+function closeCuentas() {
+  document.getElementById('cuentasModal').style.display = 'none';
+}
+
+async function loadCuentasState() {
+  const c = document.getElementById('cuentasContent');
+  try {
+    const res = await fetch('/api/cuentas/estado');
+    const data = await res.json();
+    
+    let html = '';
+    const sitios = ['google', 'github'];
+    
+    sitios.forEach(sitio => {
+      const info = data[sitio] || { estado: 'no iniciada', usuario: '-' };
+      const sitioObj = (data.pasos && data.pasos[sitio]) || {}; const pasos = sitioObj.pasos || [];
+      const isCreada = info.estado === 'creada';
+      
+      html += `<div style="background:rgba(255,255,255,0.03); border:1px solid #333; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">`;
+      html += `<div style="display:flex; justify-content:space-between; align-items:center;"><strong style="text-transform:capitalize; font-size:1.05rem;">${sitio}</strong><span style="font-size:0.8rem; padding:2px 8px; border-radius:4px; background:${isCreada ? '#2e7d32' : '#f57c00'}; color:white;">${info.estado}</span></div>`;
+      html += `<div style="font-size:0.85rem; color:var(--text-sec,#aaa);">Usuario actual: <code>${info.usuario || '-'}</code></div>`;
+      
+      html += `<div style="display:flex; gap:8px; margin-top:4px;">`;
+      html += `<button onclick="iniciarCuenta('${sitio}')" style="flex:1; background:#1976d2; color:white; border:none; padding:8px; border-radius:6px; cursor:pointer; font-size:0.85rem;">🚀 Crear / Iniciar</button>`;
+      html += `<button onclick="copiarPassword('${sitio}')" style="background:#444; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; font-size:0.85rem;">📋 Copiar Pass</button>`;
+      html += `</div>`;
+      
+      if (pasos.length > 0) {
+        html += `<div style="background:rgba(0,0,0,0.2); padding:8px; border-radius:6px; font-size:0.8rem; color:#ddd;">`;
+        html += `<div style="font-weight:bold; margin-bottom:4px; color:#aaa;">Pasos recomendados:</div><ol style="margin:0; padding-left:16px;">`;
+        pasos.forEach(p => { html += `<li style="margin-bottom:2px;">${p}</li>`; });
+        html += `</ol></div>`;
+      }
+      
+      const sugList = (window._sug && window._sug[sitio]) || info.usuarios_sugeridos; if (sugList && sugList.length > 0) {
+        html += `<div style="font-size:0.8rem; color:#aaa;">Sugeridos: ${sugList.join(', ')}</div>`;
+      }
+      
+      html += `<div style="display:flex; gap:6px; margin-top:4px;">`;
+      html += `<input type="text" id="conf_user_${sitio}" placeholder="Correo/usuario final" value="${info.usuario !== '-' ? info.usuario : ''}" style="flex:1; background:#111; border:1px solid #444; color:white; padding:6px; border-radius:4px; font-size:0.85rem;" />`;
+      html += `<button onclick="confirmarCuenta('${sitio}')" style="background:#2e7d32; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.85rem;">✅ Confirmar</button>`;
+      html += `</div>`;
+      
+      html += `</div>`;
+    });
+    
+    c.innerHTML = html;
+  } catch (err) {
+    c.innerHTML = '<p style="color:#f44336;">Error al cargar estado de cuentas.</p>';
+  }
+}
+
+async function iniciarCuenta(sitio) {
+  try {
+    const res = await fetch('/api/cuentas/iniciar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sitio: sitio, dry_run: false })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      window._sug = window._sug || {};
+      window._sug[sitio] = data.usuarios;
+      toast(data.abierto ? 'Abrí Chrome con la página de registro' : 'Tocá el enlace para abrir la página');
+      if (data.url) {
+        let box = document.getElementById('cuentaLink');
+        if (!box) { box = document.createElement('div'); box.id = 'cuentaLink';
+          box.style.cssText = 'position:fixed;left:10px;right:10px;bottom:80px;background:#1976d2;color:#fff;padding:12px;border-radius:8px;z-index:9999;text-align:center';
+          document.body.appendChild(box); }
+        box.innerHTML = '🌐 <a href="' + data.url + '" target="_blank" style="color:#fff;font-weight:bold">Abrir registro: ' + data.url + '</a> <span style="margin-left:8px;cursor:pointer" onclick="this.parentNode.remove()">✖</span>';
+      }
+      loadCuentasState();
+    } else {
+      toast(data.error || 'Error al iniciar');
+      if (data.bloqueada) {
+        closeCuentas();
+        openVault();
+      }
+    }
+  } catch (e) {
+    toast('Error de red al iniciar cuenta');
+  }
+}
+
+async function copiarPassword(sitio) {
+  try {
+    const res = await fetch('/api/cuentas/copiar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sitio: sitio })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      toast('Contraseña copiada');
+    } else {
+      toast(data.error || 'Error al copiar');
+    }
+  } catch (e) {
+    toast('Error de red al copiar contraseña');
+  }
+}
+
+async function confirmarCuenta(sitio) {
+  const input = document.getElementById('conf_user_' + sitio);
+  const usuario = input ? input.value.trim() : '';
+  if (!usuario) {
+    toast('Ingresá el usuario/correo final');
+    return;
+  }
+  try {
+    const res = await fetch('/api/cuentas/confirmar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sitio: sitio, usuario: usuario })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      toast('Cuenta confirmada con éxito');
+      if (data.siguientes_pasos) {
+        setTimeout(() => alert('Siguientes pasos: ' + data.siguientes_pasos), 300);
+      }
+      loadCuentasState();
+    } else {
+      toast(data.error || 'Error al confirmar');
+    }
+  } catch (e) {
+    toast('Error de red al confirmar cuenta');
+  }
+}
+</script>
+
+
+<script>
+function toggleMenuDropdown() {
+  const d = document.getElementById('topDropdownContent');
+  if (!d) return;
+  d.style.display = (d.style.display === 'flex') ? 'none' : 'flex';
+}
+window.addEventListener('click', function(e) {
+  if (!e.target.closest('.dropdown')) {
+    const d = document.getElementById('topDropdownContent');
+    if (d) d.style.display = 'none';
+  }
+});
+</script>
+
+
+<script>
+function togglePasswordVisibility(id) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  if (input.type === "password") {
+    input.type = "text";
+  } else {
+    input.type = "password";
+  }
+}
+</script>
+
+<script>
+async function toggleAhorro(){try{const s=await (await fetch('/api/ahorro')).json();const d=await (await fetch('/api/ahorro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({on:!s.on})})).json();alert(d.msg||('Modo ahorro: '+(d.on?'ON':'OFF')));checkAhorroBadge();}catch(e){alert('Error: '+e)}}
+</script>
+<div id="consejoPanel" style="display:none; position:fixed; inset:0; background:var(--bg, #0b1220); z-index:2000; flex-direction:column;">
+  <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-bottom:1px solid var(--border); background:var(--card);">
+    <b>🧑‍🏫 Consejo de mentores</b>
+    <span style="display:flex; gap:6px; align-items:center;"><select id="consejoIdioma" title="Idioma del Consejo" onchange="cambiarIdiomaConsejo(this.value)" style="border-radius:8px; padding:4px; background:var(--bg, #0b1220); color:inherit; border:1px solid var(--border); font-size:0.8rem; max-width:110px;">
+        <option value="auto">🌐 Auto</option><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option><option value="it">Italiano</option>
+      </select><button class="btn-top" onclick="cargarConsejo()">🔄</button><button class="btn-top" onclick="closeConsejo()">✖</button></span>
+  </div>
+  <div id="consejoUso" style="padding:6px 14px; font-size:0.75rem; border-bottom:1px solid var(--border); background:var(--card); display:flex; flex-direction:column; gap:4px;">Uso de mentores: cargando…</div>
+  <div id="consejoLista" style="flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:10px;"></div>
+  <div style="display:flex; gap:6px; padding:8px 10px; border-top:1px solid var(--border); background:var(--card);">
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <select id="consejoPara" title="¿A quién va la pregunta?" style="border-radius:8px; padding:4px; background:var(--bg, #0b1220); color:inherit; border:1px solid var(--border); font-size:0.8rem;">
+        <option value="ambos">👥 Ambos</option><option value="grok-bot">grok-bot</option><option value="cursor-waix-1">cursor-waix-1</option>
+      </select>
+      <button class="btn-top" title="Adjuntar archivos" onclick="document.getElementById('consejoArchivo').click()">📎</button>
+      <input type="file" id="consejoArchivo" multiple style="display:none" onchange="mostrarAdjC()">
+    </div>
+    <textarea id="consejoTexto" rows="2" placeholder="Escriba al consejo (grok-bot y cursor-waix-1)…" style="flex:1; resize:none; border-radius:10px; padding:8px; background:var(--bg, #0b1220); color:inherit; border:1px solid var(--border); font:inherit;"></textarea>
+    <button class="btn-top" id="consejoEnviar" onclick="enviarConsejo()">➤</button>
+  </div>
+  <div id="consejoAdjLista" style="display:none; padding:2px 12px; font-size:0.8rem;"></div>
+  <div style="padding:4px 12px; font-size:0.75rem; opacity:0.6;" id="consejoPie">~/.waix/equipo/canal.md</div>
+</div>
+<script>
+var _consejoT=null;
+function _escC(t){return String(t).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
+function _fmtC(t){t=_escC(t);t=t.replace(/`~\/\.waix\/equipo\/adjuntos\/([^`]+)`/g,function(x,n){return '<a href="/api/consejo/adjunto?f='+encodeURIComponent(n)+'" target="_blank">📎 '+n+'</a>';}).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');return t.replace(/\n/g,'<br>');}
+function _barraUso(n,c,u){
+  if(!u||u.pct_usado==null) return '<div><b style="color:'+c+'">'+n+'</b>: '+_escC((u&&u.nota)||'sin dato')+'</div>';
+  var pu=Math.max(0,Math.min(100,Number(u.pct_usado))), pl=(100-pu).toFixed(1), col=pu<70?'#4ade80':(pu<90?'#facc15':'#f87171');
+  return '<div><b style="color:'+c+'">'+n+'</b>: '+pu+'% usado · <b>'+pl+'% restante</b>'+(u.reinicio_texto?' · reinicia '+_escC(u.reinicio_texto):'')
+    +'<div style="height:5px; background:#334155; border-radius:3px; margin-top:2px;"><div style="height:5px; width:'+pu+'%; background:'+col+'; border-radius:3px;"></div></div></div>';
+}
+function cargarUsoMentores(){
+  fetch('/uso_mentores.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    document.getElementById('consejoUso').innerHTML=_barraUso('grok-bot','#38bdf8',d.grok_bot)+_barraUso('cursor-waix-1','#a78bfa',d.cursor_waix_1)
+      +'<div style="opacity:0.6">Dato de '+_escC((d.actualizado||'').replace('T',' ').slice(0,16))+' (São Paulo)</div>';
+  }).catch(function(e){document.getElementById('consejoUso').textContent='Uso de mentores: sin dato';});
+}
+// 15/11/2026 (pedido de FitoGF): botón 🔊 también en los mensajes de los mentores
+async function speakConsejo(i,btn){
+  var m=(window._consejoMsgs||[])[i]; if(!m) return;
+  var t=(m.de+' dice: '+String(m.texto).replace(/^\*\*Para:\*\*.*$/m,'')).replace(/```[\s\S]*?```/g,'').replace(/[`*#>]/g,'').replace(/~\/[\w.\/-]+/g,'').trim();
+  if(btn){btn.disabled=true;btn.textContent='⏳';}
+  try{
+    var r=await fetch('/api/speak',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text:t,voice:localStorage.getItem('waix_voice')||'es-MX-JorgeNeural',rate:localStorage.getItem('waix_speed')||'-8%',play:false,mode:'detallado',lang:(localStorage.getItem('waix_lang')||'es-MX')})});
+    var j=await r.json();
+    if(j.url){ await playSpk(j.url); if(typeof toast=='function') toast('🔊 Escuchando'); }
+    else if(typeof toast=='function') toast('❌ '+(j.error||'Error al generar audio'));
+  }catch(e){ if(typeof toast=='function') toast('❌ Error: '+e.message); }
+  finally{ if(btn){btn.disabled=false;btn.textContent='🔊';} }
+}
+// 16/11/2026 (pedido de FitoGF): botón «Más detalles» en cada mensaje de mentor.
+// Si el mentor escribió una parte larga después de la línea ---detalles---, se muestra/oculta;
+// si no, el botón le pide al mentor que lo explique mejor en el Consejo.
+function _partesC(t){var k=String(t||'').split(/\n\s*-{3}\s*detalles\s*-{3}\s*\n/i);return [k[0],k.slice(1).join('\n')];}
+function detallesConsejo(i,btn){
+  var d=document.getElementById('detC'+i);
+  if(d){var ab=d.style.display=='none';d.style.display=ab?'block':'none';btn.textContent=ab?'📖 Menos detalles':'📖 Más detalles';window._detAb=window._detAb||{};if(ab)window._detAb[i]=1;else delete window._detAb[i];return;}
+  var m=(window._consejoMsgs||[])[i]; if(!m) return;
+  var h=(m.hora||'').replace('T',' ').slice(11,16);
+  if(!confirm('¿Pedirle a '+m.de+' que explique mejor su mensaje de las '+h+'?')) return;
+  btn.disabled=true; btn.textContent='⏳ Pidiendo…';
+  fetch('/api/consejo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto:'📖 Más detalles, por favor: explíqueme con calma y en palabras sencillas su mensaje de las '+h+'.',para:m.de,adjuntos:[]})})
+   .then(function(r){return r.json();}).then(function(j){btn.textContent=j.ok?'✅ Pedido':'❌ No se envió';cargarConsejo();})
+   .catch(function(){btn.disabled=false;btn.textContent='❌ No se envió';});
+}
+function cargarConsejo(){
+  cargarUsoMentores();
+  fetch('/api/consejo').then(function(r){return r.json();}).then(function(d){
+    var L=document.getElementById('consejoLista'); var abajo=(L.scrollHeight-L.scrollTop-L.clientHeight)<80;
+    var col={'grok-bot':'#38bdf8','cursor-waix-1':'#a78bfa'};
+    // 16/11 (pedido de FitoGF): no redibujar si no hay mensajes nuevos, y mantener abiertos los «Más detalles»
+    var _firma=JSON.stringify(d.mensajes||[]); if(window._consejoFirma===_firma){document.getElementById('consejoPie').textContent=(d.total||0)+' mensajes · actualizado '+new Date().toLocaleTimeString();return;}
+    window._consejoFirma=_firma; var _ab=window._detAb||{};
+    window._consejoMsgs=d.mensajes||[];
+    try{_detectarDesdeCanal(window._consejoMsgs);}catch(e){}
+    L.innerHTML=(d.mensajes||[]).map(function(m,i){
+      var der=(m.de=='FitoGF'||m.de=='dueño'); var c=col[m.de]||(der?'#4ade80':'#94a3b8');
+      return '<div style="align-self:'+(der?'flex-end':'flex-start')+'; max-width:88%%; background:var(--card); border:1px solid '+c+'; border-radius:12px; padding:8px 10px;">'
+        +'<div style="font-size:0.75rem; color:'+c+'; margin-bottom:4px;"><b>'+_escC(m.de)+'</b> · '+_escC((m.hora||'').replace('T',' ').slice(0,16))+'</div>'
+        +'<div style="font-size:0.9rem; line-height:1.35;">'+_fmtC(_partesC(m.texto)[0])+'</div>'
+        +(_partesC(m.texto)[1]?'<div id="detC'+i+'" style="display:'+(_ab[i]?'block':'none')+'; font-size:0.85rem; line-height:1.4; margin-top:6px; padding-top:6px; border-top:1px dashed '+c+';">'+_fmtC(_partesC(m.texto)[1])+'</div>':'')
+        +(der?'':'<div style="display:flex; gap:10px; align-items:center;"><button type="button" title="Escuchar" onclick="speakConsejo('+i+',this)" style="background:none; border:none; color:#4da6ff; font-size:15px; cursor:pointer; padding:2px 0 0;">🔊</button>'
+          +'<button type="button" title="Más detalles" onclick="detallesConsejo('+i+',this)" style="background:none; border:none; color:#4da6ff; font-size:0.8rem; cursor:pointer; padding:2px 0 0;">'+(_ab[i]&&_partesC(m.texto)[1]?'📖 Menos detalles':'📖 Más detalles')+'</button></div>')+'</div>';
+    }).join('') || '<div style="opacity:0.6">Aún no hay mensajes.</div>';
+    document.getElementById('consejoPie').textContent=(d.total||0)+' mensajes · actualizado '+new Date().toLocaleTimeString();
+    if(abajo) L.scrollTop=L.scrollHeight;
+  }).catch(function(e){document.getElementById('consejoPie').textContent='Error al cargar: '+e;});
+}
+// 16/11 (FitoGF): se pueden sumar archivos de a uno; cada toque en 📎 agrega a la lista
+window._adjC=window._adjC||[];
+function mostrarAdjC(){
+  var I=document.getElementById('consejoArchivo'), D=document.getElementById('consejoAdjLista');
+  if(I.files&&I.files.length){Array.prototype.forEach.call(I.files,function(f){window._adjC.push(f);});I.value='';}
+  var F=window._adjC;
+  if(!F.length){D.style.display='none';D.innerHTML='';return;}
+  D.style.display='block';
+  // 16/11 13:53 (FitoGF): vista previa de cada archivo para confirmar que es el correcto
+  (window._adjCUrls||[]).forEach(function(u){try{URL.revokeObjectURL(u);}catch(e){}});window._adjCUrls=[];
+  D.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">'+F.map(function(f,i){
+    var u=URL.createObjectURL(f);window._adjCUrls.push(u);var ty=f.type||'',pv;
+    if(ty.indexOf('image/')===0)pv='<img src="'+u+'" onclick="window.open(this.src)" style="width:90px;height:90px;object-fit:cover;border-radius:6px;cursor:zoom-in;display:block">';
+    else if(ty.indexOf('video/')===0)pv='<video src="'+u+'" controls muted preload="metadata" style="width:140px;max-height:100px;border-radius:6px;display:block"></video>';
+    else if(ty.indexOf('audio/')===0)pv='<audio src="'+u+'" controls style="width:180px;display:block"></audio>';
+    else pv='<a href="'+u+'" target="_blank" style="display:flex;width:90px;height:90px;align-items:center;justify-content:center;font-size:36px;border:1px solid #888;border-radius:6px;text-decoration:none">📄</a>';
+    return '<div style="position:relative;max-width:180px">'+pv+'<div style="font-size:0.7rem;word-break:break-all">'+_escC(f.name)+' ('+Math.ceil(f.size/1024)+' KB)</div><a href="#" title="Quitar" onclick="quitarAdjC('+i+');return false;" style="position:absolute;top:2px;right:2px;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;padding:0 6px;text-decoration:none">✖</a></div>';
+  }).join('')+'</div><div style="margin-top:4px"><a href="#" onclick="document.getElementById(\'consejoArchivo\').click();return false;">➕ agregar otro</a> · <a href="#" onclick="quitarAdjC();return false;">quitar todos</a></div>';
+}
+function quitarAdjC(i){var I=document.getElementById('consejoArchivo');I.value='';if(typeof i==='number')window._adjC.splice(i,1);else window._adjC=[];mostrarAdjC();}
+function _leerAdjC(f){return new Promise(function(ok,mal){var r=new FileReader();r.onload=function(){ok({nombre:f.name,datos:r.result});};r.onerror=function(){mal(r.error);};r.readAsDataURL(f);});}
+function enviarConsejo(){
+  var T=document.getElementById('consejoTexto'), B=document.getElementById('consejoEnviar'), t=T.value.trim();
+  var F=(window._adjC||[]).slice();
+  var para=document.getElementById('consejoPara').value;
+  if(!t && !F.length) return;
+  if(F.length>10){alert('Máximo 10 archivos por mensaje.');return;}
+  var tot=F.reduce(function(a,f){return a+f.size;},0);
+  if(tot>25*1024*1024){alert('Los adjuntos superan 25 MB en total.');return;}
+  B.disabled=true;
+  Promise.all(F.map(_leerAdjC)).then(function(adj){
+    return fetch('/api/consejo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto:t,para:para,adjuntos:adj,idioma:_idiomaAlEnviar(t),idioma_auto:(localStorage.getItem('waix_consejo_idioma')||'auto')==='auto'})});
+  }).then(function(r){return r.json();}).then(function(d){
+    B.disabled=false; if(d.ok){T.value='';quitarAdjC();var L=document.getElementById('consejoLista');cargarConsejo();setTimeout(function(){L.scrollTop=L.scrollHeight;},500);} else alert('No se envió: '+(d.error||''));
+  }).catch(function(e){B.disabled=false;alert('No se envió: '+e);});
+}
+// 16/11/2026 15:48 (pedido de FitoGF): el Consejo tiene su propio idioma; por defecto «Auto» detecta el idioma en que él escribe
+var _IDC={es:'Español',en:'English',pt:'Português',fr:'Français',it:'Italiano'};
+var _PALC={es:'el los las del por para con una pero como más está están quiero puede tiene tener debe hola gracias también porque cuando muy sin sobre hay donde esto eso ese esta este qué cómo usted ustedes yo nosotros hacer favor ahora todo todos nada algo mejor bien sí',
+ pt:'os do da dos das em para com uma mas como mais está estão quero pode tem ter deve olá obrigado também porque quando muito sem sobre há onde isso esse essa este você vocês eu nós fazer favor agora tudo todos nada algo melhor bem sim não então ainda já',
+ en:'the and to of is it you that was for on are with as they be at have this from or by not but what all were we when your can there an which she do how their if will up about out then them these so would like him into has more my than been who its now please hello thanks want should need make',
+ fr:'le les des et est pas que qui ne du dans pour ce il elle je vous nous sur avec plus par mais ou sont au aux cette ces son sa ses tout être avoir fait comme bien merci bonjour oui très doit',
+ it:'il lo gli di è che non per con del della dei sono ma come anche più questo questa ho hai ha mi ti ci io tu lui lei noi voi grazie ciao sì molto perché deve fare'};
+var _SETC=(function(){var cnt={},S={};Object.keys(_PALC).forEach(function(k){_PALC[k].split(' ').forEach(function(w){cnt[w]=(cnt[w]||0)+1;});});
+ Object.keys(_PALC).forEach(function(k){S[k]={};_PALC[k].split(' ').forEach(function(w){if(cnt[w]==1)S[k][w]=1;});});return S;})();
+function detectarIdioma(t){
+  t=String(t||'').toLowerCase().replace(/`[^`]*`/g,' ');
+  var ws=t.match(/[a-zà-öø-ÿ']+/g)||[]; if(ws.length<3) return null;
+  var sc={es:0,pt:0,en:0,fr:0,it:0};
+  ws.forEach(function(w){for(var k in _SETC){if(_SETC[k][w])sc[k]++;}});
+  if(/[ñ¿¡]/.test(t))sc.es+=2; if(/[ãõ]/.test(t))sc.pt+=2; if(/ç/.test(t)){sc.pt+=1;sc.fr+=1;} if(/[èùœ]|\b(c'|l'|d'|qu')/.test(t))sc.fr+=1;
+  var o=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a];});
+  if(sc[o[0]]<2||sc[o[0]]===sc[o[1]]) return null; return o[0];
+}
+function _idiomaTelefono(){var l=(navigator.language||'es').slice(0,2).toLowerCase();return _IDC[l]?l:'es';}
+window.waixConsejoLang=function(){var v=localStorage.getItem('waix_consejo_idioma')||'auto';if(v!=='auto'&&_IDC[v])return v;return localStorage.getItem('waix_consejo_detectado')||_idiomaTelefono();};
+function _marcarAutoC(){var s=document.getElementById('consejoIdioma');if(!s)return;var v=localStorage.getItem('waix_consejo_idioma')||'auto';s.value=v;
+  s.options[0].textContent='🌐 Auto'+(v==='auto'?' · '+waixConsejoLang().toUpperCase():'');}
+function _aplicarIdiomaC(){_marcarAutoC();try{if(window.waixConsejoI18n)window.waixConsejoI18n();}catch(e){}}
+function cambiarIdiomaConsejo(v){localStorage.setItem('waix_consejo_idioma',v);_aplicarIdiomaC();}
+function _idiomaAlEnviar(t){var v=localStorage.getItem('waix_consejo_idioma')||'auto';
+  if(v==='auto'){var d=detectarIdioma(t);if(d&&d!==localStorage.getItem('waix_consejo_detectado')){localStorage.setItem('waix_consejo_detectado',d);_aplicarIdiomaC();}}
+  return waixConsejoLang();}
+function _detectarDesdeCanal(ms){for(var i=ms.length-1;i>=0;i--){var m=ms[i];if(m.de!=='FitoGF'&&m.de!=='dueño')continue;
+  var d=detectarIdioma(String(m.texto||'').replace(/^\*\*(Para|Idioma):\*\*.*$/gm,''));if(d){if(d!==localStorage.getItem('waix_consejo_detectado')){localStorage.setItem('waix_consejo_detectado',d);_aplicarIdiomaC();}return;}}}
+function openConsejo(){var p=document.getElementById('consejoPanel');p.style.display='flex';_aplicarIdiomaC();var L=document.getElementById('consejoLista');L.scrollTop=L.scrollHeight;cargarConsejo();setTimeout(function(){L.scrollTop=L.scrollHeight;},400);if(!_consejoT)_consejoT=setInterval(cargarConsejo,60000);}
+function closeConsejo(){document.getElementById('consejoPanel').style.display='none';if(_consejoT){clearInterval(_consejoT);_consejoT=null;}}
+</script>
+<!-- 16/11/2026 (pedido de FitoGF): barra para pausar, detener, adelantar y volver el audio 🔊 -->
+<div id="spkBar" style="display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:8px 10px;box-shadow:0 4px 16px rgba(0,0,0,.5);font-size:13px">
+ <div style="display:flex;align-items:center;gap:6px">
+  <button type="button" onclick="spkSeek(-10)" title="Volver 10 s" style="background:none;border:none;color:#e2e8f0;font-size:17px;cursor:pointer">⏪</button>
+  <button type="button" id="spkPP" onclick="spkToggle()" title="Pausa / seguir" style="background:none;border:none;color:#e2e8f0;font-size:20px;cursor:pointer">⏸️</button>
+  <button type="button" onclick="spkSeek(10)" title="Adelantar 10 s" style="background:none;border:none;color:#e2e8f0;font-size:17px;cursor:pointer">⏩</button>
+  <input id="spkPos" type="range" min="0" max="0" step="0.1" value="0" style="flex:1;min-width:60px">
+  <span id="spkTime" style="min-width:74px;text-align:right;opacity:.8">0:00 / 0:00</span>
+  <button type="button" onclick="if(window._spkUrl)saveAudio(window._spkUrl)" title="Guardar en Descargas/Waix" style="background:none;border:none;color:#e2e8f0;font-size:17px;cursor:pointer">💾</button>
+  <button type="button" onclick="if(window._spkUrl)shareAudio(window._spkUrl)" title="Compartir" style="background:none;border:none;color:#e2e8f0;font-size:17px;cursor:pointer">📤</button>
+  <button type="button" onclick="spkStop()" title="Detener" style="background:none;border:none;color:#f87171;font-size:17px;cursor:pointer">⏹️</button>
+ </div>
+</div>
+<script>
+function _spkFmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+function _spkUpd(){var a=window._spkAudio,bar=document.getElementById('spkBar');if(!a||!bar)return;
+  var d=isFinite(a.duration)?a.duration:0,pos=document.getElementById('spkPos');
+  if(!pos._drag){pos.max=d;pos.value=a.currentTime;}
+  document.getElementById('spkTime').textContent=_spkFmt(a.currentTime)+' / '+_spkFmt(d);
+  document.getElementById('spkPP').textContent=a.paused?'▶️':'⏸️';}
+async function playSpk(url){
+  if(window._spkAudio){try{window._spkAudio.pause();}catch(e){}}
+  var a=new Audio(url);window._spkAudio=a;window._spkUrl=url;
+  ['timeupdate','loadedmetadata','play','pause','durationchange'].forEach(function(ev){a.addEventListener(ev,_spkUpd);});
+  a.addEventListener('ended',function(){_spkUpd();});
+  document.getElementById('spkBar').style.display='block';
+  await a.play();_spkUpd();
+}
+function spkToggle(){var a=window._spkAudio;if(!a)return;if(a.paused)a.play();else a.pause();}
+function spkSeek(s){var a=window._spkAudio;if(!a)return;var d=isFinite(a.duration)?a.duration:1e9;a.currentTime=Math.min(Math.max(0,a.currentTime+s),d);_spkUpd();}
+function spkStop(){var a=window._spkAudio;if(a){a.pause();try{a.currentTime=0;}catch(e){}}document.getElementById('spkBar').style.display='none';}
+(function(){var pos=document.getElementById('spkPos');
+  pos.addEventListener('input',function(){pos._drag=true;var a=window._spkAudio;if(a)document.getElementById('spkTime').textContent=_spkFmt(pos.value)+' / '+_spkFmt(a.duration);});
+  pos.addEventListener('change',function(){var a=window._spkAudio;if(a)a.currentTime=parseFloat(pos.value)||0;pos._drag=false;_spkUpd();});})();
+</script>
+
+<script>
+/* Traduccion completa del panel (idioma de Configuracion). 16/11/2026 */
+(function(){
+const W_D={"Activar avisos ntfy": ["Enable ntfy alerts", "Ativar avisos ntfy", "Activer les alertes ntfy", "Attiva avvisi ntfy"], "Adelantar 10 s": ["Forward 10 s", "Avançar 10 s", "Avancer de 10 s", "Avanti 10 s"], "Adjuntar": ["Attach", "Anexar", "Joindre", "Allega"], "Adjuntar archivos": ["Attach files", "Anexar arquivos", "Joindre des fichiers", "Allega file"], "Breve (Resumido)": ["Short (Summary)", "Breve (Resumido)", "Bref (Résumé)", "Breve (Riassunto)"], "Cargando estado...": ["Loading status...", "Carregando estado...", "Chargement de l'état...", "Caricamento stato..."], "Cargando lista…": ["Loading list…", "Carregando lista…", "Chargement de la liste…", "Caricamento elenco…"], "Cargando uso de recursos…": ["Loading resource usage…", "Carregando uso de recursos…", "Chargement de l'utilisation…", "Caricamento uso risorse…"], "Cerrar": ["Close", "Fechar", "Fermer", "Chiudi"], "Cerrar Live": ["Close Live", "Fechar Live", "Fermer Live", "Chiudi Live"], "Compartir": ["Share", "Compartilhar", "Partager", "Condividi"], "Conectar Telegram": ["Connect Telegram", "Conectar Telegram", "Connecter Telegram", "Collega Telegram"], "Detallado (Completo)": ["Detailed (Full)", "Detalhado (Completo)", "Détaillé (Complet)", "Dettagliato (Completo)"], "Detener": ["Stop", "Parar", "Arrêter", "Ferma"], "Enviar": ["Send", "Enviar", "Envoyer", "Invia"], "Escriba al consejo (grok-bot y cursor-waix-1)…": ["Write to the council (grok-bot and cursor-waix-1)…", "Escreva ao conselho (grok-bot e cursor-waix-1)…", "Écrivez au conseil (grok-bot et cursor-waix-1)…", "Scrivi al consiglio (grok-bot e cursor-waix-1)…"], "Escríbele a Waix...": ["Message Waix...", "Escreva para Waix...", "Écrivez à Waix...", "Scrivi a Waix..."], "Estándar (0%)": ["Standard (0%)", "Padrão (0%)", "Standard (0 %)", "Standard (0%)"], "Guardar": ["Save", "Salvar", "Enregistrer", "Salva"], "Guardar en Descargas/Waix": ["Save to Downloads/Waix", "Salvar em Downloads/Waix", "Enregistrer dans Téléchargements/Waix", "Salva in Download/Waix"], "Idioma:": ["Language:", "Idioma:", "Langue :", "Lingua:"], "Modo continuo (auto-reescucha)": ["Continuous mode (auto-listen)", "Modo contínuo (ouvir de novo)", "Mode continu (réécoute auto)", "Modalità continua (riascolto auto)"], "Modo de Voz (Hablar):": ["Voice mode (Speak):", "Modo de voz (Falar):", "Mode vocal (Parler) :", "Modalità voce (Parla):"], "Normal (-8%)": ["Normal (-8%)", "Normal (-8%)", "Normale (-8 %)", "Normale (-8%)"], "Pausa / seguir": ["Pause / resume", "Pausar / continuar", "Pause / reprendre", "Pausa / riprendi"], "Pega aquí el token de @BotFather": ["Paste the @BotFather token here", "Cole aqui o token do @BotFather", "Collez ici le jeton de @BotFather", "Incolla qui il token di @BotFather"], "Revisando…": ["Checking…", "Verificando…", "Vérification…", "Controllo…"], "Rápida (+15%)": ["Fast (+15%)", "Rápida (+15%)", "Rapide (+15 %)", "Veloce (+15%)"], "Seleccioná un archivo...": ["Choose a file...", "Escolha um arquivo...", "Choisissez un fichier...", "Scegli un file..."], "Toca para activar/desactivar modo ahorro": ["Tap to turn power saving on/off", "Toque para ligar/desligar a economia", "Touchez pour activer/désactiver l'économie", "Tocca per attivare/disattivare il risparmio"], "Tocá el micrófono para hablar y soltá (o usá el modo continuo)": ["Tap the mic to talk and release (or use continuous mode)", "Toque no microfone para falar e solte (ou use o modo contínuo)", "Touchez le micro pour parler puis relâchez (ou mode continu)", "Tocca il microfono per parlare e rilascia (o usa la modalità continua)"], "Trabajando…": ["Working…", "Trabalhando…", "En cours…", "Al lavoro…"], "Uso de mentores: cargando…": ["Mentor usage: loading…", "Uso dos mentores: carregando…", "Utilisation des mentors : chargement…", "Uso dei mentori: caricamento…"], "Uso de mentores: sin dato": ["Mentor usage: no data", "Uso dos mentores: sem dado", "Utilisation des mentors : aucune donnée", "Uso dei mentori: nessun dato"], "Velocidad de voz:": ["Voice speed:", "Velocidade da voz:", "Vitesse de la voix :", "Velocità della voce:"], "Volver 10 s": ["Back 10 s", "Voltar 10 s", "Reculer de 10 s", "Indietro 10 s"], "Voz (Edge TTS):": ["Voice (Edge TTS):", "Voz (Edge TTS):", "Voix (Edge TTS) :", "Voce (Edge TTS):"], "¿A quién va la pregunta?": ["Who is the question for?", "Para quem é a pergunta?", "À qui s'adresse la question ?", "A chi è rivolta la domanda?"], "Menú": ["Menu", "Menu", "Menu", "Menu"], "Ajustes": ["Settings", "Ajustes", "Réglages", "Impostazioni"], "Config": ["Settings", "Config.", "Réglages", "Impostazioni"], "Configuración de Waix": ["Waix settings", "Configurações do Waix", "Réglages de Waix", "Impostazioni di Waix"], "Optimizar": ["Optimize", "Otimizar", "Optimiser", "Ottimizza"], "Entrenar": ["Train", "Treinar", "Entraîner", "Addestra"], "Colmena": ["Hive", "Colmeia", "Ruche", "Alveare"], "Vigilar apps": ["Watch apps", "Vigiar apps", "Surveiller les apps", "Controlla app"], "Cuentas": ["Accounts", "Contas", "Comptes", "Account"], "Gestión de Cuentas": ["Account management", "Gestão de contas", "Gestion des comptes", "Gestione account"], "Ambos": ["Both", "Ambos", "Les deux", "Entrambi"], "Código": ["Code", "Código", "Code", "Codice"], "Uso por app": ["Usage by app", "Uso por app", "Utilisation par app", "Uso per app"], "Eventos": ["Events", "Eventos", "Événements", "Eventi"], "Historial": ["History", "Histórico", "Historique", "Cronologia"], "Historial de conversación": ["Conversation history", "Histórico da conversa", "Historique de la conversation", "Cronologia della conversazione"], "App Waix": ["Waix app", "App Waix", "App Waix", "App Waix"], "Opciones de desarrollo": ["Developer options", "Opções do desenvolvedor", "Options pour les développeurs", "Opzioni sviluppatore"], "Recargar": ["Reload", "Recarregar", "Recharger", "Ricarica"], "Refrescar": ["Refresh", "Atualizar", "Actualiser", "Aggiorna"], "Ahorro": ["Saver", "Economia", "Économie", "Risparmio"], "Batería": ["Battery", "Bateria", "Batterie", "Batteria"], "Modo ahorro": ["Power saving", "Modo economia", "Mode économie", "Modalità risparmio"], "Bóveda": ["Vault", "Cofre", "Coffre", "Cassaforte"], "Bóveda Segura": ["Secure vault", "Cofre seguro", "Coffre sécurisé", "Cassaforte sicura"], "ntfy (respaldo)": ["ntfy (backup)", "ntfy (reserva)", "ntfy (secours)", "ntfy (riserva)"], "Hablar": ["Speak", "Falar", "Parler", "Parla"], "Consejo de mentores": ["Mentor council", "Conselho de mentores", "Conseil des mentors", "Consiglio dei mentori"], "Herramientas": ["Tools", "Ferramentas", "Outils", "Strumenti"], "Limpiar chat": ["Clear chat", "Limpar chat", "Effacer le chat", "Pulisci chat"], "Desbloquear": ["Unlock", "Desbloquear", "Déverrouiller", "Sblocca"], "Añadir Entrada": ["Add entry", "Adicionar item", "Ajouter une entrée", "Aggiungi voce"], "Tarjeta": ["Card", "Cartão", "Carte", "Carta"], "Acceso": ["Login", "Acesso", "Accès", "Accesso"], "Dato": ["Data", "Dado", "Donnée", "Dato"], "Etiqueta": ["Label", "Etiqueta", "Libellé", "Etichetta"], "Bloquear Bóveda": ["Lock vault", "Bloquear cofre", "Verrouiller le coffre", "Blocca cassaforte"], "Nombre del dato": ["Data name", "Nome do dado", "Nom de la donnée", "Nome del dato"], "Valor seguro": ["Secure value", "Valor seguro", "Valeur sécurisée", "Valore sicuro"], "Sitio / Servicio": ["Site / Service", "Site / Serviço", "Site / Service", "Sito / Servizio"], "Usuario / Email": ["User / Email", "Usuário / E-mail", "Utilisateur / E-mail", "Utente / Email"], "Contraseña": ["Password", "Senha", "Mot de passe", "Password"], "Titular": ["Cardholder", "Titular", "Titulaire", "Titolare"], "PIN numérico": ["Numeric PIN", "PIN numérico", "Code PIN", "PIN numerico"], "Confirmar": ["Confirm", "Confirmar", "Confirmer", "Conferma"], "Copiar Pass": ["Copy password", "Copiar senha", "Copier le mot de passe", "Copia password"], "Crear / Iniciar": ["Create / Start", "Criar / Iniciar", "Créer / Démarrer", "Crea / Avvia"], "Ver detalle/código": ["See details/code", "Ver detalhe/código", "Voir détail/code", "Vedi dettaglio/codice"], "Pasos recomendados:": ["Recommended steps:", "Passos recomendados:", "Étapes conseillées :", "Passi consigliati:"], "Lo que hizo Waix": ["What Waix did", "O que o Waix fez", "Ce qu'a fait Waix", "Cosa ha fatto Waix"], "Usuario actual:": ["Current user:", "Usuário atual:", "Utilisateur actuel :", "Utente attuale:"], "Buscar app": ["Search app", "Buscar app", "Chercher une app", "Cerca app"], "Correo/usuario final": ["Final email/user", "E-mail/usuário final", "E-mail/utilisateur final", "Email/utente finale"], "(sin archivos)": ["(no files)", "(sem arquivos)", "(aucun fichier)", "(nessun file)"], "Error lista": ["List error", "Erro na lista", "Erreur de liste", "Errore elenco"], "Error al cargar estado de cuentas.": ["Error loading account status.", "Erro ao carregar contas.", "Erreur de chargement des comptes.", "Errore nel caricare gli account."], "Bóveda vacía.": ["Vault is empty.", "Cofre vazio.", "Coffre vide.", "Cassaforte vuota."], "Verificando estado...": ["Checking status...", "Verificando estado...", "Vérification de l'état...", "Verifica stato..."], "Cargando detalles…": ["Loading details…", "Carregando detalhes…", "Chargement des détails…", "Caricamento dettagli…"], "Cargando...": ["Loading...", "Carregando...", "Chargement...", "Caricamento..."], "No pude cargar los detalles ahora.": ["Couldn't load the details now.", "Não consegui carregar os detalhes agora.", "Impossible de charger les détails.", "Impossibile caricare i dettagli ora."], "Aún no hay mensajes.": ["No messages yet.", "Ainda não há mensagens.", "Pas encore de messages.", "Ancora nessun messaggio."], "Toque de nuevo la barra para cerrar.": ["Tap the bar again to close.", "Toque de novo na barra para fechar.", "Touchez à nouveau la barre pour fermer.", "Tocca di nuovo la barra per chiudere."], "quitar todos": ["remove all", "remover todos", "tout retirer", "rimuovi tutti"], "quitar": ["remove", "remover", "retirer", "rimuovi"], "agregar otro": ["add another", "adicionar outro", "ajouter un autre", "aggiungi un altro"], "Más detalles": ["More details", "Mais detalhes", "Plus de détails", "Più dettagli"], "Menos detalles": ["Fewer details", "Menos detalhes", "Moins de détails", "Meno dettagli"], "Escuchar": ["Listen", "Ouvir", "Écouter", "Ascolta"], "Toque para ver más detalles": ["Tap for more details", "Toque para ver mais detalhes", "Touchez pour plus de détails", "Tocca per più dettagli"], "Mantener abierta": ["Keep open", "Manter aberta", "Garder ouverte", "Tieni aperta"], "Mantener cerrada": ["Keep closed", "Manter fechada", "Garder fermée", "Tieni chiusa"], "Libre": ["Free", "Livre", "Libre", "Libera"], "Ver": ["View", "Ver", "Voir", "Vedi"], "Pausar": ["Pause", "Pausar", "Pause", "Pausa"], "Tiempo en pantalla hoy": ["Screen time today", "Tempo de tela hoje", "Temps d'écran aujourd'hui", "Tempo di schermo oggi"], "Procesador ahora (100% = 1 núcleo de 8)": ["CPU now (100% = 1 of 8 cores)", "Processador agora (100% = 1 de 8 núcleos)", "Processeur (100 % = 1 cœur sur 8)", "Processore ora (100% = 1 core su 8)"], "Memoria extra": ["Extra memory", "Memória extra", "Mémoire supplémentaire", "Memoria extra"], "Encender depuración inalámbrica": ["Turn on wireless debugging", "Ativar depuração sem fio", "Activer le débogage sans fil", "Attiva debug wireless"], "Apagar opciones de desarrollo": ["Turn off developer options", "Desativar opções do desenvolvedor", "Désactiver les options développeur", "Disattiva opzioni sviluppatore"], "Buscando conexión…": ["Looking for connection…", "Procurando conexão…", "Recherche de connexion…", "Ricerca connessione…"], "Buscando conexión (puede tardar hasta 2 minutos)…": ["Looking for connection (may take up to 2 minutes)…", "Procurando conexão (pode levar até 2 minutos)…", "Recherche de connexion (jusqu'à 2 minutes)…", "Ricerca connessione (fino a 2 minuti)…"], "Waix está buscando la conexión sola (puede tardar 1 o 2 minutos)…": ["Waix is finding the connection by itself (1–2 minutes)…", "O Waix está procurando a conexão sozinho (1 ou 2 minutos)…", "Waix cherche la connexion seul (1 à 2 minutes)…", "Waix cerca la connessione da solo (1-2 minuti)…"], "Waix intentará conectarse sola en unos segundos.": ["Waix will try to connect by itself in a few seconds.", "O Waix tentará se conectar sozinho em alguns segundos.", "Waix essaiera de se connecter dans quelques secondes.", "Waix proverà a connettersi da solo tra pochi secondi."], "Opciones de desarrollo apagadas. Waix no tiene control del teléfono.": ["Developer options off. Waix has no control of the phone.", "Opções do desenvolvedor desativadas. O Waix não controla o telefone.", "Options développeur désactivées. Waix ne contrôle pas le téléphone.", "Opzioni sviluppatore disattivate. Waix non controlla il telefono."], "Opciones de desarrollo encendidas, pero falta encender «Depuración inalámbrica» (Ajustes > Sistema > Opciones de desarrollo).": ["Developer options on, but «Wireless debugging» is still off (Settings > System > Developer options).", "Opções do desenvolvedor ativadas, mas falta ativar «Depuração sem fio» (Configurações > Sistema > Opções do desenvolvedor).", "Options développeur activées, mais il faut activer «Débogage sans fil» (Paramètres > Système > Options pour les développeurs).", "Opzioni sviluppatore attive, ma manca «Debug wireless» (Impostazioni > Sistema > Opzioni sviluppatore)."], "Depuración inalámbrica encendida.": ["Wireless debugging on.", "Depuração sem fio ativada.", "Débogage sans fil activé.", "Debug wireless attivo."], "Conectado: Waix tiene control del teléfono.": ["Connected: Waix controls the phone.", "Conectado: o Waix controla o telefone.", "Connecté : Waix contrôle le téléphone.", "Connesso: Waix controlla il telefono."], "Waix se está conectando (unos segundos)…": ["Waix is connecting (a few seconds)…", "O Waix está se conectando (alguns segundos)…", "Waix se connecte (quelques secondes)…", "Waix si sta connettendo (pochi secondi)…"], "Abriendo la ficha de la app…": ["Opening the app's info page…", "Abrindo a página do app…", "Ouverture de la fiche de l'app…", "Apertura della scheda dell'app…"], "Cargando historial…": ["Loading history…", "Carregando histórico…", "Chargement de l'historique…", "Caricamento cronologia…"], "No hay mensajes en el historial.": ["No messages in history.", "Não há mensagens no histórico.", "Aucun message dans l'historique.", "Nessun messaggio nella cronologia."], "No pude leer el uso por app.": ["Couldn't read usage by app.", "Não consegui ler o uso por app.", "Impossible de lire l'utilisation par app.", "Impossibile leggere l'uso per app."], "No pude leer la lista de apps.": ["Couldn't read the app list.", "Não consegui ler a lista de apps.", "Impossible de lire la liste des apps.", "Impossibile leggere l'elenco delle app."], "No pude revisar el estado.": ["Couldn't check the status.", "Não consegui verificar o estado.", "Impossible de vérifier l'état.", "Impossibile controllare lo stato."], "No disponible ahora.": ["Not available now.", "Indisponível agora.", "Indisponible pour le moment.", "Non disponibile ora."], "No se pudo abrir ahora.": ["Couldn't open now.", "Não foi possível abrir agora.", "Ouverture impossible pour le moment.", "Impossibile aprire ora."], "No se pudo cerrar ahora.": ["Couldn't close now.", "Não foi possível fechar agora.", "Fermeture impossible pour le moment.", "Impossibile chiudere ora."], "No se pudo guardar ahora.": ["Couldn't save now.", "Não foi possível salvar agora.", "Enregistrement impossible pour le moment.", "Impossibile salvare ora."], "No se pudo hacer ahora.": ["Couldn't do it now.", "Não foi possível fazer agora.", "Impossible pour le moment.", "Impossibile farlo ora."], "No se pudo optimizar ahora.": ["Couldn't optimize now.", "Não foi possível otimizar agora.", "Optimisation impossible pour le moment.", "Impossibile ottimizzare ora."], "No hay mensaje de Waix para leer": ["No Waix message to read", "Não há mensagem do Waix para ler", "Aucun message de Waix à lire", "Nessun messaggio di Waix da leggere"], "Hola, soy Waix. Escribime, adjuntá con 📎 o abrí 🎭 Backstage para ver qué hago.": ["Hi, I'm Waix. Write to me, attach with 📎 or open 🎭 Backstage to see what I'm doing.", "Olá, sou o Waix. Escreva, anexe com 📎 ou abra 🎭 Backstage para ver o que faço.", "Salut, je suis Waix. Écris-moi, joins avec 📎 ou ouvre 🎭 Backstage pour voir ce que je fais.", "Ciao, sono Waix. Scrivimi, allega con 📎 o apri 🎭 Backstage per vedere cosa faccio."], "Escuchando... (Tocá de nuevo para enviar)": ["Listening... (Tap again to send)", "Ouvindo... (Toque de novo para enviar)", "Écoute... (Touchez à nouveau pour envoyer)", "In ascolto... (Tocca di nuovo per inviare)"], "Listo para escuchar...": ["Ready to listen...", "Pronto para ouvir...", "Prêt à écouter...", "Pronto ad ascoltare..."], "Procesando con Waix...": ["Processing with Waix...", "Processando com o Waix...", "Traitement avec Waix...", "Elaborazione con Waix..."], "Respuesta lista": ["Answer ready", "Resposta pronta", "Réponse prête", "Risposta pronta"], "Modo Live activado": ["Live mode on", "Modo Live ativado", "Mode Live activé", "Modalità Live attiva"], "Generando voz…": ["Generating voice…", "Gerando voz…", "Génération de la voix…", "Generazione voce…"], "Consultando la colmena…": ["Asking the hive…", "Consultando a colmeia…", "Consultation de la ruche…", "Consultazione dell'alveare…"], "Colmena: consultando IAs…": ["Hive: asking AIs…", "Colmeia: consultando IAs…", "Ruche : consultation des IA…", "Alveare: consultazione IA…"], "Guardado en Descargas/Waix": ["Saved to Downloads/Waix", "Salvo em Downloads/Waix", "Enregistré dans Téléchargements/Waix", "Salvato in Download/Waix"], "Abriendo compartir…": ["Opening share…", "Abrindo compartilhar…", "Ouverture du partage…", "Apertura condivisione…"], "No se pudo compartir": ["Couldn't share", "Não foi possível compartilhar", "Partage impossible", "Impossibile condividere"], "Abrir en Chrome": ["Open in Chrome", "Abrir no Chrome", "Ouvrir dans Chrome", "Apri in Chrome"], "Actualizá la app para Abrir": ["Update the app to Open", "Atualize o app para Abrir", "Mettez à jour l'app pour Ouvrir", "Aggiorna l'app per Aprire"], "En cola: termino lo anterior y sigo con esto": ["Queued: finishing the previous task first", "Na fila: termino o anterior e sigo com isto", "En file : je termine d'abord la tâche précédente", "In coda: finisco il precedente e continuo con questo"], "Recibido, estoy en eso…": ["Received, working on it…", "Recebido, trabalhando nisso…", "Reçu, je m'en occupe…", "Ricevuto, ci sto lavorando…"], "Contraseña copiada": ["Password copied", "Senha copiada", "Mot de passe copié", "Password copiata"], "Creá tu PIN (primer uso):": ["Create your PIN (first use):", "Crie seu PIN (primeiro uso):", "Créez votre PIN (première utilisation) :", "Crea il tuo PIN (primo uso):"], "Ingresá tu PIN para desbloquear:": ["Enter your PIN to unlock:", "Digite seu PIN para desbloquear:", "Saisissez votre PIN pour déverrouiller :", "Inserisci il PIN per sbloccare:"], "Cuenta confirmada con éxito": ["Account confirmed", "Conta confirmada com sucesso", "Compte confirmé", "Account confermato"], "Elegí un archivo…": ["Choose a file…", "Escolha um arquivo…", "Choisissez un fichier…", "Scegli un file…"], "Ingresá el usuario/correo final": ["Enter the final user/email", "Digite o usuário/e-mail final", "Saisissez l'utilisateur/e-mail final", "Inserisci utente/email finale"], "Ingresá una etiqueta": ["Enter a label", "Digite uma etiqueta", "Saisissez un libellé", "Inserisci un'etichetta"], "Los adjuntos superan 25 MB en total.": ["Attachments exceed 25 MB in total.", "Os anexos passam de 25 MB no total.", "Les pièces jointes dépassent 25 Mo.", "Gli allegati superano 25 MB in totale."], "Máximo 10 archivos por mensaje.": ["Maximum 10 files per message.", "Máximo 10 arquivos por mensagem.", "10 fichiers maximum par message.", "Massimo 10 file per messaggio."], "PIN incorrecto": ["Wrong PIN", "PIN incorreto", "PIN incorrect", "PIN errato"], "Tocá el enlace para abrir la página": ["Tap the link to open the page", "Toque no link para abrir a página", "Touchez le lien pour ouvrir la page", "Tocca il link per aprire la pagina"], "Abrí Chrome con la página de registro": ["I opened Chrome with the sign-up page", "Abri o Chrome com a página de cadastro", "J'ai ouvert Chrome sur la page d'inscription", "Ho aperto Chrome con la pagina di registrazione"], "Error al cargar": ["Error loading", "Erro ao carregar", "Erreur de chargement", "Errore di caricamento"], "Error al confirmar": ["Error confirming", "Erro ao confirmar", "Erreur de confirmation", "Errore di conferma"], "Error al copiar": ["Error copying", "Erro ao copiar", "Erreur de copie", "Errore di copia"], "Error al eliminar": ["Error deleting", "Erro ao excluir", "Erreur de suppression", "Errore di eliminazione"], "Error al generar audio": ["Error generating audio", "Erro ao gerar áudio", "Erreur de génération audio", "Errore nel generare l'audio"], "Error al guardar": ["Error saving", "Erro ao salvar", "Erreur d'enregistrement", "Errore di salvataggio"], "Error al iniciar": ["Error starting", "Erro ao iniciar", "Erreur de démarrage", "Errore di avvio"], "Error de red": ["Network error", "Erro de rede", "Erreur réseau", "Errore di rete"], "Error de red al confirmar cuenta": ["Network error confirming account", "Erro de rede ao confirmar conta", "Erreur réseau à la confirmation du compte", "Errore di rete nel confermare l'account"], "Error de red al copiar contraseña": ["Network error copying password", "Erro de rede ao copiar senha", "Erreur réseau à la copie du mot de passe", "Errore di rete nel copiare la password"], "Error de red al iniciar cuenta": ["Network error starting account", "Erro de rede ao iniciar conta", "Erreur réseau au démarrage du compte", "Errore di rete nell'avviare l'account"], "¿Eliminar esta entrada de la bóveda?": ["Delete this vault entry?", "Excluir este item do cofre?", "Supprimer cette entrée du coffre ?", "Eliminare questa voce dalla cassaforte?"], "¿Apagar las opciones de desarrollo? Waix perderá el control del teléfono hasta que las encienda de nuevo.": ["Turn off developer options? Waix will lose control of the phone until you turn them on again.", "Desativar as opções do desenvolvedor? O Waix perderá o controle do telefone até você ativá-las de novo.", "Désactiver les options développeur ? Waix perdra le contrôle du téléphone jusqu'à leur réactivation.", "Disattivare le opzioni sviluppatore? Waix perderà il controllo del telefono finché non le riattivi."], "¿Pausar también el entrenamiento para aliviar el teléfono?\n(Aceptar = sí, Cancelar = no)": ["Also pause training to lighten the phone?\n(OK = yes, Cancel = no)", "Pausar também o treino para aliviar o telefone?\n(OK = sim, Cancelar = não)", "Mettre aussi l'entraînement en pause pour soulager le téléphone ?\n(OK = oui, Annuler = non)", "Mettere in pausa anche l'addestramento per alleggerire il telefono?\n(OK = sì, Annulla = no)"], "sin cargar": ["not loaded", "não carregado", "non chargé", "non caricato"], "sin dato": ["no data", "sem dado", "aucune donnée", "nessun dato"], "(sin veredicto)": ["(no verdict)", "(sem veredito)", "(sans verdict)", "(nessun verdetto)"], "abierta ahora · ⚪ cerrada · 🤖 Android · 🧠 Waix · 📱 otra. Las de Android y Waix no se pueden mantener cerradas.": ["open now · ⚪ closed · 🤖 Android · 🧠 Waix · 📱 other. Android and Waix apps can't be kept closed.", "aberta agora · ⚪ fechada · 🤖 Android · 🧠 Waix · 📱 outra. As de Android e Waix não podem ficar fechadas.", "ouverte · ⚪ fermée · 🤖 Android · 🧠 Waix · 📱 autre. Celles d'Android et de Waix ne peuvent pas rester fermées.", "aperta ora · ⚪ chiusa · 🤖 Android · 🧠 Waix · 📱 altra. Quelle di Android e Waix non si possono tenere chiuse."], "necesaria para Android · 🧠 necesaria para Waix · 📱 otra (se puede cerrar) · 🔍 Ver abre la ficha de la app (desde ahí puede desinstalarla)": ["needed by Android · 🧠 needed by Waix · 📱 other (can be closed) · 🔍 View opens the app's info page (you can uninstall it there)", "necessária para o Android · 🧠 necessária para o Waix · 📱 outra (pode fechar) · 🔍 Ver abre a página do app (dali pode desinstalar)", "nécessaire à Android · 🧠 nécessaire à Waix · 📱 autre (peut être fermée) · 🔍 Voir ouvre la fiche de l'app (vous pouvez la désinstaller)", "necessaria per Android · 🧠 necessaria per Waix · 📱 altra (si può chiudere) · 🔍 Vedi apre la scheda dell'app (da lì puoi disinstallarla)"]}, W_P={"Modo ahorro: ": ["Power saving: ", "Modo economia: ", "Mode économie : ", "Risparmio: "], "Siguientes pasos: ": ["Next steps: ", "Próximos passos: ", "Étapes suivantes : ", "Prossimi passi: "], "Subiendo y analizando ": ["Uploading and analyzing ", "Enviando e analisando ", "Envoi et analyse ", "Caricamento e analisi "], "Error al cargar: ": ["Error loading: ", "Erro ao carregar: ", "Erreur de chargement : ", "Errore di caricamento: "], "Error al guardar: ": ["Error saving: ", "Erro ao salvar: ", "Erreur d'enregistrement : ", "Errore di salvataggio: "], "Error al eliminar: ": ["Error deleting: ", "Erro ao excluir: ", "Erreur de suppression : ", "Errore di eliminazione: "], "Error al bloquear: ": ["Error locking: ", "Erro ao bloquear: ", "Erreur de verrouillage : ", "Errore di blocco: "], "Error al desbloquear: ": ["Error unlocking: ", "Erro ao desbloquear: ", "Erreur de déverrouillage : ", "Errore di sblocco: "], "Error de micrófono: ": ["Microphone error: ", "Erro de microfone: ", "Erreur du micro : ", "Errore microfono: "], "Error subiendo: ": ["Upload error: ", "Erro ao enviar: ", "Erreur d'envoi : ", "Errore di caricamento: "], "Colmena error: ": ["Hive error: ", "Erro da colmeia: ", "Erreur de la ruche : ", "Errore alveare: "], "Depuración inalámbrica encendida. ": ["Wireless debugging on. ", "Depuração sem fio ativada. ", "Débogage sans fil activé. ", "Debug wireless attivo. "], "Conectado: Waix tiene control del teléfono. ": ["Connected: Waix controls the phone. ", "Conectado: o Waix controla o telefone. ", "Connecté : Waix contrôle le téléphone. ", "Connesso: Waix controlla il telefono. "], "Ver anteriores (": ["See earlier (", "Ver anteriores (", "Voir les précédents (", "Vedi precedenti ("], "Usuario actual: ": ["Current user: ", "Usuário atual: ", "Utilisateur actuel : ", "Utente attuale: "], "Sugeridos: ": ["Suggested: ", "Sugeridos: ", "Suggérés : ", "Suggeriti: "], "Dato de ": ["Data from ", "Dado de ", "Donnée du ", "Dato del "], "Abrir registro: ": ["Open sign-up: ", "Abrir cadastro: ", "Ouvrir l'inscription : ", "Apri registrazione: "], "Uso de mentores: ": ["Mentor usage: ", "Uso dos mentores: ", "Utilisation des mentors : ", "Uso dei mentori: "], "Error de red: ": ["Network error: ", "Erro de rede: ", "Erreur réseau : ", "Errore di rete: "], "Error al listar: ": ["Error listing: ", "Erro ao listar: ", "Erreur de liste : ", "Errore elenco: "], "¿Cerrar ": ["Close ", "Fechar ", "Fermer ", "Chiudere "]}, W_S={"? No se borra nada; vuelve a abrirse cuando usted la toque.": ["? Nothing is deleted; it opens again when you tap it.", "? Nada é apagado; ela abre de novo quando você tocar.", "? Rien n'est supprimé ; elle se rouvre quand vous la touchez.", "? Non si cancella nulla; si riapre quando la tocchi."]};
+const IDX={en:0,pt:1,fr:2,it:3};
+const SKIP={'log':1,'consejoLista':1,'bs-log':1,'bs-code-view':1,'consejoPie':1};
+const TXT=new WeakMap(), ATR=new WeakMap();
+const PK=Object.keys(W_P).sort((a,b)=>b.length-a.length), SK=Object.keys(W_S);
+function lng(){return (localStorage.getItem('waix_lang')||'es-MX').split('-')[0];}
+function clng(){try{return window.waixConsejoLang?window.waixConsejoLang():lng();}catch(e){return lng();}}
+function ixFor(n,i){for(let e=n.nodeType===1?n:n.parentElement;e;e=e.parentElement){if(e.id==='consejoPanel')return IDX[clng()];}return i;}
+Object.assign(W_D,{"Idioma del Consejo":["Council language","Idioma do Conselho","Langue du Conseil","Lingua del Consiglio"],"Menos detalles":["Fewer details","Menos detalhes","Moins de détails","Meno dettagli"]});
+function core(n,i){
+  if(W_D[n]) return W_D[n][i];
+  const em=n.match(/^([^A-Za-z\u00C0-\u024F\u00BF(]+)([\s\S]+)$/);
+  if(em&&W_D[em[2]]) return em[1]+W_D[em[2]][i];
+  const lead=em?em[1]:'', body=em?em[2]:n;
+  for(const p of PK){ if(body.startsWith(p)){ let rest=body.slice(p.length);
+    for(const s of SK){ if(rest.endsWith(s)){ rest=rest.slice(0,-s.length)+W_S[s][i]; break; } }
+    return lead+W_P[p][i]+rest; } }
+  return null;
+}
+function tr(s,i){
+  if(i==null||!s) return s;
+  if(W_D[s]) return W_D[s][i];
+  const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/); if(!m[2]) return s;
+  const r=core(m[2].replace(/[ \t\r\n]+/g,' '),i);
+  return r==null?s:m[1]+r+m[3];
+}
+window.waixTr=function(s){return tr(String(s),IDX[lng()]);};
+function skip(el){
+  let btn=false;
+  for(let e=el;e&&e!==document.body;e=e.parentElement){
+    const t=e.tagName;
+    if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='CODE'||t==='PRE') return true;
+    if(t==='BUTTON') btn=true;
+    if(e.id&&SKIP[e.id]) return !btn;
+  }
+  return false;
+}
+function doText(nd,i){
+  const cur=nd.nodeValue; let r=TXT.get(nd);
+  if(!r||cur!==r[1]) r=[cur,cur];
+  const out=tr(r[0],ixFor(nd,i)); r[1]=out; TXT.set(nd,r);
+  if(cur!==out) nd.nodeValue=out;
+}
+function doAttr(el,i){
+  let m=ATR.get(el); if(!m){m={};ATR.set(el,m);}
+  for(const a of ['placeholder','title','aria-label']){
+    if(!el.hasAttribute(a)) continue;
+    const cur=el.getAttribute(a); let r=m[a];
+    if(!r||cur!==r[1]) r=[cur,cur];
+    const out=tr(r[0],ixFor(el,i)); r[1]=out; m[a]=r;
+    if(cur!==out) el.setAttribute(a,out);
+  }
+}
+function walk(root,i){
+  if(!root) return;
+  if(root.nodeType===3){ if(root.parentElement&&!skip(root.parentElement)) doText(root,i); return; }
+  if(root.nodeType!==1||skip(root)) return;
+  doAttr(root,i);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode(n){
+    if(n.nodeType===1){const t=n.tagName; if(t==='TEXTAREA'){ if(!skip(n.parentElement)) doAttr(n,i); return NodeFilter.FILTER_REJECT; }
+      if(t==='SCRIPT'||t==='STYLE'||t==='CODE'||t==='PRE') return NodeFilter.FILTER_REJECT;
+      if(n.id&&SKIP[n.id]) return NodeFilter.FILTER_SKIP;}
+    return NodeFilter.FILTER_ACCEPT;}});
+  let n; while((n=w.nextNode())){
+    if(n.nodeType===1){ if(!skip(n)) doAttr(n,i); }
+    else if(n.nodeValue.trim()&&!skip(n.parentElement)) doText(n,i);
+  }
+}
+let used=false;
+window.waixI18nApply=function(){
+  const l=lng(), i=IDX[l];
+  document.documentElement.lang=l;
+  if(i==null&&!used&&IDX[clng()]==null) return;
+  used=true; walk(document.body,i);
+};
+window.waixConsejoI18n=function(){used=true; walk(document.getElementById('consejoPanel'),IDX[lng()]);};
+const pend=new Set(); let sched=false;
+new MutationObserver(ms=>{
+  const i=IDX[lng()]; if(i==null&&!used&&IDX[clng()]==null) return;
+  for(const m of ms){ if(m.type==='childList') m.addedNodes.forEach(x=>pend.add(x)); else pend.add(m.target); }
+  if(!sched){ sched=true; requestAnimationFrame(()=>{ sched=false; const j=IDX[lng()]; used=used||j!=null;
+    pend.forEach(x=>{ if(x.isConnected) walk(x.nodeType===1&&x.matches&&x.matches('*')?x:x,j); }); pend.clear(); }); }
+}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title']});
+['alert','confirm','prompt'].forEach(f=>{const o=window[f]; if(!o) return; window[f]=function(msg,...a){const i=IDX[lng()]; return o.call(window,i==null?msg:tr(String(msg),i),...a);};});
+window.waixI18nApply();
+try{ if(typeof applyLang==='function') applyLang(); }catch(e){}
+})();
+</script>
+</body>
+</html>

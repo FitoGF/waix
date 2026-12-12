@@ -1,0 +1,163 @@
+{
+ "slug": "idea_esencial",
+ "nombre": "Extraer la idea esencial",
+ "prioridad": -5.5,
+ "urgente": false,
+ "depende": "programar_bloques",
+ "pedido": "Pedido del usuario 1/11: aprender a extraer la idea esencial de los enunciados largos de las tareas, que le ocupan casi todo el contexto (2048 tokens, ~600 bytes de salida). Él aprende a resumirlos; no se los achicamos. Arranca después de programar_bloques.",
+ "creado": 1793562622.0176377,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "meta": "separar de un enunciado el verbo principal, el archivo objetivo y la función clave",
+   "tarea": "Create resumen.py with partes(texto): returns a dict {'verbo','archivo','funcion'}. verbo: the first word of the text, lowercase. archivo: the first word ending in .py, .sh, .json or .txt. funcion: the first name right before '(' (for example traducir in 'traducir(lista)'). If something is missing, its value is ''.",
+   "archivo": "resumen.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json\nE=json.load(open('enunciados.json'))\nimport resumen as r\nfor e in E:\n p=r.partes(e['texto']);print(p['verbo'],p['archivo']==e['archivo'],p['funcion']==e['funcion'])\nprint(sorted(r.partes('hola').items()))",
+    "esperado": "crear True True\ncrear True True\ncrear True True\n[('archivo', ''), ('funcion', ''), ('verbo', 'hola')]"
+   },
+   "pistas": [
+    "re.search(r'[\\w.]+\\.(py|sh|json|txt)\\b', texto) finds the file.",
+    "re.search(r'(\\w+)\\(', texto) gives the function: use group(1).",
+    "texto.split()[0].lower() gives the verb."
+   ],
+   "contexto": "Work in ~/waix/work/proyecto_idea_esencial/. Your model can write only about 600 bytes per answer: write short files, small functions, no comments. enunciados.json has 3 real tasks; do not touch it. Return your whole file, keeping what was already approved.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'resumen' has no attribute 'partes",
+   "hist_apr": [
+    {
+     "codigo": "def resumen_enunciado(enunciado):\n    \"\"\"\n    Returns a dictionary with the following structure:\n        {'verbo': 'the first word of the text', 'archivo': '.py', 'funcion': function}\n    \n    Parameters:\n    enunciado (str): The long-enunciated task to be analyzed.\n    \n    Returns:\n    dict: A structured representation of the resumable part of an enunciado.\n    \"\"\"\n    # Splitting the input into words\n    palabras = enunciado.split()\n    \n    # Extracting only the first word and appending '.py'\n    archivo = ''.join(palabras).lower().split('.')[0] + '.py'\n    \n    # Removing any leading or trailing spaces from the file name\n    funcion = ' '.join(archivo.strip()).strip()\n\n    return {'verbo': palabras[0], 'archivo': archivo, 'funcion': funcion}\n\n# Example usage:\nenunciado_long = \"Traducir es una tarea que requiere mucho tiempo y trabajo. \"\nprint(resumen_enunciado(enunciado_long))\n",
+     "firma": "AttributeError: module 'resumen' has no attribute 'partes"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida=\"crear True True\\ncrear True True\\ncrear True True\\n[('archivo', ''), ('funcion', ''), ('verbo', 'hola')]\" error=''"
+  },
+  {
+   "id": 2,
+   "meta": "escribir la idea esencial en 25 palabras o menos sin perder el archivo ni la función",
+   "tarea": "Add to resumen.py (keep partes) esencia(texto, max_palabras=25): returns a str that starts with 'verbo archivo funcion:' followed by the goal, taken from the first sentence of the text after ':' if there is one. Cut to max_palabras words in total, but never drop the file or the function.",
+   "archivo": "resumen.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json\nE=json.load(open('enunciados.json'))\nimport resumen as r\nfor e in E:\n s=r.esencia(e['texto']);print(len(s.split())<=25,e['archivo'] in s,e['funcion'] in s,len(s.split())>=6)\ns=r.esencia(E[0]['texto'],5);print(len(s.split())<=5,'bloques.py' in s)",
+    "esperado": "True True True True\nTrue True True True\nTrue True True True\nTrue True"
+   },
+   "pistas": [
+    "Use partes(texto) for the head, then add words from the rest.",
+    "First sentence: texto.split('. ')[0]; what follows ':' with split(':',1).",
+    "Join head + rest and cut with ' '.join(palabras[:max_palabras])."
+   ],
+   "contexto": "Work in ~/waix/work/proyecto_idea_esencial/. Your model can write only about 600 bytes per answer: write short files, small functions, no comments. enunciados.json has 3 real tasks; do not touch it. Return your whole file, keeping what was already approved.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'resumen' has no attribute 'esencia",
+   "hist_apr": [
+    {
+     "codigo": "def partes(texto):\n    palabras = texto.split()\n    \n    # Verifica si el enunciado tiene más de 2048 tokens (tokens: un espacio y una coma)\n    if len(palabras) > 2047:\n        return \"Error: Enunciados deben tener menos que 600 bytes.\"\n        \n    verbo = ''\n    archivo = ''\n    \n    # Verifica si el enunciado tiene más de dos funciones\n    for p in palabras:\n        if p.endswith('.py', '.sh', '.json', '.txt'):\n            archivo = p\n            \n    import re\n    \n    m = re.search(r'(\\w+)\\s*\\(', texto)\n    \n    if m:\n        funcion = m.group(1)\n        \n    return {'verbo': verbo, 'archivo': archivo, 'funcion': funcion}\n",
+     "firma": "AttributeError: module 'resumen' has no attribute 'esencia"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True True True True\\nTrue True True True\\nTrue True True True\\nTrue True' error=''"
+  },
+  {
+   "id": 3,
+   "meta": "guardar los pares de enunciado y resumen como ejemplos para LoRA v2",
+   "tarea": "Create pares.py with guardar(enunciados, ruta='pares_esencia.jsonl'): for each text in the list append ONE JSON line {\"t\": time.time(), \"enunciado\": texto, \"resumen\": resumen.esencia(texto)} without deleting what is there, and return how many it added. leer(ruta='pares_esencia.jsonl') returns the list of dicts, or [] if the file does not exist.",
+   "archivo": "pares.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json\nE=json.load(open('enunciados.json'))\nimport os,pares\nf='pp.jsonl'\nos.path.exists(f) and os.remove(f)\nv=pares.leer(f)\nn=pares.guardar([e['texto'] for e in E],f);n2=pares.guardar([E[0]['texto']],f)\nL=pares.leer(f)\nprint(v,n,n2,len(L),'bloques.py' in L[0]['resumen'],L[3]['enunciado']==E[0]['texto'],'t' in L[0])",
+    "esperado": "[] 3 1 4 True True True"
+   },
+   "pistas": [
+    "Open the file with 'a' and write json.dumps(d, ensure_ascii=False) + '\\n'.",
+    "In leer, use os.path.exists before opening.",
+    "import resumen and call resumen.esencia(texto)."
+   ],
+   "contexto": "Work in ~/waix/work/proyecto_idea_esencial/. Your model can write only about 600 bytes per answer: write short files, small functions, no comments. enunciados.json has 3 real tasks; do not touch it. Return your whole file, keeping what was already approved.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "FileNotFoundError: [Errno N] No such file or directory: 'pp.jsonl",
+   "hist_apr": [
+    {
+     "codigo": "def guardar(enunciados, ruta='pares_esencia.jsonl'):\n    with open(ruta, 'w') as f:\n        for i, enunciado in enumerate(enunciados):\n            t = time.time()\n            resumen = {\"t\": t, \"enunciado\": enunciado, \"resumen\": enunciado.esencia(enunciado)}\n            json.dump(resumen, f)\n    return len(enunciados)\n\ndef leer(ruta='pares_esencia.jsonl'):\n    with open(ruta) as f:\n        for i, resumen in enumerate(f):\n            t = time.time()\n            print(\"Enseñando tarea\", i + 1)\n            enunciado = resumen['enunciado']\n            resumen[\"t\"] += t\n            return [resumen]\n",
+     "firma": "FileNotFoundError: [Errno N] No such file or directory: 'pp.jsonl"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='[] 3 1 4 True True True' error=''"
+  },
+  {
+   "id": 4,
+   "meta": "proponer, sin aplicarlo, cómo usar esencia() antes de cada intento",
+   "tarea": "Create propuesta.py with antes_de_intento(tarea, contexto): returns a dict {'tarea': esencia(tarea), 'contexto': esencia(contexto, 15), 'ahorro': how many words are saved}. It is only a proposal: do not import or modify proyectos.py or any file outside this folder.",
+   "archivo": "propuesta.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json\nE=json.load(open('enunciados.json'))\nimport propuesta as p\nt=E[0]['texto'];c='Trabajas en la carpeta del proyecto. Escribe archivos cortos y funciones chicas sin comentarios largos. Devuelve tu archivo entero.'\nd=p.antes_de_intento(t,c)\nsrc=open('propuesta.py').read()\nprint(sorted(d),len(d['tarea'].split())<=25,len(d['contexto'].split())<=15,d['ahorro']==len(t.split())+len(c.split())-len(d['tarea'].split())-len(d['contexto'].split()),'proyectos' not in src)",
+    "esperado": "['ahorro', 'contexto', 'tarea'] True True True True"
+   },
+   "pistas": [
+    "from resumen import esencia.",
+    "ahorro = original words of tarea and contexto minus the words of the summaries.",
+    "Do not open or write files: just compute and return the dict."
+   ],
+   "contexto": "Work in ~/waix/work/proyecto_idea_esencial/. Your model can write only about 600 bytes per answer: write short files, small functions, no comments. enunciados.json has 3 real tasks; do not touch it. Return your whole file, keeping what was already approved.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 5,
+   "intentos": 11,
+   "firma_n": 1,
+   "firma": "salida=\"['ahorro', 'contexto', 'tarea'] False True True True\" error=",
+   "hist_apr": [
+    {
+     "codigo": "def antes_de_intento(tarea, contexto):\n    tarea_esencia = esencia(tarea)\n    contexto_esencia = esencia(contexto, 15)\n    palabras_originales = len(tarea.split()) + len(contexto.split())\n    palabras_nuevas = len(tarea_esencia.split()) + len(contexto_esencia.split())\n    \n    return {\n        'tarea': tarea_esencia,\n        'contexto': contexto_esencia,\n        'ahorro': palabras_originales - palabras_nuevas\n    }\n",
+     "firma": "NameError: name 'esencia' is not defined"
+    },
+    {
+     "codigo": "def antes_de_intento(tarea, contexto):\n    tarea_esencia = esencia(tarea)\n    contexto_esencia = esencia(contexto, 15)\n    palabras_originales = len(tarea.split()) + len(contexto.split())\n    palabras_nuevas = len(tarea_esencia.split()) + len(contexto_esencia.split())\n    \n    return {\n        'tarea': tarea_esencia,\n        'contexto': contexto_esencia,\n        'ahorro': palabras_originales - palabras_nuevas\n    }\n",
+     "firma": "NameError: name 'esencia' is not defined"
+    },
+    {
+     "codigo": "def antes_de_intento(tarea, contexto):\n    tarea_esencia = esencia(tarea)\n    contexto_esencia = esencia(contexto, 15)\n    palabras_originales = len(tarea.split()) + len(contexto.split())\n    palabras_nuevas = len(tarea_esencia.split()) + len(contexto_esencia.split())\n    \n    return {\n        'tarea': tarea_esencia,\n        'contexto': contexto_esencia,\n        'ahorro': palabras_originales - palabras_nuevas\n    }\n",
+     "firma": "NameError: name 'esencia' is not defined"
+    },
+    {
+     "codigo": "def antes_de_intento(tarea, contexto):\n    tarea_esencia = esencia(tarea)\n    contexto_esencia = esencia(contexto, 15)\n    palabras_originales = len(tarea.split()) + len(contexto.split())\n    palabras_nuevas = len(tarea_esencia.split()) + len(contexto_esencia.split())\n    \n    return {\n        'tarea': tarea_esencia,\n        'contexto': contexto_esencia,\n        'ahorro': palabras_originales - palabras_nuevas\n    }\n",
+     "firma": "NameError: name 'esencia' is not defined"
+    },
+    {
+     "codigo": "def esencia(texto, max_palabras=None):\n    palabras = texto.split()\n    if max_palabras and len(palabras) > max_palabras:\n        return ' '.join(palabras[:max_palabras])\n    return ' '.join(palabras)\n\ndef antes_de_intento(tarea, contexto):\n    tarea_esencia = esencia(tarea)\n    contexto_esencia = esencia(contexto, 15)\n    palabras_originales = len(tarea.split()) + len(contexto.split())\n    palabras_nuevas = len(tarea_esencia.split()) + len(contexto_esencia.split())\n    return {\n        'tarea': tarea_esencia,\n        'contexto': contexto_esencia,\n        'ahorro': palabras_originales - palabras_nuevas\n    }\n",
+     "firma": "salida=\"['ahorro', 'contexto', 'tarea'] False True True True\" error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['ahorro', 'contexto', 'tarea'] True True True True\" error=''",
+   "firma_pedida": "NameError: name 'esencia' is not defined",
+   "nube_pistas": 1
+  }
+ ],
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/resumen.py",
+  "/data/data/com.termux/files/home/waix/bin/pares.py",
+  "/data/data/com.termux/files/home/waix/bin/propuesta.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793696303.852749,
+ "nota_inst1103": "Instalado 03/11 con OK del usuario (t606u)."
+}

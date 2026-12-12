@@ -1,0 +1,308 @@
+[
+ {
+  "name": "gravedad",
+  "module": "fisica",
+  "args": "caída",
+  "does": "Todo cae hacia abajo acelerando: en la Tierra la velocidad aumenta 9,8 m/s cada segundo. En una animación: sumar la gravedad a la velocidad y la velocidad a la posición en cada paso.",
+  "example": "vy = vy + g; y = y + vy",
+  "keywords": [
+   "gravedad",
+   "caer",
+   "caida",
+   "peso",
+   "aceleracion",
+   "soltar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "rebote",
+  "module": "fisica",
+  "args": "choque con borde",
+  "does": "Al chocar con un borde, la velocidad se invierte y pierde una parte (coeficiente de rebote, entre 0 y 1). Con 0,5 vuelve a la mitad de rápido.",
+  "example": "Si y > piso: y = piso; vy = -vy * 0.5",
+  "keywords": [
+   "rebote",
+   "rebotar",
+   "choque",
+   "borde",
+   "pegar",
+   "pared"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "no salir de la pantalla",
+  "module": "fisica",
+  "args": "límites",
+  "does": "Para que un objeto de ancho w y alto h no salga de una pantalla W×H: x entre 0 y W-w, y entre 0 y H-h (recortar con min y max). Para pegarlo al borde más cercano: si su centro (x+w/2) está a la izquierda de la mitad (W/2) va a x=0, si no a x=W-w.",
+  "example": "x = max(0, min(x, W - w))",
+  "keywords": [
+   "limite",
+   "limites",
+   "pantalla",
+   "borde",
+   "pegar",
+   "recortar",
+   "clamp",
+   "arrastrar",
+   "perderse"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "fricción y amortiguación",
+  "module": "fisica",
+  "args": "frenar",
+  "does": "La fricción frena el movimiento poco a poco: multiplicar la velocidad por un número menor que 1 en cada paso (por ejemplo 0,9).",
+  "example": "v = v * 0.9",
+  "keywords": [
+   "friccion",
+   "fricción",
+   "frenar",
+   "amortiguar",
+   "suave",
+   "inercia"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "vectores y distancia",
+  "module": "fisica",
+  "args": "dirección",
+  "does": "La distancia entre dos puntos es raíz de (dx² + dy²) (Pitágoras). Para una dirección de largo máximo L: si la distancia es mayor que L, multiplicar dx y dy por L/distancia; si la distancia es 0, la dirección es (0, 0).",
+  "example": "De (0,0) a (3,4): distancia 5.",
+  "keywords": [
+   "vector",
+   "distancia",
+   "direccion",
+   "dirección",
+   "pitagoras",
+   "normalizar",
+   "mirar",
+   "seguir"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "similitud coseno",
+  "module": "fisica",
+  "args": "comparar rasgos",
+  "does": "Para comparar dos listas de números (rasgos de una imagen): coseno = suma(a*b) / (raíz(suma(a²)) * raíz(suma(b²))). Da 1 si son iguales en dirección y cerca de 0 si no se parecen.",
+  "example": "coseno([1,0],[1,0]) = 1",
+  "keywords": [
+   "coseno",
+   "similitud",
+   "comparar",
+   "rasgos",
+   "reconocer",
+   "vector",
+   "parecido"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "luz y sombra",
+  "module": "fisica",
+  "args": "sombra",
+  "does": "La sombra cae del lado opuesto a la luz; si la luz viene de arriba, la sombra queda debajo. Cuanto más lejos del piso, más grande y más suave (borrosa) se ve.",
+  "example": "Sombra del avatar: óvalo gris debajo, más chico y nítido cuando está cerca.",
+  "keywords": [
+   "luz",
+   "sombra",
+   "iluminacion",
+   "brillo",
+   "oscuro"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "sonido y tono",
+  "module": "fisica",
+  "args": "frecuencia",
+  "does": "El sonido es una vibración del aire. Más vibraciones por segundo (más hercios) = tono más agudo. La voz de un hombre adulto suele ir de ~85 a 180 Hz y la de una mujer de ~165 a 255 Hz.",
+  "example": "Subir el tono de la voz = subir la frecuencia.",
+  "keywords": [
+   "sonido",
+   "tono",
+   "frecuencia",
+   "hercios",
+   "hz",
+   "agudo",
+   "grave",
+   "voz"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "animación cuadro a cuadro",
+  "module": "fisica",
+  "args": "tiempo",
+  "does": "Una animación suave dibuja unos 30 a 60 cuadros por segundo; si no se ve en pantalla, conviene detenerla para ahorrar batería.",
+  "example": "Pausar la animación cuando la app pasa a segundo plano.",
+  "keywords": [
+   "animacion",
+   "animación",
+   "cuadros",
+   "fps",
+   "bateria",
+   "ahorrar",
+   "movimiento"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "Leyes del movimiento de Newton",
+  "module": "fisica",
+  "args": "Leyes de Newton",
+  "does": "Tres principios que describen la relación entre fuerza, masa y movimiento, fundamentales para la mecánica clásica y la predicción de trayectorias.",
+  "example": "Un coche de 1000 kg acelerado a 2 m/s² requiere una fuerza de 2000 N (F = ma).",
+  "keywords": [
+   "leyes",
+   "movimiento",
+   "newton",
+   "primera",
+   "ley",
+   "segunda",
+   "tercera",
+   "física",
+   "clásica",
+   "dinámica",
+   "inercia"
+  ],
+  "probado": "nutrido 07/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Leyes de Newton (https://es.wikipedia.org/?curid=9791); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-07",
+  "origen": "nutrir",
+  "detalle": "La Primera Ley o ley de inercia establece que un cuerpo permanece en reposo o en movimiento rectilíneo uniforme salvo que una fuerza externa actúe sobre él. La Segunda Ley cuantifica la fuerza como producto de la masa y la aceleración (F = ma), permitiendo calcular la dinámica de sistemas. La Tercera Ley indica que a toda acción hay una reacción de igual magnitud y sentido opuesto, lo que explica interacciones mutuas entre cuerpos. Estas leyes, combinadas con la ley de gravitación universal, permiten derivar las leyes de Kepler y describir tanto el movimiento de planetas como el de proyectiles y máquinas en la Tierra. Son la base de la mecánica newtoniana, válida cuando las velocidades son mucho menores que la velocidad de la luz y los campos gravitacionales son moderados."
+ },
+ {
+  "name": "Ley de conservación de energía",
+  "module": "fisica",
+  "args": "Conservación de la energía",
+  "does": "En un sistema aislado, la energía total permanece constante; solo se transforma entre formas como cinética, potencial, térmica o eléctrica, sin creación ni destrucción.",
+  "example": "Un coche que frena convierte energía cinética en calor mediante los frenos.",
+  "keywords": [
+   "ley",
+   "conservación",
+   "energía",
+   "sistema",
+   "aislado",
+   "transformación"
+  ],
+  "probado": "nutrido 09/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Conservación de la energía (https://es.wikipedia.org/?curid=5765); consenso de Groq:openai/gpt-oss-120b + Groq:openai/gpt-oss-20b (juez Groq:qwen/qwen3.8-27b)",
+  "fecha": "2026-12-09",
+  "origen": "nutrir",
+  "detalle": "La conservación de la energía es un principio fundamental de la física que establece que la energía total de un sistema cerrado no varía con el tiempo. Cuando el sistema no intercambia energía con su entorno, cualquier cambio en una forma de energía implica un cambio compensatorio en otra. Por ejemplo, la energía potencial gravitatoria de un objeto que cae se convierte en energía cinética; al frenar, esa energía cinética se transforma en energía térmica y sonora. La ley se aplica a escalas macroscópicas y microscópicas y es consistente con la primera ley de la termodinámica. En procesos reales, siempre se pueden identificar las transferencias y transformaciones, aunque la energía total, sumando todas las contribuciones, permanece inalterada. Esta invariancia es clave para el análisis de sistemas mecánicos, eléctricos, químicos y biológicos."
+ },
+ {
+  "name": "Diferencia entre calor y temperatura",
+  "module": "fisica",
+  "args": "Diferencia entre calor y temperatura",
+  "does": "El calor es energía que se transfiere entre cuerpos por diferencia de temperatura; la temperatura mide la energía interna promedio de las partículas de un cuerpo.",
+  "example": "Cuando un cubo de hielo a 0 °C se coloca en agua a 20 °C, el calor fluye del agua al hielo.",
+  "keywords": [
+   "diferencia",
+   "calor",
+   "temperatura",
+   "energía",
+   "transferencia",
+   "termodinámica"
+  ],
+  "probado": "nutrido 09/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Calor (https://es.wikipedia.org/?curid=6283); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-09",
+  "origen": "nutrir",
+  "detalle": "En termodinámica, el calor (Q) se define como energía en tránsito que atraviesa la frontera de un sistema cuando existe una diferencia de temperatura entre él y su entorno o entre dos partes del mismo. Al entrar al sistema, el calor se incorpora a la energía interna (U) del cuerpo. La temperatura (T), por otro lado, es una magnitud escalar que indica el nivel de energía cinética media de las partículas que lo componen; se mide con termómetros y se expresa en kelvin, grados Celsius o Fahrenheit. Mientras el calor es un proceso (transferencia), la temperatura es una propiedad del estado. El calor fluye espontáneamente de la zona de mayor temperatura a la de menor, y el flujo neto se anula cuando ambas están a la misma temperatura. Las unidades del calor son joules (J) o calorías, y la temperatura se expresa en kelvin (K) o grados."
+ },
+ {
+  "name": "Propagación del sonido",
+  "module": "fisica",
+  "args": "Cómo se propaga el sonido",
+  "does": "El sonido se transmite como ondas mecánicas de presión que viajan a través de medios elásticos (sólidos, líquidos o gases) sin mover materia, transportando energía.",
+  "example": "En el aire a 20 °C, la velocidad del sonido es ≈ 343 m/s.",
+  "keywords": [
+   "propagación",
+   "sonido",
+   "ondas",
+   "mecánicas",
+   "presión",
+   "acústica",
+   "medios",
+   "elásticos",
+   "velocidad"
+  ],
+  "probado": "nutrido 10/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Sonido (https://es.wikipedia.org/?curid=7611); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-10",
+  "origen": "nutrir",
+  "detalle": "Cuando una fuente vibra, genera pequeñas variaciones de presión en el medio circundante. Estas variaciones se propagan como ondas longitudinales: las partículas del medio oscilan paralelamente a la dirección de propagación, comprimiéndose y rarefaciéndose sucesivamente. En sólidos también pueden existir ondas transversales, pero la mayor parte del sonido audible viaja como ondas longitudinales. La velocidad de propagación depende de la densidad y la rigidez del medio; es mayor en sólidos, intermedia en líquidos y menor en gases. Durante el proceso, la energía se transfiere de partícula a partícula, mientras que la masa del medio permanece prácticamente estática. La atenuación ocurre por absorción y dispersión, reduciendo la amplitud a medida que la onda recorre distancias mayores."
+ },
+ {
+  "name": "Presión atmosférica",
+  "module": "fisica",
+  "args": "Presión atmosférica",
+  "does": "La presión atmosférica es la fuerza que ejerce el peso del aire sobre cada unidad de superficie; a nivel del mar equivale a 1013,25 hPa (1 atm), y disminuye con la altitud.",
+  "example": "En el Monte Everest (~8848 m) la presión es ≈ 337 hPa.",
+  "keywords": [
+   "presión",
+   "atmosférica",
+   "hpa",
+   "atm",
+   "altitud",
+   "peso",
+   "aire",
+   "medición"
+  ],
+  "probado": "nutrido 10/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Presión atmosférica (https://es.wikipedia.org/?curid=12762); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-10",
+  "origen": "nutrir",
+  "detalle": "Se define como la fuerza por unidad de superficie ejercida por la columna de aire situada sobre un punto. En la superficie terrestre, a nivel del mar, su valor medio es 1013,25 hPa (hectopascales) o 1 atm, equivalente a 101 325 Pa. La presión disminuye exponencialmente con la altura porque la densidad del aire disminuye; esta relación se describe mediante la ecuación barométrica, que incorpora la temperatura y la gravedad. Los barómetros de mercurio, aneroides o sensores electrónicos miden la presión local, proporcionando datos esenciales para la meteorología, la aviación y la calibración de altímetros. Cambios de presión a corto plazo indican la aproximación de sistemas frontales, mientras que la presión estática sirve como referencia para calcular la altitud de un punto mediante la fórmula de la atmósfera estándar."
+ },
+ {
+  "name": "Reflexión y refracción de luz",
+  "module": "fisica",
+  "args": "Reflexión y refracción de la luz",
+  "does": "La reflexión sigue la ley del ángulo de incidencia igual al de reflexión; la refracción obedece la ley de Snell (n₁ sinθ₁ = n₂ sinθ₂). Formuladas por Snell (1621) y explicadas por Fermat (1657).",
+  "example": "Un rayo en agua (n≈1.33) que incide a 30° se refracta a ≈22° en aire.",
+  "keywords": [
+   "reflexión",
+   "refracción",
+   "luz",
+   "ley",
+   "snell",
+   "ángulo",
+   "incidencia",
+   "óptica",
+   "física"
+  ],
+  "probado": "nutrido 10/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Reflexión de la luz (https://es.wikipedia.org/?curid=6984632); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-10",
+  "origen": "nutrir",
+  "detalle": "En la reflexión, el rayo incidente, la normal a la superficie y el rayo reflejado están en el mismo plano, y el ángulo de incidencia coincide con el ángulo de reflexión. En la refracción, al pasar de un medio a otro con índices de refracción diferentes, el rayo cambia de dirección según la ley de Snell, que relaciona los senos de los ángulos con los índices de los medios. Pierre de Fermat explicó ambas leyes mediante su principio de tiempo mínimo: la trayectoria real de la luz es aquella que minimiza el tiempo de tránsito. Estas leyes son válidas para cualquier onda electromagnética, pero son especialmente relevantes en el rango visible, donde permiten diseñar lentes, espejos y dispositivos ópticos. La reflexión total interna ocurre cuando la luz pasa de un medio más denso a uno menos denso con un ángulo mayor al ángulo crítico, quedándose confinada al primer medio."
+ },
+ {
+  "name": "Velocidad y aceleración",
+  "module": "fisica",
+  "args": "Diferencia entre velocidad y aceleración",
+  "does": "La velocidad es la razón vectorial de desplazamiento por tiempo; la aceleración es la razón vectorial de variación de la velocidad por tiempo.",
+  "example": "Un coche a 20 m/s que gira en círculo de radio 50 m tiene aceleración centrípeta a = v²/r = 8 m/s².",
+  "keywords": [
+   "velocidad",
+   "aceleración",
+   "vector",
+   "cambio",
+   "dirección",
+   "movimiento",
+   "circular"
+  ],
+  "probado": "nutrido 10/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Aceleración centrípeta (https://es.wikipedia.org/?curid=204802); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-10",
+  "origen": "nutrir",
+  "detalle": "La velocidad se define como el vector σ = Δ﻿r/Δt, donde Δr es el desplazamiento y Δt el intervalo de tiempo. Incluye magnitud (rapidez) y dirección, por lo que cambia si varía cualquiera de los dos. La aceleración es el vector α = Δ﻿σ/Δt, describiendo cómo varía la velocidad en magnitud o dirección. En un movimiento circular uniforme, la rapidez es constante pero la dirección de la velocidad gira continuamente, generando una aceleración centrípeta dirigida al centro. En trayectorias rectilíneas, una aceleración distinta de cero implica que la rapidez cambia. Ambas son cantidades vectoriales, pero la velocidad se refiere al estado instantáneo del movimiento, mientras que la aceleración indica la tendencia de ese estado a modificarse."
+ }
+]

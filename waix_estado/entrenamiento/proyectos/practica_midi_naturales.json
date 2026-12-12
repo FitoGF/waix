@@ -1,0 +1,33 @@
+{
+ "slug": "practica_midi_naturales",
+ "nombre": "Práctica: nota a número MIDI (solo notas naturales)",
+ "tipo": "entrenamiento",
+ "prioridad": 6,
+ "urgente": false,
+ "pedido": "Práctica corta: partituras_piano paso 1 lleva 249 intentos con el mismo error (nota_a_midi). Paso más chico: solo notas sin # ni b.",
+ "creado": 1796590675.8370295,
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "06/12 18:00 GROK: error repetido >3 veces hoy en partituras_piano.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe midi_simple.py con def nota_a_midi(nombre). nombre es una letra C D E F G A B seguida de la octava, por ejemplo 'C4' o 'A4' (sin # ni b). Devuelve un número int, nunca un texto. Dato: C4 vale 60, A4 vale 69, y cada octava suma 12. Los semitonos dentro de la octava son C=0 D=2 E=4 F=5 G=7 A=9 B=11. Prueba con print antes de entregar.",
+   "archivo": "midi_simple.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from midi_simple import nota_a_midi\nprint(nota_a_midi('C4'), nota_a_midi('A4'), nota_a_midi('B3'), nota_a_midi('E5'))",
+    "esperado": "60 69 59 76"
+   },
+   "contexto": "Práctica corta del mentor. Solo este directorio. No uses red ni borres archivos. No copies textos del revisor dentro del código.",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  }
+ ]
+}

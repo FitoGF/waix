@@ -1,0 +1,64 @@
+{
+ "slug": "practica_no_tapar_builtin",
+ "nombre": "Práctica: no usar len/sum como nombre propio",
+ "prioridad": 1.26,
+ "urgente": false,
+ "pedido": "Error repetido 17/11: en practica_funcion_comando escribió def len(args): return len(args) (5 veces, RecursionError); antes sum = 0 que tapa sum().",
+ "creado": 1794960047.190604,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T21:00-03:00 grok-bot: práctica por error repetido (pedido FitoGF 17/11 20:06), autonomía 21 h.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe contar.py con la función contar(lista) que devuelva cuántos elementos tiene la lista usando len de Python. No crees ninguna función ni variable llamada len, sum, max, list ni str. Solo el def con su return, sin print.",
+   "archivo": "contar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import re\nsrc=open('contar.py',encoding='utf-8').read()\nmal=re.search(r'def\\s+(len|sum|max|min|list|str)\\b|^\\s*(len|sum|max|min|list|str)\\s*=',src,re.M)\nimport contar\nprint('OK' if not mal and contar.contar([1,2,3])==3 else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor por error repetido. Solo este directorio. Solo código, nunca plan JSON.",
+   "pistas": [
+    "¿Cómo se llama la función en la tarea? contar.",
+    "Adentro use len(lista), sin crear otro len.",
+    "Diccionario: no_tapar_builtin."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "salida='OK' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe total.py con la función total(nums) que devuelva la suma de la lista con sum de Python. No uses sum como nombre de variable (usa acumulado o nada). Solo el def con su return.",
+   "archivo": "total.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import re\nsrc=open('total.py',encoding='utf-8').read()\nmal=re.search(r'def\\s+(len|sum|max|min|list|str)\\b|^\\s*(len|sum|max|min|list|str)\\s*=',src,re.M)\nimport total\nprint('OK' if not mal and total.total([4,5,6])==15 else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor por error repetido. Solo este directorio. Solo código, nunca plan JSON.",
+   "pistas": [
+    "return sum(nums) alcanza.",
+    "No escriba sum = 0."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1794963246.0398784,
+ "completado_t": 1794963280.4493659,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

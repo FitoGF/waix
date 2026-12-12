@@ -1,0 +1,18 @@
+{
+  "ImportError": [
+    {
+      "claves": [
+        "ImportError"
+      ],
+      "fuente": "errores"
+    }
+  ],
+  "KeyError": [
+    {
+      "claves": [
+        "KeyError"
+      ],
+      "fuente": "errores"
+    }
+  ]
+}

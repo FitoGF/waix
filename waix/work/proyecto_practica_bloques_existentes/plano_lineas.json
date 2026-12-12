@@ -1,0 +1,11 @@
+[
+  {
+    "bloque": "leer_archivo",
+    "ruta": "datos.txt",
+    "var": "texto"
+  },
+  {
+    "bloque": "mostrar",
+    "valor": "len(texto.splitlines())"
+  }
+]

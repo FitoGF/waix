@@ -1,0 +1,236 @@
+{
+ "slug": "juego_domino",
+ "nombre": "Dominó digital",
+ "urgente": false,
+ "creado": "2026-12-05T19:25-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2.5,
+ "dir": "~/waix/work/proyecto_juego_domino",
+ "chat_claves": [
+  "domino",
+  "dominó",
+  "ficha"
+ ],
+ "leccion": "Un juego de mesa se construye por partes: primero las reglas en código que se puedan probar, después el dibujo, el ícono y la captura.",
+ "pedido": "FitoGF 05/12 18:44 (vía COMPOSER): nuevos proyectos de juegos de mesa digitales: ajedrez, dominó, parchís, damas, monopolio.",
+ "nota_mentor": "2026-12-05T19:25-03:00 GROK: fase 1 = reglas básicas probadas. Fase 2 (después): tablero dibujado, ícono propio y captura revisada con acabado_apps. | 2026-12-12T12:10-03:00 GROK: FitoGF señaló que 2 reglas no son un juego. Vuelve a 'activo' con pasos 3-7 (repartir, colocar, jugadas, ganador, partida automática). Hecho = se puede jugar una partida de punta a punta. Fase 2 después: tablero dibujado y jugar contra Waix.",
+ "siguiente": "",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "grok-bot",
+ "proyecto_base": "",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "fichas()->list[tuple]: las 28 fichas (a,b) con 0<=a<=b<=6, ordenadas.",
+   "archivo": "domino.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('domino','fichas')\nx=f()\nif not isinstance(x,list): _falla('debe devolver una lista; devolvio '+type(x).__name__)\nif len(x)!=28: _falla('deben ser 28 fichas; hay %d' % len(x))\nif x[0]!=(0,0): _falla('la primera debe ser (0,0); es '+_r(x[0]))\nif x[-1]!=(6,6): _falla('la ultima debe ser (6,6); es '+_r(x[-1]))\nm=[p for p in x if not (isinstance(p,tuple) and len(p)==2 and p[0]<=p[1])]\nif m: _falla('cada ficha debe ser tupla (a,b) con a<=b; mal: '+_r(m[:3]))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Cada par de números del 0 al 6 aparece una sola vez; (2,5) y (5,2) son la misma ficha.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 53,
+   "mochila_hecha": "2026-12-06 09:04",
+   "mochila_palabras": "lista, tuples, filter",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA verificar sintaxis: Antes de decir que el código está listo, comprobarlo: python3 -m py_compile archivo.py. Si da SyntaxError, lee\nmodulos.listar(ruta='modulos.json'): ruta='modulos.json') -> sorted list of names ([] if missing). e.g. listar(ruta='modulos.json')",
+   "firma_n": 1,
+   "firma": "FALLA: deben ser N fichas; hay N",
+   "hist_apr": [
+    {
+     "codigo": "def fichas(): \n    # Define the list of tuples with coordinates [a, b]\n    return [(i,j) for i in range(1,7)] + [(k,k) for k in range(1,6)]\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def fichas(): \n    # Returns list[tuple] with all possible combinations of numbers from 0 to 6 for each number from 1 to 7\n    return [(a, b) for a in range(1,8) for b in range(1,8)]\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def fichas(): \n    # Returns list[tuple] with all possible combinations of numbers from 0 to 6 for each number from 1 to 7.\n    return [(a, b) for a in range(1,8) for b in range(1,8)]\n",
+     "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "def fichas(): \n    # Return list[tuple] of all possible combinations of values for a and b such that 0 <= a <= b <= 6\n    return [(a, b) for a in range(7) for b in range(a+1)]\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def fichas(): \n    # Define possible values for a and b as integers between 0 and 6 inclusive\n    valores = range(7)\n\n    # Generate all combinations of (a, b) where each value is in the set defined by valoer\n    combinaciones = [(a,b) for a in valores for b in valores]\n\n    # Return only those tuples that satisfy the condition a <= b and are sorted from smallest to largest\n    return sorted(combinaciones)\n\nprint(fichas())\n",
+     "firma": "FALLA: deben ser N fichas; hay N"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-super-vl:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:FALLA: la primera debe ser (N,N); es (N,",
+   "micro_on": false,
+   "micro_sig": "fichas",
+   "pistas": [],
+   "micro_hechas": [
+    "fichas"
+   ],
+   "micro_vuelta": 26,
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-06 10:52",
+   "micro_div_vuelta": 24,
+   "micro_plan": [
+    "Revisa la salida real de los pasos 4 y 5."
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "puede_jugar(ficha:tuple, extremo:int)->bool: True si algún lado de la ficha coincide con el número del extremo de la mesa.",
+   "archivo": "domino.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('domino','puede_jugar')\nfor n,e in [(5,True),(3,True),(4,False)]:\n    r=f((3,5),n)\n    if bool(r)!=e: _falla('puede_jugar((3,5),%d) esperado %s; obtuvo %s' % (n,e,_r(r)))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Una ficha se puede poner si uno de sus dos números es igual al número libre en la punta.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 45,
+   "mochila_hecha": "2026-12-07 00:22",
+   "mochila_palabras": "json, search, dictionary",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod\nregistro.registrar(bloques, codigo, ok, ruta='pares.jsonl'): Append one JSON line with blocks, code and result. e.g. registrar(b,c,True)\njson.load(file): Read JSON from an open file. e.g. json.load(open('a.json'))",
+   "firma_n": 1,
+   "firma": "IndexError: list index out of range",
+   "hist_apr": [
+    {
+     "codigo": "def fichas(): \n    resultado = []\n    for a in range(7):\n        for b in range(a, 7):  \n            resultado.append((a, b))\n    return resultado\n\ndef puede_jugar(ficha:tuple, extremo:int):\n    fichas = list(fichas())\n    \n    if len(fichas) < extremo:\n        return False\n    \n    for i in range(len(fiches)):\n        if fichas[i] == extremo or fichas[i] + 1 == extremo:\n            continue\n        else: \n            return False\n\n    return True\n",
+     "firma": "UnboundLocalError: cannot access local variable 'fichas' where it is not associated with a value"
+    },
+    {
+     "codigo": "def fichas(): \n    resultado = []\n    for a in range(7):\n        for b in range(a, 7):  \n            resultado.append((a, b))\n    return resultado\n\ndef puede_jugar(ficha:tuple, extremo:int):\n    fichas = list(fichas())\n    \n    if len(fichas) < extremo:\n        return False\n    \n    for i in range(len(fiches)):\n        if fichas[i] == extremo or fichas[i] == i:\n            continue\n        else:\n            return False\n            \n    return True\n\ndef validar_entero(n):\n    try: \n        n = int(n)\n    except (ValueError, TypeError): \n        n = None\n    \n    return n\n\ndef lista():\n    datos = []\n    \n    for a in range(7):\n        for b in range(a, 7):  \n            if ((a == b) or (a + b == 13)):\n                continue\n            else:\n                datos.append((a,b))\n                \n    return datos\n\ndef existe_archivo(r):\n    import os\n    exist = os.path.isfile('datos.txt')\n    \n    return exist\n\nif __name__ == \"__main__\":\n    print(puede_jugar(ficha=(4,5), extremo=3))\n",
+     "firma": "UnboundLocalError: cannot access local variable 'fichas' where it is not associated with a value"
+    },
+    {
+     "codigo": "def fichas():  # returns list[tuple]\n    resultado = []\n    for a in range(7):\n        for b in range(a, 7):\n            resultado.append((a, b))\n    return resultado\n\n\ndef puede_jugar(ficha:tuple, extremo:int):  # check if any of the two numbers matches with the given number\n    fichas = list(fichas())\n    \n    if len(fichas) < extremo:\n        return False\n    \n    for i in range(len(fiches)):\n        if fichas[i] == extremo or fichas[i] + 1 == extremo:\n            continue\n        else:\n            return False\n            \n    return True\n\ndef validar_entero(n):\n    try: \n        int(n)\n    except (ValueError, TypeError): \n        n = None\n    \n    return n\n",
+     "firma": "UnboundLocalError: cannot access local variable 'fichas' where it is not associated with a value"
+    },
+    {
+     "codigo": "def fichas():  # returns list[tuple]\n    resultado = []\n    for a in range(7):\n        for b in range(a, 7):\n            resultado.append((a, b))\n    return resultado\n\n\ndef puede_jugar(ficha:tuple, extremo:int)->bool:\n    if len(fichas()) < extremo:\n        return False\n    \n    fichas = list(fichas())\n    \n    for i in range(extremo):\n        if fichas[i] != extremo:\n            return False\n            \n    return True\n",
+     "firma": "UnboundLocalError: cannot access local variable 'fichas' where it is not associated with a value"
+    },
+    {
+     "codigo": "def fichas():  # returns list[tuple]\n    resultado = []\n    for a in range(7):\n        for b in range(a, 7):\n            resultado.append((a, b))\n    return resultado\n\n\ndef puede_jugar(ficha:tuple, extremo:int)->bool:\n    if len(ficha) != 2:\n        return False\n    \n    fichas = [f\"{i}0\" for i in range(1,5)]\n    \n    return fichas[extremo] == fichas[ficha]\n",
+     "firma": "IndexError: list index out of range"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3.5-lightning:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:sin motivo (local): modelo sin respuesta",
+   "firma_pedida": "UnboundLocalError: cannot access local variable 'fichas' where it is not associated with a value",
+   "pistas": [],
+   "micro_on": false,
+   "micro_sig": "puede_jugar",
+   "micro_hechas": [
+    "puede_jugar"
+   ],
+   "micro_vuelta": 28,
+   "micro_div_vuelta": 27,
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-07 12:02",
+   "web_firma": "IndexError: list index out of range",
+   "nube_pistas": 1,
+   "nube_mentor_dia": "2026-12-11",
+   "fallos_ciclo": 0,
+   "autopista_pista": "How to define a two-dimensional array?: >I want to define a two-dimensional array without an initialized length like this: > > >Matrix = [][] > > >But this gives an error: > > >IndexError: list index out of range > > Cre",
+   "autopista_ultima": "How to define a two-dimensional array?: >I want to define a two-dimensional array without an initialized length like this: > > >Matrix = [][] > > >But this gives an error: > > >IndexError: list index out of range > > Cre",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true
+  },
+  {
+   "id": 3,
+   "tarea": "repartir(fichas:list, jugadores:int, por_jugador:int=7)->list: devuelve una lista con la mano de cada jugador; el jugador i recibe fichas[i*por_jugador:(i+1)*por_jugador].",
+   "archivo": "domino.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('domino','repartir')\nfs=[(a,b) for a in range(7) for b in range(a,7)]\nr=f(fs,4)\nif not isinstance(r,list) or len(r)!=4: _falla('repartir(28 fichas,4) debe dar 4 manos; obtuvo %s' % _r(r))\nif [len(m) for m in r]!=[7,7,7,7]: _falla('cada mano debe tener 7 fichas; obtuvo %s' % _r([len(m) for m in r]))\nif list(r[1])!=fs[7:14]: _falla('la mano 1 debe ser fichas[7:14]; obtuvo %s' % _r(r[1]))\nr=f(fs,2,3)\nif [list(m) for m in r]!=[fs[0:3],fs[3:6]]: _falla('repartir(fichas,2,3) esperado %s; obtuvo %s' % (_r([fs[0:3],fs[3:6]]),_r(r)))\nprint('OK')\n"
+   },
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pistas": []
+  },
+  {
+   "id": 4,
+   "tarea": "colocar(mesa:list, ficha:tuple, lado:str)->list|None: la mesa es la fila de fichas de izquierda a derecha. Mesa vacía: devuelve [ficha]. lado 'der': la ficha debe tener el número mesa[-1][1]; se agrega al final, girada si hace falta para que ese número quede tocando. lado 'izq': debe tener mesa[0][0]; se agrega al inicio, girada si hace falta. Si no encaja devuelve None. No cambia la lista original.",
+   "archivo": "domino.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('domino','colocar')\nc=[([],(2,5),'der',[(2,5)]),([(1,3)],(3,6),'der',[(1,3),(3,6)]),([(1,3)],(6,3),'der',[(1,3),(3,6)]),([(1,3)],(4,1),'izq',[(4,1),(1,3)]),([(1,3)],(1,4),'izq',[(4,1),(1,3)]),([(1,3)],(5,5),'der',None)]\nfor mesa,fi,la,e in c:\n    m0=list(mesa)\n    r=f(mesa,fi,la)\n    if (None if r is None else [tuple(x) for x in r])!=e: _falla('colocar(%s,%s,%r) esperado %s; obtuvo %s' % (m0,fi,la,e,_r(r)))\n    if mesa!=m0: _falla('colocar no debe cambiar la mesa original')\nprint('OK')\n"
+   },
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pistas": []
+  },
+  {
+   "id": 5,
+   "tarea": "jugadas(mano:list, mesa:list)->list: lista de pares (ficha, lado) que se pueden jugar, en el orden de la mano y, para cada ficha, primero 'izq' y después 'der'. Si la mesa está vacía, cada ficha va solo con 'der'. Usa colocar().",
+   "archivo": "domino.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('domino','jugadas')\nc=[([(2,4),(0,0)],[],[((2,4),'der'),((0,0),'der')]),([(3,1),(6,6),(5,3)],[(1,5)],[((3,1),'izq'),((5,3),'der')]),([(2,2)],[(1,5)],[]),([(1,5)],[(1,5)],[((1,5),'izq'),((1,5),'der')])]\nfor mano,mesa,e in c:\n    r=f(mano,mesa)\n    if [(tuple(a),b) for a,b in (r or [])]!=e: _falla('jugadas(%s,%s) esperado %s; obtuvo %s' % (mano,mesa,e,_r(r)))\nprint('OK')\n"
+   },
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pistas": []
+  },
+  {
+   "id": 6,
+   "tarea": "ganador(manos:list, bloqueado:bool)->int: si un jugador ya no tiene fichas, devuelve su índice. Si no, y bloqueado es True, devuelve el índice del jugador con menos puntos (suma de los números de sus fichas); si empatan, el índice menor. Si no hay ganador todavía, devuelve -1.",
+   "archivo": "domino.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('domino','ganador')\nc=[([[(1,2)],[]],False,1),([[(1,2)],[(0,1)]],False,-1),([[(6,6)],[(1,2),(0,1)]],True,1),([[(1,2)],[(0,3)]],True,0)]\nfor m,b,e in c:\n    r=f(m,b)\n    if r!=e: _falla('ganador(%s,%s) esperado %s; obtuvo %s' % (m,b,e,_r(r)))\nprint('OK')\n"
+   },
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pistas": []
+  },
+  {
+   "id": 7,
+   "tarea": "partida(manos:list)->int: juega una partida automática y devuelve el índice del ganador. Empieza el jugador 0 con la mesa vacía; por turnos, cada jugador juega la primera opción de jugadas(); si no tiene, pasa. Si todos pasan seguidos, la partida queda bloqueada. Al final usa ganador(). Usa las funciones anteriores.",
+   "archivo": "domino.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('domino','partida')\nc=[([[(1,2),(5,5)],[(2,3)]],1),([[(6,6),(0,0)],[(1,1),(2,2)]],0),([[(0,1),(4,4)],[(1,2),(3,3)]],1)]\nfor m,e in c:\n    r=f([list(x) for x in m])\n    if r!=e: _falla('partida(%s) esperado %s; obtuvo %s' % (m,e,_r(r)))\nprint('OK')\n"
+   },
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pistas": []
+  }
+ ],
+ "ult_t": 1797047324.3632398,
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1797047416.5033429,
+  "nota": "2 pasos vueltos a probar: todos OK"
+ }
+}

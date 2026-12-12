@@ -1,0 +1,117 @@
+{
+ "slug": "practica_bash_archivo_lineas",
+ "nombre": "Práctica (bash): crear un archivo con líneas y contarlas",
+ "prioridad": 1.27,
+ "urgente": false,
+ "pedido": "Error repetido 17/11: ~26 fallos «crea f.txt con las líneas … e imprime cuántas líneas tiene» (usa echo con comas y tr en vez de printf + wc -l); ~33 de mayúsculas repitiendo palabras.",
+ "creado": 1794960047.1910584,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T21:00-03:00 grok-bot: práctica por error repetido (pedido FitoGF 17/11 20:06), autonomía 21 h.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe lineas.sh que cree el archivo f.txt con las líneas tren, luna, mar (una por línea) e imprima solo cuántas líneas tiene (3).",
+   "archivo": "lineas.sh",
+   "fmt": "bash",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess,os\nr=subprocess.run(['bash','lineas.sh'],capture_output=True,text=True,timeout=10)\nok=r.stdout.strip()=='3' and os.path.exists('f.txt') and open('f.txt').read().split()==['tren','luna','mar']\nprint('OK' if ok else 'FALLA '+repr(r.stdout.strip()))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor por error repetido. Solo este directorio. Solo código, nunca plan JSON.",
+   "pistas": [
+    "printf '%s\\n' tren luna mar > f.txt",
+    "Para contar: wc -l < f.txt",
+    "Diccionario: archivo_lineas_contar."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 21,
+   "firma_n": 1,
+   "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o ",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Dividir el archivo f.txt en subpasos de 3 líneas cada uno y revisar si compilan.\necho \"Dividiendo el archivo f.txt en subpasos de 3 líneas:\"\n./dividir_fichero.sh | wc -l | tr '[:lower:]' '[:upper:]'\n",
+     "firma": "N'\" error="
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Guardo el archivo f.txt y imprimido solo el número de líneas.\necho \"Tren, Luna, Mar\" > f.txt\n\n# Contar las líneas del archivo f.txt y imprimir la cantidad.\ncat f.txt | wc -l | tr '0123456789' \"\"\n",
+     "firma": "salida=\"FALLA ''\" error="
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Guardo el archivo f.txt en un lugar seguro y normalizo la salida.\necho \"f.txt\" > f.txt.norma;\nsed 's/.*\\t//; s/\\n$//' f.txt.norma | tr -d \"\\r\\n\"\n",
+     "firma": "salida=\"FALLA 'f.txt'\" error="
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Guardo el archivo f.txt y imprimui solo los primeros 30 líneas.\necho \"Tren, Luna, Mar\" > f.txt && cat f.txt | tr -d '[:lower:]' | wc -l | cut -c1-25\n",
+     "firma": "salida=\"FALLA 'N'\" error="
+    },
+    {
+     "codigo": "#!/bin/bash\n\n# Guardo el archivo f.txt y imprimido solo el número de líneas.\nf=\"f.txt\"\necho \"${#f}\"\n",
+     "firma": "salida=\"FALLA 'N'\" error="
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Crea f.txt con las líneas tren, luna y mar e imprima la cantidad de líneas.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Dividir el archivo f.txt en subpasos de 3 líneas cada uno y revisar si compilan.",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "nube_pistas": 1,
+   "aviso_tope_intentos_dia": false
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe mayus.sh que imprima las palabras nube gato sol en mayúsculas, separadas por un espacio, una sola vez: NUBE GATO SOL.",
+   "archivo": "mayus.sh",
+   "fmt": "bash",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess\nsrc=open('mayus.sh').read()\nr=subprocess.run(['bash','mayus.sh'],capture_output=True,text=True,timeout=10)\nprint('OK' if r.stdout.strip()=='NUBE GATO SOL' and 'NUBE' not in src else 'FALLA '+repr(r.stdout.strip()))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor por error repetido. Solo este directorio. Solo código, nunca plan JSON.",
+   "pistas": [
+    "No escriba las mayúsculas a mano: use tr.",
+    "echo 'nube gato sol' | tr 'a-z' 'A-Z'",
+    "Diccionario: palabras_mayusculas."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida=\"FALLA 'NUBE GATO SOL.'\" error=",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Uso set -e para detener la ejecución si fallo ningún paso.\nset -e\n\n# Imprimir las palabras nube gato sol en mayusculas separadas por espacios.\necho \"NUBE GATO SOL.\"\n",
+     "firma": "salida=\"FALLA 'NUBE GATO SOL.'\" error="
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1794974351.8854914,
+ "nota_pausa_intentos": "",
+ "completado_t": 1794974416.4801843,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "pausa": false,
+ "rescate_intentos_dia": "2026-11-20",
+ "pausa_hasta": 0,
+ "detenido_manual": false
+}

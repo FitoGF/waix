@@ -1,0 +1,120 @@
+{
+ "slug": "practica_bloques_existentes",
+ "nombre": "Práctica: usar solo bloques que existen",
+ "prioridad": 1.4,
+ "urgente": false,
+ "pedido": "Error repetido 27-28/11 (bloques_primero paso 5, más de 160 fallos): el plano usaba bloques inventados (dividir_palabras, contar). Práctica corta (regla Consejo 17/11).",
+ "creado": 1795834933.0345085,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-28T00:20-03:00 grok-bot: práctica por error repetido «bloques que no existen». | 28/11 12:00 grok: enunciado en inglés, quitados subpasos y respaldos basura (el divisor aprobaba cualquier texto en .json), pistas ahorcado + ejemplo con otra tarea. | 28/11 00:00 grok: el check ahora dice FALLA claro si el archivo no es JSON (antes error vacío 278 veces), pista 5 = ejemplo completo con otra tarea, mochila vieja (00:02, temas ajenos) borrada para rearmarse.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Write plano_lineas.json: ONLY a JSON list (no Python, no comments). Each item is an object with a \"bloque\" key naming a block that EXISTS in your box (look it up first with bloques.buscar) plus that block's parameters. The plan must read datos.txt and print how many lines it has. Do not invent blocks.",
+   "archivo": "plano_lineas.json",
+   "fmt": "json",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os,json\nsys.path.insert(0,os.path.expanduser('~/waix/bin'))\nimport bloques as B\nopen('datos.txt','w').write('uno dos\\ntres\\ncuatro cinco seis\\n')\ntry:\n    plano=json.load(open('plano_lineas.json'))\nexcept Exception:\n    print('FALLA: plano_lineas.json is not JSON. It must start with [ and contain only objects like {\"bloque\": ...}. No Python code.'); raise SystemExit\nif not isinstance(plano,list): print('FALLA: plano_lineas.json must be a JSON list [ ... ]'); raise SystemExit\nnom=[p.get('bloque') for p in plano if isinstance(p,dict)]\nfalta=[n for n in nom if not B.obtener(n,'python')]\nif not nom or falta or 'a_mano' in nom: print('FALLA bloques', nom, 'no existen:', falta)\nelse:\n    rc,out,err=B.correr(B.armar(plano,'python'),'python',os.getcwd())\n    print('OK' if rc==0 and out.strip()=='3' else 'FALLA salida=%r error=%s' % (out.strip(), err.strip()[-200:]))\n",
+    "esperado": "OK"
+   },
+   "estado": "ok",
+   "pistas": [
+    "Busque con bloques.buscar('leer archivo') y bloques.buscar('mostrar'): use esos nombres exactos.",
+    "El número de líneas no necesita bloque nuevo: es el valor de mostrar, len(texto.splitlines()).",
+    "Shape (fill the blanks): [ {\"bloque\": \"l____a_____\", \"ruta\": \"datos.txt\", \"var\": \"texto\"}, {\"bloque\": \"m_____r\", \"valor\": \"len(texto.________())\"} ]",
+    "Example with another task (count WORDS, not lines) is in ~/waix/work/proyecto_bloques_primero/plano.json. Lines are not words: change only the method.",
+    "Full example for ANOTHER task (count words): [{\"bloque\": \"leer_archivo\", \"ruta\": \"datos.txt\", \"var\": \"texto\"}, {\"bloque\": \"mostrar\", \"valor\": \"len(texto.split())\"}]. For lines, change only the method inside valor."
+   ],
+   "racha": 0,
+   "pistas_dadas": 5,
+   "intentos": 626,
+   "tope_n": 0,
+   "tope_clave": "checker:[nube qwen/qwenN.N-Nb] salida=\"FALLA blo",
+   "firma_pedida": "salida=\"FALLA bloques [[{'nombre': 'practica_bloques_existentes', 'parametros': ['lugar', 'banco']}]] no existen: [[{'no",
+   "subpasos_previos": [
+    [
+     {
+      "id": 1,
+      "tarea": "Verificar bloques_buscar.json",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Reemplazar bloques_traducir.json",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "Verificar bloques_buscar.json",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Reemplazar bloques_traducir.json",
+      "estado": "ok"
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "tarea": "Verificar bloques_buscar.json",
+      "estado": "ok"
+     },
+     {
+      "id": 2,
+      "tarea": "Reemplazar bloques_traducir.json",
+      "estado": "ok"
+     }
+    ]
+   ],
+   "redivisiones": 15,
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-11-28 23:56",
+   "hist_apr": [
+    {
+     "codigo": "[\n    {\n        \"bloque\": [\n            {\n                \"nombre\": \"practica_bloques_existentes\",\n                \"parametros\": [\"lugar\", \"banco\"]\n            }\n        ]\n    },\n    []\n]\n",
+     "firma": "salida=\"FALLA bloques [[{'nombre': 'practica_bloques_existentes', 'parametros': ['lugar', 'banco']}]] no existen: [[{'nombre': 'practica_bloques_existentes', 'p"
+    },
+    {
+     "codigo": "[\n    {\n        \"bloque\": {\n            \"bloques\": [\n                {\"clave\": \"id\", \"valor\": 1},\n                {\"clave\": \"nombre\", \"valor\": \"Bloques\"},\n                {\"clave\": \"etapa\", \"valor\": \"Practica\"}\n            ],\n            \"parameters\": [\"id\", \"nombre\", \"etapa\"]\n        }\n    },\n    {\n        \"bloque\": {\n            \"bloques\": [\n                {\"clave\": \"lineas\", \"valor\": 10}\n            ]\n        }\n    }\n]\n",
+     "firma": "salida=\"FALLA bloques [{'bloques': [{'clave': 'id', 'valor': N}, {'clave' […] clave': 'etapa', 'valor': 'Practica'}], 'parameters': ['id', 'nombre', 'etapa']},"
+    },
+    {
+     "codigo": "[\n    {\n        \"bloque\": {\n            \"id\": \"bloc_id_0\",\n            \"nombre\": \"Bloco 0 Fix:\",\n            \"parametros\": [\"bloque\", \"lineas\"]\n        }\n    },\n    {\n        \"bloque\": {\n            \"id\": \"bloc_id_1\",\n            \"nombre\": \"Bloco 1 Fix:\",\n            \"parametros\": []\n        }\n    },\n    {\n        \"bloque\": {\n            \"id\": \"bloc_id_2\",\n            \"nombre\": \"Bloco 2 Fix:\",\n            \"parametros\": [\"bloque\", \"lineas\"]\n        }\n    }\n]\n",
+     "firma": "salida=\"FALLA bloques [{'id': 'bloc_id_0', 'nombre': 'Bloco N Fix:', 'par […] ', 'nombre': 'Bloco N Fix:', 'parametros': []}, {'id': 'bloc_id_2', 'nombre': 'Blo"
+    },
+    {
+     "codigo": "[\n    {\n        \"bloque\": {\n            \"id\": \"bloc_id_1\",\n            \"nombre\": \"Bloco 1\"\n        },\n        \"parameters\": []\n    }\n]\n",
+     "firma": "salida=\"FALLA bloques [{'id': 'bloc_id_1', 'nombre': 'Bloco N'}] no existen: [{'id': 'bloc_id_1', 'nombre': 'Bloco N'}]\" error="
+    },
+    {
+     "codigo": "[\n    {\n        \"bloque\": \"consultar\",\n        \"valor\": \"len(texto.split())\"\n    }\n]\n",
+     "firma": "salida=\"FALLA bloques ['consultar'] no existen: ['consultar']\" error="
+    }
+   ],
+   "mochila_hecha": "2026-11-29 00:01",
+   "mochila_palabras": "planificar.json, listado.json, bloques.json",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar claves: Usar solo las claves que el archivo o el enunciado ya tienen (slug, pasos, name…). No inventar campos nuevos n\nregistro.registrar(bloques, codigo, ok, ruta='pares.jsonl'): Append one JSON line with blocks, code and result. e.g. registrar(b,c,True)\njson.load(file): Read JSON from an open file. e.g. json.load(open('a.json'))",
+   "firma_n": 1,
+   "firma": "salida=\"FALLA bloques ['consultar'] no existen: ['consultar']\" error=",
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "micro_on": false
+  }
+ ],
+ "ult_t": 1795921865.2823267,
+ "completado_t": 1795921937.9545531,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795921944.0384395,
+  "nota": "1 pasos vueltos a probar: todos OK"
+ }
+}

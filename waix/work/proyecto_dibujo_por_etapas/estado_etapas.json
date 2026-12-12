@@ -1,0 +1,30 @@
+{
+ "aprobadas": [
+  1,
+  2,
+  3
+ ],
+ "historial": [
+  {
+   "t": "2026-11-10 12:05:28",
+   "etapa": 1,
+   "resultado": "APROBADA",
+   "aprobadas": 10,
+   "total": 10
+  },
+  {
+   "t": "2026-11-13 23:23:25",
+   "etapa": 2,
+   "resultado": "APROBADA",
+   "aprobadas": 10,
+   "total": 10
+  },
+  {
+   "t": "2026-11-14 12:53:07",
+   "etapa": 3,
+   "resultado": "APROBADA",
+   "aprobadas": 8,
+   "total": 8
+  }
+ ]
+}

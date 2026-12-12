@@ -1,0 +1,250 @@
+{
+ "slug": "deslizar_para_citar",
+ "nombre": "Deslizar un mensaje para citarlo al escribir",
+ "prioridad": 1.8,
+ "urgente": false,
+ "pedido": "Pedido del usuario 09/11 18:38 en la app: «Debes permitir arrastrar un mensaje hacia los lados para poder escribir con referencia a ese mensaje» y «Debes implementar esa funcionalidad usando tu capacidad de auto programación».",
+ "creado": 1794279213.2129014,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "dir": "~/waix/work/deslizar_para_citar",
+ "chat_claves": [
+  "deslizar",
+  "arrastrar un mensaje",
+  "citar",
+  "swipe"
+ ],
+ "pasos": [
+  {
+   "id": 1,
+   "titulo": "citar.js: funciones puras",
+   "tarea": "Crea citar.js con: esSwipe(dx, dy, umbral) (umbral por defecto 60) que devuelve true si Math.abs(dx) >= umbral y Math.abs(dy) < Math.abs(dx) / 2; textoCita(texto, max) (max por defecto 120): cambia saltos de línea por espacios, recorta espacios y si pasa de max deja los primeros max caracteres + '…'; armarMensaje(cita, texto): si hay cita devuelve '[Respondiendo a: «' + cita + '»]\\n' + texto, si no, texto.",
+   "archivo": "citar.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run(['node','-e',\"const vm=require('vm'),fs=require('fs');const c={Math,console};vm.createContext(c);vm.runInContext(fs.readFileSync('citar.js','utf8'),c);console.log(c.esSwipe(80,10)===true&&c.esSwipe(-70,5)===true&&c.esSwipe(30,0)===false&&c.esSwipe(80,60)===false&&c.textoCita(' hola\\\\nmundo ')==='hola mundo'&&c.textoCita('a'.repeat(130)).length===121&&c.armarMensaje('hola','ok')==='[Respondiendo a: «hola»]\\\\nok'&&c.armarMensaje('','ok')==='ok')\"],capture_output=True,text=True).stdout.strip())",
+    "esperado": "true"
+   },
+   "contexto": "Proyecto deslizar_para_citar: en el chat de la app, deslizar un mensaje hacia el costado (dedo, pantalla táctil) lo cita: aparece arriba de la caja de texto y al enviar se manda como contexto. JS puro, sin librerías ni http. Se trabaja en ~/waix/work/deslizar_para_citar/: citar.js y la COPIA index_app.html (la app real ~/waix/www/index.html NO se toca; el mentor la integra cuando todo pase). En la copia, add(sender, text, el) crea cada mensaje y el botón de enviar manda el texto de la caja. Paso 1: lógica pura (se prueba en node sin DOM).",
+   "pistas": [
+    "Declara las tres con function nombre(...) {} y valores por defecto: function esSwipe(dx, dy, umbral = 60).",
+    "textoCita: t = texto.replace(/\\n/g, ' ').trim(); if (t.length > max) t = t.slice(0, max) + '…'.",
+    "armarMensaje: return cita ? '[Respondiendo a: «' + cita + '»]\\n' + texto : texto;"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "SyntaxError: Unexpected identifier 'esSwipe')",
+   "hist_apr": [
+    {
+     "codigo": "",
+     "firma": "SyntaxError: Unexpected identifier 'esSwipe')"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='true' error=''"
+  },
+  {
+   "id": 2,
+   "titulo": "citar.js: gesto táctil",
+   "tarea": "Amplía citar.js (sin borrar lo del paso 1) con activarSwipe(el, alCitar): en 'touchstart' guarda x0/y0 del primer dedo; en 'touchmove' calcula dx y mueve el mensaje con el.style.transform = 'translateX(' + dx limitado a ±80 + 'px)'; en 'touchend' (usa changedTouches) si esSwipe(dx, dy) llama alCitar(el.innerText) y siempre vuelve el.style.transform = ''.",
+   "archivo": "citar.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "js",
+    "regex": [
+     "function\\s+activarSwipe",
+     "touchstart",
+     "touchmove",
+     "touchend",
+     "changedTouches",
+     "translateX",
+     "esSwipe\\(",
+     "alCitar\\(",
+     "function\\s+armarMensaje"
+    ]
+   },
+   "contexto": "Proyecto deslizar_para_citar: en el chat de la app, deslizar un mensaje hacia el costado (dedo, pantalla táctil) lo cita: aparece arriba de la caja de texto y al enviar se manda como contexto. JS puro, sin librerías ni http. Se trabaja en ~/waix/work/deslizar_para_citar/: citar.js y la COPIA index_app.html (la app real ~/waix/www/index.html NO se toca; el mentor la integra cuando todo pase). En la copia, add(sender, text, el) crea cada mensaje y el botón de enviar manda el texto de la caja. Paso 2: el gesto de deslizar sobre cada mensaje.",
+   "pistas": [
+    "el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }).",
+    "Math.max(-80, Math.min(80, dx)) limita el corrimiento.",
+    "En touchend: const t = e.changedTouches[0]; dx = t.clientX - x0; dy = t.clientY - y0."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "node --check=ok; falta: ['function\\\\s+activarSwipe', 'touchstart', 'touchmove', 'touchend', 'changedTouches', 'translate",
+   "hist_apr": [
+    {
+     "codigo": "function esSwipe(dx, dy) {\n  return Math.abs(dx) >= 80 && Math.abs(dy) < Math.abs(dx) / 2;\n}\n\nfunction textoCita(texto, max = 120) {\n  let t = texto.replace(/\\n/g, ' ').trim();\n  if (t.length > max) {\n    t = t.slice(0, max) + '…';\n  }\n  return t;\n}\n\nfunction armarMensaje(cita, texto) {\n  if (cita && esSwipe(dx, dy)) {\n    return '[Respondiendo a: «' + cita + '»]\\n' + texto;\n  } else {\n    return texto;\n  }\n}\n",
+     "firma": "node --check=ok; falta: ['function\\\\s+activarSwipe', 'touchstart', 'touchmove', 'touchend', 'changedTouches', 'translateX', 'alCitar\\\\(']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] node --check=ok; falta: []"
+  },
+  {
+   "id": 3,
+   "titulo": "Caja de cita en la COPIA de la app",
+   "tarea": "En la COPIA index_app.html agrega, justo arriba de la caja de texto del chat, un <div id=\"citaBox\" style=\"display:none\"> con un <span id=\"citaTexto\"></span> y un botón <button id=\"citaCerrar\">✕</button> que la oculta. Pega el contenido de citar.js dentro de un <script> de la copia. No borres nada de lo que ya había.",
+   "archivo": "index_app.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "id=[\\\"']citaBox[\\\"']",
+     "id=[\\\"']citaTexto[\\\"']",
+     "id=[\\\"']citaCerrar[\\\"']",
+     "function\\s+activarSwipe",
+     "function\\s+esSwipe",
+     "Bóveda",
+     "Backstage",
+     "function add\\(sender"
+    ],
+    "no": []
+   },
+   "contexto": "Proyecto deslizar_para_citar: en el chat de la app, deslizar un mensaje hacia el costado (dedo, pantalla táctil) lo cita: aparece arriba de la caja de texto y al enviar se manda como contexto. JS puro, sin librerías ni http. Se trabaja en ~/waix/work/deslizar_para_citar/: citar.js y la COPIA index_app.html (la app real ~/waix/www/index.html NO se toca; el mentor la integra cuando todo pase). En la copia, add(sender, text, el) crea cada mensaje y el botón de enviar manda el texto de la caja. Paso 3: la cita se ve arriba de la caja de texto.",
+   "pistas": [
+    "Busca en la copia el <textarea> o <input> del chat y pon el div antes.",
+    "citaCerrar: onclick oculta citaBox (style.display = 'none') y borra la cita.",
+    "Agrega, no reemplaces: Bóveda y Backstage tienen que seguir."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 13,
+   "intentos": 122,
+   "firma_n": 1,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "# Step 3/4: En la COPIA index_app.html agrega, justo arriba de la caja de texto del chat, un <div id=\"citaBox\" style=\"display:none\"> con un <span id=\"citaTexto\"></span> y un botón <button id=\"citaCerrar\">✕</button> que la oculta. Pega el contenido de citar.js dentro de un <script> de la copia.\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "# Step 3/4: En la COPIA index_app.html agrega, justo arriba de la caja de texto del chat, un <div id=\"citaBox\" style=\"display:none\"> con un <span id=\"citaTexto\"></span> y un botón <button id=\"citaCerrar\">✕</button> que la oculta. Pega el contenido de citar.js dentro de un <script> de la copia.\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "# Step 3/4: En la COPIA index_app.html agrega, justo arriba de la caja de texto del chat, un <div id=\"citaBox\" style=\"display:none\"> con un <span id=\"citaTexto\"></span> y un botón <button id=\"citaCerrar\">✕</button> que la oculta. Pega el contenido de citar.js dentro de un <script> de la copia.\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "# Step 3/4: En la COPIA index_app.html agrega, justo arriba de la caja de texto del chat, un <div id=\"citaBox\" style=\"display:none\"> con un <span id=\"citaTexto\"></span> y un botón <button id=\"citaCerrar\">✕</button> que la oculta. Pega el contenido de citar.js dentro de un <script> de la copia.\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "# Step 3/4: En la COPIA index_app.html agrega, justo arriba de la caja de texto del chat, un <div id=\"citaBox\" style=\"display:none\"> con un <span id=\"citaTexto\"></span> y un botón <button id=\"citaCerrar\">✕</button> que la oculta. Pega el contenido de citar.js dentro de un <script> de la copia.\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "nube_pistas": 8,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Leer el archivo citar.js para conocer su contenido",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Leer el archivo index_app.html actual para ver su estructura",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "Agregar el div citaBox arriba de la caja de texto del chat",
+     "estado": "ok"
+    },
+    {
+     "id": 4,
+     "tarea": "Incluir el contenido de citar.js en un tag script",
+     "estado": "ok"
+    }
+   ],
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "autopista_pista": "Tu guardia está devolviendo el marcador de 84 B porque el modelo respondió con un **plan JSON** en lugar de HTML.",
+   "autopista_ultima": "Tu guardia está devolviendo el marcador de 84 B porque el modelo respondió con un **plan JSON** en lugar de HTML.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (nvidia/nemotron-3-ultra-550b-a55b:free)"
+  },
+  {
+   "id": 4,
+   "titulo": "Conectar: deslizar cita y enviar con contexto",
+   "tarea": "En la COPIA index_app.html: variable citaActual = ''; function citarMensaje(t) pone citaActual = textoCita(t), muestra citaBox con ese texto; dentro de add(sender, text, el) llama activarSwipe(d, citarMensaje) para cada mensaje; al enviar, el texto que se manda es armarMensaje(citaActual, texto) y después citaActual = '' y se oculta citaBox.",
+   "archivo": "index_app.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "function\\s+citarMensaje",
+     "activarSwipe\\(\\s*d\\s*,\\s*citarMensaje\\s*\\)",
+     "armarMensaje\\(\\s*citaActual",
+     "citaActual\\s*=\\s*['\\\"]{2}",
+     "textoCita\\(",
+     "Bóveda",
+     "Backstage"
+    ],
+    "no": []
+   },
+   "contexto": "Proyecto deslizar_para_citar: en el chat de la app, deslizar un mensaje hacia el costado (dedo, pantalla táctil) lo cita: aparece arriba de la caja de texto y al enviar se manda como contexto. JS puro, sin librerías ni http. Se trabaja en ~/waix/work/deslizar_para_citar/: citar.js y la COPIA index_app.html (la app real ~/waix/www/index.html NO se toca; el mentor la integra cuando todo pase). En la copia, add(sender, text, el) crea cada mensaje y el botón de enviar manda el texto de la caja. Paso 4: el mensaje citado viaja como contexto al enviar.",
+   "pistas": [
+    "activarSwipe(d, citarMensaje) va dentro de add(), después de crear d.",
+    "Busca la función que envía (fetch a /api/chat) y cambia el texto por armarMensaje(citaActual, texto).",
+    "Tras enviar: citaActual = ''; document.getElementById('citaBox').style.display = 'none';"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 12,
+   "intentos": 123,
+   "firma_n": 22,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "# Inicializar\nBackstage.init();\nactivarSwipe();\n\ndef citarMensaje(t):\n    global citaActual\n    \n    if t:\n        # Cita actual: textoCita(t), muestra citaBox con ese texto.\n        return textCita(t)\n    \n    else:\n        return \"\"\n\ncitaActual = ''\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "# Inicializar\nBackstage.init();\nactivarSwipe();\n\ndef citarMensaje(t):\n    global citaActual\n    \n    if t:\n        # Cita actual: textoCita(t), muestra citaBox con ese texto.\n        return textCita(t)\n    \n    else:\n        return \"\"\n\ncitaActual = ''\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "# Inicializar\nBackstage.init();\nactivarSwipe();\n\ndef citarMensaje(t):\n    global citaActual\n    \n    if t:\n        # Cita actual: textoCita(t), muestra citaBox con ese texto.\n        return textCita(t)\n    \n    else:\n        return \"\"\n\ncitaActual = ''\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "# Inicializar\nBackstage.init();\nactivarSwipe();\n\ndef citarMensaje(t):\n    global citaActual\n    \n    if t:\n        # Cita actual: textoCita(t), muestra citaBox con ese texto.\n        return textCita(t)\n    \n    else:\n        return \"\"\n\ncitaActual = ''\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "# Inicializar\nBackstage.init();\nactivarSwipe();\n\ndef citarMensaje(t):\n    global citaActual\n    \n    if t:\n        # Cita actual: textoCita(t), muestra citaBox con ese texto.\n        return textCita(t)\n    \n    else:\n        return \"\"\n\ncitaActual = ''\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "sobra: []; falta: []",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Causa del error de plan JSON en boton_reset",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Revertir la API si falla",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "nube_pistas": 7
+  }
+ ],
+ "ult_t": 1794699808.689797,
+ "completado_t": 1794699932.6500676,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

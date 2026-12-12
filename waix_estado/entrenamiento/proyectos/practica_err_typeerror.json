@@ -1,0 +1,58 @@
+{
+ "slug": "practica_err_typeerror",
+ "nombre": "Práctica del error TypeError",
+ "tipo": "entrenamiento",
+ "prioridad": 6,
+ "urgente": false,
+ "pedido": "Práctica corta tras 8 intentos con el mismo error en neuroevolucion paso 5: TypeError: list indices must be integers or slices, not str",
+ "creado": 1795902959.3360548,
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "Repetida 06/12 00:13 por tope en mejora_titiritero_apps_2 paso 3: TypeError: 'NoneType' object is not subscriptable",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe tipos.py con def suma_texto(a, b) que convierte ambos a int y los suma.",
+   "archivo": "tipos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from tipos import suma_texto\nprint(suma_texto('2', 3))",
+    "esperado": "5"
+   },
+   "contexto": "Práctica corta del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "mochila_hecha": "2026-11-29 01:35",
+   "mochila_palabras": "python,tareas,suma_texto",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "NameError: name 'lenguajes' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "# tipos.py\n\ndef suma_texto(a, b):\n    return a + b if isinstance(a, (int, float)) and isinstance(b, (int, float)) else None\n\n# bloque_traducir.py\n\n\nlenguajes.cargar(ruta)\n",
+     "firma": "NameError: name 'lenguajes' is not defined"
+    }
+   ],
+   "ult": "salida='5' error=''",
+   "tope_n": 0,
+   "micro_on": false,
+   "pausa_hasta": 0
+  }
+ ],
+ "ult_t": 1795926925.7118936,
+ "completado_t": 1795926968.932973,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795927089.4446723,
+  "nota": "1 pasos vueltos a probar: todos OK"
+ }
+}

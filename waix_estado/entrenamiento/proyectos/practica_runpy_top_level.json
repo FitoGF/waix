@@ -1,0 +1,53 @@
+{
+ "slug": "practica_runpy_top_level",
+ "nombre": "Práctica: llamar la función aunque no sea __main__",
+ "prioridad": 1.2,
+ "urgente": false,
+ "pedido": "Ejercicio corto del mentor (OK FitoGF 15/11 09:16): practicar por qué el código bajo if __name__ == '__main__': no corre cuando el archivo se ejecuta con runpy/import.",
+ "creado": 1794745417.93931,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1794745750.861776,
+ "nota_mentor": "2026-11-15T09:23-03:00 Ejercicio corto previo a reanudar piano_apk paso 8.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe eco.py con una función main() que imprima exactamente LISTO y nada más. El archivo se ejecutará con runpy.run_path, que no asigna __name__ == '__main__' (es como importar el módulo). Por eso hay que llamar main() a nivel de módulo, no solo dentro de if __name__ == '__main__'.",
+   "archivo": "eco.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import runpy;runpy.run_path('eco.py')",
+    "esperado": "LISTO"
+   },
+   "contexto": "Ejercicio corto del mentor (OK FitoGF 15/11 09:16), para practicar el mismo fallo de piano_apk paso 8. Trabajá solo en el directorio de este proyecto. La prueba ejecuta el archivo con runpy.run_path (como un import: __name__ no es '__main__').",
+   "pistas": [
+    "¿Tu función se ejecuta cuando el archivo se carga como módulo, no como programa principal?",
+    "runpy.run_path no deja __name__ igual a '__main__'; el bloque if no corre.",
+    "Llama a main() al final del archivo, a nivel de módulo, sin envolverla en if __name__ == '__main__'."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "resumen": "eco.py imprime LISTO al cargarse con runpy",
+   "meta": "eco.py imprime LISTO al cargarse con runpy",
+   "firma_n": 1,
+   "firma": "salida='' error=",
+   "hist_apr": [
+    {
+     "codigo": "def main():\n    print(\"LISTO\")\n    \nif __name__ == \"__main__\":\n    main()\n",
+     "firma": "salida='' error="
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='LISTO' error=''"
+  }
+ ],
+ "completado_t": 1794745853.6201005,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

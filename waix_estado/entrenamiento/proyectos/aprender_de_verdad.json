@@ -1,0 +1,130 @@
+{
+  "slug": "aprender_de_verdad",
+  "prioridad": -5,
+  "urgente": true,
+  "pedido": "Pedido del usuario 30/10: que Waix aprenda de sus errores de verdad. Antes de probar, compara su código con el intento anterior. Si repite el error, cambia de enfoque. Al tercer fallo con el mismo error, pide ayuda. Usa solo las lecciones relacionadas con el error y no pierde lo que ya aprobó.",
+  "creado": 1793384763.8899531,
+  "estado": "archivado",
+  "mentor": true,
+  "saltar": false,
+  "nombre": "Aprender de verdad",
+  "leccion": "Repetir el mismo intento no es aprender. Si el error se repite, cambio de enfoque. Al tercer fallo igual, pido ayuda.",
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Crea aprender.py con def firma_error(traza) -> str. Toma la última línea con un tipo de error (por ejemplo «IndentationError: unexpected indent») y la normaliza: sin rutas, sin «line N» y con los números cambiados por N. Dos trazas del mismo error en archivos o líneas distintas deben dar la misma firma. Si la traza está vacía, devuelve ''.",
+      "archivo": "aprender.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('aprender.py',encoding='utf-8').read(); g={'__name__':'prueba'}; exec(compile(src,'aprender.py','exec'),g)\nf=g['firma_error']\na=f('Traceback (most recent call last):\\n  File \"/data/x/pedir_ayuda.py\", line 3\\n    return {\\nIndentationError: unexpected indent')\nb=f('  File \"/otra/ruta/p.py\", line 77\\nIndentationError: unexpected indent')\nc=f(\"SyntaxError: invalid character '…' (U+2026)\")\nprint(a==b, a.startswith('IndentationError'), 'line' not in a, '/' not in a, c.startswith('SyntaxError'), f('')=='')",
+        "esperado": "True True True True True True"
+      },
+      "contexto": "Si dos errores son el mismo problema, deben tener la misma firma. Así puedes contar cuántas veces repites un error.",
+      "pistas": [
+        "Recorre las líneas de abajo hacia arriba y quédate con la primera que empiece con algo como NombreError.",
+        "Usa re.sub para cambiar las rutas por <ruta>, borrar 'line 3' y cambiar los números por N.",
+        "Compara firma_error de dos trazas que solo cambian la ruta y la línea: deben ser iguales."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 4,
+      "intentos": 27,
+      "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True True True True True True' error=''",
+      "meta": "normalizar el error para reconocerlo cuando se repite",
+      "firma_n": 1,
+      "firma": "False False False False False False\" error=",
+      "firma_pedida": "False False False False False \" error=",
+      "nube_pistas": 1
+    },
+    {
+      "id": 2,
+      "tarea": "En aprender.py agrega def es_repetido(codigo_nuevo, codigo_previo, firma_nueva, firmas_previas, umbral=0.9) -> bool. Devuelve True si firma_nueva (no vacía) ya está en firmas_previas, o si difflib.SequenceMatcher(None, codigo_nuevo, codigo_previo).ratio() >= umbral. Si no, False. No borres firma_error.",
+      "archivo": "aprender.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('aprender.py',encoding='utf-8').read(); g={'__name__':'prueba'}; exec(compile(src,'aprender.py','exec'),g)\nr=g['es_repetido']\nx='def f(a):\\n    return a+1\\n'; y='def f(a):\\n    return a+2\\n'; z='import os\\nclass K:\\n    pass\\nprint(os.getcwd())\\n'\nprint(r(y,x,'E1',[]), r(z,x,'E1',[]), r(z,x,'E1',['E0','E1']), r(z,x,'',[]), r(y,x,'E',[],umbral=0.999))",
+        "esperado": "True False True False False"
+      },
+      "contexto": "En pedir_ayuda probaste más de 100 veces casi el mismo código con el mismo error. Un intento repetido no es un intento nuevo.",
+      "pistas": [
+        "Primero revisa la firma; después compara los códigos con difflib.",
+        "Una firma vacía nunca cuenta como repetida.",
+        "Conserva firma_error tal como está: reescribe el archivo completo con las dos funciones."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 2,
+      "ult": "[nube qwen/qwen3.8-27b] salida='True False True False False' error=''",
+      "meta": "detectar cuándo un intento repite el anterior",
+      "firma_n": 1,
+      "firma": "KeyError: 'es_repetido"
+    },
+    {
+      "id": 3,
+      "tarea": "En aprender.py agrega def lecciones_relevantes(firma, lecciones) -> list. Saca las palabras clave de la firma (en minúsculas, de 3 letras o más, sin palabras vacías como 'de', 'la', 'que') y también códigos como 'u+2026'. Devuelve solo las lecciones que comparten al menos una palabra clave, en el mismo orden. Las que no tienen relación quedan fuera. Si la firma está vacía, devuelve []. No borres las funciones anteriores.",
+      "archivo": "aprender.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('aprender.py',encoding='utf-8').read(); g={'__name__':'prueba'}; exec(compile(src,'aprender.py','exec'),g)\nL=g['lecciones_relevantes']\nles=['Para IndentationError revisa la sangría con 4 espacios','Elimina caracteres no válidos en nombres de archivos de Windows','En SyntaxError por U+2026 cambia la elipsis por tres puntos','Usa reg.sub en Windows']\na=L('IndentationError: unexpected indent',les); b=L(\"SyntaxError: invalid character '…' (U+2026)\",les)\nprint(a==[les[0]], b==[les[2]], L('',les)==[], L('ValueError: x',[])==[])",
+        "esperado": "True True True True"
+      },
+      "contexto": "Tus últimas lecciones sobre «invalid character '…' (U+2026)» hablaban de nombres de archivo en Windows. No tenían relación con tu error y no te ayudaron.",
+      "pistas": [
+        "Usa re.findall para sacar palabras de la firma y de cada lección, y compara los conjuntos con &.",
+        "Quita palabras vacías como 'error', 'de', 'la' y 'en' para que no todo coincida.",
+        "Una lección sobre Windows no comparte palabras con un error de sangría: debe quedar fuera."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 5,
+      "intentos": 25,
+      "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True True True True' error=''",
+      "meta": "quedarse solo con las lecciones que tienen relación con el error",
+      "firma_n": 1,
+      "firma": "salida='False False True True' error=",
+      "firma_pedida": "SyntaxError: invalid syntax",
+      "nube_pistas": 2
+    },
+    {
+      "id": 4,
+      "tarea": "En aprender.py agrega def decidir(historial) -> str, donde historial es una lista de dicts {'codigo','firma'} y el último es el intento actual. Devuelve 'cambiar_enfoque' si el código del último es casi igual al anterior (usa es_repetido) o si su firma ya apareció antes, menos de 3 veces. Devuelve 'pedir_ayuda' si la misma firma aparece 3 veces o más. Devuelve 'seguir' en otro caso o si la lista está vacía. Agrega también def conservar_lo_aprobado(archivo_previo, archivo_nuevo, funciones_aprobadas) -> str: con ast, vuelve a meter al principio de archivo_nuevo las funciones aprobadas que estaban en archivo_previo y que faltan en archivo_nuevo. Si no falta ninguna, devuelve archivo_nuevo sin cambios.",
+      "archivo": "aprender.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('aprender.py',encoding='utf-8').read(); g={'__name__':'prueba'}; exec(compile(src,'aprender.py','exec'),g)\nassert all(n in g for n in ('firma_error','es_repetido','lecciones_relevantes')), 'faltan funciones de los pasos 1-3'\nassert g['es_repetido']('a','b','E1',['E1']) is True\nd=g['decidir']; c=g['conservar_lo_aprobado']\nh1=[{'codigo':'def a():\\n    return 1\\n','firma':'E1'},{'codigo':'def a():\\n    return 1\\n ','firma':'E2'}]\nh2=[{'codigo':'x=1','firma':'E1'},{'codigo':'import os\\nprint(os.sep)','firma':'E1'},{'codigo':'class Q:\\n    v=[1,2,3]','firma':'E1'}]\nh3=[{'codigo':'x=1','firma':'E1'},{'codigo':'import os\\nprint(os.sep)','firma':'E2'}]\nprev='import time\\n\\ndef uno():\\n    return 1\\n\\ndef dos():\\n    return 2\\n'\nnue='import time\\n\\ndef tres():\\n    return uno()+dos()\\n'\nout=c(prev,nue,['uno','dos']); n={}; exec(out,n)\nprint(d(h1), d(h2), d(h3), d([]), n['tres'](), c(prev,prev,['uno'])==prev, 'def tres' in c(prev,nue,[]))",
+        "esperado": "cambiar_enfoque pedir_ayuda seguir seguir 3 True True"
+      },
+      "contexto": "Al reescribir pedir_ayuda.py perdiste lo que ya habías aprobado en los pasos 1 y 2. Con esto lo recuperas solo, y al tercer error igual pides ayuda.",
+      "pistas": [
+        "Orden: primero revisa si el código se repite (cambiar_enfoque), después cuenta la firma (3 o más = pedir_ayuda).",
+        "Con ast.parse y node.lineno/node.end_lineno sacas el texto exacto de cada def.",
+        "Las funciones recuperadas van antes del código nuevo, así las puede usar.",
+        "No escribas «…» ni '...' en el código: si una herramienta te devuelve '[…salida repetitiva cortada]', eso NO es código, bórralo. Ese texto viene de una herramienta, no de tu solución.",
+        "Tu error 'decir' no definido: el nombre correcto es decidir. Revisa que cada nombre que llamas exista y esté bien escrito.",
+        "Al reescribir aprender.py conserva intactas las funciones de los pasos 1 a 3 (incluida es_repetido); solo agrega decidir y conservar_lo_aprobado al final.",
+        "decidir: si la lista está vacía, 'seguir'. Cuenta cuántas veces aparece la firma del último en todo el historial: si son 3 o más, 'pedir_ayuda'.",
+        "Si no llega a 3: si hay anterior y es_repetido(anterior['codigo'], ultimo['codigo']), o si la firma ya estaba en los intentos previos, 'cambiar_enfoque'; si no, 'seguir'.",
+        "Casi la solución: en conservar_lo_aprobado, parsea ambos archivos con ast, junta los nombres de def del nuevo, toma del previo el texto (lineno/end_lineno) de cada función aprobada que falte, y devuelve esos textos unidos con '\\n\\n' + archivo_nuevo."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 16,
+      "intentos": 310,
+      "ult": "[nube qwen/qwen3.8-27b] salida='cambiar_enfoque pedir_ayuda seguir seguir 3 True True' error=''",
+      "meta": "decidir si cambiar de enfoque o pedir ayuda, y no perder lo aprobado",
+      "firma_n": 1,
+      "firma": "KeyError: 'decidir",
+      "firma_pedida": "IndentationError: unexpected indent",
+      "nube_pistas": 7
+    }
+  ],
+  "ult_t": 1793543050.5287592,
+  "nota_archivo": "18/11 OK FitoGF 2ª pasada: Cubierto por aprender_del_error / cluster aprender",
+  "archivado_en": "2026-11-18T19:00:29-03:00",
+  "destino": []
+}

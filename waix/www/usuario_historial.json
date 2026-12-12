@@ -1,0 +1,407 @@
+[
+ {
+  "tipo": "diseno",
+  "bak": "",
+  "desc": "«✅ respondió 09:40»: ocultar, mover arriba",
+  "n": 1,
+  "id": "a17958697803920",
+  "hora": "2026-11-28 09:43:00",
+  "ts": 1795869780392
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-094335",
+  "desc": "Revirtió: «✅ respondió 09:40»: ocultar, mover arriba",
+  "n": 0,
+  "id": "a17958698157921",
+  "hora": "2026-11-28 09:43:35",
+  "ts": 1795869815792
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104231",
+  "desc": "«COMPOSER»: ocultar",
+  "n": 1,
+  "id": "a17958733514522",
+  "hora": "2026-11-28 10:42:31",
+  "ts": 1795873351452
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104240",
+  "desc": "«👥 Ambos»: ocultar",
+  "n": 2,
+  "id": "a17958733604543",
+  "hora": "2026-11-28 10:42:40",
+  "ts": 1795873360454
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104253",
+  "desc": "«🔄»: ocultar",
+  "n": 3,
+  "id": "a17958733738614",
+  "hora": "2026-11-28 10:42:53",
+  "ts": 1795873373861
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104518",
+  "desc": "«✦ Menú»: texto",
+  "n": 4,
+  "id": "a17958735184275",
+  "hora": "2026-11-28 10:45:18",
+  "ts": 1795873518427
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104542",
+  "desc": "«⚙️ Ajustes Idioma, voz y más»: ocultar",
+  "n": 5,
+  "id": "a17958735427956",
+  "hora": "2026-11-28 10:45:42",
+  "ts": 1795873542795
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104604",
+  "desc": "«👥 Ambos»: ocultar",
+  "n": 6,
+  "id": "a17958735646247",
+  "hora": "2026-11-28 10:46:04",
+  "ts": 1795873564624
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104610",
+  "desc": "«COMPOSER»: ocultar",
+  "n": 7,
+  "id": "a17958735702418",
+  "hora": "2026-11-28 10:46:10",
+  "ts": 1795873570241
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104657",
+  "desc": "«✦ MENÚ»: texto",
+  "n": 8,
+  "id": "a17958736174319",
+  "hora": "2026-11-28 10:46:57",
+  "ts": 1795873617431
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104804",
+  "desc": "«✦ MENÚ»: texto",
+  "n": 9,
+  "id": "a179587368449510",
+  "hora": "2026-11-28 10:48:04",
+  "ts": 1795873684495
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-104841",
+  "desc": "«GROK»: movido a mano",
+  "n": 10,
+  "id": "a179587372116711",
+  "hora": "2026-11-28 10:48:41",
+  "ts": 1795873721167
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-105009",
+  "desc": "«COMPOSER Cuida a Waix · 2.5 ⚙ ⚠ no llegó…»: ocultar",
+  "n": 11,
+  "id": "a179587380980412",
+  "hora": "2026-11-28 10:50:09",
+  "ts": 1795873809804
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-105021",
+  "desc": "«Mentor y programador»: ocultar",
+  "n": 12,
+  "id": "a179587382130213",
+  "hora": "2026-11-28 10:50:21",
+  "ts": 1795873821302
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-105211",
+  "desc": "Volvió al diseño original",
+  "n": 0,
+  "id": "a179587393102014",
+  "hora": "2026-11-28 10:52:11",
+  "ts": 1795873931021
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-105639",
+  "desc": "«MENTOR»: texto",
+  "n": 1,
+  "id": "a179587419991315",
+  "hora": "2026-11-28 10:56:39",
+  "ts": 1795874199914
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-125144",
+  "desc": "Volvió al diseño original",
+  "n": 0,
+  "id": "a179588110406916",
+  "hora": "2026-11-28 12:51:44",
+  "ts": 1795881104069
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-144517",
+  "desc": "«❔»: movido a mano",
+  "n": 1,
+  "id": "a179588791800917",
+  "hora": "2026-11-28 14:45:18",
+  "ts": 1795887918009
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-144616",
+  "desc": "Volvió al diseño original",
+  "n": 0,
+  "id": "a179588797625718",
+  "hora": "2026-11-28 14:46:16",
+  "ts": 1795887976257
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-150049",
+  "desc": "«✦ MENÚ»: texto",
+  "n": 1,
+  "id": "a179588884986119",
+  "hora": "2026-11-28 15:00:49",
+  "ts": 1795888849861
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-183132",
+  "desc": "«lo que Waix está haciendo ahora (tarea o…»: ocultar",
+  "n": 2,
+  "id": "a179590149236920",
+  "hora": "2026-11-28 18:31:32",
+  "ts": 1795901492369
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-183148",
+  "desc": "«Ahora: Clonar Gigu: copiloto de viajes ·…»: ocultar",
+  "n": 3,
+  "id": "a179590150811721",
+  "hora": "2026-11-28 18:31:48",
+  "ts": 1795901508117
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-201515",
+  "desc": "«Cupo Premium(GROK + COMPOSER)»: ocultar",
+  "n": 4,
+  "id": "a179590771512622",
+  "hora": "2026-11-28 20:15:15",
+  "ts": 1795907715126
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-203047",
+  "desc": "«proyectos y maestrías»: ocultar",
+  "n": 5,
+  "id": "a179590864750123",
+  "hora": "2026-11-28 20:30:47",
+  "ts": 1795908647501
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-203057",
+  "desc": "«Waix ahora: practica_bloques_existentes»: ocultar",
+  "n": 6,
+  "id": "a179590865717724",
+  "hora": "2026-11-28 20:30:57",
+  "ts": 1795908657177
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-203104",
+  "desc": "«prácticas y ejercicios»: ocultar",
+  "n": 7,
+  "id": "a179590866464525",
+  "hora": "2026-11-28 20:31:04",
+  "ts": 1795908664645
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-203110",
+  "desc": "«Waix ahora: practica_bloques_existentes»: ocultar",
+  "n": 8,
+  "id": "a179590867039126",
+  "hora": "2026-11-28 20:31:10",
+  "ts": 1795908670391
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-203136",
+  "desc": "Revirtió: «Cupo Premium(GROK + COMPOSER)»: ocultar",
+  "n": 7,
+  "id": "a179590869627927",
+  "hora": "2026-11-28 20:31:36",
+  "ts": 1795908696279
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-203223",
+  "desc": "«Cupo Premium»: texto",
+  "n": 8,
+  "id": "a179590874333328",
+  "hora": "2026-11-28 20:32:23",
+  "ts": 1795908743333
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-204056",
+  "desc": "«CUPO DE LOS MENTORES»: ocultar",
+  "n": 9,
+  "id": "a179590925659229",
+  "hora": "2026-11-28 20:40:56",
+  "ts": 1795909256592
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-204105",
+  "desc": "Revirtió: «CUPO DE LOS MENTORES»: ocultar",
+  "n": 8,
+  "id": "a179590926579830",
+  "hora": "2026-11-28 20:41:05",
+  "ts": 1795909265798
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-204243",
+  "desc": "«61.6% usado · se renueva viernes 4 de di…»: ocultar",
+  "n": 9,
+  "id": "a179590936399231",
+  "hora": "2026-11-28 20:42:43",
+  "ts": 1795909363993
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-204250",
+  "desc": "Revirtió: «61.6% usado · se renueva viernes 4 de di…»: ocultar",
+  "n": 8,
+  "id": "a179590937076932",
+  "hora": "2026-11-28 20:42:50",
+  "ts": 1795909370769
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261128-204321",
+  "desc": "«CUPO DE LOS MENTORES 61.6% usado · se re…»: ocultar",
+  "n": 9,
+  "id": "a179590940172333",
+  "hora": "2026-11-28 20:43:21",
+  "ts": 1795909401723
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261205-123454",
+  "desc": "«2622.3 MB desde que abrió · escala 39.4 …»: ocultar",
+  "n": 10,
+  "id": "a179648489453834",
+  "hora": "2026-12-05 12:34:54",
+  "ts": 1796484894538
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-005506",
+  "desc": "«Manus • 2.0 MAX»: texto",
+  "n": 11,
+  "id": "a179678850683635",
+  "hora": "2026-12-09 00:55:06",
+  "ts": 1796788506836
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-005534",
+  "desc": "un span: texto",
+  "n": 12,
+  "id": "a179678853492536",
+  "hora": "2026-12-09 00:55:34",
+  "ts": 1796788534925
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-005547",
+  "desc": "«GROK • 4.7»: texto",
+  "n": 13,
+  "id": "a179678854702637",
+  "hora": "2026-12-09 00:55:47",
+  "ts": 1796788547026
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-005603",
+  "desc": "«Manus • 2.0 MAX»: texto",
+  "n": 14,
+  "id": "a179678856310138",
+  "hora": "2026-12-09 00:56:03",
+  "ts": 1796788563101
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-005620",
+  "desc": "«👥 Ambos GROK MANUS»: texto",
+  "n": 15,
+  "id": "a179678858012639",
+  "hora": "2026-12-09 00:56:20",
+  "ts": 1796788580126
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-010714",
+  "desc": "«MANUS»: texto",
+  "n": 16,
+  "id": "a179678923402240",
+  "hora": "2026-12-09 01:07:14",
+  "ts": 1796789234022
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-011424",
+  "desc": "«15:35»: ocultar",
+  "n": 17,
+  "id": "a179678966463941",
+  "hora": "2026-12-09 01:14:24",
+  "ts": 1796789664639
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-011459",
+  "desc": "«MANUS • 2.0 MAX ⚙ en cola última 01:12 p…»: texto",
+  "n": 19,
+  "id": "a179678969970142",
+  "hora": "2026-12-09 01:14:59",
+  "ts": 1796789699701
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-011616",
+  "desc": "«MANUS ⚙ revisó 01:12 última 01:12 próx.»: texto",
+  "n": 21,
+  "id": "a179678977662043",
+  "hora": "2026-12-09 01:16:16",
+  "ts": 1796789776620
+ },
+ {
+  "tipo": "diseno",
+  "bak": "usuario.json.bak-dev-20261209-011629",
+  "desc": "«última 01:12 próx.»: texto",
+  "n": 22,
+  "id": "a179678978959844",
+  "hora": "2026-12-09 01:16:29",
+  "ts": 1796789789598
+ }
+]

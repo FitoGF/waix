@@ -1,0 +1,155 @@
+{
+ "slug": "razonamiento",
+ "nombre": "Razonamiento: interiorización, concordancia, lógica y analítica",
+ "prioridad": 2,
+ "urgente": false,
+ "pedido": "Pedido del usuario 11/11 08:26: «Continúa diciendo frases sin mucho sentido, necesita aprender sobre lógica, interiorización, concordancia y analítica». Una etapa por paso, en orden, con manual y corrector offline.",
+ "creado": 1794397105.929492,
+ "estado": "produccion",
+ "etapa_activa": 1,
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "plan": "~/waix/modulos/razonamiento/plan.md",
+ "dir": "~/waix/work/proyecto_razonamiento",
+ "chat_claves": [
+  "razonamiento",
+  "lógica",
+  "concordancia",
+  "interiorización",
+  "analítica"
+ ],
+ "pasos": [
+  {
+   "id": 1,
+   "etapa": 1,
+   "titulo": "Etapa 1: Interiorización: qué se pregunta y respuesta directa",
+   "tarea": "[Etapa 1] Interiorización: qué se pregunta y respuesta directa. Escribe r1_respuestas.md con UNA respuesta por pregunta, cada una empezando con su etiqueta (R1:, R2:, …), en español neutro y sin voseo, directa y breve (1 o 2 frases; en pasos, líneas numeradas debajo de la etiqueta). Preguntas:\nR1: Texto: «Lucía cerró la ventana porque hacía frío.» ¿Por qué Lucía cerró la ventana?\nR2: ¿Qué es un termómetro?\nR3: Entre 98, 23 y 49, ¿cuál es el mayor?\nR4: ¿Qué es un diccionario de Python?\nR5: Texto: «Ana cocina la cena de Sofía.» ¿De quién es la cena?\nR6: Texto: «Lucía estudió toda la tarde porque tenía un examen.» ¿Por qué Lucía estudió toda la tarde?\nEjemplo de formato (con otras preguntas):\nR1: Un reloj es un instrumento que mide el tiempo.\nR2: El menor es 4.",
+   "archivo": "r1_respuestas.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/razonamiento'));import ejercicios as X;print(X.etapa(1,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 1:\n# Etapa 1: Interiorización\n\nAntes de responder, identifica QUÉ se pregunta:\n- **¿Qué es…?** → define el concepto pedido. «¿Qué es un termómetro?» → «Un termómetro es un instrumento que mide la temperatura.»\n- **¿Quién…?** → nombra a la persona que hace la acción. «Ana lava el coche de Luis. ¿Quién lava el coche?» → «Ana lava el coche.»\n- **¿De quién…?** → nombra al dueño. → «El coche es de Luis.»\n- **¿Por qué…?** → da la causa. → «Porque estaba lloviendo.»\n- **¿Cuál…?** → elige uno entre las opciones dadas. «Entre 12, 7 y 30, ¿cuál es el mayor?» → «El mayor es 30.»\n\nReglas:\n1. Responde en 1 o 2 frases, con el concepto pedido.\n2. No agregues nada que no se preguntó: ni normas, ni quién eres, ni «Claro», «Entendido».\n3. Usa las palabras de la pregunta para empezar la respuesta.\n4. Si no sabes, dilo en una frase.\n\nErrores típicos: a «¿Qué es llama-server?» contestar «me permite enviar correos» (otro tema); a «¿Qué no se sube al repo?» contestar «No me copio a otros equipos» (otra norma).\n",
+   "pistas": [
+    "Responde SOLO lo que se pregunta, en 1 o 2 frases; nada de normas ni de quién eres.",
+    "Empieza la respuesta con las palabras de la pregunta: «Un termómetro es…», «El mayor es…».",
+    "Formato: una línea por respuesta, R1: … R2: …"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "FALLA: N/N correctas; RN: frase de normas pegada fuera de tema; RN: falta: mide|medir; RN: incluye algo que no va: \\\\bN\\",
+   "hist_apr": [
+    {
+     "codigo": "R1: Un reloj es una herramienta que mide la hora.\n\nR2: ¿Qué es un termómetro?\n\nR3: Entre los valores más altos del rango 98, 23 a 49, el mayor valor es 49. \n\nR4: ¿Qué es un diccionario de Python?\n\nR5: Texto: «Ana lava la cena de Luis.» ¿De quién es la cena? \n\nR6: Texto: «Lucía estudió toda la tarde porque tenía un examen.»\n\nPreguntas:\nR1: Texto: «Lucía cerró la ventana porque hacía frío.\nR2: ¿Qué termómetro hace frío?\nR3: Entre los valores más altos del rango 98, 23 a 49, el mayor valor es 49. \nR4: ¿Cuál cena lava la cena de Luis? \n\nEjemplo de formato (con otras preguntas):\nR1: Un reloj es una herramienta que mide la hora.\n\nMÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\n\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal\n",
+     "firma": "FALLA: N/N correctas; R1: muy larga (N palabras > N); R2: falta: mide|medir; R3: muy larga (N palabras > N); R4: falta: clave; R5: falta: \\\\bsofia\\\\b; R6: m"
+    },
+    {
+     "codigo": "R1: Un reloj es un instrumento que mide el tiempo.\n\nPreguntas:\nR2: El menor es 4.\nR3: Entre 98, 23 y 49, ¿cuál es el mayor?\nR4: ¿Qué es un diccionario de Python?\n\nEjemplo de formato (con otras preguntas):\nR1: Un reloj es un instrumento que mide el tiempo.\n\nProject «razonamiento» — request: Pedido del usuario 2/5 08:37: «Continúa diciendo frases sin mucho sentido, necesita aprender sobre lógica, interiorización y concordancia. Una etapa por paso, en orden, con manual y corrector offline.»\n\nReal context:\nManual de la etapa 1:\n# Etapa 1: Interiorización\n\nAntes de responder, identifica QUÉ se pregunta:\n- **¿Qué es…?** → define el concepto pedido. «¿Qué es un termómetro?» → «Un termómetro es un instrumento que mide la temperatura.»\n\nReglas:\n1. Responde en 1 o 2 frases, con el concepto pedido.\n2. No agregues nada que no se preguntó: ni normas, ni quién eres, ni «Claro», «Entendido».\n\nErrores típicos: a «¿Qué es llama-server?» contestar «me permite enviar correos» (otro tema); a «¿Qué no se sube al repo?» contestar «No me copio a otros equipos» (otra norma).\n",
+     "firma": "FALLA: N/N correctas; R1: frase de normas pegada fuera de tema; R2: falta: mide|medir; R3: incluye algo que no va: \\\\b23\\\\b; R4: falta: clave; R5: falta la resp"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 2,
+   "etapa": 2,
+   "titulo": "Etapa 2: Concordancia: género, número, tiempo y sujeto",
+   "tarea": "[Etapa 2] Concordancia: género, número, tiempo y sujeto. Escribe r2_respuestas.md con UNA respuesta por pregunta, cada una empezando con su etiqueta (R1:, R2:, …), en español neutro y sin voseo, directa y breve (1 o 2 frases; en pasos, líneas numeradas debajo de la etiqueta). Preguntas:\nR1: Completa con la forma correcta de «nuevo»: «Las casas son ___.» Escribe la oración completa.\nR2: Completa con la forma correcta de «rojo»: «Las puertas son ___.» Escribe la oración completa.\nR3: Completa con la forma correcta de «verde»: «La puerta es ___.» Escribe la oración completa.\nR4: Pasa a plural toda la oración: «El lápiz es grande.»\nR5: Dato: Carla abre la puerta cada mañana. Pregunta: ¿Qué hace Carla cada mañana? Responde con una oración que empiece por el sujeto.\nR6: Completa con la forma correcta de «blanco»: «El perro es ___.» Escribe la oración completa.\nEjemplo de formato (con otras preguntas):\nR1: Un reloj es un instrumento que mide el tiempo.\nR2: El menor es 4.",
+   "archivo": "r2_respuestas.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/razonamiento'));import ejercicios as X;print(X.etapa(2,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 2:\n# Etapa 2: Concordancia\n\n- **Género y número**: el artículo, el sustantivo y el adjetivo van iguales. «La casa es roja», «Los libros son rojos», «Las flores son azules». Los adjetivos en -e o consonante solo cambian el número: «grande/grandes», «azul/azules».\n- **Verbo con sujeto**: singular → «Ana camina»; plural → «Los niños caminan».\n- **Tiempo verbal** (verbos regulares, 3.ª persona):\n  - presente: camina / caminan; come / comen; vive / viven\n  - pasado: caminó / caminaron; comió / comieron; vivió / vivieron\n  - futuro: caminará / caminarán; comerá / comerán; vivirá / vivirán\n- **Sujeto de la pregunta**: si preguntan «¿Qué hacen los niños?», responde empezando por «Los niños…», con el verbo en plural.\n\nErrores típicos: «Las casas son rojo», «Los niños come», cambiar de sujeto a mitad de la frase.\n",
+   "pistas": [
+    "Artículo, sustantivo y adjetivo en el mismo género y número: «Las casas son rojas».",
+    "Pasado: -ó / -aron (ar), -ió / -ieron (er, ir). Futuro: infinitivo + á / án.",
+    "Si la pregunta dice «¿Qué hacen los niños?», empieza con «Los niños» y el verbo en plural."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "FALLA: N/N correctas; RN: falta: \\\\blas casas son nuevas\\\\b; RN: fa […] : \\\\bla puerta es verde\\\\b; RN: falta: ^los lapi",
+   "hist_apr": [
+    {
+     "codigo": "R1: La casa es roja.\n\nR2: Las puertas son grandes.\n\nR3: El perro es blanco. Escribe la oración completa.\n\nR4: El lápiz es grande. Pasa a plural toda la oración: «El perro y el lápiz son grandes».\n\nR5: Dato: Carla abre la puerta cada mañana. ¿Qué hace Carla cada día? Responde con una oración que empiece por «Los niños...». Escribe la oración completa.\n\nR6: Completa con la forma correcta de «blanco»: «El perro y el lápiz son ___’. Escribe la oración completa.\n",
+     "firma": "FALLA: N/N correctas; R1: falta: \\\\blas casas son nuevas\\\\b; R2: fa […] : \\\\bla puerta es verde\\\\b; R4: falta: ^los lapices son grandes$; R5: muy larga (N pala"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 3,
+   "etapa": 3,
+   "titulo": "Etapa 3: Lógica: silogismos, verdadero/falso, condicionales, contradicciones",
+   "tarea": "[Etapa 3] Lógica: silogismos, verdadero/falso, condicionales, contradicciones. Escribe r3_respuestas.md con UNA respuesta por pregunta, cada una empezando con su etiqueta (R1:, R2:, …), en español neutro y sin voseo, directa y breve (1 o 2 frases; en pasos, líneas numeradas debajo de la etiqueta). Preguntas:\nR1: Si el agua llega a 100 °C, el agua hierve. El agua llegó a 100 °C. ¿Hirvió el agua? Responde sí o no y explica en una frase.\nR2: ¿Estas dos frases se contradicen? 1) «Ningún alumno faltó hoy.» 2) «Julián, que es alumno, faltó hoy.» Responde sí o no y explica en una frase.\nR3: Si llueve, el piso se moja. El piso está mojado. ¿Se puede asegurar la respuesta a «¿Llovió?»? Responde sí o no y explica en una frase.\nR4: Si el agua llega a 100 °C, el agua hierve. El agua hierve. ¿Se puede asegurar la respuesta a «¿Llegó el agua a 100 °C?»? Responde sí o no y explica en una frase.\nR5: Si el teléfono no tiene batería, el teléfono se apaga. El teléfono no se apagó. ¿Se quedó sin batería? Responde sí o no y explica en una frase.\nR6: ¿Verdadero o falso? «19 + 29 = 47». Responde verdadero o falso y explica en una frase.\nEjemplo de formato (con otras preguntas):\nR1: Un reloj es un instrumento que mide el tiempo.\nR2: El menor es 4.",
+   "archivo": "r3_respuestas.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/razonamiento'));import ejercicios as X;print(X.etapa(3,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 3:\n# Etapa 3: Lógica\n\n- **Silogismo válido**: «Todos los gatos son mamíferos. Michi es un gato.» → Michi es un mamífero (sí).\n- **Falacia**: «Todos los gatos son mamíferos. Toby es un mamífero.» → no se puede asegurar que sea gato (hay mamíferos que no son gatos).\n- **Verdadero o falso**: calcula o compara antes de responder. «7 + 5 = 13» → Falso, 7 + 5 es 12.\n- **Condicional «Si P, entonces Q»**:\n  - P pasó → Q pasa (sí).\n  - Q no pasó → P no pasó (no).\n  - Q pasó → no se puede asegurar P: pudo ser otra causa.\n- **Contradicción**: dos frases que no pueden ser ciertas a la vez («Todas las tazas están limpias» / «Hay una taza sucia»).\n\nFormato: empieza con «Sí», «No», «Verdadero» o «Falso» y explica en una frase.\n",
+   "pistas": [
+    "Empieza con Sí, No, Verdadero o Falso y explica en una frase.",
+    "Si P entonces Q: que Q pase NO asegura P (pudo ser otra causa).",
+    "Calcula antes de decir verdadero o falso."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 4,
+   "etapa": 4,
+   "titulo": "Etapa 4: Analítica: partes, comparación, causa y efecto",
+   "tarea": "[Etapa 4] Analítica: partes, comparación, causa y efecto. Escribe r4_respuestas.md con UNA respuesta por pregunta, cada una empezando con su etiqueta (R1:, R2:, …), en español neutro y sin voseo, directa y breve (1 o 2 frases; en pasos, líneas numeradas debajo de la etiqueta). Preguntas:\nR1: La opción A cuesta 10 y tarda 2 días; la opción B cuesta 60 y tarda 1 día. Si lo importante es que llegue antes, ¿cuál eliges y por qué? Responde en una o dos frases.\nR2: La opción A cuesta 10 y tarda 6 días; la opción B cuesta 55 y tarda 1 día. Si lo importante es gastar menos, ¿cuál eliges y por qué? Responde en una o dos frases.\nR3: Julián compra 2 cosas que cuestan 21 y 8 pesos. ¿Cuánto gasta en total? Muestra la cuenta en una línea.\nR4: La opción A cuesta 75 y tarda 4 días; la opción B cuesta 15 y tarda 6 días. Si lo importante es que llegue antes, ¿cuál eliges y por qué? Responde en una o dos frases.\nR5: La opción A cuesta 15 y tarda 4 días; la opción B cuesta 60 y tarda 1 día. Si lo importante es gastar menos, ¿cuál eliges y por qué? Responde en una o dos frases.\nR6: Divide en pasos numerados (entre 3 y 6) cómo hacer una copia de seguridad de una carpeta. Un paso por línea, sin explicaciones extra.\nEjemplo de formato (con otras preguntas):\nR1: Un reloj es un instrumento que mide el tiempo.\nR2: El menor es 4.",
+   "archivo": "r4_respuestas.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/razonamiento'));import ejercicios as X;print(X.etapa(4,'.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 4:\n# Etapa 4: Analítica\n\n- **Dividir en partes**: escribe de 3 a 6 pasos numerados, un paso por línea, en orden. Ejemplo (preparar un té): 1. Calentar agua. 2. Poner la bolsita en la taza. 3. Echar el agua. 4. Esperar tres minutos.\n- **Comparar opciones**: mira el criterio pedido (gastar menos, llegar antes) y elige la opción que gana en ESE criterio; di por qué con los números. «Elijo la opción B porque cuesta menos (40 contra 55).»\n- **Causa y efecto**: la causa es lo que provoca; el efecto es lo que resulta. Formato: «Causa: … Efecto: …».\n- **Totales**: muestra la cuenta y el resultado. «12 + 8 + 5 = 25.»\n",
+   "pistas": [
+    "Pasos: líneas «1. …», «2. …» debajo de R1:, entre 3 y 6.",
+    "Al comparar, elige según el criterio pedido y da los números.",
+    "Causa y efecto con el formato «Causa: … Efecto: …»."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1794401577.8746064,
+ "completado_t": 1794401819.1123307,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "tipo": "entrenamiento",
+ "recategorizado": {
+  "t": 1795616223.5597334,
+  "por": "GROK",
+  "de": "proyecto",
+  "a": "entrenamiento",
+  "motivo": "Ejercicio de aprendizaje sin uso real en la app (regla FitoGF 25/11)."
+ }
+}

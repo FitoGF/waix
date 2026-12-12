@@ -1,0 +1,144 @@
+{
+ "slug": "juego_parchis",
+ "nombre": "Parchís digital",
+ "urgente": false,
+ "creado": "2026-12-05T19:25-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2.5,
+ "dir": "~/waix/work/proyecto_juego_parchis",
+ "chat_claves": [
+  "parchis",
+  "parchís",
+  "dado"
+ ],
+ "leccion": "Un juego de mesa se construye por partes: primero las reglas en código que se puedan probar, después el dibujo, el ícono y la captura.",
+ "pedido": "FitoGF 05/12 18:44 (vía COMPOSER): nuevos proyectos de juegos de mesa digitales: ajedrez, dominó, parchís, damas, monopolio.",
+ "nota_mentor": "2026-12-05T19:25-03:00 GROK: fase 1 = reglas básicas probadas. Fase 2 (después): tablero dibujado, ícono propio y captura revisada con acabado_apps.",
+ "siguiente": "",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "grok-bot",
+ "proyecto_base": "",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "avanzar(pos:int, dado:int)->int: el tablero tiene casillas 1 a 68 en círculo; después de la 68 sigue la 1.",
+   "archivo": "parchis.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('parchis','avanzar')\nfor a,e in [((1,5),6),((66,5),3),((68,1),1)]:\n    r=f(*a)\n    if r!=e: _falla('avanzar%s esperado %s (68 casillas en circulo); obtuvo %s' % (a,e,_r(r)))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Pensar en el resto de una división (%) para dar la vuelta al círculo; ojo que empieza en 1, no en 0.",
+   "estado": "pendiente",
+   "racha": 8,
+   "pistas_dadas": 2,
+   "intentos": 139,
+   "mochila_hecha": "2026-12-06 09:08",
+   "mochila_palabras": "pos, dado, avanzar.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str\nimplementar.implementar(slug, proyecto_dir, destinos, ok_dir, verificar=None): Install only with ok_implementar_<slug>; else write a proposal. e.g. implementar('s',pd,[d],ok)",
+   "firma_n": 1,
+   "firma": "NameError: name 'dato' is not defined. Did you mean: 'dado'?",
+   "hist_apr": [
+    {
+     "codigo": "def avanzar(pos:int, dado:int):\n    if pos == 68:\n        return d - 1\n    \n    for i in range(1, d):\n        if i <= pos:\n            break\n            \n    else: # If no break occurs before reaching the end of the loop.\n        return \"Error: Out of bounds.\"\n",
+     "firma": "NameError: name 'd' is not defined. Did you mean: 'id'?"
+    },
+    {
+     "codigo": "def avanzar(pos:int, dado:int):\n    if pos == 68:\n        return d + 1\n    \n    for i in range(1, d + 1):\n        if i >= pos:\n            break\n            \n    else: \n        return i - pos\n\n\ndef validar_entero(dato:str) -> int | None:\n    try:\n        n = int(dato)\n    except (ValueError, TypeError):\n        return None\n    \n    if n < 0 or len(str(n)) != len(str(n)):\n        raise ValueError(\"N debe ser positivo y de hasta 4 digitos\")\n    \n    return n\n\n\ndef validar_email(dato:str) -> bool:\n    import re\n    \n    valido = False\n    matches = re.fullmatch(r'[^@\\s]+@[^@\\s]+\\.[^@\\s]+', dato)\n    \n    if not matches:\n        raise ValueError(\"Email no válido\")\n        \n    return True\n",
+     "firma": "NameError: name 'd' is not defined. Did you mean: 'id'?"
+    },
+    {
+     "codigo": "def avanzar(pos:int, dado:int):\n    if pos == 68:\n        return d + 1\n    \n    for i in range(1, d + 1):\n        if i >= pos:\n            break\n        else:\n            # Guardo la posición actual y reviso si el valor está dentro del círculo.\n            nuevo_pos = i\n            \n            if nuevo_pos < 0 or nuevo_pos > 68:\n                return \"Error: Posición fuera de rango.\"\n                \n    return d - 2\n",
+     "firma": "NameError: name 'd' is not defined. Did you mean: 'id'?"
+    },
+    {
+     "codigo": "def avanzar(pos:int, dado:int):\n    if pos == 68:\n        return sum(range(1, d + 1))\n    else:\n        for i in range(1, d + 1):\n            if i > pos:\n                break\n            print(i)\n        else:\n            raise ValueError(\"File not found\")\n\n\ndef validar_entero(dato):\n    if isinstance(dato, str) and len(dato.strip()) > 0:\n        return int(dato)\n    else:\n        raise ValueError(\"Dato cannot be empty or whitespace-only\")\n",
+     "firma": "NameError: name 'd' is not defined. Did you mean: 'id'?"
+    },
+    {
+     "codigo": "def avanzar(pos:int, dado:int):\n    if pos == 68:\n        return len(dato)\n    else:\n        return avanzar(pos+1, dato + [dado[pos]])\n",
+     "firma": "NameError: name 'dato' is not defined. Did you mean: 'dado'?"
+    }
+   ],
+   "ult": "salida='' error='File \"~/waix/work/proyecto_juego_parchis/parchis.py\", line 5, in avanzar | for i in range(d-1): | NameError: name \\'d\\' is not defined. Did you mean: \\'id\\'?'",
+   "tope_n": 5,
+   "tope_clave": "NameError",
+   "est_n": 5,
+   "est_clase": "NameError",
+   "estrategia": "otra_entrada",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada"
+   ],
+   "est_desde": "2026-12-12 11:24",
+   "micro_on": true,
+   "pistas": [],
+   "micro_sig": "avanzar",
+   "micro_hechas": [
+    "avanzar"
+   ],
+   "micro_vuelta": 96,
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-12 05:27",
+   "est_vistas": [
+    "BUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca",
+    "ERRORES: FALLA: avanzar(1, 5) esperado 6 (68 casillas en circulo); ob: FALLA: av",
+    "NORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba a",
+    "ERRORES: NameError: name 'circulo' is not defined: NameError: name 'circulo' is ",
+    "NORMA checklist antes de actuar: Orden: 1) Releo tarea y prueba. 2) Busco en mis",
+    "ERRORES: ValueError: invalid literal for int() with base 10: 'FALLA: : ValueErro",
+    "Error tip: motivo: checker FALLA sin detalle Fix: Esc.1 mejora_detector_vr_2 pas",
+    "NORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi "
+   ],
+   "micro_div_vuelta": 93,
+   "micro_plan": [
+    "Dividir pasos grandes con más de 40 líneas: si quedan tres o más fallos seguidos, divido en subpasos."
+   ],
+   "web_firma": "NameError: name 'd' is not defined. Did you mean: 'id'?",
+   "fallos_ciclo": 8,
+   "pausa_motivo": "12/12 06:46: 30 intentos fallidos; último error: NameError: name 'd' is not defined. Did you mean: 'id'?",
+   "pausas_intentos_n": 2,
+   "firma_pedida": "",
+   "nube_pistas": 2,
+   "reactivado": true,
+   "autopista_pista": "TypeError: object of type 'int' has no len()?: > ># Logistic Regression # Importing the libraries import numpy as np import matplotlib.pyplot as plt import pandas as pd # Importing the dataset dataset = pd.read_csv('Loan",
+   "autopista_ultima": "TypeError: object of type 'int' has no len()?: > ># Logistic Regression # Importing the libraries import numpy as np import matplotlib.pyplot as plt import pandas as pd # Importing the dataset dataset = pd.read_csv('Loan",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "hist_err": [
+    "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo e",
+    "NameError: name 'd' is not defined. Did you mean: 'id'?",
+    "NameError: name 'd' is not defined. Did you mean: 'id'?",
+    "NameError: name 'd' is not defined. Did you mean: 'id'?",
+    "NameError: name 'd' is not defined. Did you mean: 'id'?",
+    "NameError: name 'dato' is not defined. Did you mean: 'dado'?"
+   ],
+   "est_nube_dia": "2026-12-12",
+   "est_nube_desde": "2026-12-12 06:46|2"
+  },
+  {
+   "id": 2,
+   "tarea": "sale_de_casa(dado:int)->bool: una ficha sale de casa solo si el dado es 5.",
+   "archivo": "parchis.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _r(x):\n    s=repr(x)\n    return s if len(s)<=90 else s[:90]+'...'\ndef _falla(m):\n    print('FALLA: '+m); raise SystemExit\ndef _imp(mod,fn):\n    try:\n        m=__import__(mod)\n    except SyntaxError as e:\n        _falla(mod+'.py no compila (linea %s): %s' % (e.lineno, e.msg))\n    if not hasattr(m,fn):\n        _falla('falta la funcion '+fn+' en '+mod+'.py')\n    return getattr(m,fn)\nf=_imp('parchis','sale_de_casa')\nfor n,e in [(5,True),(6,False),(1,False)]:\n    r=f(n)\n    if bool(r)!=e: _falla('sale_de_casa(%d) esperado %s; obtuvo %s' % (n,e,_r(r)))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Regla clásica del parchís: se sale con un 5.",
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0,
+   "pausa_hasta": 0
+  }
+ ],
+ "ult_t": 1797087330.691625
+}

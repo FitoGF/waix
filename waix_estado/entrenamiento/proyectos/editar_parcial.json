@@ -1,0 +1,186 @@
+{
+ "slug": "editar_parcial",
+ "nombre": "Aprender a editar solo una parte de un archivo",
+ "prioridad": -5,
+ "urgente": true,
+ "pedido": "Pedido del usuario 1/11: aprender a editar solo una parte de un archivo (reemplazar o insertar un bloque exacto, con verificación y vuelta atrás) en vez de reescribir archivos grandes enteros, que salen cortados. Destraba integrar_ahorro, aprender_de_verdad y hablar_sin_tailscale.",
+ "creado": 1793507093.2600238,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "meta": "crear una función que reemplace solo un bloque exacto de un archivo",
+   "tarea": "Crear parche.py con reemplazar_bloque(ruta, viejo, nuevo): si viejo aparece EXACTAMENTE una vez, lo reemplaza por nuevo, guarda y devuelve True. Si no aparece o aparece más de una vez, devuelve False sin tocar el archivo. El resto del archivo queda idéntico byte por byte (lee y escribe en binario o con newline='').",
+   "archivo": "parche.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import shutil;[shutil.copy(a+'.original',a) for a in ('practica.py','practica.sh','telegram_practica.py')]\nimport parche,hashlib\no=open('practica.py','rb').read()\na=parche.reemplazar_bloque('practica.py','    y = x + 7\\n','    y = x * 7\\n')\nn=open('practica.py','rb').read()\nok1=n==o.replace(b'    y = x + 7\\n',b'    y = x * 7\\n')\nshutil.copy('practica.py.original','practica.py');o=open('practica.py','rb').read()\nb=parche.reemplazar_bloque('practica.py','NO_EXISTE','z');c=parche.reemplazar_bloque('practica.py','# FIN = 1','z')\nprint(bool(a),ok1,bool(b),bool(c),open('practica.py','rb').read()==o)",
+    "esperado": "True True False False True"
+   },
+   "contexto": "Trabajas en ~/waix/work/proyecto_editar_parcial/. Hay archivos de práctica grandes (practica.py, practica.sh, telegram_practica.py) y sus .original, que no debes tocar; la prueba los restaura antes de cada intento. Tu archivo es pequeño: NUNCA copies archivos grandes dentro de tu respuesta, se trata justamente de editar solo el pedazo necesario. Devuelve tu archivo entero, conservando lo ya aprobado.",
+   "pistas": [
+    "¿Usas contenido.count(viejo) para saber cuántas veces aparece?",
+    "Lee y escribe en modo 'rb'/'wb' codificando viejo y nuevo para no alterar saltos de línea.",
+    "Si count != 1, return False antes de abrir el archivo para escribir."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='False False False False False' error=",
+   "ult": "[nube qwen/qwen3.8-27b] salida='True True False False True' error=''"
+  },
+  {
+   "id": 2,
+   "meta": "agregar una función que inserte texto justo después de un ancla única",
+   "tarea": "Agregar a parche.py (sin borrar reemplazar_bloque) insertar_despues(ruta, ancla, texto): inserta texto justo después de ancla si ancla aparece exactamente una vez y devuelve True; si no aparece o se repite, devuelve False sin tocar nada.",
+   "archivo": "parche.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import shutil;[shutil.copy(a+'.original',a) for a in ('practica.py','practica.sh','telegram_practica.py')]\nimport parche\no=open('practica.py','rb').read()\na=parche.insertar_despues('practica.py','def f9(x):\\n','    # nuevo\\n')\nok1=open('practica.py','rb').read()==o.replace(b'def f9(x):\\n',b'def f9(x):\\n    # nuevo\\n')\nshutil.copy('practica.py.original','practica.py')\nb=parche.insertar_despues('practica.py','NO_EXISTE','z');c=parche.insertar_despues('practica.py','# FIN = 1','z')\nx=parche.reemplazar_bloque('practica.py','    y = x + 3\\n','    y = 3\\n')\nprint(bool(a),ok1,bool(b),bool(c),bool(x),len(open('practica.py','rb').read())<len(o))",
+    "esperado": "True True False False True True"
+   },
+   "contexto": "Trabajas en ~/waix/work/proyecto_editar_parcial/. Hay archivos de práctica grandes (practica.py, practica.sh, telegram_practica.py) y sus .original, que no debes tocar; la prueba los restaura antes de cada intento. Tu archivo es pequeño: NUNCA copies archivos grandes dentro de tu respuesta, se trata justamente de editar solo el pedazo necesario. Devuelve tu archivo entero, conservando lo ya aprobado.",
+   "pistas": [
+    "Puedes reutilizar reemplazar_bloque(ruta, ancla, ancla + texto).",
+    "Mantén reemplazar_bloque tal cual estaba aprobada."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 13,
+   "intentos": 326,
+   "firma_n": 2,
+   "firma": "IndentationError: expected an indented block after 'except' statement on line N",
+   "ult": "[nube qwen/qwen3.8-27b] salida='True True False False True True' error=''",
+   "firma_pedida": "IndentationError: expected an indented block after 'except' statement on line N",
+   "nube_pistas": 9,
+   "hist_apr": [
+    {
+     "codigo": "def insertar_despues(ruta, ancla, texto):\n    try:\n        with open(ruta, 'rb') as f:\n            contenido = f.read()\n    except Exception:\n        return False\n\n    if isinstance(ancla, str):\n        ancla = ancla.encode('utf-8')\n    if isinstance(texto, str):\n        texto = texto.encode('utf-8')\n\n    count = contenido.count(ancla)\n    if count != 1:\n        return False\n\n    pos = contenido.index(ancla) + len(ancla)\n    nuevo_contenido = contenido[:pos] + texto + contenido[pos:]\n\n    try:\n        with open(ruta, 'wb') as f:\n            f.write(nuevo_contenido)\n    except Exception:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    },
+    {
+     "codigo": "def insertar_despues(ruta, ancla, texto):\n    try:\n        with open(ruta, 'rb') as f:\n            contenido = f.read()\n    except Exception:\n        return False\n\n    if isinstance(ancla, str):\n        ancla = ancla.encode('utf-8')\n    if isinstance(texto, str):\n        texto = texto.encode('utf-8')\n\n    count = contenido.count(ancla)\n    if count != 1:\n        return False\n\n    pos = contenido.index(ancla) + len(ancla)\n    nuevo_contenido = contenido[:pos] + texto + contenido[pos:]\n\n    try:\n        with open(ruta, 'wb') as f:\n            f.write(nuevo_contenido)\n    except Exception:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    },
+    {
+     "codigo": "# Proyecto aprender_de_verdad paso 4\n   def insertar_despues(ruta, ancla, texto):\n       try:\n           with open(ruta, 'rb') as f:\n               contenido = f.read()\n       except Exception:\n           return False\n\n       if isinstance(ancla, str):\n           ancla = ancla.encode('utf-8')\n       if isinstance(texto, str):\n           texto = texto.encode('utf-8')\n\n       count = contenido.count(ancla)\n       if count != 1:\n           return False\n\n       pos = contenido.index(ancla) + len(ancla)\n       nuevo_contenido = contenido[:pos] + texto + contenido[pos:]\n\n       try:\n           with open(ruta, 'wb') as f:\n               f.write(nuevo_contenido)\n           return True\n       except Exception:\n",
+     "firma": "IndentationError: unexpected indent"
+    },
+    {
+     "codigo": "def insertar_despues(ruta, ancla, texto):\n    try:\n        with open(ruta, 'rb') as f:\n            contenido = f.read()\n    except Exception:\n        return False\n\n    if isinstance(ancla, str):\n        ancla = ancla.encode('utf-8')\n    if isinstance(texto, str):\n        texto = texto.encode('utf-8')\n\n    count = contenido.count(ancla)\n    if count != 1:\n        return False\n\n    pos = contenido.index(ancla) + len(ancla)\n    nuevo_contenido = contenido[:pos] + texto + contenido[pos:]\n\n    try:\n        with open(ruta, 'wb') as f:\n            f.write(nuevo_contenido)\n    except Exception:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    },
+    {
+     "codigo": "def reemplazar_bloque(ruta, viejo, nuevo):\n    try:\n        with open(ruta, 'rb') as f:\n            contenido = f.read()\n    except Exception:\n        return False\n\n    if isinstance(viejo, str):\n        viejo = viejo.encode('utf-8')\n    if isinstance(nuevo, str):\n        nuevo = nuevo.encode('utf-8')\n\n    count = contenido.count(viejo)\n    if count != 1:\n        return False\n\n    nuevo_contenido = contenido.replace(viejo, nuevo, 1)\n\n    try:\n        with open(ruta, 'wb') as f:\n            f.write(nuevo_contenido)\n    except Exception:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "meta": "agregar una verificación que restaure el original si el cambio rompe el archivo",
+   "tarea": "En parche.py, ambas funciones deben verificar después de escribir: si la ruta termina en .py, compilar con py_compile; si termina en .sh, correr bash -n. Si la verificación falla, restaurar el contenido original y devolver False. Además, si el archivo nuevo queda más de un 10 % más chico que el original, rechazar el cambio (restaurar y devolver False).",
+   "archivo": "parche.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import shutil;[shutil.copy(a+'.original',a) for a in ('practica.py','practica.sh','telegram_practica.py')]\nimport parche\no=open('practica.py','rb').read();s=open('practica.sh','rb').read()\na=parche.reemplazar_bloque('practica.py','    y = x + 5\\n','    y = (x + 5\\n')\nr1=open('practica.py','rb').read()==o\nb=parche.insertar_despues('practica.sh','ANCLA_SH=1\\n','if [ ; then\\n')\nr2=open('practica.sh','rb').read()==s\nviejo=''.join(l+'\\n' for l in o.decode().split('\\n')[2:120])\nc=parche.reemplazar_bloque('practica.py',viejo,'# poco\\n')\nr3=open('practica.py','rb').read()==o\nd=parche.insertar_despues('practica.sh','ANCLA_SH=1\\n','echo ok\\n')\nprint(bool(a),r1,bool(b),r2,bool(c),r3,bool(d))",
+    "esperado": "False True False True False True True"
+   },
+   "contexto": "Trabajas en ~/waix/work/proyecto_editar_parcial/. Hay archivos de práctica grandes (practica.py, practica.sh, telegram_practica.py) y sus .original, que no debes tocar; la prueba los restaura antes de cada intento. Tu archivo es pequeño: NUNCA copies archivos grandes dentro de tu respuesta, se trata justamente de editar solo el pedazo necesario. Devuelve tu archivo entero, conservando lo ya aprobado.",
+   "pistas": [
+    "Guarda los bytes originales en una variable antes de escribir.",
+    "py_compile.compile(ruta, doraise=True) lanza excepción si hay error; para .sh usa subprocess.run(['bash','-n',ruta]).returncode.",
+    "Compara len(nuevo) < 0.9 * len(original)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 4,
+   "firma_n": 2,
+   "firma": "IndentationError: expected an indented block after 'except' statement on line N",
+   "hist_apr": [
+    {
+     "codigo": "def reemplazar_bloque(ruta, viejo, nuevo):\n    # Verificación de la ruta terminando en .py y .sh\n    if not (ruta.endswith('.py') or ruta.endswith('.sh')):\n        return False\n    \n    try:\n        with open(ruta, 'rb') as f:\n            contenido = f.read()\n    \n    except Exception:\n        return False\n\n    # Verificación de la verificación y vuelta atrás\n    if isinstance(viejo, str):\n        viejo = viejo.encode('utf-8')\n    if isinstance(nuevo, str):\n        nuevo = nuevo.encode('utf-8')\n\n    count = contenido.count(viejo)\n    \n    if count != 1:\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    },
+    {
+     "codigo": "def reemplazar_bloque(ruta, viejo, nuevo):\n    try:\n        with open(ruta, 'rb') as f:\n            contenido = f.read()\n    except Exception:\n        return False\n\n    if isinstance(viejo, str):\n        viejo = viejo.encode('utf-8')\n    if isinstance(nuevo, str):\n        nuevo = nuevo.encode('utf-8')\n\n    count = contenido.count(viejo)\n    if count != 1:\n        return False\n\n    # Verificar si la ruta termina en .py\n    if not (ruta.endswith('.py')):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    },
+    {
+     "codigo": "def reemplazar_bloque(ruta, viejo, nuevo):\n    try:\n        with open(ruta, 'rb') as f:\n            contenido = f.read()\n    except Exception:\n        return False\n\n    if isinstance(viejo, str):\n        viejo = viejo.encode('utf-8')\n    if isinstance(nuevo, str):\n        nuevo = nuevo.encode('utf-8')\n\n    count = contenido.count(viejo)\n    if count != 1:\n        return False\n\n    nuevo_contenido = contenido.replace(viejo, nuevo, 1)\n\n    try:\n        with open(ruta, 'wb') as f:\n            f.write(nuevo_contenido)\n    except Exception:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    },
+    {
+     "codigo": "def reemplazar_bloque(ruta, viejo, nuevo):\n    try:\n        with open(ruta, 'rb') as f:\n            contenido = f.read()\n    except Exception:\n        return False\n\n    if isinstance(viejo, str):\n        viejo = viejo.encode('utf-8')\n    if isinstance(nuevo, str):\n        nuevo = nuevo.encode('utf-8')\n\n    count = contenido.count(viejo)\n    if count != 1:\n        return False\n\n    nuevo_contenido = contenido.replace(viejo, nuevo, 1)\n\n    try:\n        with open(ruta, 'wb') as f:\n            f.write(nuevo_contenido)\n    except Exception:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='False True False True False True True' error=''"
+  },
+  {
+   "id": 4,
+   "meta": "usar las herramientas para agregar la espera del modo ahorro sin tocar lo demás",
+   "tarea": "Create aplicar_espera.py that does 'import parche' and uses reemplazar_bloque or insertar_despues on telegram_practica.py so that, when power-saving mode is on (ahorro.activo of ~/waix/work/ahorro.json), the main loop waits 30 s (time.sleep(30)) instead of 1. If importing ahorro fails, everything stays the same. All other functions must stay untouched. DO NOT copy telegram.py: only give the old piece and the new piece.",
+   "archivo": "aplicar_espera.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import shutil;[shutil.copy(a+'.original',a) for a in ('practica.py','practica.sh','telegram_practica.py')]\nimport ast,difflib,subprocess,sys,re\nrc=subprocess.run([sys.executable,'aplicar_espera.py'],capture_output=True,text=True,timeout=60).returncode\no=open('telegram_practica.py.original').read();s=open('telegram_practica.py').read()\nF=lambda t:{n.name:ast.dump(n) for n in ast.walk(ast.parse(t)) if isinstance(n,ast.FunctionDef)}\nfo,fs=F(o),F(s)\ncambi=[k for k in fo if fo[k]!=fs.get(k)]\nd=[l for l in difflib.unified_diff(o.splitlines(),s.splitlines(),n=0,lineterm='') if l.startswith('-') and not l.startswith('---')]\nprint(rc==0,set(fo)<=set(fs),len(cambi)<=1,len(d)<=2,'ahorro' in s and bool(re.search(r'sleep\\(\\s*30',s)),'import parche' in open('aplicar_espera.py').read())",
+    "esperado": "True True True True True True"
+   },
+   "contexto": "Work in ~/waix/work/proyecto_editar_parcial/. There are big practice files (practica.py, practica.sh, telegram_practica.py) and their .original copies; do not touch them, the test restores them before each try. Your file is small: NEVER copy big files into your answer; the point is to edit only the needed piece. Return your whole file, keeping what was already approved.",
+   "pistas": [
+    "Find in telegram_practica.py.original the exact time.sleep(1) line of the main loop, with its indentation.",
+    "Replace only that line with a wait that depends on ahorro.activo(...) inside try/except.",
+    "Put the import of ahorro inside the new block so you do not touch the header."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 9,
+   "intentos": 57,
+   "firma_n": 2,
+   "firma": "salida='True True True True False True' error=",
+   "hist_apr": [
+    {
+     "codigo": "import os\nimport json\n\ntry:\n    import parche\nexcept ImportError as e:\n    print(f\"Error al importar parche: {str(e)}\")\n    raise\n\ndef aplicar_espera():\n    try:\n        # Verificar si el modo ahorro está activo\n        ahorro_path = os.path.expanduser(\"~/waix/work/ahorro.json\")\n        ahorro_activo = False\n        \n        if os.path.exists(ahorro_path):\n            with open(ahorro_path, 'r') as f:\n                data = json.load(f)\n                ahorro_activo = data.get('ahorro', {}).get('activo', False)\n\n        # Definir el pedazo viejo y el nuevo\n        viejo = \"time.sleep(1)\"\n        \n        if ahorro_activo:\n            nuevo = \"time.sleep(30)\"\n        else:\n            nuevo = \"time.sleep(1)\"\n\n        # Aplicar el parche usando la función de parche\n        try:\n            parche.reemplazar_bloque(viejo, nuevo)\n        except Exception as e:\n            print(f\"Error al aplicar espera: {str(e)}\")\n            return False\n\n        return True\n    except Exception as e:\n        print(f\"Error al aplicar espera: {str(e)}\")\n        return False\n\nif __name__ == \"__main__\":\n    # Verificar si el modo ahorro está activo antes de intentar editar\n    if not ahorro_activo:\n        print(\"El modo ahorro no está activado. Intente nuevamente.\")\n        exit(1)\n\n    aplicar_espera()\n",
+     "firma": "salida='False True True True False True' error="
+    },
+    {
+     "codigo": "import os\nimport json\n\ntry:\n    import parche\nexcept ImportError as e:\n    print(f\"Error al importar parche: {str(e)}\")\n    raise\n\ndef aplicar_espera():\n    try:\n        # Verificar si el modo ahorro está activo\n        ahorro_path = os.path.expanduser(\"~/waix/work/ahorro.json\")\n        ahorro_activo = False\n        \n        if os.path.exists(ahorro_path):\n            with open(ahorro_path, 'r') as f:\n                data = json.load(f)\n                ahorro_activo = data.get('ahorro', {}).get('activo', False)\n\n        # Definir el pedazo viejo y el nuevo\n        viejo = \"time.sleep(1)\"\n        \n        if ahorro_activo:\n            nuevo = \"time.sleep(30)\"\n        else:\n            nuevo = \"time.sleep(1)\"\n\n        # Aplicar el parche usando la función de parche\n        try:\n            parche.reemplazar_bloque(viejo, nuevo)\n        except Exception as e:\n            print(f\"Error al aplicar espera: {str(e)}\")\n            return False\n\n        return True\n    except Exception as e:\n        print(f\"Error al aplicar espera: {str(e)}\")\n        return False\n\nif __name__ == \"__main__\":\n    # Verificar si el modo ahorro está activo antes de intentar editar\n    if not ahorro_activo:\n        print(\"El modo ahorro no está activado. Intente nuevamente.\")\n        exit(1)\n\n    aplicar_espera()\n",
+     "firma": "salida='False True True True False True' error="
+    },
+    {
+     "codigo": "import os\n\ndef aplicar_espera():\n    try:\n        # Verificar si el modo ahorro está activo\n        ahorro_path = os.path.expanduser(\"~/waix/work/ahorro.json\")\n        ahorro_activo = False\n        \n        if os.path.exists(ahorro_path):\n            with open(ahorro_path, 'r') as f:\n                data = json.load(f)\n                ahorro_activo = data.get('ahorro', {}).get('activo', False)\n\n        # Definir el pedazo viejo y el nuevo\n        viejo = \"time.sleep(1)\"\n        \n        if ahorro_activo:\n            nuevo = \"time.sleep(30)\"\n        else:\n            nuevo = \"time.sleep(1)\"\n\n        # Aplicar el parche usando la función de parche\n        try:\n            parche.reemplazar_bloque(viejo, nuevo)\n        except Exception as e:\n            print(f\"Error al aplicar espera: {str(e)}\")\n            return False\n\n        return True\n    except Exception as e:\n        print(f\"Error al aplicar espera: {str(e)}\")\n        return False\n\nif __name__ == \"__main__\":\n    # Verificar si el modo ahorro está activo antes de intentar editar\n    if not ahorro_activo:\n        print(\"El modo ahorro no está activado. Intente nuevamente.\")\n        exit(1)\n\n    aplicar_espera()\n",
+     "firma": "salida='False True True True False False' error="
+    },
+    {
+     "codigo": "import parche\n\ndef aplicar_espera():\n    viejo = \"time.sleep(30)\"\n    nuevo = \"\"\"try:\n        import json, os\n        with open(os.path.expanduser(\"~/waix/work/ahorro.json\")) as f:\n            if json.load(f).get(\"ahorro\", {}).get(\"activo\", False):\n                time.sleep(1)\n            else:\n                time.sleep(30)\"\"\"\n    try:\n        parche.reemplazar_bloque(\"telegram_practica.py\", viejo, nuevo)\n        return True\n    except Exception as e:\n        print(f\"Error al aplicar espera: {e}\")\n        return False\n\nif __name__ == \"__main__\":\n    aplicar_espera()\n",
+     "firma": "salida='True True True True False True' error="
+    },
+    {
+     "codigo": "import parche\n\ndef aplicar_espera():\n    viejo = \"time.sleep(1)\"\n    nuevo = \"\"\"try:\n        import json, os\n        with open(os.path.expanduser(\"~/waix/work/ahorro.json\")) as f:\n            if json.load(f).get(\"ahorro\", {}).get(\"activo\", False):\n                time.sleep(30)\n            else:\n                time.sleep(1)\"\"\"\n    try:\n        parche.reemplazar_bloque(\"telegram_practica.py\", viejo, nuevo)\n        return True\n    except Exception as e:\n        print(f\"Error al aplicar espera: {e}\")\n        return False\n\nif __name__ == \"__main__\":\n    aplicar_espera()\n",
+     "firma": "salida='True True True True False True' error="
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True True True True True True' error=''",
+   "firma_pedida": "salida='False True True True False True' error=",
+   "nube_pistas": 5
+  }
+ ],
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/parche.py",
+  "/data/data/com.termux/files/home/waix/bin/aplicar_espera.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793577996.9340785,
+ "auto_implementar_primero": true,
+ "nota_integracion": "02/11 (pedido del usuario): será el PRIMER proyecto que Waix aplique por sí mismo con auto_implementar, cuando auto_implementar termine sus pasos 6-8 y el usuario dé el OK (archivo ok_implementar_editar_parcial). Sigue en propuesto; nada en producción hasta entonces.",
+ "instalado": "02/11 14:1x por bin/implementar.py (primer auto-implementado). aplicar_espera.py instalado pero NO ejecutado."
+}

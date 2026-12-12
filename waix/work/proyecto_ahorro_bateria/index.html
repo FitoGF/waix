@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahorro Batería</title>
+<style>
+:root{--card:#1e1e2e;--border:#333;--bg:#111;--text:#eee;--accent:#4a9eff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;position:relative}
+.btn-top{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:14px}
+.btn-top:hover{background:#2a2a3e}
+#topDropdownContent{display:none;position:absolute;right:0;top:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.3);z-index:100;min-width:140px;padding:6px;flex-direction:column;gap:4px;margin-top:4px}
+#topDropdownContent.open{display:flex}
+#result{margin-top:20px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;white-space:pre-wrap;min-height:40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ahorro Batería</h1>
+  <div style="position:relative">
+    <button class="btn-top" onclick="toggleMenuDropdown()">☰ Menú</button>
+    <div id="topDropdownContent" style="display: none; position: absolute; right: 0; background: var(--card); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 100; min-width: 140px; padding: 6px; flex-direction: column; gap: 4px;">
+      <button class="btn-top" onclick="openVault(); toggleMenuDropdown();" style="width: 100%%; text-align: left;">🔐 Bóveda</button>
+      <button class="btn-top" onclick="openCuentas(); toggleMenuDropdown();" style="width: 100%%; text-align: left;">👤 Cuentas</button>
+      <button class="btn-top" id="btnBs" onclick="toggleBackstage(); toggleMenuDropdown();" data-i18n="backstage" style="width: 100%%; text-align: left;">🎭 Backstage</button>
+      <button class="btn-top" onclick="fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text:'/entrenar', src:'ui'})}).then(r=>r.json()).then(d=>alert(d.reply||'Entrenamiento iniciado')).catch(e=>alert('Error: '+e)); toggleMenuDropdown();" style="width: 100%%; text-align: left;">🏋️ Entrenar</button>
+      <button class="btn-top" onclick="fetch('/api/ahorro', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({src:'ui'})}).then(r=>r.json()).then(d=>{document.getElementById('result').textContent=JSON.stringify(d,null,2);alert(d.reply||'Ahorro activado')}).catch(e=>alert('Error: '+e)); toggleMenuDropdown();" style="width: 100%%; text-align: left;">🔋 Ahorro</button>
+    </div>
+  </div>
+</header>
+<div id="result">Listo para ahorrar batería.</div>
+<script>
+function toggleMenuDropdown(){
+  const el=document.getElementById('topDropdownContent');
+  el.classList.toggle('open');
+}
+function openVault(){alert('Bóveda')}
+function openCuentas(){alert('Cuentas')}
+function toggleBackstage(){alert('Backstage')}
+</script>
+</body>
+</html>

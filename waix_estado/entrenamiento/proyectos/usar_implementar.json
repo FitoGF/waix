@@ -1,0 +1,144 @@
+{
+  "slug": "usar_implementar",
+  "nombre": "Usar implementar yo mismo",
+  "prioridad": -6.5,
+  "urgente": false,
+  "pedido": "Pedido del usuario 02/11 14:27: al terminar un proyecto aprobado, Waix busca ~/.waix/ok_implementar_<slug> y si existe invoca bin/implementar.py él mismo; sin permiso solo deja propuesta.",
+  "creado": 1793640505.3411577,
+  "estado": "archivado",
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Create integra.py with permiso(slug, ok_dir) -> bool: True only if the file ok_dir/ok_implementar_<slug> exists. Never create it yourself.",
+      "archivo": "integra.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import os,sys,json,tempfile\nsys.path.insert(0,os.getcwd())\nd=tempfile.mkdtemp();os.chdir(d)\nimport integra as g\nos.mkdir('ok');open('ok/ok_implementar_a','w').close()\nprint(g.permiso('a','ok'),g.permiso('b','ok'),os.listdir('ok'))",
+        "esperado": "True False ['ok_implementar_a']"
+      },
+      "contexto": "Only the user grants permission, by creating that one-time file. Rules: make a .bak before editing, py_compile, restart only with ~/waix/bin/restart-api.sh, kill only by exact PID (never pkill -f / pgrep -f), never touch the vault or ayuda_enlace.txt.",
+      "pistas": [
+        "Rung 1: a permission is just a file that exists or not. Which os.path function answers that?"
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 2,
+      "intentos": 26,
+      "meta": "know when I am allowed to install",
+      "firma_n": 1,
+      "firma": "SyntaxError: invalid character '«' (U+NAB)",
+      "hist_apr": [
+        {
+          "codigo": "# Step 1/3: Create integra.py with permiso(slug, ok_dir) -> bool: True only if the file ok_dir/ok_implementar_<slug> exists. Never create it yourself.\n\nimport os.path\n\ndef permiso(slug, ok_dir):\n    # Check if the directory exists\n    if not os.path.exists(ok_dir + '/ok_implementar_' + slug):\n        return False  # Return false for directories that do not exist\n    \n    # Create a temporary file to hold the implementation code\n    temp_file = open(os.path.join(ok_dir, 'ok_implementar_' + slug), 'w')\n    \n    try:\n        # Write your implementation code here\n        print(\"Writing implementation code...\")\n        \n        # Simulate some operations or logic in your function\n        os.system('your_command_here')  # Example: execute a command\n        \n        temp_file.close()\n        return True\n    \n    except Exception as e:\n        print(f\"Error writing to file: {e}\")\n    \n    finally:\n        if not ok_dir + '/ok_implementar_' + slug:\n            os.remove(os.path.join(ok_dir, 'ok_implementar_' + slug))\n        \n# Example usage\nslug = \"example\"\nok_dir = \"/path/to/your/project/\"\npermiso(slug, ok_dir)\n",
+          "firma": "/system/bin/sh: your_command_here: inaccessible or not found"
+        },
+        {
+          "codigo": "# Step 1/3: Create integra.py with permiso(slug, ok_dir) -> bool: True only if the file ok_dir/ok_implementar_<slug> exists. Never create it yourself.\n\nimport os.path\n\ndef permiso_slug(ok_dir):\n    # Check if the directory exists\n    if not os.path.exists(os.path.join(ok_dir, 'ok_implementar_' + slug)):\n        return False  # Return false for directories that do not exist\n    else:\n        return True  # Return true for existing directories\n\n# Example usage: \nprint(permiso_slug('/home/user/waix/bin/restart-api.sh'))  # Should print True if the file exists in /bin/restart-api.sh directory.\n",
+          "firma": "NameError: name 'slug' is not defined"
+        },
+        {
+          "codigo": "def permiso(slug, ok_dir):\n    if os.path.exists(ok_dir / ok_implementar_<slug>):  \n        return True\n\n# Create integra.py with permission and slug_ok_dir boolean: True only if the file exists.\nimport os\nfrom datetime import datetime\n\nok_dir = '/home/username/waix/bin'\nif not os.path.isdir(os.path.join(ok_dir, 'ok_implementar_')):\n    print(\"Creating ok_implementar_<slug> directory...\")\n    os.makedirs(os.path.join(ok_dir, 'ok_implementar_'))\n\ndef permiso(slug, ok_dir):\n    if os.path.exists(ok_dir / ok_implementar_<slug>):  \n        return True\n\n# Create integra.py with permission and slug_ok_dir boolean: True only if the file exists.\nimport os\nfrom datetime import datetime\n\nok_dir = '/home/username/waix/bin'\nif not os.path.isdir(os.path.join(ok_dir, 'ok_implementar_')):\n    print(\"Creating ok_implementar_<slug> directory...\")\n    os.makedirs(os.path.join(ok_dir, 'ok_implementar_'))\n\n",
+          "firma": "SyntaxError: invalid syntax"
+        },
+        {
+          "codigo": "# Step 1/3: Create integra.py with permiso(slug, ok_dir) -> bool: True only if the file ok_dir/ok_implementar_<slug> exists. Never create it yourself.\n\nimport os.path\n\ndef permiso(slug, ok_dir):\n    # Check if the directory exists\n    if not os.path.exists(ok_dir / 'ok_implementar_' + slug):\n        return False  # Return false if the file does not exist\n    \n    # Create a backup before editing and py_compile it\n    os.makedirs(os.path.join(ok_dir, 'backup'), exist_ok=True)\n    \n    try:\n        import bin/implementar.py as impy\n        print(f\"Created {ok_dir}/ok_implementar_{slug}.py\")\n        \n        return True  # Return true if the file was created successfully\n    \n    except Exception as e:\n        print(f\"Error creating {ok_dir}/ok_implementar_{slug}.py: {e}\")\n    \n    finally:\n        os.remove(os.path.join(ok_dir, 'backup/backup.py'))  # Delete the backup file\n\n# Step 2/3: Test integra.py\nimport unittest\nfrom integra import permiso\n\nclass TestIntegra(unittest.TestCase):\n    def test_permiso(self):\n        self.assertTrue(permiso(\"test\", \"/home/user/test\"))\n        \nif __name__ == '__main__':\n    unittest.main()\n",
+          "firma": "SyntaxError: invalid syntax"
+        },
+        {
+          "codigo": "# Step 1/3: Create integra.py with permiso(slug, ok_dir) -> bool: True only if the file ok_dir/ok_implement_<slug> exists. Never create it yourself.\n\nProject «usar_implementar» — request: Pedido del usuario 02/11 14:27: al terminar un proyecto aprobado, Waix busca ~/.waix/ok_implement_<slug> y si existe invoca bin/implementar.py él mismo; sin permiso solo deja propuesta.\n\nReal context:\nOnly the user grants permission, by creating that one-time file. Rules: make a .bak before editing, py_compile, restart only with ~/waix/bin/restart-api.sh, kill only by exact PID (never pkill -f / pgrep -f), never touch the vault or ayuda_enlace.txt.\n\nMENTOR HINT (required): Step 1 (usar_implementar): the ModuleNotFoundError was NOT your fault: the test changed folder before importing integra, so it could never find your file. The mentor fixed the test. Now: integra.py must contain a function named exactly permiso(slug, ok_dir), nothing else (no create_... functions, no restart). Second hint, key word: os.path.e _ _ _ _ _ (6 letters) on os.path.join(ok_dir, 'ok_implementar_' + slug). Never create that file yourself.\n\nDictionary (real functions you can use):\npy_compile.compile(file, doraise=True): Check a .py compiles; raises on error. e.g. py_compile.compile('x.py',doraise=True)\n\nLo que ya aprendí sobre este tipo de error:\n- [02/11 13:58] [sin verificar] [tipo: SyntaxError] Error «SyntaxError: invalid syntax» (proyecto aprender_seccion paso 1). Internet (stackoverflow). Lección de Waix: **Causa:** La sintaxis está mal. **\n- [02/11 18:37] [sin verificar] [tipo: SyntaxError] Error «SyntaxError: invalid syntax» (proyecto usar_implementar paso 1). Internet (stackoverflow). Lección de Waix: **Causa:** La sintaxis está mal.\n",
+          "firma": "SyntaxError: invalid character '«' (U+00AB)"
+        }
+      ],
+      "ult": "[nube gemini-flash-latest] salida=\"True False ['ok_implementar_a']\" error=''",
+      "firma_pedida": "ModuleNotFoundError: No module named 'integra"
+    },
+    {
+      "id": 2,
+      "tarea": "Add al_terminar(proyecto, proyecto_dir, ok_dir, impl): if proyecto['estado']=='propuesto' and proyecto.get('destino') is non-empty, return impl.implementar(proyecto['slug'], proyecto_dir, proyecto['destino'], ok_dir); otherwise return None without calling impl. impl is the bin/implementar.py module (passed in so tests use a fake).",
+      "archivo": "integra.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import os,sys,json,tempfile\nsys.path.insert(0,os.getcwd())\nd=tempfile.mkdtemp();os.chdir(d)\nimport integra as g\nclass F:\n  c=[]\n  def implementar(s,*a): F.c.append(a); return 'propuesta'\nf=F()\nr=[g.al_terminar(dict(slug='x',estado='propuesto',destino=['/d/a.py']),'pd','ok',f),g.al_terminar(dict(slug='y',estado='activo',destino=['/d']),'pd','ok',f),g.al_terminar(dict(slug='z',estado='propuesto',destino=[]),'pd','ok',f)]\nprint(r,F.c)",
+        "esperado": "['propuesta', None, None] [('x', 'pd', ['/d/a.py'], 'ok')]"
+      },
+      "contexto": "implementar() itself writes a proposal when there is no permission and applies with backups and rollback when there is one; you only call it at the right moment. Rules: make a .bak before editing, py_compile, restart only with ~/waix/bin/restart-api.sh, kill only by exact PID (never pkill -f / pgrep -f), never touch the vault or ayuda_enlace.txt.",
+      "pistas": [
+        "Rung 1: check both conditions before calling anything; a project still in progress must never be installed."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 2,
+      "meta": "install my approved projects myself",
+      "firma_n": 1,
+      "firma": "AttributeError: module 'integra' has no attribute 'al_terminar",
+      "hist_apr": [
+        {
+          "codigo": "# Step 2/3: Add al_terminar(proyecto, proyecto_dir, ok_dir, impl): if proyecto['estado']=='propuesto' and proyecto.get('destino') is non-empty,\n# return impl.implementar(proyecto['slug'], proyecto_dir, proyecto['destino'], ok_dir); otherwise return None without calling impl.\n\ndef al_terminar(proyecto, proyecto_dir, ok_dir):\n    # Check if the project exists\n    if not proyecto['estado'] == 'propuesto':\n        print(\"Project is already terminated.\")\n        return\n\n    # Get the destination directory for this project\n    destino = proyecto.get('destino')\n\n    # If there's a destination and it's non-empty, implement the implementation\n    if destino:\n        impl_dir = os.path.join(proyecto_dir, 'ok_implementar_' + str(destino))\n        return impl.implementar(impl_dir)\n\n# Implementar() itself writes a proposal when there is no permission and applies with backups and rollback when there is one; you only call it at the right moment.\ndef implementa():\n    # Check if permiso exists\n    proyecto = {'estado': 'propuesto', 'destino': None}\n    \n    # Call al_terminar function to handle project termination\n    al_terminar(proyecto, '', '')\n\n# Rules: make a .bak before editing, py_compile, restart only with ~/waix/bin/restart-api.sh, kill only by exact PID (never pkill -f / pgrep -f), never touch the vault or ayuda_enlace.txt.\ndef rules():\n    # Make sure to use a fake implementation\n    return\n\n# Current file integra.py:\nimport os\n\n\ndef permiso(slug, ok_dir):\n    filename = f\"ok_implementar_{slug}\"\n    filepath = os.path.join(ok_dir, filename)\n    return os.path.exists(filepath)\n\n\ndef al_terminar(proyecto, proyecto_dir, ok_dir):\n    # Check if the project exists\n    if not proyecto['estado'] == 'propuesto':\n        print(\"Project is already terminated.\")\n",
+          "firma": "TypeError: al_terminar() takes N positional arguments but N were given"
+        },
+        {
+          "codigo": "import os\n\ndef permiso(slug, ok_dir):\n    filename = f\"ok_implementar_{slug}\"\n    filepath = os.path.join(ok_dir, filename)\n    \n    if not os.path.exists(filepath):  \n        return None\n\n    # Split the string into a list of filenames based on '.'\n    filenames_list = [f for f in os.listdir(os.path.dirname(filepath)) \n                      if f.endswith('.py')]\n\n    if len(filenames_list) > 0:\n        filename = filenames_list[0]\n    \n    filepath = os.path.join(ok_dir, filename)\n    \n    # Join the list into a string with '.'\n    return os.path.abspath(filename)\n\ndef implementar(proyecto):\n    slug = proyecto['slug']\n    ok_dir = proyecto['ok_dir']\n\n    if permiso(slug=slug, ok_dir=ok_dir) is None:\n        print(f\"No permission to {slug} in {ok_dir}\")\n        # Implement the project here\n        return\n    \n    filename = f\"ok_implementar_{slug}\"\n    \n",
+          "firma": "AttributeError: module 'integra' has no attribute 'al_terminar"
+        }
+      ],
+      "ult": "[nube qwen/qwen3.8-27b] salida=\"['propuesta', None, None] [('x', 'pd', ['/d/a.py'], 'ok')]\" error=''"
+    },
+    {
+      "id": 3,
+      "tarea": "Add registrar(log_path, slug, resultado): append one JSON line {'evento':'implementar','slug','resultado','t'} to log_path. And despues(proyecto, proyecto_dir, ok_dir, impl, log_path): r=al_terminar(...); if r is not None registrar it; return r. If impl raises, register resultado='error: <msg>' and return 'error' (never crash the caller).",
+      "archivo": "integra.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import os,sys,json,tempfile\nsys.path.insert(0,os.getcwd())\nd=tempfile.mkdtemp();os.chdir(d)\nimport integra as g\nclass F:\n  def implementar(s,*a): return 'aplicado'\nclass M:\n  def implementar(s,*a): raise OSError('disco')\np=dict(slug='x',estado='propuesto',destino=['/d'])\nr=[g.despues(p,'pd','ok',F(),'l.jsonl'),g.despues(p,'pd','ok',M(),'l.jsonl'),g.despues(dict(p,estado='activo'),'pd','ok',F(),'l.jsonl')]\nL=[json.loads(x) for x in open('l.jsonl')]\nprint(r,len(L),L[0]['resultado'],L[1]['resultado'],L[0]['evento'],'t' in L[0])",
+        "esperado": "['aplicado', 'error', None] 2 aplicado error: disco implementar True"
+      },
+      "contexto": "The caller is the project loop in proyectos.py; an exception there would stop all training. Rules: make a .bak before editing, py_compile, restart only with ~/waix/bin/restart-api.sh, kill only by exact PID (never pkill -f / pgrep -f), never touch the vault or ayuda_enlace.txt.",
+      "pistas": [
+        "Rung 1: wrap only the risky call in try/except and turn the exception into a logged result."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 1,
+      "intentos": 12,
+      "meta": "leave a trace of every install attempt",
+      "firma_n": 1,
+      "firma": "AttributeError: module 'integra' has no attribute 'despues",
+      "hist_apr": [
+        {
+          "codigo": "import os\n\ndef al_terminar(proyecto, proyecto_dir, ok_dir, impl):\n    if proyecto['estado'] == 'propuesto' and proyecto.get('destino'):\n        return impl.implementar(proyecto['slug'], proyecto_dir, proyecto['destino'], ok_dir)\n    return None\n\n\ndef permiso(slug, ok_dir):\n    filename = f\"ok_implementar_{slug}\"\n    filepath = os.path.join(ok_dir, filename)\n    \n    if not os.path.exists(filepath):  \n        return False\n    \n    with open(filepath, 'r') as file:\n        data = file.read()\n        \n        # Check for the correct implementation function\n        try: \n            impl = eval(data)  # Assuming we have a valid implementation function defined in this block\n            \n            if impl.implementar(slug):\n                print(f\"Implementación exitosa para {slug}\")\n                return True\n            else:\n                print(\"Error al implementar\")\n                return \"error\"\n        \n        except Exception as e: \n            print(e)\n            # If there's an error, we need to register the result with the project loop.\n            proyecto = {\"estado\": \"propuesto\", \"destino\": None}\n            \n    # Check if the implementation function is valid\n    try:\n        impl.implementar(slug)  # Assuming this line calls a real implementation function defined in this block\n        print(f\"Implementación exitosa para {slug}\")\n        return True\n    except Exception as e: \n        print(e)\n        \n# Example usage of permiso()\npermiso(\"implementar\", \"/path/to/ok_implementar_1\")\n",
+          "firma": "AttributeError: module 'integra' has no attribute 'despues"
+        },
+        {
+          "codigo": "import os\n\ndef permiso(slug, ok_dir):\n    filename = f\"ok_implementar_{slug}\"\n    filepath = os.path.join(ok_dir, filename)\n    return os.path.exists(filepath)\n\n\ndef al_terminar(proyecto, proyecto_dir, ok_dir, impl):\n    if proyecto['estado'] == 'propuesto' and proyecto.get('destino'):\n        return impl.implementar(proyecto['slug'], proyecto_dir, proyecto['destino'], ok_dir)\n    return None\n\n# Error: TypeError\n",
+          "firma": "AttributeError: module 'integra' has no attribute 'despues"
+        },
+        {
+          "codigo": "import os\n\ndef permiso(slug, ok_dir):\n    filename = f\"ok_implementar_{slug}\"\n    filepath = os.path.join(ok_dir, filename)\n    \n    # Check if the file exists and is a directory (not an error)\n    return os.path.exists(filepath) and not os.path.isdir(os.path.dirname(filepath))\n\ndef al_terminar(proyecto, proyecto_dir, ok_dir, impl):\n    if proyecto['estado'] == 'propuesto' and proyecto.get('destino'):\n        # Check the project's state\n        estado = proyecto['estado']\n        \n        # If it is a propuesta (not an error)\n        if estado != 'propuesto':\n            return None\n        \n        try:\n            impl.implementar(proyecto['slug'], proyecto_dir, proyecto['destino'], ok_dir)\n            \n            # Check the result of the implementation\n            resultado = f'ok: {impl.resultado}'\n        \n            # Return a message indicating that the project is finished and implemented successfully\n            return 'proceso terminado y implementación exitosa'\n        except Exception as e:\n            # If an error occurs during the implementation, log it with a result of \"error\"\n            resultado = f'error: {e}'\n\n    else:\n        # Return a message indicating that the project is not yet implemented\n        return 'proceso no aún implementado'\n\n# Example usage\nprint(al_terminar({'slug': 'implementar', 'ok_dir': '/home/user/ok_implementar_'}, '/', {}, {'estado': 'propuesto'}, {}))\n",
+          "firma": "TypeError: al_terminar() takes N positional arguments but N were given"
+        },
+        {
+          "codigo": "def permiso(slug, ok_dir):\n    filename = f\"ok_implementar_{slug}\"\n    filepath = os.path.join(ok_dir, filename)\n    \n    # Check if the file exists before attempting to read it.\n    try:\n        with open(filepath, 'r') as file:\n            content = file.read()\n            \n            # Split the text into words\n            words = content.split()\n\n            return {'evento': 'implementar', \n                    'slug': slug,\n                    'resultado': {\n                        't': len(words)\n                    },\n                    't': 10, # Example: a string of length 5 is split into ['a', 'b', 'c']\n    except Exception as e:\n        return {'evento': 'error',\n                'slug': '',\n                'resultado': {},\n                't': str(e)}\n\ndef al_terminar(proyecto, proyecto_dir, ok_dir, impl):\n    if proyecto['estado'] == 'propuesto' and proyecto.get('destino'):\n        try:\n            result = permiso(proyecto['slug'], proyecto_dir)\n            \n            # If the implementation is successful\n            if result:\n                return {'evento': 'implementar', \n                        'slug': project['slug'],\n                        'resultado': {\n                            't': len(result['words'])\n                        },\n                        't': 10, # Example: a string of length 5 is split into ['a', 'b', 'c']\n    except Exception as e:\n        return {'evento': 'error',\n                'slug': '',\n                'resultado': {},\n                't': str(e)}\n\n# Call the function with an example project\nproyecto = {\n    \"estado\": \"propuesto\",\n    \"destino\": None,\n}\n\nprint(al_terminar(proyecto, proyecto_dir, ok_dir, impl))\n",
+          "firma": "SyntaxError: invalid syntax"
+        },
+        {
+          "codigo": "import os\n\ndef permiso(slug, ok_dir):\n    filename = f\"ok_implementar_{slug}\"\n    filepath = os.path.join(ok_dir, filename)\n    return os.path.exists(filepath)\n\n\ndef al_terminar(proyecto, proyecto_dir, ok_dir, impl):\n    if proyecto['estado'] == 'propuesto' and proyecto.get('destino'):\n        return impl.implementar(proyecto['slug'], proyecto_dir, proyecto['destino'], ok_dir)\n    return None\n\n# Real context:\n",
+          "firma": "AttributeError: module 'integra' has no attribute 'despues"
+        }
+      ],
+      "ult": "[nube qwen/qwen3.8-27b] salida=\"['aplicado', 'error', None] 2 aplicado error: disco implementar True\" error=''"
+    }
+  ],
+  "copiar": [],
+  "destino": [
+    "/data/data/com.termux/files/home/waix/bin/integra.py"
+  ],
+  "saltar": false,
+  "ult_t": 1793657938.5359747,
+  "mentor": "Conectar despues() al bucle de proyectos.py es un paso aparte con OK del usuario, .bak y restart-api.sh.",
+  "nota_archivo": "18/11 OK FitoGF 2ª pasada: Cubierto por auto_implementar / local_first",
+  "archivado_en": "2026-11-18T19:00:29-03:00"
+}

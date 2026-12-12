@@ -1,0 +1,215 @@
+{
+ "slug": "crecer_modulos",
+ "nombre": "Crecer por módulos",
+ "prioridad": -6,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 (t602u): que Waix crezca de forma modular, extendiendo su código inicial con módulos nuevos sin reescribir el núcleo. Va antes de «Multilenguaje».",
+ "creado": 1793675643.476983,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/work/crecer_modulos/modulos.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793685542.256637,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create modulos.py with registrar(nombre, archivo, ruta='modulos.json') -> bool: load the JSON dict at ruta ({} if missing); if nombre is already there return False; else add data[nombre]={'archivo': archivo} and write it back, return True. Also listar(ruta='modulos.json') -> sorted list of names ([] if missing).",
+   "archivo": "modulos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport modulos as M\nprint(M.listar('m.json'), M.registrar('a','a.py','m.json'), M.registrar('a','x.py','m.json'), M.registrar('b','b.py','m.json'), M.listar('m.json'))",
+    "esperado": "[] True False True ['a', 'b']"
+   },
+   "contexto": "Grow by adding small modules registered in modulos.json; never rewrite the core files in ~/waix/bin. A module that does not compile is never added. Do not copy yourself to other devices.",
+   "pistas": [
+    "Rung 1: d=json.load(open(ruta)) if os.path.exists(ruta) else {}"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "a registry of extra modules",
+   "firma_n": 1,
+   "firma": "TypeError: listar() takes N positional arguments but N was given",
+   "hist_apr": [
+    {
+     "codigo": "def registrar(nombre, archivo, ruta='modulos.json'):\n    if 'modulos' in os.listdir(ruta):\n        return False\n\n    modulos = load_json(os.path.join(ruta, \"modulos.json\"))\n    \n    if nombre in modulos:\n        return False\n    \n    modulos[nombre]={'archivo': archivo}\n    write(modulo=nombre, data=modulos)\n    \n    return True\n\n\ndef listar():\n    ruta_modulos = os.listdir('modulos')\n    lista_modulos = sorted(ruta_modulos)  # Ordenar por nombre\n    for i in range(len(lista_modulos)):\n        print(f\"{i+1}. {lista_modulos[i]}\")\n\n# Crear un nuevo modulo y registrarlo en modulos.json\ndef crear_modulo(nombre, archivo):\n    ruta_modulos = os.path.join('modulos', 'modulos.json')\n    \n    if not os.path.exists(ruta_modulos):  # Si el directorio no existe, lo crea\n        with open(ruta_modulos, \"w\") as f:\n            json.dump({}, f)\n            \n    modulos = load_json(ruta_modulos)  \n    modulos[nombre]={'archivo': archivo}\n    \n    write(modulo=nombre, data=modulos)\n\n# Crear un nuevo modulo y registrarlo en modulos.json\ndef crear_modulo(nombre, archivo):\n    ruta_modulos = os.path.join('modulos', 'modulos.json')\n    \n    if not os.path.exists(ruta_modulos):  # Si el directorio no existe, lo crea\n        with open(ruta_modulos, \"w\") as f:\n            json.dump({}, f)\n            \n    modulos = load_json(ruta_modulos)  \n",
+     "firma": "TypeError: listar() takes N positional arguments but N was given"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"[] True False True ['a', 'b']\" error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "In modulos.py add compila(archivo) -> bool: True if py_compile.compile(archivo, doraise=True) works, False on any error. Then registrar_seguro(nombre, archivo, ruta='modulos.json') -> bool: only call registrar if compila(archivo) is True, else return False. Keep earlier functions.",
+   "archivo": "modulos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport modulos as M\nopen('ok.py','w').write('def f(): return 1\\n'); open('mal.py','w').write('def f(:\\n')\nprint(M.registrar_seguro('ok','ok.py','m.json'), M.registrar_seguro('mal','mal.py','m.json'), M.listar('m.json'))",
+    "esperado": "True False ['ok']"
+   },
+   "contexto": "Grow by adding small modules registered in modulos.json; never rewrite the core files in ~/waix/bin. A module that does not compile is never added. Do not copy yourself to other devices.",
+   "pistas": [
+    "Rung 1: try: py_compile.compile(archivo, doraise=True); return True except Exception: return False"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 29,
+   "meta": "never add a broken module",
+   "firma_n": 2,
+   "firma": "IndentationError: expected an indented block after 'except' statement on line N",
+   "hist_apr": [
+    {
+     "codigo": "import json\n\ndef registrar(nombre, archivo, ruta='modulos.json'):\n    data = {}\n    \n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError) as e:\n            print(\"Error:\", str(e))\n            return False\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    if nombre in data:\n        return False\n        \n    data[nombre] = {'archivo': archivo}\n    \n    try:\n        with open(ruta, 'w', encoding='utf-8') as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n    except IOError as e:\n        print(\"Error:\", str(e))\n        \n    return True\n\ndef listar(ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return []\n    \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError) as e:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    },
+    {
+     "codigo": "import json\n\ndef registrar(nombre, archivo):\n    data = {}\n    \n    if os.path.exists(ruta=ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError) as e:\n            print(\"Error:\", str(e))\n            \n    if not isinstance(data, dict):\n        data = {}\n    \n    if nombre in data:\n        return False\n    \n    data[nombre] = {'archivo': archivo}\n    \n    try:\n        with open(ruta, 'w', encoding='utf-8') as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n    except IOError:\n        print(\"Error:\", str(e))\n        \n    return True\n\ndef listar():\n    if not os.path.exists(ruta):\n        return []\n    \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError) as e:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    },
+    {
+     "codigo": "import json\n\ndef registrar(nombre, archivo):\n    data = {}\n    \n    if os.path.exists(ruta='modulos.json'):\n        try:\n            with open('modulos.json', 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError) as e:\n            print(\"Error: \", str(e))\n    \n    if not isinstance(data, dict):\n        data = {}\n        \n    if nombre in data:\n        return False\n    \n    data[nombre] = {'archivo': archivo}\n    \n    try:\n        with open('modulos.json', 'w', encoding='utf-8') as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n    except IOError:\n        print(\"Error: \", str(e))\n        \n    return True\n\ndef listar(ruta='modulos.json'):\n    if not os.path.exists('modulos.json'):\n        return []\n    \n    try:\n        with open('modulos.json', 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return []\n        \n    if not isinstance(data, dict):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    },
+    {
+     "codigo": "import json\n\ndef registrar(nombre, archivo):\n    data = {}\n    \n    if os.path.exists(ruta='modulos.json'):\n        try:\n            with open('modulos.json', 'r') as f:\n                data = json.load(f)\n        \n        except (json.JSONDecodeError, IOError) as e:\n            print(\"Error:\", str(e))\n            \n    else:\n        data = {}\n    \n    if nombre in data:\n        return False\n    \n    data[nombre] = {'archivo': archivo}\n    \n    try:\n        with open('modulos.json', 'w') as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n        \n    except IOError:\n        print(\"Error:\", str(e))\n            \n    return True\n\ndef listar(ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return []\n    \n    try:\n        with open('modulos.json', 'r') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError) as e:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    },
+    {
+     "codigo": "def registrar(nombre, archivo, ruta='modulos.json'):\n    data = {}\n    \n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError) as e:\n            print(\"Error:\", str(e))\n            return False\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    if nombre in data:\n        return False\n        \n    data[nombre] = {'archivo': archivo}\n    \n    try:\n        with open(ruta, 'w', encoding='utf-8') as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n    except IOError as e:\n        print(\"Error:\", str(e))\n        \n    return True\n\ndef listar(ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return []\n    \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError) as e:\n",
+     "firma": "IndentationError: expected an indented block after 'except' statement on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"True False ['ok']\" error=''",
+   "firma_pedida": "IndentationError: expected an indented block after 'except' statement on line N"
+  },
+  {
+   "id": 3,
+   "tarea": "In modulos.py add cargar(nombre, ruta='modulos.json'): return the Python module loaded from the registered archivo with importlib.util.spec_from_file_location, or None if nombre is not registered or loading fails. Keep earlier functions.",
+   "archivo": "modulos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport modulos as M\nopen('s.py','w').write('def doble(x): return 2*x\\n')\nM.registrar('s','s.py','m.json')\nm=M.cargar('s','m.json')\nprint(m.doble(4), M.cargar('zz','m.json'))",
+    "esperado": "8 None"
+   },
+   "contexto": "Grow by adding small modules registered in modulos.json; never rewrite the core files in ~/waix/bin. A module that does not compile is never added. Do not copy yourself to other devices.",
+   "pistas": [
+    "Rung 1: s=importlib.util.spec_from_file_location(nombre, archivo); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 8,
+   "meta": "load a module without touching the core",
+   "firma_n": 1,
+   "firma": "TypeError: registrar() takes N positional arguments but N were given",
+   "hist_apr": [
+    {
+     "codigo": "import json\nimport os\nimport py_compile\n\ndef listar(ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return []\n        \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return []\n        \n    if not isinstance(data, dict):\n        return []\n        \n    return sorted(data.keys())\n\ndef compila(archivo):\n    try:\n        py_compile.compile(archivo, doraise=True)\n        return True\n    except Exception:\n        return False\n\ndef registrar_seguro(nombre, archivo, ruta='modulos.json'):\n    if compila(archivo):\n        return registrar(nombre, archivo, ruta)\n    else:\n        return False\n\n\ndef registrar(nombre, archivo):\n    data = {}\n    \n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except IOError:\n            pass\n    \n    if not isinstance(data, dict):\n        return False\n\n    data[nombre] = {'archivo': archivo}\n    \n    try:\n        with open(ruta, 'w', encoding='utf-8') as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n    except IOError:\n        pass\n    \n    return True\n",
+     "firma": "TypeError: registrar() takes N positional arguments but N were given"
+    },
+    {
+     "codigo": "def registrar_seguro(nombre, archivo, ruta='modulos.json'):\n    if compila(archivo):\n        return registrar(nombre, archivo, ruta)\n    else:\n        return False\n\ndef listar(ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return []\n        \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return []\n\n    if not isinstance(data, dict):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    },
+    {
+     "codigo": "import json\nimport os\nimport py_compile\n\ndef listar(ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return []\n        \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return []\n        \n    if not isinstance(data, dict):\n        return []\n        \n    return sorted(data.keys())\n\ndef compila(archivo):\n    try:\n        py_compile.compile(archivo, doraise=True)\n        return True\n    except Exception:\n        return False\n\ndef registrar_seguro(nombre, archivo, ruta='modulos.json'):\n    if compila(archivo):\n        return registrar(nombre, archivo, ruta)\n    else:\n        return False\n\n\ndef registrar(nombre, archivo):\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n\n    if nombre in data:\n        return False\n\n    data[nombre] = {'archivo': archivo}\n    \n    try:\n        with open(ruta, 'w', encoding='utf-8') as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n    except IOError:\n        return False\n    \n    return True\n",
+     "firma": "TypeError: registrar() takes N positional arguments but N were given"
+    },
+    {
+     "codigo": "import json\nimport os\nimport py_compile\n\ndef registrar(nombre, archivo):\n    data = {}\n    \n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError) as e:\n            print(\"Error loading file:\", str(e))\n        \n    if not isinstance(data, dict):\n        data = {}\n    \n    if nombre in data:\n        return False\n    \n    data[nombre] = {'archivo': archivo}\n    \n    try:\n        with open(ruta, 'w', encoding='utf-8') as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n    except IOError as e:\n        print(\"Error writing file:\", str(e))\n        \n    return True\n\ndef listar(ruta):\n    if not os.path.exists(ruta):\n        return []\n    \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError) as e:\n        print(\"Error reading file:\", str(e))\n        \n    if not isinstance(data, dict):\n        return []\n    \n    return sorted(data.keys())\n\ndef compila(archivo):\n    try:\n        py_compile.compile(archivo, doraise=True)\n        return True\n    except Exception as e:\n        print(\"Error compiling file:\", str(e))\n\ndef registrar_seguro(nombre, archivo, ruta='modulos.json'):\n    if compila(archivo):\n        return registrar(nombre, archivo, ruta)\n    else:\n        return False\n\n# Example usage: \nprint(registrar('seguro', 'seguro.txt'))\n",
+     "firma": "NameError: name 'ruta' is not defined"
+    },
+    {
+     "codigo": "import json\nimport os\nimport py_compile\n\ndef listar(ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return []\n        \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return []\n        \n    if not isinstance(data, dict):\n        return []\n        \n    return sorted(data.keys())\n\ndef compila(archivo):\n    try:\n        py_compile.compile(archivo, doraise=True)\n        return True\n    except Exception:\n        return False\n\ndef registrar_seguro(nombre, archivo, ruta='modulos.json'):\n    if compila(archivo):\n        return registrar(nombre, archivo, ruta)\n    else:\n        return False\n\n\ndef registrar(nombre, archivo):\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n\n    if nombre in data:\n        return False\n\n    data[nombre] = {'archivo': archivo}\n    \n    try:\n        with open(ruta, 'w', encoding='utf-8') as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n    except IOError:\n        return False\n    \n    return True\n",
+     "firma": "TypeError: registrar() takes N positional arguments but N were given"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='8 None' error=''",
+   "firma_pedida": "IndentationError: expected an indented block after 'if' statement on line N"
+  },
+  {
+   "id": 4,
+   "tarea": "In modulos.py add llamar(nombre, funcion, *args, ruta='modulos.json'): load the module with cargar and return getattr(module, funcion)(*args); return None if the module or the function is missing, or if the call raises. Keep earlier functions.",
+   "archivo": "modulos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport modulos as M\nopen('s.py','w').write('def suma(a,b): return a+b\\ndef roto(): raise ValueError()\\n')\nM.registrar('s','s.py','m.json')\nprint(M.llamar('s','suma',2,3,ruta='m.json'), M.llamar('s','nada',ruta='m.json'), M.llamar('s','roto',ruta='m.json'), M.llamar('zz','suma',1,2,ruta='m.json'))",
+    "esperado": "5 None None None"
+   },
+   "contexto": "Grow by adding small modules registered in modulos.json; never rewrite the core files in ~/waix/bin. A module that does not compile is never added. Do not copy yourself to other devices.",
+   "pistas": [
+    "Rung 1: f=getattr(m, funcion, None) if m else None; if not f: return None; then try/except around f(*args)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 78,
+   "meta": "use a module's functions safely",
+   "firma_n": 36,
+   "firma": "IndentationError: expected an indented block after 'if' statement on line N",
+   "hist_apr": [
+    {
+     "codigo": "def registrar_seguro(nombre, archivo, ruta='modulos.json'):\n    if compila(archivo):\n        return registrar(nombre, archivo, ruta)\n    else:\n        return False\n\ndef cargar(nombre, ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return None\n        \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return None\n        \n    if not isinstance(data, dict):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    },
+    {
+     "codigo": "def registrar_seguro(nombre, archivo):\n    if compila(archivo):\n        return registrar(nombre, archivo)\n    else:\n        return False\n\ndef cargar(nombre, ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return None\n        \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return None\n    \n    if not isinstance(data, dict):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    },
+    {
+     "codigo": "def registrar_seguro(nombre, archivo, ruta='modulos.json'):\n    if compila(archivo):\n        return registrar(nombre, archivo, ruta)\n    else:\n        return False\n\ndef cargar(nombre, ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return None\n        \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return None\n    \n    if not isinstance(data, dict):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    },
+    {
+     "codigo": "def registrar_seguro(nombre, archivo, ruta='modulos.json'):\n    if compila(archivo):\n        return registrar(nombre, archivo, ruta)\n    else:\n        return False\n\ndef cargar(nombre, ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return None\n        \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return None\n    \n    if not isinstance(data, dict):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    },
+    {
+     "codigo": "def registrar_seguro(nombre, archivo, ruta='modulos.json'):\n    if compila(archivo):\n        return registrar(nombre, archivo, ruta)\n    else:\n        return False\n\ndef cargar(nombre, ruta='modulos.json'):\n    if not os.path.exists(ruta):\n        return None\n        \n    try:\n        with open(ruta, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        return None\n        \n    if not isinstance(data, dict):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='5 None None None' error=''",
+   "firma_pedida": "IndentationError: expected an indented block after 'if' statement on line N",
+   "nube_pistas": 3
+  },
+  {
+   "id": 5,
+   "tarea": "In modulos.py add quitar(nombre, ruta='modulos.json') -> bool: remove nombre from the registry (do NOT delete its file) and return True, or False if it was not there. Keep earlier functions.",
+   "archivo": "modulos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport modulos as M\nopen('s.py','w').write('x=1\\n'); M.registrar('s','s.py','m.json')\nprint(M.quitar('s','m.json'), M.quitar('s','m.json'), M.listar('m.json'), os.path.exists('s.py'))",
+    "esperado": "True False [] True"
+   },
+   "contexto": "Grow by adding small modules registered in modulos.json; never rewrite the core files in ~/waix/bin. A module that does not compile is never added. Do not copy yourself to other devices.",
+   "pistas": [
+    "Rung 1: d=json.load(open(ruta)) if os.path.exists(ruta) else {}; if nombre not in d: return False; del d[nombre]; json.dump(d,open(ruta,'w'))"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "switch a module off without deleting it",
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after 'if' statement on line N",
+   "hist_apr": [
+    {
+     "codigo": "import json\n\ndef registrar(nombre, archivo, ruta='modulos.json'):\n    data = {}\n    \n    # Check if the file exists in JSON format and load it into a dictionary.\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    # Check if the name is already in the registry\n    if not isinstance(data, dict):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True False [] True' error=''"
+  }
+ ],
+ "nota_inst1103": "Instalado 03/11 con OK del usuario (t606u)."
+}

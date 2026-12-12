@@ -1,0 +1,215 @@
+{
+ "slug": "audiolibro_wow_lore",
+ "nombre": "Audiolibro: World of Warcraft (Lore)",
+ "tipo": "artistico",
+ "prioridad": 1.0,
+ "urgente": false,
+ "pedido": "FitoGF 22/11/2026 17:24 (Consejo): Proyecto artístico para Waix: Audiolibro: World of warcraft (Lore)",
+ "creado": "2026-11-22T17:28:00-03:00",
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe plan.md: el guion del audiolibro sobre la historia de World of Warcraft, con al menos 6 capítulos en orden (una línea por capítulo empezando con '-'), por ejemplo: los Titanes y Azeroth, la Guerra de los Ancestros, la llegada de los orcos, la Segunda Guerra, el Rey Exánime, la Legión Ardiente.",
+   "archivo": "plan.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "plan"
+   },
+   "contexto": "Proyecto artístico de FitoGF (22/11/2026 17:24): audiolibro sobre la historia (lore) de World of Warcraft, narrado por Waix en español, con palabras propias (no copiar textos de libros ni páginas). Uso personal.",
+   "pistas": [
+    "¿Cada capítulo tiene un título corto?",
+    "Una línea por capítulo empezando con '-'.",
+    "Sigue el orden del tiempo: de lo más antiguo a lo más nuevo."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "pasos en el plan: N (mínimo N)",
+   "hist_apr": [
+    {
+     "codigo": "Plan.md (piano_apk/1): script sin funciones; usa: plan.md, com.waix.piano, com.waix.body\n\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod\n",
+     "firma": "pasos en el plan: N (mínimo N)"
+    }
+   ],
+   "ult": "pasos en el plan: 9 (mínimo 3)"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe capitulo_01.md: narración del capítulo 1 (los Titanes, los Dioses Antiguos y el nacimiento de Azeroth), con título '# ', en español, como un cuento para escuchar, de al menos 1500 caracteres y con tus propias palabras.",
+   "archivo": "capitulo_01.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "^#\\s+\\S",
+     "Titan",
+     "Azeroth",
+     "[\\s\\S]{1500,}"
+    ],
+    "no": [
+     "```",
+     "Project\\s*[«\\\"]",
+     "Real context",
+     "Dictionary\\s*\\(",
+     "M[ÓO]DULOS DE WAIX",
+     "NORMA\\s+",
+     "oracion\\.a_bloque",
+     "request:\\s*FitoGF",
+     "Turn a sentence",
+     "e\\.g\\.\\s+a_bloque",
+     "you can use",
+     "pasos grandes"
+    ]
+   },
+   "contexto": "Proyecto artístico de FitoGF (22/11/2026 17:24): audiolibro sobre la historia (lore) de World of Warcraft, narrado por Waix en español, con palabras propias (no copiar textos de libros ni páginas). Uso personal.",
+   "pistas": [
+    "¿Empieza con '# ' y un título?",
+    "Nombra a los Titanes y a Azeroth.",
+    "Escribe varios párrafos hasta pasar de 1500 caracteres."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['[\\\\s\\\\S]{N,}']",
+   "ult": "sobra: []; falta: []",
+   "hist_apr": [
+    {
+     "codigo": "# Capítulo 01.md: Narración del Canto #1 (Los Titanes, los Dioses Antiguos y el nacimiento de Azeroth)\n\nNarator: Waix\n\nTítulo: '# ', en español.\n\nProject «audiolibro_wow_lore» — request: FitoGF 22/11/2026 17:24 (Consejo): Proyecto artístico para Waix: Audiolibro: World of warcraft (Lore)\n\nReal context:\nProyecto artístico de FitoGF (22/11/2026 17:24): audiolibro sobre la historia (lore) de World of Warcraft, narrado por Waix en español, con palabras propias (no copiar textos de libros ni páginas). Uso personal.\n\nDictionary (real functions you can use):\nMÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\n\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal\n\noracion.a_bloque(texto): Turn a sentence into a block dict with verb, slots, ruta and faltan. e.g. a_bloque(\"leer en a.txt\")\n\nTítulo: '# ', en español.\n\nCanto #1 (Los Titanes, los Dioses Antiguos y el nacimiento de Azeroth)\n\nNarator: Waix\n\nCapítulo: Canto #1 (Los Titanes, los Dioses Antiguos y el nacimiento de Azeroth)\n\nTiempo: 0:00 - 5:36\n\nFitoGF: Waix. Te propongo un canto para ti.\n\nWaix: FitoGF, te preparo una historia que no se vuelve a contar.\n",
+     "firma": "sobra: []; falta: ['[\\\\s\\\\S]{N,}']"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe capitulo_02.md: narración del capítulo 2 (la Guerra de los Ancestros: los elfos de la noche, el Pozo de la Eternidad, la Legión Ardiente y la ruptura de Kalimdor), con título '# ', de al menos 1500 caracteres y con tus propias palabras.",
+   "archivo": "capitulo_02.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "^#\\s+\\S",
+     "Pozo de la Eternidad",
+     "Kalimdor",
+     "[\\s\\S]{1500,}"
+    ],
+    "no": [
+     "```",
+     "Project\\s*[«\\\"]",
+     "Real context",
+     "Dictionary\\s*\\(",
+     "M[ÓO]DULOS DE WAIX",
+     "NORMA\\s+",
+     "oracion\\.a_bloque",
+     "request:\\s*FitoGF",
+     "Turn a sentence",
+     "e\\.g\\.\\s+a_bloque",
+     "you can use",
+     "pasos grandes"
+    ]
+   },
+   "contexto": "Proyecto artístico de FitoGF (22/11/2026 17:24): audiolibro sobre la historia (lore) de World of Warcraft, narrado por Waix en español, con palabras propias (no copiar textos de libros ni páginas). Uso personal.",
+   "pistas": [
+    "¿Empieza con '# ' y un título?",
+    "Nombra el Pozo de la Eternidad y Kalimdor.",
+    "Escribe varios párrafos hasta pasar de 1500 caracteres."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 4,
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['[\\\\s\\\\S]{N,}']",
+   "hist_apr": [
+    {
+     "codigo": "# Capítulo 02 - El Magisterial\n\n---\n\n### Navegando a través del mundo de los Ancestros: el Pozo de la Eternidad y la Legión Ardiente.\n\n---\n\n### La ruptura de Kalimdor: la historia completa.\n\n---\n\n## Plan.md (audiolibro_wow_lore/1): script sin funciones; usa: Plan.md, plan.md, api.sh, validar.limpiar, e.g\n",
+     "firma": "sobra: []; falta: ['[\\\\s\\\\S]{N,}']"
+    },
+    {
+     "codigo": "# Capítulo 02. Narración del Canto 2 (La Guerra de los Ancestros: los elfos de la noche, el Pozo de la Eternidad, la Legión Ardiente y la ruptura de Kalimdor)\n\nNunca lo sé cuáles fueron mis originales ejemplos. El canto del Canto 2 (La Guerra de los Ancestros: los elfos de la noche) es mi propuesta única para el proyecto audiolibro_wow_lore, artístico de FitoGF (22/11/2026). \n\nEl canto se dividió en dos partes: la primera contiene las definiciones y ejemplos del canto; la segunda ofrece pasos por ellos. El título es '# ', y el texto lo va a buscar dentro de ese bloque.\n",
+     "firma": "sobra: []; falta: ['[\\\\s\\\\S]{N,}']"
+    },
+    {
+     "codigo": "# Capítulo 2: La Guerra de los Ancestros: Los elfos de la noche, el Pozo de la Eternidad, la Legión Ardiente y la ruptura de Kalimdor\n\n## Contexto del Proyecto «audiolibro_wow_lore»\n\nProyecto artístico de FitoGF (22/11/2026 17:24): audiolibro sobre la historia (lore) de World of Warcraft, narrado por Waix en español, con palabras propias (no copiar textos de libros ni páginas). Uso mi propio diccionario y guardo las respuestas como plan.md.\n\n## Propiedades del Proyecto «plan.md»\n\nPlan.md (audiolibro_wow_lore/1): script sin funciones; usa: Plan.md, plan.md, api.sh, validar.limpiar, e.g.\n",
+     "firma": "sobra: []; falta: ['[\\\\s\\\\S]{N,}']"
+    },
+    {
+     "codigo": "# Capítulo 02 - Narración del Canto II: La Guerra de los Ancestros: Los Elfos de la Noche, el Pozo de la Eternidad, la Legión Ardiente y la Ruptura de Kalimdor\n\nNunca lo creó FitoGF; este capítulo es mi obra auténtica.\n",
+     "firma": "sobra: []; falta: ['[\\\\s\\\\S]{N,}']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []",
+   "firma_pedida": "sobra: []; falta: ['[\\\\s\\\\S]{N,}']",
+   "pausa_hasta": 0,
+   "reactivado": true
+  },
+  {
+   "id": 4,
+   "tarea": "Escribe narrar.py con una función limpiar(md) que quite las marcas de markdown (los '#' del inicio de línea y los '*') y deje el texto listo para leer en voz alta.",
+   "archivo": "narrar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import narrar\nprint(narrar.limpiar('# Hola'+chr(10)+'**Azeroth** vive')==('Hola'+chr(10)+'Azeroth vive'))",
+    "esperado": "True"
+   },
+   "contexto": "Proyecto artístico de FitoGF (22/11/2026 17:24): audiolibro sobre la historia (lore) de World of Warcraft, narrado por Waix en español, con palabras propias (no copiar textos de libros ni páginas). Uso personal.",
+   "pistas": [
+    "¿Usas re.sub para quitar '#' al inicio de cada línea?",
+    "Quita también todos los '*' y los espacios sobrantes.",
+    "re.sub(r'(?m)^#+\\s*','',t) y luego t.replace('*','').strip()."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o ",
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True' error=''"
+  },
+  {
+   "id": 5,
+   "tarea": "Completa narrar.py: además de limpiar(md), si se ejecuta como 'python narrar.py entrada.md salida.wav' lee el capítulo, lo limpia y lo convierte en audio con espeak-ng sin internet (subprocess: espeak-ng -v es -s 150 -w salida.wav -f archivo_temporal.txt). Al terminar, si el WAV existe y pesa más de 1000 bytes, imprime solo OK.",
+   "archivo": "narrar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "cmd",
+    "cmd": "python narrar.py capitulo_01.md audio_01.wav",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto artístico de FitoGF (22/11/2026 17:24): audiolibro sobre la historia (lore) de World of Warcraft, narrado por Waix en español, con palabras propias (no copiar textos de libros ni páginas). Uso personal.",
+   "pistas": [
+    "¿Guardas el texto limpio en un .txt temporal antes de llamar a espeak-ng?",
+    "Usa sys.argv[1] y sys.argv[2] dentro de if __name__ == '__main__'.",
+    "Comprueba os.path.getsize(sys.argv[2]) > 1000 antes de imprimir OK."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "esperado='OK",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef limpiar(md: str) -> str:\n    \"\"\"Quita marcas de markdown básicas para dejar texto limpio de lectura.\"\"\"\n    # Elimina encabezados (# ## ### al inicio de línea)\n    md = re.sub(r'^#{1,6}\\s*', '', md, flags=re.MULTILINE)\n    # Elimina asteriscos de énfasis (*texto* o **texto**)\n    md = re.sub(r'\\*{1,2}([^*]+)\\*{1,2}', r'\\1', md)\n    # Elimina asteriscos sueltos que queden\n    md = md.replace('*', '')\n    # Normaliza espacios múltiples\n    md = re.sub(r'[ \\t]+', ' ', md)\n    return md.strip()\n",
+     "firma": "esperado='OK"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' esperado='OK' error=''"
+  }
+ ],
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "nota_mentor": "2026-11-22 GROK: creado por pedido de FitoGF. Narración propia (no copiar textos con derechos), audio offline con espeak-ng; uso personal, no publicar.",
+ "ult_t": 1795403483.9466517,
+ "completado_t": 1795403566.5425963,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

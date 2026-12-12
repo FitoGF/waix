@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Backstage Waix</title>
+    <style>
+        body { font-family: sans-serif; background: #1e1e1e; color: #eee; padding: 20px; }
+        .bs-log { border: 1px solid #444; padding: 10px; height: 300px; overflow-y: auto; background: #121212; }
+        .log-entry { margin-bottom: 5px; padding: 2px; border-left: 4px solid transparent; }
+        .tipo-ejercicio_ok { border-left-color: #4caf50; color: #81c784; }
+        .tipo-ejercicio_fallo { border-left-color: #f44336; color: #e57373; }
+        .tipo-sesion { border-left-color: #2196f3; color: #64b5f6; }
+        .tipo-proyecto { border-left-color: #9c27b0; color: #ba68c8; }
+        .tipo-watchdog { border-left-color: #ff9800; color: #ffb74d; }
+        .tipo-aviso { border-left-color: #607d8b; color: #b0bec5; }
+    </style>
+</head>
+<body>
+    <h1>Backstage</h1>
+    <div id="bs-log" class="bs-log">
+        <div class="log-entry">Cargando...</div>
+    </div>
+
+    <script>
+        // Datos de ejemplo para el render
+        const eventos = [
+            { tipo: 'ejercicio_ok', msg: 'Ejercicio de memoria completado' },
+            { tipo: 'ejercicio_fallo', msg: 'Fallo en conexión de red' },
+            { tipo: 'sesion', msg: 'Sesión de entrenamiento iniciada' },
+            { tipo: 'proyecto', msg: 'Actualización de proyecto backstage' },
+            { tipo: 'watchdog', msg: 'Watchdog: sistema estable' },
+            { tipo: 'aviso', msg: 'Aviso: Bóveda de secretos intacta' }
+        ];
+
+        function renderLog(eventos) {
+            const logDiv = document.getElementById('bs-log');
+            logDiv.innerHTML = ''; // Limpiar log
+
+            eventos.forEach(ev => {
+                const entry = document.createElement('div');
+                entry.className = 'log-entry';
+                
+                // Aplicar clase según el tipo de evento
+                if (ev.tipo) {
+                    entry.classList.add('tipo-' + ev.tipo);
+                }
+
+                entry.textContent = `[${ev.tipo}] ${ev.msg}`;
+                logDiv.appendChild(entry);
+            });
+        }
+
+        // Inicializar el render
+        renderLog(eventos);
+    </script>
+</body>
+</html>

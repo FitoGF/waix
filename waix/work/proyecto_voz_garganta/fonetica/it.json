@@ -1,0 +1,85 @@
+{
+  "idioma": "it",
+  "nombre": "Italiano",
+  "vocales": {
+    "a": {
+      "ipa": "a",
+      "pulmones": 0.55,
+      "cuerdas": 0.7,
+      "lengua": 0.3,
+      "labios": 0.55
+    },
+    "e": {
+      "ipa": "e/ɛ",
+      "pulmones": 0.55,
+      "cuerdas": 0.7,
+      "lengua": 0.45,
+      "labios": 0.5
+    },
+    "i": {
+      "ipa": "i",
+      "pulmones": 0.5,
+      "cuerdas": 0.75,
+      "lengua": 0.75,
+      "labios": 0.35
+    },
+    "o": {
+      "ipa": "o/ɔ",
+      "pulmones": 0.55,
+      "cuerdas": 0.65,
+      "lengua": 0.35,
+      "labios": 0.75
+    },
+    "u": {
+      "ipa": "u",
+      "pulmones": 0.5,
+      "cuerdas": 0.65,
+      "lengua": 0.4,
+      "labios": 0.85
+    }
+  },
+  "consonantes": {
+    "c": {
+      "ipa": "k/tʃ",
+      "nota": "c+e/i→tʃ"
+    },
+    "ch": {
+      "ipa": "k",
+      "pulmones": 0.5,
+      "cuerdas": 0.1,
+      "lengua": 0.6,
+      "labios": 0.35
+    },
+    "g": {
+      "ipa": "g/dʒ",
+      "nota": "g+e/i→dʒ"
+    },
+    "gl": {
+      "ipa": "ʎ",
+      "nota": "gli"
+    },
+    "gn": {
+      "ipa": "ɲ",
+      "pulmones": 0.4,
+      "cuerdas": 0.55,
+      "lengua": 0.7,
+      "labios": 0.4
+    },
+    "sc": {
+      "ipa": "sk/ʃ",
+      "nota": "sc+e/i→ʃ"
+    },
+    "z": {
+      "ipa": "ts/dz",
+      "pulmones": 0.5,
+      "cuerdas": 0.3,
+      "lengua": 0.6,
+      "labios": 0.4
+    }
+  },
+  "nombres_especiales": {
+    "Waix": "uaix",
+    "FitoGF": "fito yiff"
+  },
+  "actualizado": "2026-11-19T10:51:54-03:00"
+}

@@ -1,0 +1,360 @@
+[
+ {
+  "name": "buscar",
+  "module": "manual",
+  "args": "{\"tool\":\"buscar\",\"q\":\"...\"}",
+  "does": "Búsqueda web (DuckDuckGo + Wikipedia).",
+  "example": "{\"tool\":\"buscar\",\"q\":\"canvas getContext\"}",
+  "keywords": [
+   "buscar",
+   "web",
+   "internet"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "leer_web",
+  "module": "manual",
+  "args": "{\"tool\":\"leer_web\",\"url\":\"...\"}",
+  "does": "Lee el texto de una URL.",
+  "example": "{\"tool\":\"leer_web\",\"url\":\"https://...\"}",
+  "keywords": [
+   "leer_web",
+   "url",
+   "pagina"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "ejecutar",
+  "module": "manual",
+  "args": "{\"tool\":\"ejecutar\",\"cmd\":\"...\"}",
+  "does": "Shell en workdir (bloquea rm/install sin OK).",
+  "example": "{\"tool\":\"ejecutar\",\"cmd\":\"ls\"}",
+  "keywords": [
+   "ejecutar",
+   "shell",
+   "cmd"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "escribir",
+  "module": "manual",
+  "args": "{\"tool\":\"escribir\",\"file\":\"...\",\"contenido\":\"...\"}",
+  "does": "Escribe un archivo en el work.",
+  "example": "{\"tool\":\"escribir\",\"file\":\"a.py\",\"contenido\":\"print(1)\"}",
+  "keywords": [
+   "escribir",
+   "archivo"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "colmena",
+  "module": "manual",
+  "args": "{\"tool\":\"colmena\",\"q\":\"...\"}",
+  "does": "Consulta la colmena de modelos/claves.",
+  "example": "{\"tool\":\"colmena\",\"q\":\"estado\"}",
+  "keywords": [
+   "colmena",
+   "nube",
+   "modelos"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "hablar",
+  "module": "manual",
+  "args": "{\"tool\":\"hablar\",\"texto\":\"...\"}",
+  "does": "Síntesis de voz / hablar.",
+  "example": "{\"tool\":\"hablar\",\"texto\":\"hola\"}",
+  "keywords": [
+   "hablar",
+   "voz",
+   "tts"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "tasas",
+  "module": "manual",
+  "args": "{\"tool\":\"tasas\"}",
+  "does": "Lee tasas cacheadas (cache/rates.txt).",
+  "example": "{\"tool\":\"tasas\"}",
+  "keywords": [
+   "tasas",
+   "cambio"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "publicar_tasas",
+  "module": "manual",
+  "args": "{\"tool\":\"publicar_tasas\"}",
+  "does": "Publica tasas solo si el usuario lo pidió explícitamente.",
+  "example": "{\"tool\":\"publicar_tasas\"}",
+  "keywords": [
+   "publicar_tasas",
+   "whatsapp"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "leer_codigo",
+  "module": "manual",
+  "args": "{\"tool\":\"leer_codigo\",\"file\":\"...\",\"desde\":1,\"hasta\":200}",
+  "does": "Lee un rango de líneas de un archivo propio.",
+  "example": "{\"tool\":\"leer_codigo\",\"file\":\"bin/reposo.py\",\"desde\":1,\"hasta\":80}",
+  "keywords": [
+   "leer_codigo",
+   "codigo"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "modificarse",
+  "module": "manual",
+  "args": "{\"tool\":\"modificarse\",\"file\":\"...\",...}",
+  "does": "Parche controlado de un archivo de Waix (con diff en Eventos).",
+  "example": "{\"tool\":\"modificarse\",\"file\":\"...\"}",
+  "keywords": [
+   "modificarse",
+   "parche"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "revertir",
+  "module": "manual",
+  "args": "{\"tool\":\"revertir\"}",
+  "does": "Revierte el último modificarse.",
+  "example": "{\"tool\":\"revertir\"}",
+  "keywords": [
+   "revertir",
+   "undo"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "crear_imagen",
+  "module": "manual",
+  "args": "{\"tool\":\"crear_imagen\",\"descripcion\":\"...\"}",
+  "does": "Imagen LOCAL vía crear.py (dibujo); modo online solo Pollinations si se pide.",
+  "example": "{\"tool\":\"crear_imagen\",\"descripcion\":\"gato\"}",
+  "keywords": [
+   "crear_imagen",
+   "dibujo",
+   "svg"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "crear_musica",
+  "module": "manual",
+  "args": "{\"tool\":\"crear_musica\",\"descripcion\":\"...\",\"duracion\":20}",
+  "does": "Música LOCAL vía crear.py.",
+  "example": "{\"tool\":\"crear_musica\",\"descripcion\":\"piano suave\"}",
+  "keywords": [
+   "crear_musica",
+   "audio"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "crear_video",
+  "module": "manual",
+  "args": "{\"tool\":\"crear_video\",\"descripcion\":\"...\",\"duracion\":8}",
+  "does": "Video LOCAL vía crear.py.",
+  "example": "{\"tool\":\"crear_video\",\"descripcion\":\"olas\"}",
+  "keywords": [
+   "crear_video",
+   "video"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "ver_media",
+  "module": "manual",
+  "args": "{\"tool\":\"ver_media\",\"file\":\"...\",\"pregunta\":\"...\"}",
+  "does": "Analiza un archivo media (bin/media.py).",
+  "example": "{\"tool\":\"ver_media\",\"file\":\"x.png\"}",
+  "keywords": [
+   "ver_media",
+   "media",
+   "analizar"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "cuerpo",
+  "module": "manual",
+  "args": "{\"tool\":\"cuerpo\"}",
+  "does": "Estado del cuerpo (Pixel): batería, temp, etc.",
+  "example": "{\"tool\":\"cuerpo\"}",
+  "keywords": [
+   "cuerpo",
+   "batería",
+   "pixel"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "name": "dispositivo",
+  "module": "manual",
+  "args": "{\"tool\":\"dispositivo\",\"accion\":\"info\"}",
+  "does": "Acciones de dispositivo (info/...); físico solo con OK.",
+  "example": "{\"tool\":\"dispositivo\",\"accion\":\"info\"}",
+  "keywords": [
+   "dispositivo",
+   "device"
+  ],
+  "probado": "waix-api.run_tool 14/11"
+ },
+ {
+  "tema": "hablar_sin_tailscale agora",
+  "texto": "Use ahora (no agora). Archivos grandes: reemplazar_bloque/insertar_despues.",
+  "t": "20261115213909",
+  "por": "cursor-waix-1"
+ },
+ {
+  "name": "telefono",
+  "module": "manual",
+  "args": "{\"tool\":\"ejecutar\",\"cmd\":\"python3 ~/waix/bin/telefono.py sim|bluetooth|wifi|wifi_abiertas\"}",
+  "does": "Abre Ajustes de SIM/eSIM, Bluetooth o Wi-Fi para que FitoGF cambie ahí; lista Wi-Fi abiertas con aviso de riesgo (necesita Depuración inalámbrica). Nunca cambia nada solo.",
+  "example": "{\"tool\":\"ejecutar\",\"cmd\":\"python3 ~/waix/bin/telefono.py bluetooth\"}",
+  "keywords": [
+   "sim",
+   "esim",
+   "chip",
+   "datos moviles",
+   "bluetooth",
+   "dispositivos cercanos",
+   "wifi",
+   "wifi abierta",
+   "titiritero"
+  ],
+  "probado": "GROK 25/11 (ayuda y wifi sin adb)"
+ },
+ {
+  "name": "pedir_conector",
+  "module": "manual",
+  "args": "{\"tool\":\"ejecutar\",\"cmd\":\"python ~/waix/bin/pedir_ayuda.py conector --conector \\\"Google Sheets\\\" --pedido \\\"...\\\"\"}",
+  "does": "Pide al mentor GROK un conector suyo (calendario, planilla, correo, automatizar, billetera). Cloudflare ya es directo con cloudflare_publicar, y WhatsApp Business con wa_business (enviar siempre necesita el OK de FitoGF). Los demás no los tengo en el teléfono. Se escribe un bloque en el Consejo (solo agregar). Ads, Phantom, Link y Finance: siempre OK de FitoGF, nunca muevo dinero. Gmail no envía ni Calendar crea sin preguntar. Secretos solo a la bóveda.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Calendar\" --pedido \"Listar los eventos de mañana\"",
+  "keywords": [
+   "conector",
+   "conectores",
+   "calendario",
+   "planilla",
+   "gmail",
+   "zapier",
+   "phantom",
+   "billetera",
+   "automatizar",
+   "pedir_conector"
+  ],
+  "probado": "mentor grok-bot 27/11 wa-business"
+ },
+ {
+  "name": "cloudflare_publicar",
+  "module": "manual",
+  "args": "{\"tool\":\"ejecutar\",\"cmd\":\"python ~/waix/bin/cloudflare_publicar.py publicar waix-nombre archivo.html\"}",
+  "does": "Publica una página web en Cloudflare, desde el teléfono y sin costo. Uso: python ~/waix/bin/cloudflare_publicar.py publicar <nombre> <archivo.html|carpeta>. El nombre debe empezar con waix-. La URL es https://<nombre>.waxfitogf.workers.dev. También: listar; borrar <nombre> (siempre pide confirmación y el OK de FitoGF). La llave no se imprime ni se escribe en el Consejo.",
+  "example": "python ~/waix/bin/cloudflare_publicar.py publicar waix-hola ~/waix/work/waix-hola.html",
+  "keywords": [
+   "cloudflare",
+   "cloudflare_publicar",
+   "publicar",
+   "página",
+   "pagina",
+   "web",
+   "sitio",
+   "hosting",
+   "workers",
+   "desplegar"
+  ],
+  "probado": "mentor grok-bot 27/11 directo"
+ },
+ {
+  "name": "wa_business",
+  "module": "manual",
+  "args": "{\"tool\":\"ejecutar\",\"cmd\":\"python ~/waix/bin/wa_business.py plantillas\"}",
+  "does": "WhatsApp Business directo: python ~/waix/bin/wa_business.py leer [--marcar] para ver lo que escribió FitoGF; también estado, plantillas, enviar y enviar_plantilla. Enviar siempre necesita el OK de FitoGF; sin --confirmar no envía. El texto libre solo vale dentro de la ventana de 24 horas. La llave no se imprime.",
+  "example": "python ~/waix/bin/wa_business.py leer",
+  "keywords": [
+   "whatsapp",
+   "whatsapp business",
+   "wa_business",
+   "waba",
+   "plantilla",
+   "plantillas",
+   "enviar whatsapp",
+   "leer whatsapp",
+   "mensajes entrantes",
+   "leer",
+   "mensajes"
+  ],
+  "probado": "mentor grok-bot 27/11 wa-entrada"
+ },
+ {
+  "name": "agenda_mensajes",
+  "type": "tool",
+  "does": "Agenda de contactos y bandeja de WhatsApp/Telegram. Clasificar: python ~/waix/bin/agenda.py categoria NUMERO cliente|familiar|amigo|spam|desconocido. Listar: python ~/waix/bin/agenda.py listar. Aprobar un borrador: python ~/waix/bin/agente_mensajes.py aprobar ID --confirmar. Nada se envía solo. El vigilante avisa en la app (termux-notification y página Mensajes). Normas del agente bancario de PLUTVS BANK en ~/waix/bin/normas_agente_plutvs.md: nunca pedir claves, nunca mover dinero, no prometer tasas sin la fuente del día, advertir estafas, respetar la ventana de 24 h de WhatsApp.",
+  "keywords": [
+   "agenda",
+   "clasificar",
+   "notificar",
+   "whatsapp",
+   "telegram",
+   "bandeja",
+   "aprobar",
+   "plutvs",
+   "agente bancario",
+   "cliente",
+   "familiar",
+   "spam"
+  ],
+  "example": "python ~/waix/bin/agenda.py categoria 55000000000 cliente",
+  "args": "listar | categoria <id> <categoria> | agregar --nombre --whatsapp|--telegram",
+  "probado": "mentor grok-bot 27/11 agenda-mensajes"
+ },
+ {
+  "name": "nutrirse",
+  "module": "manual",
+  "args": "python ~/waix/bin/nutrir.py --estado | --ronda | --prueba-offline \"consulta\"",
+  "does": "Con internet me nutro solo: cada ~90 min (si hay red, batería >30 %, chat libre y tope de 40 llamadas/día) pregunto a 2 IAs gratis distintas, guardo lo que coincide en mi biblioteca (bin/biblioteca_<estante>.json) y exporto pares pregunta/respuesta a lecciones para entrenar. Corre desde el watchdog. Para ver mi progreso: python ~/waix/bin/nutrir.py --estado y el log ~/waix/work/nutrir.log. Se ajusta en ~/.waix/nutrir.json y se pausa creando ~/waix/work/nutrir.off. Nunca guardo claves, datos personales ni soluciones de mis ejercicios.",
+  "example": "python ~/waix/bin/nutrir.py --estado",
+  "keywords": [
+   "nutrir",
+   "nutrirse",
+   "aprender",
+   "conocimiento",
+   "internet",
+   "biblioteca",
+   "colmena",
+   "offline",
+   "guardar"
+  ],
+  "probado": "grok 05/12 (OK FitoGF 11:25): ronda real guardó entradas y el enrutador las encontró sin red"
+ },
+ {
+  "name": "depuracion_inalambrica",
+  "module": "manual",
+  "args": "bash ~/waix/bin/adb_local.sh   # o adb_reconectar.sh",
+  "does": "Me reconecto solo a la depuración inalámbrica si se cae (titiritero). El supervisor lo intenta cada 5 min y también al arrancar. Si ya hay conexión, uso el puerto fijo 5555 hasta el próximo reinicio; si no, pruebo el último puerto que funcionó y, si hace falta, busco uno abierto en el teléfono. Si se perdió el vínculo (hay que volver a emparejar), aviso a FitoGF una vez cada 6 h para que abra Ajustes > Opciones para desarrolladores > Depuración inalámbrica > Vincular dispositivo con código de vinculación; yo no puedo leer ese código de la pantalla sin una conexión ya abierta (queda como desafío). Comando: bash ~/waix/bin/adb_local.sh (devuelve el serial si hay device).",
+  "example": "bash ~/waix/bin/adb_local.sh && adb -s \"$(bash ~/waix/bin/adb_local.sh)\" shell echo ok",
+  "keywords": [
+   "adb",
+   "depuracion",
+   "inalambrica",
+   "titiritero",
+   "vincular",
+   "wireless",
+   "reconectar",
+   "telefono",
+   "serial"
+  ],
+  "probado": "grok 05/12 (OK FitoGF 13:39): corté la conexión y el script volvió a dejar device; adb shell echo ok respondió"
+ }
+]

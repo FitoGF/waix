@@ -1,0 +1,1 @@
+{"slug": "reset", "estado": "activo", "pedido": "bot\u00f3n reset", "pasos": [{"id": 1, "tarea": "traba", "estado": "ok"}, {"id": 2, "tarea": "reset_estado", "estado": "pendiente"}, {"id": 3, "tarea": "http", "estado": "pendiente"}]}

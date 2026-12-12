@@ -1,0 +1,123 @@
+{
+ "slug": "cpp_basico",
+ "nombre": "C++ básico con pruebas (clang++ local + nube)",
+ "prioridad": 1.5,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 15:59/16:02: proyectos nuevos para la cola (rotar lenguaje, atacar debilidades, C++/Windows/Apple vía GitHub Actions).",
+ "creado": 1793732736.501958,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1793829661.221493,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create suma.cpp (C++17): reads integers from standard input until EOF and prints their sum followed by a newline.",
+   "archivo": "suma.cpp",
+   "fmt": "cpp",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run(\"clang++ -std=c++17 -o suma suma.cpp && printf '1 2 3\\\\n4' | ./suma\",shell=True,capture_output=True,text=True).stdout.strip())",
+    "esperado": "10"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='' error=",
+   "hist_apr": [
+    {
+     "codigo": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int sum = 0;\n    \n    // Read integers from standard input until EOF (end of file)\n    while(cin >> num) {  \n        if(num == -1) break; // Exit loop when EOF is reached\n        \n        sum += num; // Add the current number to the total\n    }\n    \n    cout << \"The sum is: \" << sum << endl;\n    \n    return 0;\n}\n",
+     "firma": "salida='' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='10' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Create par.cpp (C++17): reads one integer n from stdin and prints 'par' or 'impar'.",
+   "archivo": "par.cpp",
+   "fmt": "cpp",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run('clang++ -std=c++17 -o par par.cpp && echo 7 | ./par && echo 10 | ./par',shell=True,capture_output=True,text=True).stdout.strip())",
+    "esperado": "impar\npar"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "salida='impar\\npar' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "Create hola_cpp.cpp (portable C++17, only <iostream>): prints exactly 'hola desde C++'. It will be compiled on Linux, Windows (MSVC/g++) and macOS.",
+   "archivo": "hola_cpp.cpp",
+   "fmt": "cpp",
+   "check": {
+    "tipo": "nube",
+    "carpeta": "cpp_basico",
+    "archivos": [
+     "hola_cpp.cpp",
+     "hola_cpp.esperado.txt"
+    ],
+    "local": {
+     "tipo": "py_func",
+     "prueba": "import subprocess;print((lambda r:(r.stdout+r.stderr).strip())(subprocess.run(\"clang++ -std=c++17 -o h hola_cpp.cpp && ./h && printf 'hola desde C++\\\\n' > hola_cpp.esperado.txt\",shell=True,capture_output=True,text=True)))",
+     "esperado": "hola desde C++"
+    }
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 15,
+   "intentos": 273,
+   "firma_n": 0,
+   "firma": "el archivo quedó vacío o no existe",
+   "hist_apr": [
+    {
+     "codigo": "\n",
+     "firma": "el archivo quedó vacío o no existe"
+    },
+    {
+     "codigo": "\n",
+     "firma": "el archivo quedó vacío o no existe"
+    },
+    {
+     "codigo": "\n",
+     "firma": "el archivo quedó vacío o no existe"
+    },
+    {
+     "codigo": "\n",
+     "firma": "el archivo quedó vacío o no existe"
+    },
+    {
+     "codigo": "\n",
+     "firma": "el archivo quedó vacío o no existe"
+    }
+   ],
+   "ult": "nube {'Linux': True, 'Windows': True, 'macOS': True}: co (Linux)\nOK cpp_basico/hola_cpp.cpp [g++]\nOK cpp_basico/hola_cpp.cpp [clang++]\n== cpp_basico (Windows)\nOK cpp_basico/hola_cpp.cpp [g++]\nOK cpp_b",
+   "firma_pedida": "el archivo quedó vacío o no existe",
+   "nube_pistas": 15,
+   "pausa_hasta": 0,
+   "reactivado": true
+  }
+ ],
+ "completado_t": 1794279259.209787,
+ "nota_mentor": "09/11 23:5x: cerrado por el mentor: todos los pasos pasaron su checker y no tiene archivos que integrar (antes quedaba en «propuesto» y se mostraba como pendiente).",
+ "tipo": "entrenamiento",
+ "recategorizado": {
+  "t": 1795616223.5597334,
+  "por": "GROK",
+  "de": "proyecto",
+  "a": "entrenamiento",
+  "motivo": "Ejercicio de aprendizaje sin uso real en la app (regla FitoGF 25/11)."
+ }
+}

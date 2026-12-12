@@ -1,0 +1,107 @@
+{
+ "slug": "practica_dos_resultados",
+ "nombre": "Práctica: dos tareas, dos líneas, sin None",
+ "prioridad": 1.25,
+ "urgente": false,
+ "pedido": "Error repetido 17/11: ~120 fallos en ejercicios «dos tareas en un mismo programa» (print(f()) con f que ya imprime → None, orden, líneas de más).",
+ "creado": 1794960047.1892672,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T21:00-03:00 grok-bot: práctica por error repetido (pedido FitoGF 17/11 20:06), autonomía 21 h.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe dos.py que resuelva dos tareas y muestre cada resultado en su propia línea, en orden: 1) el número 11; 2) la suma de los enteros del 1 al 24 (300). Usa una función suma() que haga return (no print). Solo dos líneas de salida: 11 y 300.",
+   "archivo": "dos.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess\nsrc=open('dos.py',encoding='utf-8').read()\nout=subprocess.run(['python','dos.py'],capture_output=True,text=True,timeout=10).stdout.strip()\nprint('OK' if out=='11\\n300' and 'def suma' in src and 'return' in src else 'FALLA '+repr(out))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor por error repetido. Solo este directorio. Solo código, nunca plan JSON.",
+   "pistas": [
+    "¿Cuántas líneas debe imprimir? Solo dos.",
+    "suma() hace return; el print va afuera: print(suma()).",
+    "Si una función ya imprime, no escriba print(funcion()): sale None.",
+    "Diccionario: dos_tareas_un_programa."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 12,
+   "firma_n": 3,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "def suma(x):\n    return x + sum(range(1, x+1))\n\n\ndef contar(lista):\n    return len(set(lista))\n\nprint(contar([1, 2, 3]))\n",
+     "firma": "salida=\"FALLA 'N'\" error="
+    },
+    {
+     "codigo": "def suma(x):\n    return x + sum(range(1, x+1))\n\n\ndef contar(lista):\n    return len(set(lista))\n\nprint(contar([1, 2, 3]))\n",
+     "firma": "salida=\"FALLA 'N'\" error="
+    },
+    {
+     "codigo": "def suma(x):\n    return x + sum(range(1, x+1))\n\nprint(suma(24))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def suma(x):\n    return x + sum(range(1, x+1))\n\nprint(suma(24))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def suma(x):\n    return x + sum(range(1, x+1))\n\nprint(suma(24))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Escriba dos funciones suma(x) y sum(x,y), con x e y enteros. La primera debe devolver el valor de x + y.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "La función suma() devuelve el valor de x + y, donde x es un número entero mayor a 0. El programa solicita al usuario que ingrese dos números y se imprime la suma del primero con el segundo.",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "nube_pistas": 1,
+   "nube_mentor_dia": "2026-11-17"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe dos2.py: 1) imprime el factorial de 5 (120); 2) imprime la palabra waix al revés (xiaw). Cada resultado en su propia línea, en ese orden. Usa funciones con return (factorial(n) y reves(t)) y un print por resultado.",
+   "archivo": "dos2.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess\nsrc=open('dos2.py',encoding='utf-8').read()\nout=subprocess.run(['python','dos2.py'],capture_output=True,text=True,timeout=10).stdout.strip()\nprint('OK' if out=='120\\nxiaw' and 'return' in src else 'FALLA '+repr(out))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor por error repetido. Solo este directorio. Solo código, nunca plan JSON.",
+   "pistas": [
+    "Primero el factorial, después la palabra al revés.",
+    "t[::-1] da la palabra al revés.",
+    "Sin None: las funciones hacen return."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1794967170.2555444,
+ "completado_t": 1794967184.4188821,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

@@ -1,0 +1,154 @@
+{
+ "cambios": [
+  {
+   "id": "c1795888849826",
+   "hora": "28/11/2026, 15:00:49",
+   "selector": "#waixBottomNav > button:nth-of-type(5)",
+   "desc": "«✦ MENÚ»: texto",
+   "texto": "MENÚ",
+   "parcial": true
+  },
+  {
+   "id": "c1795901492288",
+   "hora": "28/11/2026, 18:31:32",
+   "selector": "#enCursoPane > div:nth-of-type(1)",
+   "desc": "«lo que Waix está haciendo ahora (tarea o…»: ocultar",
+   "oculto": true
+  },
+  {
+   "id": "c1795901508092",
+   "hora": "28/11/2026, 18:31:48",
+   "selector": "#enCursoBody > div:nth-of-type(1)",
+   "desc": "«Ahora: Clonar Gigu: copiloto de viajes ·…»: ocultar",
+   "oculto": true
+  },
+  {
+   "id": "c1795908647467",
+   "hora": "28/11/2026, 20:30:47",
+   "selector": "#tareasPane > div:nth-of-type(1)",
+   "desc": "«proyectos y maestrías»: ocultar",
+   "oculto": true
+  },
+  {
+   "id": "c1795908657161",
+   "hora": "28/11/2026, 20:30:57",
+   "selector": "#tareasBody > div:nth-of-type(1)",
+   "desc": "«Waix ahora: practica_bloques_existentes»: ocultar",
+   "oculto": true
+  },
+  {
+   "id": "c1795908664638",
+   "hora": "28/11/2026, 20:31:04",
+   "selector": "#entrenoPane > div:nth-of-type(1)",
+   "desc": "«prácticas y ejercicios»: ocultar",
+   "oculto": true
+  },
+  {
+   "id": "c1795908670382",
+   "hora": "28/11/2026, 20:31:10",
+   "selector": "#entrenoBody > div:nth-of-type(1)",
+   "desc": "«Waix ahora: practica_bloques_existentes»: ocultar",
+   "oculto": true
+  },
+  {
+   "id": "c1795908743308",
+   "hora": "28/11/2026, 20:32:23",
+   "selector": "#cupoPremiumBar > div:nth-of-type(1) > span:nth-of-type(1)",
+   "desc": "«Cupo Premium»: texto",
+   "texto": "",
+   "parcial": true
+  },
+  {
+   "id": "c1795909401694",
+   "hora": "28/11/2026, 20:43:21",
+   "selector": "#menteWaix > div:nth-of-type(7)",
+   "desc": "«CUPO DE LOS MENTORES 61.6% usado · se re…»: ocultar",
+   "oculto": true
+  },
+  {
+   "id": "c1796484894459",
+   "hora": "5/12/2026, 12:34:54",
+   "selector": "#bsRed div:nth-of-type(1) > span:nth-of-type(2)",
+   "desc": "«2622.3 MB desde que abrió · escala 39.4 …»: ocultar",
+   "oculto": true
+  },
+  {
+   "id": "c1796788506767",
+   "hora": "9/12/2026, 0:55:06",
+   "selector": "#chip-cursor-waix-1 > div:nth-of-type(1) > span:nth-of-type(2) > b:nth-of-type(1)",
+   "desc": "«Manus • 2.0 MAX»: texto",
+   "texto": "Manus • 2.0 MAX"
+  },
+  {
+   "id": "c1796788534895",
+   "hora": "9/12/2026, 0:55:34",
+   "selector": "#ver-grok-bot",
+   "desc": "un span: texto",
+   "texto": ""
+  },
+  {
+   "id": "c1796788547016",
+   "hora": "9/12/2026, 0:55:47",
+   "selector": "#chip-grok-bot > div:nth-of-type(1) > span:nth-of-type(2) > b:nth-of-type(1)",
+   "desc": "«GROK • 4.7»: texto",
+   "texto": "GROK • 4.7"
+  },
+  {
+   "id": "c1796788563086",
+   "hora": "9/12/2026, 0:56:03",
+   "selector": "#chip-cursor-waix-1 > div:nth-of-type(1) > span:nth-of-type(2) > b:nth-of-type(1)",
+   "desc": "«Manus • 2.0 MAX»: texto",
+   "texto": "MANUS • 2.0 MAX"
+  },
+  {
+   "id": "c1796788580114_0",
+   "hora": "9/12/2026, 0:56:20",
+   "selector": "#consejoPara > option:nth-of-type(3)",
+   "desc": "«👥 Ambos GROK MANUS»: texto «MANUS»",
+   "texto": "MANUS"
+  },
+  {
+   "id": "c1796789664619",
+   "hora": "9/12/2026, 1:14:24",
+   "selector": "#timer-cursor-waix-1",
+   "desc": "«15:35»: ocultar",
+   "oculto": true
+  },
+  {
+   "id": "c1796789699676_0",
+   "hora": "9/12/2026, 1:14:59",
+   "selector": "#chip-cursor-waix-1 > div:nth-of-type(1) > span:nth-of-type(2) > b:nth-of-type(1)",
+   "desc": "«MANUS • 2.0 MAX ⚙ en cola última 01:12 p…»: texto «MANUS»",
+   "texto": "MANUS"
+  },
+  {
+   "id": "c1796789699682_1",
+   "hora": "9/12/2026, 1:14:59",
+   "selector": "#ver-cursor-waix-1",
+   "desc": "«MANUS • 2.0 MAX ⚙ en cola última 01:12 p…»: texto «· 2.0 MAX»",
+   "texto": "· 2.0 MAX"
+  },
+  {
+   "id": "c1796789776583_0",
+   "hora": "9/12/2026, 1:16:16",
+   "selector": "#chip-cursor-waix-1 > div:nth-of-type(1) > span:nth-of-type(2) > b:nth-of-type(1)",
+   "desc": "«MANUS ⚙ revisó 01:12 última 01:12 próx.»: texto «MANUS · 2.0 MAX»",
+   "texto": "MANUS · 2.0 MAX"
+  },
+  {
+   "id": "c1796789776584_1",
+   "hora": "9/12/2026, 1:16:16",
+   "selector": "#ver-cursor-waix-1",
+   "desc": "«MANUS ⚙ revisó 01:12 última 01:12 próx.»: texto «»",
+   "texto": ""
+  },
+  {
+   "id": "c1796789789571_0",
+   "hora": "9/12/2026, 1:16:29",
+   "selector": "#timer-cursor-waix-1",
+   "desc": "«última 01:12 próx.»: texto «»",
+   "texto": ""
+  }
+ ],
+ "actualizado": "2026-12-09 01:16:29"
+}

@@ -1,0 +1,150 @@
+{
+ "slug": "mejora_voz_garganta_2",
+ "nombre": "Mejora: Voz garganta 2",
+ "urgente": false,
+ "creado": "2026-11-29T08:51:39-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.7,
+ "dir": "~/waix/work/proyecto_mejora_voz_garganta_2",
+ "chat_claves": [
+  "voz_garganta",
+  "mejora",
+  "actualizar",
+  "nuevo proyecto"
+ ],
+ "leccion": "Hablar mejor no es solo sonar: también separar frases y respiración sintética.",
+ "pedido": "Segunda ronda de mejoras de «Voz garganta»: programar funciones chicas (separar_frases, insertar_pausas, voz_lista), cada una con su prueba automática.",
+ "nota_mentor": "2026-11-29T08:51:39-03:00 COMPOSER: nuevo proyecto derivado de voz_garganta para mejora autónoma. Sin UI (grok-bot).",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "proyecto_base": "voz_garganta",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "separar_frases(texto)->list[str] sin vacíos.",
+   "archivo": "frases.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from frases import separar_frases as f\nok=(f('hola. chau!')==['hola','chau'] and f('')==[])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base voz_garganta sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 09:09",
+   "mochila_palabras": "python,joseph,polito.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "falta separar_frases en frases.py; tu archivo define: ['filtrar_vacios', 'invertir_texto', 'repetir_for']; escribe def s",
+   "hist_apr": [
+    {
+     "codigo": "def filtrar_vacios(datos):\n    return [x for x in datos if not x.strip()]\n\ndef invertir_texto(texto):\n    return texto[::-1]\n\ndef repetir_for(x, n=3):\n    print(x)\n\n# Filtrar y invertir textos. No los copian ni los vemos como cambios.\ndatos = filtrar_vacios(invertir_texto(\"Hola mundo\".strip()))\nprint(datos)\n",
+     "firma": "falta separar_frases en frases.py; tu archivo define: ['filtrar_vacios', 'invertir_texto', 'repetir_for']; escribe def separar_frases( arriba del todo, sin clas"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 2,
+   "tarea": "insertar_pausas(frases)->str une con ' ... '.",
+   "archivo": "respira.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from respira import insertar_pausas as f\nok=(f(['hola','chau'])=='hola ... chau')\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base voz_garganta sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 09:19",
+   "mochila_palabras": "diccionario, tareas, búsqueda.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str",
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "def insertar_pausas(frases):\n    return \" \".join([\".\",] + list(frases)[:-1])\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 3,
+   "tarea": "voz_lista(texto)->bool True si hay al menos una frase.",
+   "archivo": "voz_lista.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from voz_lista import voz_lista as f\nok=(f('hola') is True and f('   ') is False)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base voz_garganta sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 12,
+   "intentos": 333,
+   "mochila_hecha": "2026-11-29 09:36",
+   "mochila_palabras": "diccionario1, diccionario2, textoVozLista.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA verificar sintaxis: Antes de decir que el código está listo, comprobarlo: python3 -m py_compile archivo.py. Si da SyntaxError, lee",
+   "firma_n": 1,
+   "firma": "ModuleNotFoundError: No module named 'Path",
+   "hist_apr": [
+    {
+     "codigo": "import os \nexiste = os.path.isfile('datos.txt')\n\nif existe:\n    with open('datos.txt', 'r') as file:\n        contenido = file.read()\n        print(contenido)\nelse:\n    print(\"El archivo datos.txt no existe\")\n",
+     "firma": "falta voz_lista en voz_lista.py; tu archivo define: nada; escribe def voz_lista( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "def existe_archivo():\n    return True\n\nif not existe_archivo():\n    raise FileNotFoundError(\"El archivo datos.txt no existe\")\n",
+     "firma": "falta voz_lista en voz_lista.py; tu archivo define: ['existe_archivo']; escribe def voz_lista( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "# Tarea: Guardo el archivo datos.txt en un diccionario y reviso que esté completo\n\nimport os, random, Path\n\ndef existe_archivo():\n    return os.path.isfile('datos.txt')\n\nif not existe_archivo():\n    with open('datos.txt', 'w') as f:\n        f.write(\"Ese es mi archivo: datos.txt\")\n\nprint(existe_archivo())\n",
+     "firma": "ModuleNotFoundError: No module named 'Path"
+    }
+   ],
+   "ult": "salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:motivo: checker FALLA sin detalle",
+   "pistas": [],
+   "micro_on": false,
+   "micro_sig": "voz_lista",
+   "micro_hechas": [
+    "voz_lista"
+   ],
+   "micro_vuelta": 313,
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-05 23:48"
+  }
+ ],
+ "ult_t": 1796525919.165662,
+ "origen_pedido": "FitoGF 29/11 08:46 (Para COMPOSER): Actualiza todos los proyectos autónomamente como nuevos proyectos para Waix",
+ "completado_t": 1796525936.635522,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1796526057.2428498,
+  "nota": "3 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1796526057.25341,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ }
+}

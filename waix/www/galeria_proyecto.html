@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto de Waix</title>
+<style>
+body{margin:0;padding:12px;font-family:system-ui,sans-serif;background:#0b1220;color:#e5e7eb}
+h2{font-size:1.05rem;margin:4px 0 10px} .it{background:#111a2e;border:1px solid #23304d;border-radius:12px;padding:8px;margin-bottom:12px}
+.it b{display:block;font-size:.82rem;opacity:.8;margin-bottom:6px} img{max-width:100%;border-radius:8px;background:#fff}
+audio{width:100%} pre{white-space:pre-wrap;font-size:.85rem;line-height:1.4;margin:0}
+</style></head><body>
+<h2 id="tit">Cargando…</h2><div id="lista"></div>
+<script>
+/* 25/11 GROK: galería genérica de un proyecto terminado (imágenes, audios y textos) para «Mis proyectos». */
+(function(){
+  var slug=(new URLSearchParams(location.search).get('slug')||'').replace(/[^\w-]/g,'');
+  var L=document.getElementById('lista'), T=document.getElementById('tit');
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function nombre(f){return f.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');}
+  fetch('/api/mis_proyectos').then(function(r){return r.json();}).then(function(j){
+    var p=(j.proyectos||[]).filter(function(x){return x.slug===slug;})[0];
+    if(!p){T.textContent='No encontré ese proyecto.';return;}
+    T.textContent=p.nombre;
+    var fs=p.archivos||[], img=fs.filter(function(f){return /\.(png|svg|jpe?g|webp|gif)$/i.test(f);}),
+        aud=fs.filter(function(f){return /\.(wav|mp3|ogg)$/i.test(f);}), txt=fs.filter(function(f){return /\.(md|txt)$/i.test(f)&&!/^(PEDIDO|README|LEEME|plan)\b/i.test(f);});
+    var h='';
+    aud.forEach(function(f){h+='<div class="it"><b>🔊 '+esc(nombre(f))+'</b><audio controls preload="none" src="/proyecto/'+slug+'/'+encodeURIComponent(f)+'"></audio></div>';});
+    img.forEach(function(f){h+='<div class="it"><b>'+esc(nombre(f))+'</b><img loading="lazy" src="/proyecto/'+slug+'/'+encodeURIComponent(f)+'" alt=""></div>';});
+    txt.forEach(function(f,i){h+='<div class="it"><b>📖 '+esc(nombre(f))+'</b><pre id="t'+i+'">Cargando…</pre></div>';});
+    L.innerHTML=h||'<p>Este proyecto no tiene imágenes, audios ni textos para mostrar.</p>';
+    txt.forEach(function(f,i){fetch('/api/mis_proyectos/archivo?slug='+encodeURIComponent(slug)+'&f='+encodeURIComponent(f)).then(function(r){return r.json();})
+      .then(function(j){document.getElementById('t'+i).textContent=(j.texto||'(no se pudo leer)').replace(/^#+\s*/gm,'');}).catch(function(){});});
+  }).catch(function(e){T.textContent='No se pudo cargar: '+e;});
+})();
+</script></body></html>

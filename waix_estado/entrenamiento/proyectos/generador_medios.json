@@ -1,0 +1,232 @@
+{
+ "slug": "generador_medios",
+ "nombre": "Generador de medios propio: voz y luego imagen, sin internet",
+ "prioridad": 2.0,
+ "urgente": false,
+ "pedido": "Pedido del usuario 09/11 23:41 («Sí, adelante»): que Waix construya su propio generador de audio e imagen sin internet, empezando por el audio (voz local espeak-ng ya instalada por el mentor).",
+ "creado": 1794278868.0279553,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "dir": "~/waix/work/proyecto_generador_medios",
+ "chat_claves": [
+  "generador de medios",
+  "generador_medios",
+  "voz local",
+  "generar audio",
+  "generar imagen"
+ ],
+ "pasos": [
+  {
+   "id": 1,
+   "titulo": "voz.py: texto a WAV con espeak-ng",
+   "tarea": "Crea voz.py con decir(texto, salida, voz='es-419', velocidad=155): ejecuta con subprocess.run la lista ['espeak-ng','-v',voz,'-s',str(velocidad),'-w',salida,texto] (check=True) y devuelve salida. Sin internet.",
+   "archivo": "voz.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import voz,wave;p=voz.decir('Hola, soy Waix','t.wav');w=wave.open(p);print(w.getnchannels()==1 and w.getnframes()/w.getframerate()>0.5 and not any(x in open('voz.py').read() for x in ['urllib','requests','edge_tts','gtts','http']))",
+    "esperado": "True"
+   },
+   "contexto": "Proyecto generador_medios: Waix construye su propio generador de audio y luego de imagen, SIN internet. Voz local instalada: espeak-ng 1.52 (comando `espeak-ng -v es-419 -s 155 -w salida.wav \"texto\"`), ffmpeg para pasar a .ogg (`ffmpeg -y -v error -i in.wav -c:a libopus -b:a 24k out.ogg`). Prohibido usar urllib, requests, edge_tts, gTTS o cualquier http. Un archivo por paso en ~/waix/work/proyecto_generador_medios/. Diccionario: entrada «voz_local_espeak». Paso 1: voz.py genera un WAV en español.",
+   "pistas": [
+    "¿Usas subprocess.run con una LISTA de argumentos (no un string)?",
+    "El orden es: espeak-ng -v es-419 -s 155 -w salida.wav texto.",
+    "decir() debe devolver la misma ruta salida que recibió."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'voz' has no attribute 'decir",
+   "hist_apr": [
+    {
+     "codigo": "def voz(texto, salida, voz='es-419', velocidad=155):\n    subprocess.run(['espeak-ng','-v',voz,'-s',str(velocidad),'-w',salida,texto])\n\n# Paso 2: Voz_local_espeak.py genera el archivo .wav en español\nvos = 'es-419'\nprint(vos)\n",
+     "firma": "AttributeError: module 'voz' has no attribute 'decir"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True' error=''"
+  },
+  {
+   "id": 2,
+   "titulo": "voz.py: OGG y carpeta medios",
+   "tarea": "Amplía voz.py (manteniendo decir): si salida termina en .ogg, genera primero un .wav temporal con espeak-ng y lo convierte con ffmpeg (libopus 24k). Agrega a_medios(texto, ext='wav') que crea ~/waix/work/medios/ (os.makedirs exist_ok) y guarda ahí voz_<int(time.time()*1000)>.<ext> usando decir(); devuelve la ruta completa.",
+   "archivo": "voz.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import voz,os;q=voz.decir('hola FitoGF','t.ogg');p=voz.a_medios('prueba de voz');print(os.path.getsize(q)>500 and p.startswith(os.path.expanduser('~/waix/work/medios/')) and p.endswith('.wav') and os.path.getsize(p)>2000 and not any(x in open('voz.py').read() for x in ['urllib','requests','edge_tts','gtts','http']))",
+    "esperado": "True"
+   },
+   "contexto": "Proyecto generador_medios: Waix construye su propio generador de audio y luego de imagen, SIN internet. Voz local instalada: espeak-ng 1.52 (comando `espeak-ng -v es-419 -s 155 -w salida.wav \"texto\"`), ffmpeg para pasar a .ogg (`ffmpeg -y -v error -i in.wav -c:a libopus -b:a 24k out.ogg`). Prohibido usar urllib, requests, edge_tts, gTTS o cualquier http. Un archivo por paso en ~/waix/work/proyecto_generador_medios/. Diccionario: entrada «voz_local_espeak». Paso 2: salida .ogg y función a_medios() que deja el audio en ~/waix/work/medios/.",
+   "pistas": [
+    "¿Revisas salida.endswith('.ogg') antes de llamar a espeak-ng?",
+    "Para .ogg: tmp = salida[:-4] + '.wav'; decir(texto, tmp); luego ffmpeg -y -v error -i tmp -c:a libopus -b:a 24k salida.",
+    "a_medios: d = os.path.expanduser('~/waix/work/medios'); os.makedirs(d, exist_ok=True); ruta = os.path.join(d, f'voz_{int(time.time()*1000)}.{ext}')."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "TypeError: decir() takes N positional argument but N were given",
+   "hist_apr": [
+    {
+     "codigo": "import subprocess\n\ndef decir(texto):\n    return texto\n\n# Define ruta real de voz_local_espeak.py\nruta_voz_real = '/path/to/voz_local_espeak.py'\n\nprint(f'Ruta real: {ruta_voz_real}')\n",
+     "firma": "TypeError: decir() takes N positional argument but N were given"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True' error=''"
+  },
+  {
+   "id": 3,
+   "titulo": "ruta_voz.py: comando /voz y respuesta para /api/voz",
+   "tarea": "Crea ruta_voz.py que importe voz. responder(texto): si texto empieza con '/voz ' genera el audio con voz.a_medios(resto) y devuelve {'ok': True, 'ruta': ruta, 'texto': resto}; si no, devuelve None. api_voz(cuerpo): recibe un dict {'texto': ...}, genera el audio y devuelve {'ok': True, 'url': '/work/medios/' + nombre_del_archivo}; si falta texto devuelve {'ok': False, 'error': 'falta texto'}.",
+   "archivo": "ruta_voz.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import ruta_voz as r\na=r.responder('/voz hola FitoGF');b=r.responder('hola');c=r.api_voz({'texto':'hola'});d=r.api_voz({})\nprint(a['ok'],a['ruta'].endswith('.wav'),a['texto'],b,c['ok'],c['url'].startswith('/work/medios/voz_'),d['ok'])",
+    "esperado": "True True hola FitoGF None True True False"
+   },
+   "contexto": "Proyecto generador_medios: Waix construye su propio generador de audio y luego de imagen, SIN internet. Voz local instalada: espeak-ng 1.52 (comando `espeak-ng -v es-419 -s 155 -w salida.wav \"texto\"`), ffmpeg para pasar a .ogg (`ffmpeg -y -v error -i in.wav -c:a libopus -b:a 24k out.ogg`). Prohibido usar urllib, requests, edge_tts, gTTS o cualquier http. Un archivo por paso en ~/waix/work/proyecto_generador_medios/. Diccionario: entrada «voz_local_espeak». Paso 3: ruta local /voz para el chat y función api_voz() para que la app pida audio (la sirve /work/medios/ de waix-api). voz.py del paso 2 está en la misma carpeta.",
+   "pistas": [
+    "texto.startswith('/voz ') y resto = texto[5:].strip().",
+    "Para la url usa os.path.basename(ruta).",
+    "api_voz: t = (cuerpo or {}).get('texto', '').strip(); si not t → {'ok': False, 'error': 'falta texto'}."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'ruta_voz' has no attribute 'responder",
+   "hist_apr": [
+    {
+     "codigo": "import os\n\ndef ruta_local_voz():\n    if 'voz' in os.listdir('/'):\n        return '/voz'\n    else:\n        return None\n\ndef api_voz(cuerpo):\n    texto = cuerpo['texto']\n    \n    if not texto.startswith(\"/voz \"):\n        return {\"ok\": False, \"error\": \"falta texto\"}\n    \n    ruta_local = ruta_local_voz()\n    \n    if not ruta_local:\n        return {\"ok\": False, \"error\": \"no existe ruta local voz\"}\n\n    audio_url = '/work/medios/' + os.path.basename(cuerpo['texto'])\n    \n    return {'ok': True, 'ruta': ruta_local, 'texto': texto}\n\ndef request(texto):\n    if not texto.startswith(\"/voz \"):\n        return {\"ok\": False, \"error\": \"falta texto\"}\n    \n    ruta_local = '/voz'\n    \n    audio_url = '/work/medios/' + os.path.basename(cuerpo['texto'])\n    \n    return {'ok': True, 'ruta': ruta_local, 'texto': texto}\n\nprint(api_voz({\"texto\": \"Hola mundo\"}))\n",
+     "firma": "AttributeError: module 'ruta_voz' has no attribute 'responder"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True True hola FitoGF None True True False' error=''"
+  },
+  {
+   "id": 4,
+   "titulo": "imagen_plan.md: plan de imagen local",
+   "tarea": "Escribe imagen_plan.md con el plan para generar imágenes SIN internet en el Pixel 4 XL: motor stable-diffusion.cpp (compilado en Termux, CPU), modelo chico tipo SD-Turbo o tiny-SD cuantizado (q4_0/q8_0), tamaño de imagen (256 o 512 px), RAM que necesita en MB, tiempo estimado en segundos o minutos, y si sirve Vulkan (la GPU Adreno 640 solo trae Vulkan 1.1 y ggml pide 1.2: se usa CPU). Mínimo 3 pasos con '-'. NO descargues modelos todavía.",
+   "archivo": "imagen_plan.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "(?i)stable-diffusion\\.cpp",
+     "(?i)sd[-_ ]?turbo|tiny",
+     "\\d+\\s*(MB|GB)",
+     "\\d+\\s*(s\\b|seg|segundos|min)",
+     "(?i)vulkan",
+     "(?im)^\\s*-\\s+\\S[\\s\\S]*^\\s*-\\s+\\S[\\s\\S]*^\\s*-\\s+\\S"
+    ],
+    "no": [
+     "(?i)wget|curl\\s+-"
+    ]
+   },
+   "contexto": "Proyecto generador_medios: Waix construye su propio generador de audio y luego de imagen, SIN internet. Voz local instalada: espeak-ng 1.52 (comando `espeak-ng -v es-419 -s 155 -w salida.wav \"texto\"`), ffmpeg para pasar a .ogg (`ffmpeg -y -v error -i in.wav -c:a libopus -b:a 24k out.ogg`). Prohibido usar urllib, requests, edge_tts, gTTS o cualquier http. Un archivo por paso en ~/waix/work/proyecto_generador_medios/. Diccionario: entrada «voz_local_espeak». Paso 4: solo plan de imagen local (medición en el paso 5).",
+   "pistas": [
+    "Pon una línea por paso, empezando con '- '.",
+    "Incluye números con unidad: por ejemplo 1500 MB y 90 s.",
+    "Menciona stable-diffusion.cpp, SD-Turbo y por qué Vulkan no sirve con el driver de fábrica."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['\\\\d+\\\\s*(MB|GB)', '\\\\d+\\\\s*(s\\\\b|seg|segundos|min)', '(?im)^\\\\s*-\\\\s+\\\\S[\\\\s\\\\S]*^\\\\s*-\\\\s+\\\\S[\\\\s\\\\",
+   "hist_apr": [
+    {
+     "codigo": "# Plan de imagen local sin internet\n\n## Step 4/6: Escribe imagen_plan.md con el plan para generar imágenes SIN internet en el Pixel 4 XL: motor stable-diffusion.cpp (compilado en Termux, CPU), modelo chico tipo SD-Turbo o tiny-SD cuantizado (q4_0/q8_0), tamaño de imagen (256 o 512 px), RAM que necesita en MB, tiempo estimado en segundos o minutos y si sirve Vulkan.\n\nProject «generador_medios» — request: Pedido del usuario 09/11 23:41 («Sí, adelante»): que Waix construya su propio generador de audio e imagen sin internet, empezando por el audio (voz local espeak-ng ya instalada por el mentor).\n\nReal context:\nProyecto generador_medios: Waix construye su propio generador de audio y luego de imagen, SIN internet. Voz local instalada: espeak-ng 1.52 (comando `espeak-ng -v es-419 -s 155 -w salida.wav \"texto\"`), ffmpeg para pasar a .ogg (`ffmpeg -y -v error -i in.wav -c:a libopus -b:a 24k out.ogg`). Prohibido usar urllib, requests, edge_tts, gTTS o cualquier http. Un archivo por paso en ~/waix/work/proyecto_generador_medios/. Diccionario: entrada «voz_local_espeak».\n\nStep 5/6: Escribe imagen_plan.md con el plan para generar imágenes SIN internet en el Pixel 4 XL: motor stable-diffusion.cpp (compilado en Termux, CPU), modelo chico tipo SD-Turbo o tiny-SD cuantizado (q4_0/q8_0), tamaño de imagen (256 or 512 px), RAM que necesita en MB, tiempo estimado en segundos o minutos y si sirve Vulkan.\n\nStep 7/6: Escribe imagen_plan.md con el plan para generar imágenes SIN internet en el Pixel 4 XL: motor stable-diffusion.cpp (compilado en Termux, CPU), modelo chico tipo SD-Turbo or tiny-SD cuantizado (q4_0/q8_0), tamaño de imagen (256 px) y si sirve Vulkan.\n\nStep 9/6: Escribe imagen_plan.md con el plan para generar imágenes SIN internet en el Pixel 4 XL: motor stable-diffusion.cpp (compilado en Termux, CPU), modelo chico tipo SD-Turbo cuantizado (q8_0) y si sirve Vulkan.\n\nStep 13/6: Escribe imagen_plan.md con el plan para generar imágenes SIN internet en el Pixel 4 XL: motor stable-diffusion.cpp (compilado en Termux, CPU), modelo chico tipo SD-Turbo cuantizado (q8_0) y si sirve Vulkan.\n\nStep 15/6: Escribe imagen_plan.md con el plan para generar imágenes SIN internet en el Pixel 4 XL: motor stable-diffusion.cpp (compilado en Termux, CPU), modelo chico tipo SD-Turbo cuantizado (\n",
+     "firma": "sobra: []; falta: ['\\\\d+\\\\s*(MB|GB)', '\\\\d+\\\\s*(s\\\\b|seg|segundos|min)', '(?im)^\\\\s*-\\\\s+\\\\S[\\\\s\\\\S]*^\\\\s*-\\\\s+\\\\S[\\\\s\\\\S]*^\\\\s*-\\\\s+\\\\S']"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] sobra: []; falta: []"
+  },
+  {
+   "id": 5,
+   "titulo": "medir_imagen.py: ¿alcanza la RAM?",
+   "tarea": "Crea medir_imagen.py con viabilidad(ruta='/proc/meminfo', modelo_mb=1500): lee MemAvailable y SwapFree (en kB) y devuelve {'ram_libre_mb': int(kB/1024), 'swap_libre_mb': int(kB/1024), 'modelo_mb': modelo_mb, 'alcanza': ram_libre_mb >= modelo_mb}.",
+   "archivo": "medir_imagen.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "open('mi.txt','w').write('MemTotal: 5600000 kB\\nMemAvailable: 1200000 kB\\nSwapFree: 900000 kB\\n')\nimport medir_imagen as m\nd=m.viabilidad('mi.txt',1500);e=m.viabilidad('mi.txt',1000)\nprint(d['ram_libre_mb'],d['swap_libre_mb'],d['alcanza'],e['alcanza'])",
+    "esperado": "1171 878 False True"
+   },
+   "contexto": "Proyecto generador_medios: Waix construye su propio generador de audio y luego de imagen, SIN internet. Voz local instalada: espeak-ng 1.52 (comando `espeak-ng -v es-419 -s 155 -w salida.wav \"texto\"`), ffmpeg para pasar a .ogg (`ffmpeg -y -v error -i in.wav -c:a libopus -b:a 24k out.ogg`). Prohibido usar urllib, requests, edge_tts, gTTS o cualquier http. Un archivo por paso en ~/waix/work/proyecto_generador_medios/. Diccionario: entrada «voz_local_espeak». Paso 5: medir si la RAM libre alcanza para un modelo de imagen chico.",
+   "pistas": [
+    "Recorre las líneas: nombre, valor = linea.split(':'); valor.split()[0] es el número en kB.",
+    "int(1200000/1024) es 1171.",
+    "alcanza compara solo la RAM libre (no la swap) con modelo_mb."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'medir_imagen' has no attribute 'viabilidad",
+   "hist_apr": [
+    {
+     "codigo": "def medir_imagen(modelo_mb=1500):\n    # Leer MemAvailable en kB (por ejemplo, 256MB)\n    mem_available_kb = 256 * 1024\n    \n    # Leer SwapFree en kB (por ejemplo, 8MB)\n    swap_free_kb = 8 * 1024\n    \n    if modelo_mb >= mem_available_kb + swap_free_kb:\n        return {'ram_libre_mb': int(kB/1024), 'swap_libre_mb': int(kB/1024), 'modelo_mb': modelo_mb, 'alcanza': True}\n    \n    return {'ram_libre_mb': 0, 'swap_libre_mb': swap_free_kb, 'modelo_mb': modelo_mb}\n\n# Paso de la función para el usuario\nprint(medir_imagen())\n",
+     "firma": "AttributeError: module 'medir_imagen' has no attribute 'viabilidad"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='1171 878 False True' error=''"
+  },
+  {
+   "id": 6,
+   "titulo": "vineta.py: viñeta de historieta para BioGuilds v1",
+   "tarea": "Crea vineta.py con vineta(texto, salida, ancho=512, alto=384): escribe un archivo SVG (texto puro, sin internet) estilo viñeta de historieta: <rect> de borde negro grueso, un personaje simple (<circle> cabeza y <ellipse> cuerpo), un globo de diálogo (<ellipse> o <rect> redondeado) con el texto dentro en <text> (escapa &, < y >). Devuelve salida.",
+   "archivo": "vineta.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import vineta as v\np=v.vineta('¡Hola, Brotín! <ven>','v.svg');s=open(p,encoding='utf-8').read()\nprint(s.lstrip().startswith('<svg') and 'Brotín' in s and '&lt;ven&gt;' in s and '<rect' in s and '<circle' in s and '<text' in s and 'http' not in s.replace('http://www.w3.org/2000/svg',''))",
+    "esperado": "True"
+   },
+   "contexto": "Proyecto generador_medios: Waix construye su propio generador de audio y luego de imagen, SIN internet. Voz local instalada: espeak-ng 1.52 (comando `espeak-ng -v es-419 -s 155 -w salida.wav \"texto\"`), ffmpeg para pasar a .ogg (`ffmpeg -y -v error -i in.wav -c:a libopus -b:a 24k out.ogg`). Prohibido usar urllib, requests, edge_tts, gTTS o cualquier http. Un archivo por paso en ~/waix/work/proyecto_generador_medios/. Diccionario: entrada «voz_local_espeak». Paso 6: imagen local estilo viñeta para BioGuilds v1 (historieta, sin mapa). Por ahora vectorial (SVG); cuando haya modelo de imagen local se reemplaza el dibujo.",
+   "pistas": [
+    "El archivo empieza con <svg xmlns=\"http://www.w3.org/2000/svg\" width=... height=...>.",
+    "Escapa el texto: t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').",
+    "Escribe con open(salida,'w',encoding='utf-8')."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 4,
+   "firma_n": 1,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "def voz(texto):\n    return 'es-419' + text.lower() + 'gguf'\n\ndef imagen_plan():\n    # Importaciones necesarias (sin usar espeak-ng o requests)\n    import diffusion.cpp as diffusion\n    from modelo.gguf import modelo\n\n    salida = None  # Pista: establece la variable de entrada aquí\n    \n    return texto, salida\n",
+     "firma": "AttributeError: module 'vineta' has no attribute 'vineta"
+    },
+    {
+     "codigo": "import os\n\ndef vineta(texto, salida, ancho=512, alto=384):\n    # Escapar caracteres especiales para XML/SVG\n    texto_seguro = texto.replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\")\n    \n    # Construir el SVG\n    svg = f'''<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg width=\"{ancho}\" height=\"{alto}\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"0\" y=\"0\" width=\"{ancho}\" height=\"{alto}\" fill=\"white\" stroke=\"black\" stroke-width=\"10\"/>\n  <circle cx=\"{ancho//2}\" cy=\"{alto//2 + 50}\" r=\"40\" fill=\"lightblue\" stroke=\"black\" stroke-width=\"2\"/>\n  <ellipse cx=\"{ancho//2}\" cy=\"{alto//2 + 120}\" rx=\"60\" ry=\"80\" fill=\"lightblue\" stroke=\"black\" stroke-width=\"2\"/>\n  <rect x=\"{ancho//4}\" y=\"20\" width=\"{ancho//2}\" height=\"80\" rx=\"10\" fill=\"white\" stroke=\"black\" stroke-width=\"2\"/>\n  <text x=\"{ancho//2}\" y=\"60\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\">{texto_seguro}</text>\n</svg>'''\n    \n    # Asegurar que el directorio de salida existe\n    dir_salida = os.path.dirname(salida)\n    if dir_salida and not os.path.exists(dir_salida):\n        os.makedirs(dir_salida)\n    \n    # Escribir el archivo\n    with open(salida, 'w', encoding='utf-8') as f:\n        f.write(svg)\n    \n    return salida\n",
+     "firma": "SyntaxError: unterminated string literal (detected at line N))"
+    },
+    {
+     "codigo": "import os\n\ndef vineta(texto, salida, ancho=512, alto=384):\n    # Escapar caracteres especiales para XML/SVG\n    texto_seguro = texto.replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\")\n    \n    # Construir el SVG\n    svg = f'''<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg width=\"{ancho}\" height=\"{alto}\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"0\" y=\"0\" width=\"{ancho}\" height=\"{alto}\" fill=\"white\" stroke=\"black\" stroke-width=\"10\"/>\n  <circle cx=\"{ancho//2}\" cy=\"{alto//2 + 50}\" r=\"40\" fill=\"lightblue\" stroke=\"black\" stroke-width=\"2\"/>\n  <ellipse cx=\"{ancho//2}\" cy=\"{alto//2 + 120}\" rx=\"60\" ry=\"80\" fill=\"lightblue\" stroke=\"black\" stroke-width=\"2\"/>\n  <rect x=\"{ancho//4}\" y=\"20\" width=\"{ancho//2}\" height=\"80\" rx=\"10\" fill=\"white\" stroke=\"black\" stroke-width=\"2\"/>\n  <text x=\"{ancho//2}\" y=\"60\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\">{texto_seguro}</text>\n</svg>'''\n    \n    # Asegurar que el directorio de salida existe\n    dir_salida = os.path.dirname(salida)\n    if dir_salida and not os.path.exists(dir_salida):\n        os.makedirs(dir_salida)\n    \n    # Escribir el archivo\n    with open(salida, 'w', encoding='utf-8') as f:\n        f.write(svg)\n    \n    return salida\n",
+     "firma": "SyntaxError: unterminated string literal (detected at line N))"
+    },
+    {
+     "codigo": "import os\n\ndef vineta(texto, salida, ancho=512, alto=384):\n    # Escapar caracteres especiales para XML/SVG\n    texto_seguro = texto.replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\")\n    \n    # Construir el SVG\n    svg = f'''<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg width=\"{ancho}\" height=\"{alto}\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"0\" y=\"0\" width=\"{ancho}\" height=\"{alto}\" fill=\"white\" stroke=\"black\" stroke-width=\"10\"/>\n  <circle cx=\"{ancho//2}\" cy=\"{alto//2 + 50}\" r=\"40\" fill=\"lightblue\" stroke=\"black\" stroke-width=\"2\"/>\n  <ellipse cx=\"{ancho//2}\" cy=\"{alto//2 + 120}\" rx=\"60\" ry=\"80\" fill=\"lightblue\" stroke=\"black\" stroke-width=\"2\"/>\n  <rect x=\"{ancho//4}\" y=\"20\" width=\"{ancho//2}\" height=\"80\" rx=\"10\" fill=\"white\" stroke=\"black\" stroke-width=\"2\"/>\n  <text x=\"{ancho//2}\" y=\"60\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\">{texto_seguro}</text>\n</svg>'''\n    \n    # Asegurar que el directorio de salida existe\n    dir_salida = os.path.dirname(salida)\n    if dir_salida and not os.path.exists(dir_salida):\n        os.makedirs(dir_salida)\n    \n    # Escribir el archivo\n    with open(salida, 'w', encoding='utf-8') as f:\n        f.write(svg)\n    \n    return salida\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='True' error=''"
+  }
+ ],
+ "ult_t": 1794368350.821863,
+ "completado_t": 1794368432.6411674,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

@@ -1,0 +1,1476 @@
+[
+ {
+  "pattern": "\\.js:\\d+ \\| SyntaxError: Unexpected end of input",
+  "cause": "Error on the last line of a long file: the reply was cut off before it closed.",
+  "fix": "Ask for a shorter file: small sub-steps.",
+  "probado": "pixel: mentor 11/11",
+  "mensaje_real": "no compila (avatar.js:77 | SyntaxError: Unexpected end of input)"
+ },
+ {
+  "pattern": "ReferenceError: (addEventListener|window|document|requestAnimationFrame|localStorage|innerWidth|innerHeight) is not defined",
+  "cause": "Browser global missing in node vm: only sandbox keys exist.",
+  "fix": "Check what your sandbox offers.",
+  "probado": "pixel: bioguilds test_juego.js mapa.js:39",
+  "mensaje_real": "ReferenceError: addEventListener is not defined"
+ },
+ {
+  "pattern": "ReferenceError: \\w+ is not defined",
+  "cause": "A name is used that was never declared (or Python name like print).",
+  "fix": "Declare it with let/const or use console.log.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "ReferenceError: print is not defined"
+ },
+ {
+  "pattern": "TypeError: \\S+ is not a function",
+  "cause": "Calling something that is not a function (wrong method name).",
+  "fix": "Check the method exists on that type.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "TypeError: [1].push2 is not a function"
+ },
+ {
+  "pattern": "TypeError: Cannot read properties of (undefined|null)",
+  "cause": "Accessing a property on undefined/null.",
+  "fix": "Check the value exists before using it.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "TypeError: Cannot read properties of undefined (reading 'x')"
+ },
+ {
+  "pattern": "SyntaxError: Unexpected token",
+  "cause": "Invalid syntax at that token (missing bracket, Python syntax).",
+  "fix": "Check brackets and that it is JS syntax.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "SyntaxError: Unexpected token ';'"
+ },
+ {
+  "pattern": "SyntaxError: Unexpected identifier",
+  "cause": "Two names together without operator, often Python keywords (def, elif).",
+  "fix": "Use JS keywords: function, else if.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "SyntaxError: Unexpected identifier 'f'"
+ },
+ {
+  "pattern": "SyntaxError: Invalid or unexpected token",
+  "cause": "A stray character such as a backtick fence or unclosed string.",
+  "fix": "Remove ``` and close strings.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "SyntaxError: Invalid or unexpected token"
+ },
+ {
+  "pattern": "SyntaxError: Unexpected end of input",
+  "cause": "A { or ( was never closed.",
+  "fix": "Count opening and closing braces.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "SyntaxError: Unexpected end of input"
+ },
+ {
+  "pattern": "TypeError: Assignment to constant variable",
+  "cause": "Reassigned a const.",
+  "fix": "Use let if the value changes.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "TypeError: Assignment to constant variable."
+ },
+ {
+  "pattern": "SyntaxError: Identifier '\\w+' has already been declared",
+  "cause": "Same let/const declared twice.",
+  "fix": "Declare once and reassign.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "SyntaxError: Identifier 'a' has already been declared"
+ },
+ {
+  "pattern": "SyntaxError: Unexpected end of JSON input|is not valid JSON|Unexpected token .* in JSON",
+  "cause": "JSON.parse got empty or invalid text.",
+  "fix": "Check the text is valid JSON first.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "SyntaxError: Unexpected end of JSON input"
+ },
+ {
+  "pattern": "Cannot find module",
+  "cause": "require() of a module that is not installed or a wrong path.",
+  "fix": "Use built-ins (fs, path) or a correct relative path.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "Error: Cannot find module 'noexiste_xyz'"
+ },
+ {
+  "pattern": "RangeError: Maximum call stack size exceeded",
+  "cause": "Infinite recursion.",
+  "fix": "Add a base case.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "RangeError: Maximum call stack size exceeded"
+ },
+ {
+  "pattern": "SyntaxError: missing \\) after argument list",
+  "cause": "A call is missing ) or a comma/quote.",
+  "fix": "Check the arguments of that call.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "SyntaxError: missing ) after argument list"
+ },
+ {
+  "pattern": "LangMismatch",
+  "cause": "The answer was written in another language (e.g. Python code in a JS/bash step).",
+  "fix": "Rewrite using only this step's language syntax and runner.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "Output\\w*Error.*got ('\\\"|\\\"')",
+  "cause": "Output has extra quotes around the expected text.",
+  "fix": "Print the bare value, without wrapping it in quotes.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "```|stray '`'|unexpected EOF while looking for matching `` ?`'",
+  "cause": "The file starts with a ``` markdown fence copied from the answer.",
+  "fix": "Save only the code; drop the ``` lines.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "no carga|test_juego\\.js no carga",
+  "cause": "El chequeo del paso lee el texto de test_juego.js y exige que aparezcan como texto los 7 nombres (hogar.js, guardar.js, mapa.js, encuentro.js, combate.js, captura.js, game.js). Si faltan en el archivo, responde «test_juego.js no carga: …».",
+  "fix": "Escribe en test_juego.js esas rutas como cadenas al leer cada archivo (p. ej. con fs.readFileSync) y ejecuta el código con require('vm') en un mismo sandbox, en el orden de index.html. Busca también «orden de scripts» y «vm» en tu diccionario."
+ },
+ {
+  "pattern": "addEventListener is not defined|addEventListener",
+  "cause": "En Node no existe addEventListener global: el sandbox del test debe ofrecer document/canvas con addEventListener vacío (función que no hace nada) antes de cargar los scripts del juego.",
+  "fix": "En el objeto document (y en el canvas) del sandbox, define addEventListener: function(){}. Busca «is not defined» y «vm» en tu diccionario.",
+  "probado": "mentor: bioguilds paso 9 (05/11)",
+  "mensaje_real": "Error: addEventListener is not defined"
+ },
+ {
+  "pattern": "executeUserEntryPoint|modules/run_main",
+  "cause": "Node muestra el stack del punto de entrada cuando el script de prueba lanza una excepción no capturada al arrancar.",
+  "fix": "Lee la primera línea útil del error encima del stack de runMain; ahí está el fallo real del sandbox o del .js cargado."
+ },
+ {
+  "pattern": "Cannot find module|MODULE_NOT_FOUND|require\\(['\\\"](?:\\./)?(?:hogar|guardar|mapa|encuentro|combate|captura|game|index|requestAnimationFrame)",
+  "cause": "require de un módulo que no existe. Los scripts del juego no son módulos Node.",
+  "fix": "Usa require('fs') y require('vm') solamente. Carga cada .js con fs.readFileSync('hogar.js','utf8') y vm.runInContext(codigo, sandbox). Nunca require('hogar') ni require('./index.js') ni require('requestAnimationFrame')."
+ },
+ {
+  "pattern": "document is not defined|window is not defined|HTMLCanvasElement|getContext is not defined",
+  "cause": "Corriste un script de navegador en Node sin stubs.",
+  "fix": "Antes de vm.runInContext, arma un sandbox con document, window, canvas.getContext y addEventListener falsos. Ver diccionario «stubs DOM canvas»."
+ },
+ {
+  "pattern": "SyntaxError|Unexpected (?:identifier|string|token)|Invalid or unexpected token",
+  "cause": "En un .js solo va código. Texto en español suelto (sin // ni /* */) Node lo intenta ejecutar y lanza SyntaxError antes de correr nada.",
+  "fix": "Toda explicación en español va como comentario: // línea o /* bloque */. El resto debe ser JavaScript válido."
+ },
+ {
+  "pattern": "local trabado:\\s*timed out|timed out",
+  "cause": "En un paso JS grande (p. ej. test_juego.js con DOM/vm y varios scripts) el modelo local corta por tiempo antes de escribir el archivo completo.",
+  "hint": "Usá dividir_paso o generá menos de una vez; después buscá también «no carga» — el timed out suele tapar ese fallo. Hormiga: timed out.",
+  "probado": "pixel: bioguilds_9 2026-11-06",
+  "mensaje_real": "local trabado: timed out"
+ },
+ {
+  "pattern": "subpasos|\"subpasos\"\\s*:|solo JSON de subpasos",
+  "cause": "El archivo de trabajo (p. ej. test_juego.js) quedó siendo el plan de división: un JSON con clave subpasos (tareas en prosa), no el programa Node.",
+  "fix": "Un .js de prueba no puede ser solo el plan. El chequeo lee únicamente el archivo principal y busca los 7 nombres literales ahí. Mira el hermano .ultimo_aprobado o .aprobado_subN: si ya tenía fs/vm y los nombres, recupera ese contenido al principal; no dejes el JSON de tareas como único contenido."
+ },
+ {
+  "pattern": "is\\ not\\ defined",
+  "cause": "Se usó una variable o función que no existe.",
+  "fix": "Declárala con let o const antes de usarla.",
+  "probado": "aprendido 08/11"
+ },
+ {
+  "pattern": "Cannot\\ read\\ properties\\ of\\ undefined",
+  "cause": "Se leyó una propiedad de algo undefined.",
+  "fix": "Comprueba que el valor exista antes (x && x.prop).",
+  "probado": "aprendido 08/11"
+ },
+ {
+  "pattern": "is\\ not\\ a\\ function",
+  "cause": "Se llamó como función algo que no lo es.",
+  "fix": "Revisa el nombre y el tipo antes de llamarlo.",
+  "probado": "aprendido 08/11"
+ },
+ {
+  "pattern": "falta:.*activarSwipe|falta:.*citarMensaje|falta:.*armarMensaje",
+  "cause": "index_app.html COPIA incompleta: faltan funciones de citar/deslizar.",
+  "fix": "No reescribas el HTML entero ni pegues plan JSON. Agrega function citarMensaje, activarSwipe(d, citarMensaje) en add(), y armarMensaje(citaActual, texto) al enviar. Conserva Bóveda y Backstage."
+ },
+ {
+  "pattern": "ReferenceError: (esSwipe|textoCita|armarMensaje|activarSwipe|citarMensaje) is not defined",
+  "cause": "Se llama una función de citar.js que no está en el scope de la página.",
+  "fix": "Incluye el contenido de citar.js en un <script> de la COPIA o define las function ... en el mismo HTML antes de usarlas."
+ },
+ {
+  "pattern": "no\\ se\\ guardó:\\ el\\ contenido\\ es\\ un\\ plan\\ JSON,\\ no\\ código",
+  "cause": "no se guardó: el contenido es un plan JSON, no código",
+  "fix": "Paso 2 de avatar_3d, escalón 2 (pedidos 06:07, 06:28, 06:50 y 06:54; los errores cambian, pero es un solo problema). 1) Mira avatar.js.aprobado_sub1: tu subpaso",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "node\\ \\-\\-check=ok;\\ falta:\\ \\['function\\\\\\\\s\\+crearAvatar',\\ 'WebGLRenderer',\\ 'SphereGeom",
+  "cause": "node --check=ok; falta: ['function\\\\s+crearAvatar', 'WebGLRenderer', 'SphereGeometry', 'MeshStandardMaterial', '(Capsule|Cylinder)Geometry', 'HemisphereLight|Am",
+  "fix": "Paso 2 de avatar_3d, escalón 2 (pedidos 06:07, 06:28, 06:50 y 06:54; los errores cambian, pero es un solo problema). 1) Mira avatar.js.aprobado_sub1: tu subpaso",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "SyntaxError:\\ Cannot\\ use\\ import\\ statement\\ outside\\ a\\ module\\)",
+  "cause": "SyntaxError: Cannot use import statement outside a module)",
+  "fix": "Paso 2 de avatar_3d, escalón 3 (pedido 07:28). avatar.js no se guarda porque lo que entrega empieza con {: eso es un plan, no JavaScript. El archivo tiene que e",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "respuesta\\ cortada\\ por\\ límite\\ de\\ tokens\\ \\(500/500\\):\\ no\\ se\\ guardó;\\ dividir\\ el\\ archi",
+  "cause": "respuesta cortada por límite de tokens (500/500): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque",
+  "fix": "Paso 2 de avatar_3d, escalón 3 (pedido 07:28). avatar.js no se guarda porque lo que entrega empieza con {: eso es un plan, no JavaScript. El archivo tiene que e",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "SyntaxError:\\ missing\\ \\)\\ after\\ argument\\ list\\)",
+  "cause": "SyntaxError: missing ) after argument list)",
+  "fix": "JavaScript: SyntaxError: missing ) after argument list: >I am getting the error: > > >SyntaxError: missing ) after argument list > > >With this javascript: > > ",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "respuesta\\ cortada:\\ el\\ bloque\\ de\\ código\\ no\\ se\\ cerró\\ \\(falta\\ ```\\):\\ no\\ se\\ guardó;\\ di",
+  "cause": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque",
+  "fix": "Paso 2 de avatar_3d, escalón 1 (pedidos 11:09–11:20). No mande un plan con {: el archivo tiene que ser JavaScript de verdad. Empiece con function c r e a r A v ",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "SyntaxError:\\ Unexpected\\ token\\ ':'\\)",
+  "cause": "SyntaxError: Unexpected token ':')",
+  "fix": "Acompañamiento proyecto avatar_3d (OK FitoGF 16:43): paso 2. Esqueleto con TODO en avatar.js + ACOMPANAMIENTO.md. Complete: WebGLRenderer(canvas#avatar), Hemisp",
+  "probado": "aprendido 19/11"
+ },
+ {
+  "pattern": "no\\ se\\ guardó:\\ la\\ pista\\ del\\ mentor\\ pide\\ NO\\ reescribir;\\ el\\ archivo\\ actual\\ ya\\ es\\ vá",
+  "cause": "no se guardó: la pista del mentor pide NO reescribir; el archivo actual ya es válido — solo ejecute el check",
+  "fix": "## pista avatar_3d paso 2\nEsc.acomp avatar_3d paso2 (pedido FitoGF 16:01: acompañar hasta terminar). PROHIBIDO plan JSON / prosa / { al inicio. Abra waix/work/a",
+  "probado": "aprendido 20/11"
+ },
+ {
+  "pattern": "SyntaxError:\\ Unexpected\\ end\\ of\\ input\\)",
+  "cause": "SyntaxError: Unexpected end of input)",
+  "fix": "La nube lo resolvió en el paso: Escribe reverso.js que, con node, imprima aloh (salida exacta: aloh) a partir de hola.",
+  "probado": "aprendido 21/11"
+ },
+ {
+  "pattern": "FALLA\\ 'FALLO\\ \"True\\ False",
+  "cause": "FALLA 'FALLO \"True False",
+  "fix": "# PISTA_AHORA — practica_emergencia_js_reverso_202611211424 paso 1 · esc.3 2026-11-21T14:51:03-03:00\n\nEsc.3 practica_emergencia_js_reverso paso1: el juez rechaz",
+  "probado": "aprendido 21/11"
+ },
+ {
+  "pattern": "FALLA 'Aloh'|FALLA 'ALOH'|salida exacta: aloh",
+  "cause": "La salida debe coincidir carácter a carácter. Aloh/ALOH ≠ aloh (JS y el juez distinguen mayúsculas de minúsculas).",
+  "fix": "Imprima exactamente aloh en minúsculas (p. ej. invirtiendo 'hola' con split/reverse/join). No capitalice la primera letra.",
+  "probado": "pixel: mentor 21/11 FitoGF captura Aloh",
+  "mensaje_real": "salida=\"FALLA 'Aloh'\" error="
+ },
+ {
+  "pattern": "SyntaxError:\\ Unexpected\\ identifier\\ 'lo'\\)",
+  "cause": "SyntaxError: Unexpected identifier 'lo')",
+  "fix": "# PISTA_AHORA — practica_emergencia_js_reverso_202611211716 · case 2026-11-21T17:26:45-03:00\n\nFALLA 'Aloh': el juez exige salida exacta `aloh` (todo minúsculas)",
+  "probado": "aprendido 21/11"
+ },
+ {
+  "pattern": "checker\\ desconocido\\ cmd",
+  "cause": "checker desconocido cmd",
+  "fix": "Ese error suele indicar que el script de verificación no está instalado o no está en el `PATH`. [fuente: autopista nube (nvidia/nemotron-3-ultra-550b-a55b:free)",
+  "probado": "aprendido 22/11"
+ },
+ {
+  "pattern": "ReferenceError: Cannot access '[^'\\\"`’]*' before initialization",
+  "cause": "Se usó una variable let/const antes de su declaración. Caso visto: usar let antes de declararla.",
+  "fix": "Mueva la declaración arriba del uso.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ReferenceError: Cannot access 'z' before initialization",
+  "provocado_con": "console.log(z);\nlet z = 1;"
+ },
+ {
+  "pattern": "TypeError: Cannot set properties of undefined \\(setting '[^'\\\"`’]*'\\)",
+  "cause": "Se asignó una propiedad sobre algo que vale undefined. Caso visto: asignar propiedad a undefined.",
+  "fix": "Cree el objeto antes de asignarle propiedades.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot set properties of undefined (setting 'x')",
+  "provocado_con": "let o; o.x = 1"
+ },
+ {
+  "pattern": "TypeError: Cannot set properties of null \\(setting '[^'\\\"`’]*'\\)",
+  "cause": "Se asignó una propiedad sobre algo que vale null. Caso visto: asignar propiedad a null.",
+  "fix": "Cree el objeto antes de asignarle propiedades.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot set properties of null (setting 'x')",
+  "provocado_con": "let o = null; o.x = 1"
+ },
+ {
+  "pattern": "TypeError: .+? is not iterable",
+  "cause": "Se recorrió con for...of / spread algo que no es colección. Caso visto: recorrer un número con for of.",
+  "fix": "Use un array; para objetos, Object.keys(obj).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: x is not iterable",
+  "provocado_con": "let x = 5; for (const v of x) {}"
+ },
+ {
+  "pattern": "TypeError: .+? is not a constructor",
+  "cause": "Se usó new con algo que no es una clase. Caso visto: usar new con un número.",
+  "fix": "Quite new o use la clase correcta.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: 5 is not a constructor",
+  "provocado_con": "new 5"
+ },
+ {
+  "pattern": "TypeError: Class constructor .+? cannot be invoked without 'new'",
+  "cause": "Se llamó una clase sin new. Caso visto: llamar clase sin new.",
+  "fix": "Use new Clase().",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Class constructor A cannot be invoked without 'new'",
+  "provocado_con": "class A {}; A()"
+ },
+ {
+  "pattern": "TypeError: Converting circular structure to JSON",
+  "cause": "El texto no es JSON válido. Caso visto: JSON de objeto circular.",
+  "fix": "JSON usa comillas dobles y sin comas finales.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Converting circular structure to JSON",
+  "provocado_con": "let o = {}; o.o = o; JSON.stringify(o)"
+ },
+ {
+  "pattern": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
+  "cause": "Se mezcló BigInt con número normal. Caso visto: mezclar BigInt y número.",
+  "fix": "Convierta con BigInt(n) o Number(b).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
+  "provocado_con": "1n + 1"
+ },
+ {
+  "pattern": "RangeError: .+? is not an integer",
+  "cause": "Conversión a BigInt no válida. Caso visto: BigInt de decimal.",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: The number 1.5 cannot be converted to a BigInt because it is not an integer",
+  "provocado_con": "BigInt(1.5)"
+ },
+ {
+  "pattern": "RangeError: Invalid array length",
+  "cause": "Largo de array negativo o enorme. Caso visto: Array con largo negativo.",
+  "fix": "Use un entero entre 0 y 2^32-1.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid array length",
+  "provocado_con": "new Array(-1)"
+ },
+ {
+  "pattern": "RangeError: Invalid count value: .+?",
+  "cause": "repeat()/padStart() con número negativo o infinito. Caso visto: repeat negativo.",
+  "fix": "Use un entero >= 0 y razonable.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid count value: -1",
+  "provocado_con": "'x'.repeat(-1)"
+ },
+ {
+  "pattern": "RangeError: toFixed\\(\\) digits argument must be between \\d+ and \\d+",
+  "cause": "Argumento numérico fuera de rango (toFixed, toString, toPrecision). Caso visto: toFixed fuera de rango.",
+  "fix": "Revise el rango permitido del argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: toFixed() digits argument must be between 0 and 100",
+  "provocado_con": "(1).toFixed(101)"
+ },
+ {
+  "pattern": "RangeError: toString\\(\\) radix argument must be between \\d+ and \\d+",
+  "cause": "Argumento numérico fuera de rango (toFixed, toString, toPrecision). Caso visto: toString con base 1.",
+  "fix": "Revise el rango permitido del argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: toString() radix argument must be between 2 and 36",
+  "provocado_con": "(1).toString(1)"
+ },
+ {
+  "pattern": "RangeError: toPrecision\\(\\) argument must be between \\d+ and \\d+",
+  "cause": "Argumento numérico fuera de rango (toFixed, toString, toPrecision). Caso visto: toPrecision cero.",
+  "fix": "Revise el rango permitido del argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: toPrecision() argument must be between 1 and 100",
+  "provocado_con": "(1).toPrecision(0)"
+ },
+ {
+  "pattern": "RangeError: Invalid time value",
+  "cause": "La fecha no es válida. Caso visto: fecha inválida a ISO.",
+  "fix": "Compruebe con isNaN(fecha) antes de usarla.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid time value",
+  "provocado_con": "new Date('x').toISOString()"
+ },
+ {
+  "pattern": "TypeError: Reduce of empty array with no initial value",
+  "cause": "reduce() de un array vacío sin valor inicial. Caso visto: reduce de array vacío.",
+  "fix": "Dé un valor inicial como segundo argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Reduce of empty array with no initial value",
+  "provocado_con": "[].reduce((a, b) => a + b)"
+ },
+ {
+  "pattern": "TypeError: Cannot convert undefined or null to object",
+  "cause": "Se pasó null/undefined/Symbol donde va un objeto o texto. Caso visto: Object.keys de null.",
+  "fix": "Compruebe el valor antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot convert undefined or null to object",
+  "provocado_con": "Object.keys(null)"
+ },
+ {
+  "pattern": "TypeError: .+? called on non\\-object",
+  "cause": "Se llamó un método con un objeto del tipo equivocado. Caso visto: defineProperty sobre número.",
+  "fix": "Llame el método sobre el tipo correcto (Map, Set, Date...).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Object.defineProperty called on non-object",
+  "provocado_con": "Object.defineProperty(1, 'a', {})"
+ },
+ {
+  "pattern": "TypeError: Cannot destructure property '[^'\\\"`’]*' of 'undefined' as it is undefined\\.",
+  "cause": "Se desestructuró algo que vale undefined o null. Caso visto: desestructurar undefined.",
+  "fix": "Dé un valor por defecto: const {a} = obj || {}.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot destructure property 'a' of 'undefined' as it is undefined.",
+  "provocado_con": "let {a} = undefined;"
+ },
+ {
+  "pattern": "TypeError: Cannot destructure property '[^'\\\"`’]*' of 'null' as it is null\\.",
+  "cause": "Se desestructuró algo que vale undefined o null. Caso visto: desestructurar null.",
+  "fix": "Dé un valor por defecto: const {a} = obj || {}.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot destructure property 'a' of 'null' as it is null.",
+  "provocado_con": "let {a} = null;"
+ },
+ {
+  "pattern": "TypeError: Cannot convert a Symbol value to a string",
+  "cause": "Se pasó null/undefined/Symbol donde va un objeto o texto. Caso visto: sumar Symbol a texto.",
+  "fix": "Compruebe el valor antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot convert a Symbol value to a string",
+  "provocado_con": "Symbol() + ''"
+ },
+ {
+  "pattern": "TypeError: .+? is not iterable \\(cannot read property Symbol\\(Symbol\\.iterator\\)\\)",
+  "cause": "Se recorrió con for...of / spread algo que no es colección. Caso visto: Set de un número.",
+  "fix": "Use un array; para objetos, Object.keys(obj).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: number 5 is not iterable (cannot read property Symbol(Symbol.iterator))",
+  "provocado_con": "new Set(5)"
+ },
+ {
+  "pattern": "TypeError: .+? is not an entry object",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: Map con lista simple.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Iterator value 1 is not an entry object",
+  "provocado_con": "new Map([1])"
+ },
+ {
+  "pattern": "TypeError: Object prototype may only be an Object or null: .+?",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: Object.create con número.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Object prototype may only be an Object or null: 1",
+  "provocado_con": "Object.create(1)"
+ },
+ {
+  "pattern": "TypeError: Cannot assign to read only property '[^'\\\"`’]*' of object '[^'\\\"`’]*'",
+  "cause": "Se intentó cambiar algo de solo lectura o congelado. Caso visto: cambiar objeto congelado.",
+  "fix": "Copie el objeto/valor y cambie la copia.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot assign to read only property 'a' of object '#<Object>'",
+  "provocado_con": "'use strict'; Object.freeze({a: 1}).a = 2"
+ },
+ {
+  "pattern": "TypeError: Cannot delete property '[^'\\\"`’]*' of function Object\\(\\) \\{ \\[native code\\] \\}",
+  "cause": "Se intentó cambiar algo de solo lectura o congelado. Caso visto: borrar propiedad no borrable.",
+  "fix": "Copie el objeto/valor y cambie la copia.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot delete property 'prototype' of function Object() { [native code] }",
+  "provocado_con": "'use strict'; delete Object.prototype"
+ },
+ {
+  "pattern": "TypeError: .+? is not extensible",
+  "cause": "Se intentó cambiar algo de solo lectura o congelado. Caso visto: agregar a objeto no extensible.",
+  "fix": "Copie el objeto/valor y cambie la copia.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot add property b, object is not extensible",
+  "provocado_con": "'use strict'; let o = Object.preventExtensions({}); o.b = 1"
+ },
+ {
+  "pattern": "TypeError: Cannot create property '[^'\\\"`’]*' on string .+?",
+  "cause": "Se intentó cambiar algo de solo lectura o congelado. Caso visto: crear propiedad en texto.",
+  "fix": "Copie el objeto/valor y cambie la copia.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot create property 'x' on string 'abc'",
+  "provocado_con": "'use strict'; 'abc'.x = 1"
+ },
+ {
+  "pattern": "URIError: URI malformed",
+  "cause": "Código de carácter, forma o URI no válidos. Caso visto: decodeURIComponent inválido.",
+  "fix": "Revise el valor antes de convertirlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "URIError: URI malformed",
+  "provocado_con": "decodeURIComponent('%')"
+ },
+ {
+  "pattern": "RangeError: Invalid code point .+?",
+  "cause": "Código de carácter, forma o URI no válidos. Caso visto: fromCodePoint negativo.",
+  "fix": "Revise el valor antes de convertirlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid code point -1",
+  "provocado_con": "String.fromCodePoint(-1)"
+ },
+ {
+  "pattern": "RangeError: The normalization form should be one of NFC, NFD, NFKC, NFKD\\.",
+  "cause": "Código de carácter, forma o URI no válidos. Caso visto: normalize con forma inválida.",
+  "fix": "Revise el valor antes de convertirlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: The normalization form should be one of NFC, NFD, NFKC, NFKD.",
+  "provocado_con": "'abc'.normalize('X')"
+ },
+ {
+  "pattern": "TypeError: Currency code is required with currency style\\.",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: formato de moneda sin moneda.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Currency code is required with currency style.",
+  "provocado_con": "new Intl.NumberFormat('es', {style: 'currency'})"
+ },
+ {
+  "pattern": "TypeError: .+? called on null or undefined",
+  "cause": "Se pasó null/undefined/Symbol donde va un objeto o texto. Caso visto: map sobre null.",
+  "fix": "Compruebe el valor antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Array.prototype.map called on null or undefined",
+  "provocado_con": "Array.prototype.map.call(null, x => x)"
+ },
+ {
+  "pattern": "RangeError: Invalid typed array length: .+?",
+  "cause": "Largo de array negativo o enorme. Caso visto: Uint8Array negativo.",
+  "fix": "Use un entero entre 0 y 2^32-1.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid typed array length: -1",
+  "provocado_con": "new Uint8Array(-1)"
+ },
+ {
+  "pattern": "RangeError: Invalid array buffer length",
+  "cause": "Largo de array negativo o enorme. Caso visto: ArrayBuffer negativo.",
+  "fix": "Use un entero entre 0 y 2^32-1.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid array buffer length",
+  "provocado_con": "new ArrayBuffer(-1)"
+ },
+ {
+  "pattern": "ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor",
+  "cause": "Se usó this en una subclase antes de llamar super(). Caso visto: usar this antes de super.",
+  "fix": "Llame super() en la primera línea del constructor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor",
+  "provocado_con": "class A { constructor() { this.x; } } class B extends A { constructor() { this.y = 1; } } new B()"
+ },
+ {
+  "pattern": "TypeError: The comparison function must be either a function or undefined: .+?",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: sort con número.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: The comparison function must be either a function or undefined: 1",
+  "provocado_con": "[3, 1].sort(1)"
+ },
+ {
+  "pattern": "TypeError: Cannot create proxy with a non\\-object as target or handler",
+  "cause": "Se llamó un método con un objeto del tipo equivocado. Caso visto: Proxy sobre número.",
+  "fix": "Llame el método sobre el tipo correcto (Map, Set, Date...).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot create proxy with a non-object as target or handler",
+  "provocado_con": "new Proxy(1, {})"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply was called on \\d+, which is a number and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: Reflect.apply con número.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on 1, which is a number and not a function",
+  "provocado_con": "Reflect.apply(1)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call was called on \\d+, which is a number and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: call sobre número.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on 1, which is a number and not a function",
+  "provocado_con": "Function.prototype.call.call(1)"
+ },
+ {
+  "pattern": "TypeError: Spread syntax requires \\.\\.\\.iterable\\[Symbol\\.iterator\\] to be a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: spread de número.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function",
+  "provocado_con": "Math.max(...5)"
+ },
+ {
+  "pattern": "TypeError: Number\\.prototype\\.toString requires that 'this' be a Number",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: toString de número sobre texto.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Number.prototype.toString requires that 'this' be a Number",
+  "provocado_con": "Number.prototype.toString.call('x')"
+ },
+ {
+  "pattern": "TypeError: Symbol\\.prototype\\.toString requires that 'this' be a Symbol",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: Symbol.toString sobre número.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Symbol.prototype.toString requires that 'this' be a Symbol",
+  "provocado_con": "Symbol.prototype.toString.call(1)"
+ },
+ {
+  "pattern": "TypeError: Invalid value used as weak map key",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: WeakMap con clave número.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Invalid value used as weak map key",
+  "provocado_con": "new WeakMap().set(1, 1)"
+ },
+ {
+  "pattern": "TypeError: Invalid value used in weak set",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: WeakSet con número.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Invalid value used in weak set",
+  "provocado_con": "new WeakSet().add(1)"
+ },
+ {
+  "pattern": "TypeError: WeakRef: invalid target",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: WeakRef de número.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: WeakRef: invalid target",
+  "provocado_con": "new WeakRef(1)"
+ },
+ {
+  "pattern": "RangeError: Offset is outside the bounds of the DataView",
+  "cause": "Un número está fuera del rango permitido. Caso visto: DataView fuera de rango.",
+  "fix": "Revise los límites del argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Offset is outside the bounds of the DataView",
+  "provocado_con": "new DataView(new ArrayBuffer(1)).getInt32(0)"
+ },
+ {
+  "pattern": "RangeError: Invalid string length",
+  "cause": "repeat()/padStart() con número negativo o infinito. Caso visto: padStart infinito.",
+  "fix": "Use un entero >= 0 y razonable.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid string length",
+  "provocado_con": "'abc'.padStart(Infinity)"
+ },
+ {
+  "pattern": "Error: ENOENT: no such file or directory, open '[^'\\\"`’]*'",
+  "cause": "El archivo o carpeta no existe. Caso visto: leer archivo inexistente.",
+  "fix": "Compruebe la ruta con fs.existsSync().",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: ENOENT: no such file or directory, open 'no_existe.txt'",
+  "provocado_con": "require('fs').readFileSync('no_existe.txt')"
+ },
+ {
+  "pattern": "Error: EISDIR: illegal operation on a directory, read",
+  "cause": "Problema de ruta o permiso: carpeta/archivo equivocado, ya existe o sin permiso. Caso visto: leer una carpeta.",
+  "fix": "Revise la ruta y trabaje dentro de ~/waix.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: EISDIR: illegal operation on a directory, read",
+  "provocado_con": "require('fs').readFileSync('.')"
+ },
+ {
+  "pattern": "Error: EEXIST: file already exists, mkdir '[^'\\\"`’]*'",
+  "cause": "Problema de ruta o permiso: carpeta/archivo equivocado, ya existe o sin permiso. Caso visto: crear carpeta que ya existe.",
+  "fix": "Revise la ruta y trabaje dentro de ~/waix.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: EEXIST: file already exists, mkdir 'd'",
+  "provocado_con": "require('fs').mkdirSync('d'); require('fs').mkdirSync('d')"
+ },
+ {
+  "pattern": "Error: ENOENT: no such file or directory, scandir '[^'\\\"`’]*'",
+  "cause": "El archivo o carpeta no existe. Caso visto: listar carpeta inexistente.",
+  "fix": "Compruebe la ruta con fs.existsSync().",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: ENOENT: no such file or directory, scandir 'no_existe'",
+  "provocado_con": "require('fs').readdirSync('no_existe')"
+ },
+ {
+  "pattern": "Error: ENOTDIR: not a directory, scandir '[^'\\\"`’]*'",
+  "cause": "Problema de ruta o permiso: carpeta/archivo equivocado, ya existe o sin permiso. Caso visto: listar un archivo.",
+  "fix": "Revise la ruta y trabaje dentro de ~/waix.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: ENOTDIR: not a directory, scandir 'a.txt'",
+  "provocado_con": "require('fs').writeFileSync('a.txt', 'x'); require('fs').readdirSync('a.txt')"
+ },
+ {
+  "pattern": "TypeError: The \"[^'\\\"`’]*\" argument must be of type string\\. Received type number \\(\\d+\\)",
+  "cause": "Se pasó un tipo de argumento equivocado a una función de Node. Caso visto: path.join con número.",
+  "fix": "Revise el tipo que pide la función (string, Buffer, número).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: The \"path\" argument must be of type string. Received type number (1)",
+  "provocado_con": "require('path').join(1)"
+ },
+ {
+  "pattern": "TypeError: The \"[^'\\\"`’]*\" argument must be of type string or an instance of Buffer or URL\\. Received undefined",
+  "cause": "Se pasó un tipo de argumento equivocado a una función de Node. Caso visto: readFileSync sin ruta.",
+  "fix": "Revise el tipo que pide la función (string, Buffer, número).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined",
+  "provocado_con": "require('fs').readFileSync()"
+ },
+ {
+  "pattern": "Error: spawnSync comando_waix_inexistente ENOENT",
+  "cause": "El archivo o carpeta no existe. Caso visto: ejecutar comando inexistente.",
+  "fix": "Compruebe la ruta con fs.existsSync().",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: spawnSync comando_waix_inexistente ENOENT",
+  "provocado_con": "require('child_process').execFileSync('comando_waix_inexistente')"
+ },
+ {
+  "pattern": "AssertionError: Expected values to be strictly equal:",
+  "cause": "Error de JavaScript al ejecutar. Caso visto: assert que falla.",
+  "fix": "Lea el mensaje y la línea indicada.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "AssertionError: Expected values to be strictly equal:",
+  "provocado_con": "require('assert').strictEqual(1, 2)"
+ },
+ {
+  "pattern": "TypeError: Invalid URL",
+  "cause": "Valor no válido para esa función de Node. Caso visto: URL inválida.",
+  "fix": "Revise el valor que se pasa (URL, nombre de hash, datos).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Invalid URL",
+  "provocado_con": "new URL('no es url')"
+ },
+ {
+  "pattern": "RangeError: The value of \"[^'\\\"`’]*\" is out of range\\. It must be >= \\d+ \\&\\& <= \\d+\\. Received \\-\\d+",
+  "cause": "Un número está fuera del rango permitido. Caso visto: Buffer negativo.",
+  "fix": "Revise los límites del argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: The value of \"size\" is out of range. It must be >= 0 && <= 9007199254740991. Received -1",
+  "provocado_con": "Buffer.alloc(-1)"
+ },
+ {
+  "pattern": "TypeError: The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array\\-like Object\\. Received type number \\(\\d+\\)",
+  "cause": "Se pasó un tipo de argumento equivocado a una función de Node. Caso visto: Buffer.from de número.",
+  "fix": "Revise el tipo que pide la función (string, Buffer, número).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type number (1)",
+  "provocado_con": "Buffer.from(1)"
+ },
+ {
+  "pattern": "Error: Digest method not supported",
+  "cause": "Valor no válido para esa función de Node. Caso visto: hash inexistente.",
+  "fix": "Revise el valor que se pasa (URL, nombre de hash, datos).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: Digest method not supported",
+  "provocado_con": "require('crypto').createHash('md9')"
+ },
+ {
+  "pattern": "Error: incorrect header check",
+  "cause": "Valor no válido para esa función de Node. Caso visto: descomprimir datos inválidos.",
+  "fix": "Revise el valor que se pasa (URL, nombre de hash, datos).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: incorrect header check",
+  "provocado_con": "require('zlib').inflateSync(Buffer.from('xx'))"
+ },
+ {
+  "pattern": "TypeError: The \"[^'\\\"`’]*\" argument must be of type function\\. Received type number \\(\\d+\\)",
+  "cause": "Se pasó un tipo de argumento equivocado a una función de Node. Caso visto: promisify de número.",
+  "fix": "Revise el tipo que pide la función (string, Buffer, número).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: The \"original\" argument must be of type function. Received type number (1)",
+  "provocado_con": "require('util').promisify(1)"
+ },
+ {
+  "pattern": "Error: EACCES: permission denied, open '[^'\\\"`’]*'",
+  "cause": "Problema de ruta o permiso: carpeta/archivo equivocado, ya existe o sin permiso. Caso visto: leer archivo sin permiso.",
+  "fix": "Revise la ruta y trabaje dentro de ~/waix.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: EACCES: permission denied, open 't.txt'",
+  "provocado_con": "require('fs').writeFileSync('t.txt', 'x'); require('fs').chmodSync('t.txt', 0); require('fs').readFileSync('t.txt')"
+ },
+ {
+  "pattern": "TypeError: The \"[^'\\\"`’]*\" argument must be of type string or an instance of Buffer or URL\\. Received type number \\(\\d+\\.\\d+\\)",
+  "cause": "Se pasó un tipo de argumento equivocado a una función de Node. Caso visto: writeFileSync con número como ruta.",
+  "fix": "Revise el tipo que pide la función (string, Buffer, número).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: The \"path\" argument must be of type string or an instance of Buffer or URL. Received type number (1.5)",
+  "provocado_con": "require('fs').writeFileSync(1.5, 'x')"
+ },
+ {
+  "pattern": "TypeError: The \"[^'\\\"`’]*\" argument must be of type string or an instance of Buffer, TypedArray, or DataView\\. Received undefined",
+  "cause": "Se pasó un tipo de argumento equivocado a una función de Node. Caso visto: writeFileSync sin datos.",
+  "fix": "Revise el tipo que pide la función (string, Buffer, número).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined",
+  "provocado_con": "require('fs').writeFileSync('b.txt')"
+ },
+ {
+  "pattern": "TypeError: The argument '[^'\\\"`’]*' is invalid encoding\\. Received '[^'\\\"`’]*'",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: readFileSync con codificación inexistente.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: The argument 'encoding' is invalid encoding. Received 'utf-99'",
+  "provocado_con": "require('fs').readFileSync('c.txt', 'utf-99')"
+ },
+ {
+  "pattern": "TypeError: The \"[^'\\\"`’]*\" argument must be of type string\\. Received null",
+  "cause": "Se pasó un tipo de argumento equivocado a una función de Node. Caso visto: path.resolve con null.",
+  "fix": "Revise el tipo que pide la función (string, Buffer, número).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: The \"paths[0]\" argument must be of type string. Received null",
+  "provocado_con": "require('path').resolve(null)"
+ },
+ {
+  "pattern": "Error: ENOENT: no such file or directory, rename '[^'\\\"`’]*' \\-> '[^'\\\"`’]*'",
+  "cause": "El archivo o carpeta no existe. Caso visto: renombrar archivo inexistente.",
+  "fix": "Compruebe la ruta con fs.existsSync().",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: ENOENT: no such file or directory, rename 'no1' -> 'no2'",
+  "provocado_con": "require('fs').renameSync('no1', 'no2')"
+ },
+ {
+  "pattern": "Error: ENOENT: no such file or directory, copyfile '[^'\\\"`’]*' \\-> '[^'\\\"`’]*'",
+  "cause": "El archivo o carpeta no existe. Caso visto: copiar archivo inexistente.",
+  "fix": "Compruebe la ruta con fs.existsSync().",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: ENOENT: no such file or directory, copyfile 'no1' -> 'no2'",
+  "provocado_con": "require('fs').copyFileSync('no1', 'no2')"
+ },
+ {
+  "pattern": "Error: ENOENT: no such file or directory, stat '[^'\\\"`’]*'",
+  "cause": "El archivo o carpeta no existe. Caso visto: stat de algo inexistente.",
+  "fix": "Compruebe la ruta con fs.existsSync().",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: ENOENT: no such file or directory, stat 'no_existe'",
+  "provocado_con": "require('fs').statSync('no_existe')"
+ },
+ {
+  "pattern": "Error: ENOENT: no such file or directory, rmdir '[^'\\\"`’]*'",
+  "cause": "El archivo o carpeta no existe. Caso visto: rmdir de carpeta inexistente.",
+  "fix": "Compruebe la ruta con fs.existsSync().",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "Error: ENOENT: no such file or directory, rmdir 'no_existe'",
+  "provocado_con": "require('fs').rmdirSync('no_existe')"
+ },
+ {
+  "pattern": "RangeError: options\\.port should be >= \\d+ and < \\d+\\. Received type number \\(\\-\\d+\\)\\.",
+  "cause": "Un número está fuera del rango permitido. Caso visto: puerto negativo.",
+  "fix": "Revise los límites del argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: options.port should be >= 0 and < 65536. Received type number (-5).",
+  "provocado_con": "require('http').createServer().listen(-5)"
+ },
+ {
+  "pattern": "TypeError: Unknown encoding: nada",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: StringDecoder con codificación inexistente.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Unknown encoding: nada",
+  "provocado_con": "require('string_decoder').StringDecoder('nada')"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply .+? called on undefined, which is undefined and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Reflect.apply().",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on undefined, which is undefined and not a function",
+  "provocado_con": "Reflect.apply()"
+ },
+ {
+  "pattern": "TypeError: Constructor Intl\\.Locale requires 'new'",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Intl.Locale(undefined).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Constructor Intl.Locale requires 'new'",
+  "provocado_con": "Intl.Locale(undefined)"
+ },
+ {
+  "pattern": "TypeError: .+? is not an integer typed array\\.",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Atomics.add(null).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: null is not an integer typed array.",
+  "provocado_con": "Atomics.add(null)"
+ },
+ {
+  "pattern": "TypeError: Method .+? called on incompatible receiver .+?",
+  "cause": "Se llamó un método con un objeto del tipo equivocado. Caso visto: llamar DataView.prototype.setInt32 sobre 1n.",
+  "fix": "Llame el método sobre el tipo correcto (Map, Set, Date...).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Method DataView.prototype.setInt32 called on incompatible receiver 1",
+  "provocado_con": "DataView.prototype.setInt32.call(1n, -1)"
+ },
+ {
+  "pattern": "TypeError: .+? is not a Date object\\.",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Date.prototype.getUTCDate sobre 1.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: this is not a Date object.",
+  "provocado_con": "Date.prototype.getUTCDate.call(1, {})"
+ },
+ {
+  "pattern": "TypeError: BigInt\\.prototype\\.valueOf requires that 'this' be a BigInt",
+  "cause": "Conversión a BigInt no válida. Caso visto: llamar BigInt.prototype.valueOf sobre Symbol().",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: BigInt.prototype.valueOf requires that 'this' be a BigInt",
+  "provocado_con": "BigInt.prototype.valueOf.call(Symbol(), [])"
+ },
+ {
+  "pattern": "TypeError: Cannot convert a Symbol value to a number",
+  "cause": "Se pasó null/undefined/Symbol donde va un objeto o texto. Caso visto: llamar String.fromCharCode(Symbol()).",
+  "fix": "Compruebe el valor antes de usarlo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot convert a Symbol value to a number",
+  "provocado_con": "String.fromCharCode(Symbol())"
+ },
+ {
+  "pattern": "TypeError: Constructor Intl\\.DurationFormat requires 'new'",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Intl.DurationFormat(1).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Constructor Intl.DurationFormat requires 'new'",
+  "provocado_con": "Intl.DurationFormat(1)"
+ },
+ {
+  "pattern": "TypeError: input argument must be a string",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Uint8Array.fromBase64().",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: input argument must be a string",
+  "provocado_con": "Uint8Array.fromBase64()"
+ },
+ {
+  "pattern": "TypeError: Cannot convert a BigInt value to a number",
+  "cause": "Conversión a BigInt no válida. Caso visto: llamar BigInt.asIntN(1n).",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot convert a BigInt value to a number",
+  "provocado_con": "BigInt.asIntN(1n)"
+ },
+ {
+  "pattern": "TypeError: Cannot convert .+? to a BigInt",
+  "cause": "Conversión a BigInt no válida. Caso visto: llamar BigInt.asIntN('x').",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot convert undefined to a BigInt",
+  "provocado_con": "BigInt.asIntN('x')"
+ },
+ {
+  "pattern": "TypeError: BigInt\\.prototype\\.toLocaleString requires that 'this' be a BigInt",
+  "cause": "Conversión a BigInt no válida. Caso visto: llamar BigInt.prototype.toLocaleString sobre Symbol().",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: BigInt.prototype.toLocaleString requires that 'this' be a BigInt",
+  "provocado_con": "BigInt.prototype.toLocaleString.call(Symbol(), Symbol())"
+ },
+ {
+  "pattern": "TypeError: Number\\.prototype\\.valueOf requires that 'this' be a Number",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Number.prototype.valueOf sobre [].",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Number.prototype.valueOf requires that 'this' be a Number",
+  "provocado_con": "Number.prototype.valueOf.call([], [])"
+ },
+ {
+  "pattern": "TypeError: Constructor Intl\\.RelativeTimeFormat requires 'new'",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Intl.RelativeTimeFormat().",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Constructor Intl.RelativeTimeFormat requires 'new'",
+  "provocado_con": "Intl.RelativeTimeFormat()"
+ },
+ {
+  "pattern": "TypeError: Constructor Intl\\.ListFormat requires 'new'",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Intl.ListFormat('x').",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Constructor Intl.ListFormat requires 'new'",
+  "provocado_con": "Intl.ListFormat('x')"
+ },
+ {
+  "pattern": "TypeError: Object\\.prototype\\.__defineSetter__: Expecting function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Object.prototype.__defineSetter__ sobre {}.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Object.prototype.__defineSetter__: Expecting function",
+  "provocado_con": "Object.prototype.__defineSetter__.call({}, NaN)"
+ },
+ {
+  "pattern": "TypeError: Number\\.prototype\\.toFixed requires that 'this' be a Number",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Number.prototype.toFixed sobre null.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Number.prototype.toFixed requires that 'this' be a Number",
+  "provocado_con": "Number.prototype.toFixed.call(null, -1)"
+ },
+ {
+  "pattern": "TypeError: .+? is not a symbol",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Symbol.keyFor([]).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: [object Array] is not a symbol",
+  "provocado_con": "Symbol.keyFor([])"
+ },
+ {
+  "pattern": "TypeError: .+? is not an int\\d+ or BigInt\\d+ typed array\\.",
+  "cause": "Conversión a BigInt no válida. Caso visto: llamar Atomics.waitAsync(NaN).",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: NaN is not an int32 or BigInt64 typed array.",
+  "provocado_con": "Atomics.waitAsync(NaN)"
+ },
+ {
+  "pattern": "TypeError: Number\\.prototype\\.toPrecision requires that 'this' be a Number",
+  "cause": "Argumento numérico fuera de rango (toFixed, toString, toPrecision). Caso visto: llamar Number.prototype.toPrecision sobre 1n.",
+  "fix": "Revise el rango permitido del argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Number.prototype.toPrecision requires that 'this' be a Number",
+  "provocado_con": "Number.prototype.toPrecision.call(1n, NaN)"
+ },
+ {
+  "pattern": "TypeError: Constructor Intl\\.Segmenter requires 'new'",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Intl.Segmenter().",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Constructor Intl.Segmenter requires 'new'",
+  "provocado_con": "Intl.Segmenter()"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply was called on x, which is a string and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.apply sobre 'x'.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on x, which is a string and not a function",
+  "provocado_con": "Function.prototype.apply.call('x', -1)"
+ },
+ {
+  "pattern": "TypeError: Boolean\\.prototype\\.toString requires that 'this' be a Boolean",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Boolean.prototype.toString sobre 1n.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Boolean.prototype.toString requires that 'this' be a Boolean",
+  "provocado_con": "Boolean.prototype.toString.call(1n, 1n)"
+ },
+ {
+  "pattern": "TypeError: invalid_argument",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Error.captureStackTrace(null).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: invalid_argument",
+  "provocado_con": "Error.captureStackTrace(null)"
+ },
+ {
+  "pattern": "TypeError: String\\.prototype\\.toString requires that 'this' be a String",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar String.prototype.toString sobre -1.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: String.prototype.toString requires that 'this' be a String",
+  "provocado_con": "String.prototype.toString.call(-1, [])"
+ },
+ {
+  "pattern": "TypeError: Number\\.prototype\\.toExponential requires that 'this' be a Number",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Number.prototype.toExponential sobre [].",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Number.prototype.toExponential requires that 'this' be a Number",
+  "provocado_con": "Number.prototype.toExponential.call([], -1)"
+ },
+ {
+  "pattern": "TypeError: String\\.prototype\\.valueOf requires that 'this' be a String",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar String.prototype.valueOf sobre [].",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: String.prototype.valueOf requires that 'this' be a String",
+  "provocado_con": "String.prototype.valueOf.call([], undefined)"
+ },
+ {
+  "pattern": "RangeError: Invalid key : .+?",
+  "cause": "Un número está fuera del rango permitido. Caso visto: llamar Intl.supportedValuesOf(null).",
+  "fix": "Revise los límites del argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid key : null",
+  "provocado_con": "Intl.supportedValuesOf(null)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply .+? called on null, which is null and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Reflect.apply(null).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on null, which is null and not a function",
+  "provocado_con": "Reflect.apply(null)"
+ },
+ {
+  "pattern": "TypeError: Boolean\\.prototype\\.valueOf requires that 'this' be a Boolean",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Boolean.prototype.valueOf sobre [].",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Boolean.prototype.valueOf requires that 'this' be a Boolean",
+  "provocado_con": "Boolean.prototype.valueOf.call([], [])"
+ },
+ {
+  "pattern": "TypeError: Number\\.prototype\\.toLocaleString requires that 'this' be a Number",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Number.prototype.toLocaleString sobre undefined.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Number.prototype.toLocaleString requires that 'this' be a Number",
+  "provocado_con": "Number.prototype.toLocaleString.call(undefined, NaN)"
+ },
+ {
+  "pattern": "TypeError: Object\\.prototype\\.__defineGetter__: Expecting function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Object.prototype.__defineGetter__ sobre -1.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Object.prototype.__defineGetter__: Expecting function",
+  "provocado_con": "Object.prototype.__defineGetter__.call(-1, {})"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call was called on x, which is a string and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.call sobre 'x'.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on x, which is a string and not a function",
+  "provocado_con": "Function.prototype.call.call('x', 1)"
+ },
+ {
+  "pattern": "TypeError: Constructor Intl\\.DisplayNames requires 'new'",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Intl.DisplayNames().",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Constructor Intl.DisplayNames requires 'new'",
+  "provocado_con": "Intl.DisplayNames()"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.toString requires that 'this' be a Function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.toString sobre undefined.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.toString requires that 'this' be a Function",
+  "provocado_con": "Function.prototype.toString.call(undefined, {})"
+ },
+ {
+  "pattern": "TypeError: Symbol\\.prototype\\.valueOf requires that 'this' be a Symbol",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Symbol.prototype.valueOf sobre 1n.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Symbol.prototype.valueOf requires that 'this' be a Symbol",
+  "provocado_con": "Symbol.prototype.valueOf.call(1n, 'x')"
+ },
+ {
+  "pattern": "TypeError: BigInt\\.prototype\\.toString requires that 'this' be a BigInt",
+  "cause": "Conversión a BigInt no válida. Caso visto: llamar BigInt.prototype.toString sobre 'x'.",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: BigInt.prototype.toString requires that 'this' be a BigInt",
+  "provocado_con": "BigInt.prototype.toString.call('x', 1)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply was called on Symbol\\(\\), which is a symbol and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Reflect.apply(Symbol()).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on Symbol(), which is a symbol and not a function",
+  "provocado_con": "Reflect.apply(Symbol())"
+ },
+ {
+  "pattern": "TypeError: Constructor Intl\\.PluralRules requires 'new'",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Intl.PluralRules().",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Constructor Intl.PluralRules requires 'new'",
+  "provocado_con": "Intl.PluralRules()"
+ },
+ {
+  "pattern": "TypeError: Atomics\\.pause argument must be undefined or an integer",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Atomics.pause(NaN).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Atomics.pause argument must be undefined or an integer",
+  "provocado_con": "Atomics.pause(NaN)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply was called on \\-\\d+, which is a number and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Reflect.apply(-1).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on -1, which is a number and not a function",
+  "provocado_con": "Reflect.apply(-1)"
+ },
+ {
+  "pattern": "TypeError: Bind must be called on a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.bind sobre NaN.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Bind must be called on a function",
+  "provocado_con": "Function.prototype.bind.call(NaN, 1)"
+ },
+ {
+  "pattern": "TypeError: Property description must be an object: .+?",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Object.defineProperty([]).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Property description must be an object: undefined",
+  "provocado_con": "Object.defineProperty([])"
+ },
+ {
+  "pattern": "TypeError: Cannot delete property '[^'\\\"`’]*' of \\[object String\\]",
+  "cause": "Se intentó cambiar algo de solo lectura o congelado. Caso visto: llamar Array.prototype.pop sobre 'x'.",
+  "fix": "Copie el objeto/valor y cambie la copia.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Cannot delete property '0' of [object String]",
+  "provocado_con": "Array.prototype.pop.call('x', {})"
+ },
+ {
+  "pattern": "RangeError: Invalid index : .+?",
+  "cause": "Un número está fuera del rango permitido. Caso visto: llamar Array.prototype.with sobre NaN.",
+  "fix": "Revise los límites del argumento.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid index : -1",
+  "provocado_con": "Array.prototype.with.call(NaN, -1)"
+ },
+ {
+  "pattern": "TypeError: Do not know how to serialize a BigInt",
+  "cause": "Conversión a BigInt no válida. Caso visto: llamar JSON.stringify(1n).",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Do not know how to serialize a BigInt",
+  "provocado_con": "JSON.stringify(1n)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply was called on \\#<Object>, which is an object and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.apply sobre {}.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on #<Object>, which is an object and not a function",
+  "provocado_con": "Function.prototype.apply.call({}, NaN)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply was called on NaN, which is a number and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Reflect.apply(NaN).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 28/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on NaN, which is a number and not a function",
+  "provocado_con": "Reflect.apply(NaN)"
+ },
+ {
+  "pattern": "RangeError: Invalid language tag: .+?",
+  "cause": "Un número está fuera del rango permitido. Caso visto: llamar Intl.DateTimeFormat('x').",
+  "fix": "Revise los límites del argumento.",
+  "probado": "pixel: provocado 28/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid language tag: x",
+  "provocado_con": "Intl.DateTimeFormat('x')"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call was called on \\[object Array\\], which is an object and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.call sobre [].",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 28/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on [object Array], which is an object and not a function",
+  "provocado_con": "Function.prototype.call.call([], -1)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call .+? called on null, which is null and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.call sobre null.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 28/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on null, which is null and not a function",
+  "provocado_con": "Function.prototype.call.call(null, [])"
+ },
+ {
+  "pattern": "RangeError: Invalid key :",
+  "cause": "Un número está fuera del rango permitido. Caso visto: llamar Intl.supportedValuesOf([]).",
+  "fix": "Revise los límites del argumento.",
+  "probado": "pixel: provocado 28/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid key :",
+  "provocado_con": "Intl.supportedValuesOf([])"
+ },
+ {
+  "pattern": "RangeError: Invalid value: not \\(convertible to\\) a safe integer",
+  "cause": "Un número está fuera del rango permitido. Caso visto: llamar BigInt.asUintN(-1).",
+  "fix": "Revise los límites del argumento.",
+  "probado": "pixel: provocado 28/11 (provocar_errores)",
+  "mensaje_real": "RangeError: Invalid value: not (convertible to) a safe integer",
+  "provocado_con": "BigInt.asUintN(-1)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply was called on \\d+, which is a bigint and not a function",
+  "cause": "Conversión a BigInt no válida. Caso visto: llamar Function.prototype.apply sobre 1n.",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 29/11 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on 1, which is a bigint and not a function",
+  "provocado_con": "Function.prototype.apply.call(1n, 1)"
+ },
+ {
+  "pattern": "Node\\.js\\ v26\\.3\\.1",
+  "cause": "Node.js v26.3.1",
+  "fix": "html.split('<pre').join(B+'<pre') hace todo de una vez.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA\\ <button\\ class=\"btnCopiar\">Copiar</button>B'\\ esperado='OK",
+  "cause": "FALLA <button class=\"btnCopiar\">Copiar</button>B' esperado='OK",
+  "fix": "No olvides module.exports al final.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA\\ x<pre>1</pre>y<pre>2</pre>'\\ esperado='OK",
+  "cause": "FALLA x<pre>1</pre>y<pre>2</pre>' esperado='OK",
+  "fix": "No olvides module.exports al final.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "return\\ <button\\ class=\"btnCopiar\">Copiar</button>'\\ esperado='OK",
+  "cause": "return <button class=\"btnCopiar\">Copiar</button>' esperado='OK",
+  "fix": "No olvides module.exports al final.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA\\ <button\\ class=\"btnCopiar\">Copiar</button>x<pre>1</pre>y<pre>2</pre>'\\ esper",
+  "cause": "FALLA <button class=\"btnCopiar\">Copiar</button>x<pre>1</pre>y<pre>2</pre>' esperado='OK",
+  "fix": "No olvides module.exports al final.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA\\ undefined'\\ esperado='OK",
+  "cause": "FALLA undefined' esperado='OK",
+  "fix": "No olvides module.exports al final.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA\\ x<<button\\ class=\"btnCopiar\">Copiar</button>>1</pre>y<<button\\ class=\"btnCop",
+  "cause": "FALLA x<<button class=\"btnCopiar\">Copiar</button>>1</pre>y<<button class=\"btnCopiar\">Copiar</button>>2</pre>' esperado='OK",
+  "fix": "No olvides module.exports al final.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA\\ <button\\ class=\"btnCopiar\">Copiar</button></pre>'\\ esperado='OK",
+  "cause": "FALLA <button class=\"btnCopiar\">Copiar</button></pre>' esperado='OK",
+  "fix": "No olvides module.exports al final.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA\\ <button\\ class=\"btnCopiar\">Copiar</button>'\\ esperado='OK",
+  "cause": "FALLA <button class=\"btnCopiar\">Copiar</button>' esperado='OK",
+  "fix": "No olvides module.exports al final.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "error=\"\\[eval\\]:1",
+  "cause": "salida='' esperado='OK' error=\"[eval]:1",
+  "fix": "Usa .replace con /&lt;/g y así para cada uno.",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA:\\ falta\\ function\\ textoACopiar'\\ esperado='OK",
+  "cause": "FALLA: falta function textoACopiar' esperado='OK",
+  "fix": "Esc.6 boton_copiar_codigo paso2: el check ahora dice claro si falta textoACopiar. No reescribas el archivo. Usá reemplazar_bloque sobre el module.exports para A",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA\\ No\\ se\\ pudo\\ copiar\\|No\\ se\\ pudo\\ copiar'\\ esperado='OK",
+  "cause": "FALLA No se pudo copiar|No se pudo copiar' esperado='OK",
+  "fix": "Esc.1 boton_copiar_codigo paso3: el archivo quedó mal. 1) textoACopiar NO debe ser async ni agregar el botón B: solo los 5 replace (&amp; al final) y return del",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "FALLA:\\ falta\\ function\\ copiar'\\ esperado='OK",
+  "cause": "FALLA: falta function copiar' esperado='OK",
+  "fix": "Esc.9 boton_copiar_codigo paso3: el check ahora dice «FALLA: falta function copiar» si no exportás copiar. No pegues código de otras prácticas. Escribí el archi",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "error=\"\\~/waix/work/proyecto_boton_copiar_codigo/copiar_codigo\\.js:1",
+  "cause": "salida='' esperado='OK' error=\"~/waix/work/proyecto_boton_copiar_codigo/copiar_codigo.js:1",
+  "fix": "Esc.12: restauré la base desde copiar_codigo.js.aprobado_paso2 (conBotonCopiar+textoACopiar). Ahora SOLO agregá function copiar(texto,avisar){...} y module.expo",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "Error:\\ ENOENT:\\ \\[…\\]\\ js/loader:1619:12\\)",
+  "cause": "Error: ENOENT: […] js/loader:1619:12)",
+  "fix": "Esc.12: restauré la base desde copiar_codigo.js.aprobado_paso2 (conBotonCopiar+textoACopiar). Ahora SOLO agregá function copiar(texto,avisar){...} y module.expo",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "error=\"\\~/waix/work/proyecto_boton_copiar_codigo/copiar_codigo\\.js:2",
+  "cause": "salida='' esperado='OK' error=\"~/waix/work/proyecto_boton_copiar_codigo/copiar_codigo.js:2",
+  "fix": "Esc.12: restauré la base desde copiar_codigo.js.aprobado_paso2 (conBotonCopiar+textoACopiar). Ahora SOLO agregá function copiar(texto,avisar){...} y module.expo",
+  "probado": "aprendido 29/11"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.apply was called on \\[object Array\\], which is an object and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Reflect.apply([]).",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 04/12 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.apply was called on [object Array], which is an object and not a function",
+  "provocado_con": "Reflect.apply([])"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call was called on \\-\\d+, which is a number and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.call sobre -1.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 04/12 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on -1, which is a number and not a function",
+  "provocado_con": "Function.prototype.call.call(-1, -1)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call was called on Symbol\\(\\), which is a symbol and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.call sobre Symbol().",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 04/12 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on Symbol(), which is a symbol and not a function",
+  "provocado_con": "Function.prototype.call.call(Symbol(), {})"
+ },
+ {
+  "pattern": "ReferenceError:\\ co\\ \\[…\\]\\ e\\ \\(node:internal/modules/cjs/loader:1619:12\\)",
+  "cause": "ReferenceError: co […] e (node:internal/modules/cjs/loader:1619:12)",
+  "fix": "Esc.13 boton_copiar_codigo_3: ReferenceError: co […] e (node:internal/modules/cjs/loader:1619:12). Revisá el check; corregí solo lo que falla.",
+  "probado": "aprendido 04/12"
+ },
+ {
+  "pattern": "FALLA\\ got\\ No\\ se\\ pudo\\ copiar\\|No\\ se\\ pudo\\ copiar\\ g=undefined'\\ esperado='OK",
+  "cause": "FALLA got No se pudo copiar|No se pudo copiar g=undefined' esperado='OK",
+  "fix": "Esc.15: NO reemplaces el archivo entero. Abrí copiar_codigo.js (ya tiene conBotonCopiar+textoACopiar), PEGÁ al final function copiar(texto,avisar){navigator.cli",
+  "probado": "aprendido 04/12"
+ },
+ {
+  "pattern": "error=\"\\~/waix/work/proyecto_boton_copiar_codigo/copiar_codigo\\.js:5",
+  "cause": "salida='' esperado='OK' error=\"~/waix/work/proyecto_boton_copiar_codigo/copiar_codigo.js:5",
+  "fix": "Esc.20: FALLA got No se pudo copiar|No se pudo copiar g=undefined' esperado='OK. Base limpia: APPEND solo function copiar + exports.",
+  "probado": "aprendido 05/12"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call was called on \\d+, which is a bigint and not a function",
+  "cause": "Conversión a BigInt no válida. Caso visto: llamar Function.prototype.call sobre 1n.",
+  "fix": "BigInt solo acepta enteros.",
+  "probado": "pixel: provocado 05/12 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on 1, which is a bigint and not a function",
+  "provocado_con": "Function.prototype.call.call(1n, NaN)"
+ },
+ {
+  "pattern": "Error:\\ Cannot\\ find\\ module\\ 'cursor",
+  "cause": "Error: Cannot find module 'cursor",
+  "fix": "Esc.21: casi. Falló: avisaste 'No se pudo copiar' y g=undefined (no llamaste writeText / exports rotos). Base restaurada. APPEND exactamente:\nfunction copiar(te",
+  "probado": "aprendido 05/12"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call was called on NaN, which is a number and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.call sobre NaN.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 06/12 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on NaN, which is a number and not a function",
+  "provocado_con": "Function.prototype.call.call(NaN, Symbol())"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call was called on \\#<Object>, which is an object and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.call sobre {}.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 07/12 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on #<Object>, which is an object and not a function",
+  "provocado_con": "Function.prototype.call.call({}, null)"
+ },
+ {
+  "pattern": "TypeError: Function\\.prototype\\.call .+? called on undefined, which is undefined and not a function",
+  "cause": "Tipo de valor equivocado para esa operación. Caso visto: llamar Function.prototype.call sobre undefined.",
+  "fix": "Revise con typeof qué tipo tiene el valor.",
+  "probado": "pixel: provocado 08/12 (provocar_errores)",
+  "mensaje_real": "TypeError: Function.prototype.call was called on undefined, which is undefined and not a function",
+  "provocado_con": "Function.prototype.call.call(undefined, Symbol())"
+ }
+]

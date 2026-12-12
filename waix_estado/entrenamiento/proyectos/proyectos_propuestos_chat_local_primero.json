@@ -1,0 +1,57 @@
+{
+ "slug": "proyectos_propuestos_chat_local_primero",
+ "nombre": "proyectos_propuestos_chat_local_primero",
+ "pedido": "Pedido del usuario 14/11 13:29: Implementa ya los 4 proyectos propuestos: chat_local_primero, reserva_cupo_urgencias, prioridad_pendientes y backstage_completo. El dueño dio OK. Si .ultimo_aprobado está viejo frente al live, no pises waix-api.py; avisa.",
+ "estado": "archivado",
+ "prioridad": 2,
+ "urgente": false,
+ "creado": 1794673761.0923884,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Crea proyectos_propuestos_chat_local_primero.py con run(texto): recibe la petición en texto, devuelve un dict {'ok': True, 'eco': texto.strip()[:120]}. Nunca lances excepción ni uses red.",
+   "archivo": "proyectos_propuestos_chat_local_primero.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import proyectos_propuestos_chat_local_primero as M;print(M.run('  hola  ')['ok'], M.run('  hola  ')['eco'])",
+    "esperado": "True hola"
+   },
+   "contexto": "Manual arquitectura_proyectos.md. Similares: ahorro_bateria, aprender_de_verdad, auto_implementar. COPIA+.bak; no crear ok_implementar. Pedido del usuario: Implementa ya los 4 proyectos propuestos: chat_local_primero, reserva_cupo_urgencias, prioridad_pendientes y backstage_completo. El dueño dio OK. Si .ultimo_aprobado está viejo frente al live, no pises waix-api.py; avisa.",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  },
+  {
+   "id": 2,
+   "tarea": "Agrega a proyectos_propuestos_chat_local_primero.py una prueba de borde: run('') devuelve {'ok': False, 'eco': ''}.",
+   "archivo": "proyectos_propuestos_chat_local_primero.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import proyectos_propuestos_chat_local_primero as M;print(M.run('')['ok'], M.run('')['eco']=='')",
+    "esperado": "False True"
+   },
+   "contexto": "Manual arquitectura_proyectos.md. Similares: ahorro_bateria, aprender_de_verdad, auto_implementar. COPIA+.bak; no crear ok_implementar. Pedido del usuario: Implementa ya los 4 proyectos propuestos: chat_local_primero, reserva_cupo_urgencias, prioridad_pendientes y backstage_completo. El dueño dio OK. Si .ultimo_aprobado está viejo frente al live, no pises waix-api.py; avisa.",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  }
+ ],
+ "copiar": [],
+ "destino": [],
+ "nota_diseno": "Diseño local (investigar.disenar). Analogía del virus: no reescribir el núcleo; no crear ok_implementar.",
+ "ult_t": 0,
+ "diseno": {
+  "fuente": "local",
+  "consultas_nube": 0,
+  "t": 1794673761.1011403
+ },
+ "nota_cierre": "archivado por mentor 14/11: pedido era implementar los 4 propuesto existentes, no crear proyecto nuevo",
+ "saltar": true,
+ "pausa": true
+}

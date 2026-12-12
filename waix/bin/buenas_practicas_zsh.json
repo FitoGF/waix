@@ -1,0 +1,47 @@
+[
+ {
+  "name": "verificar sintaxis",
+  "module": "buenas_practicas_zsh",
+  "args": "scripts zsh",
+  "does": "Comprobar con zsh -n script.zsh. Las mismas reglas que bash: comillas en variables, >> para agregar, nunca rm sin OK.",
+  "example": "zsh -n arreglo.zsh && echo OK",
+  "keywords": [
+   "sintaxis",
+   "zsh -n",
+   "verificar",
+   "script"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "comillas y agregar",
+  "module": "buenas_practicas_zsh",
+  "args": "variables y archivos",
+  "does": "Igual que bash: \"$var\" con comillas; >> para agregar al final (un solo > borra). No rm/pkill -f; matar solo por PID exacto; .bak antes de editar.",
+  "example": "echo \"ok\" >> \"$HOME/waix/work/nota.txt\"",
+  "keywords": [
+   "comillas",
+   "variable",
+   "agregar",
+   "borrar",
+   "zsh",
+   "bak"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026"
+ },
+ {
+  "name": "cortar si falla",
+  "module": "buenas_practicas_zsh",
+  "args": "scripts",
+  "does": "Usar set -e o && para no seguir después de un fallo. Comprobar con zsh -n antes de ejecutar.",
+  "example": "zsh -n script.zsh && zsh script.zsh",
+  "keywords": [
+   "set",
+   "falla",
+   "verificar",
+   "zsh",
+   "script"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026"
+ }
+]

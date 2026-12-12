@@ -1,0 +1,1339 @@
+[
+ {
+  "nombre": "funcion",
+  "lenguaje": "python",
+  "descripcion": "Define una función con nombre, argumentos y cuerpo.",
+  "plantilla": "def {{nombre}}({{args}}):\n    {{cuerpo}}",
+  "parametros": {
+   "nombre": {
+    "tipo": "codigo",
+    "defecto": "f",
+    "ayuda": "nombre de la función"
+   },
+   "args": {
+    "tipo": "codigo",
+    "defecto": "",
+    "ayuda": "argumentos separados por coma"
+   },
+   "cuerpo": {
+    "tipo": "codigo",
+    "defecto": "pass",
+    "ayuda": "líneas del cuerpo (o un plano)"
+   }
+  },
+  "palabras": [
+   "funcion",
+   "función",
+   "def",
+   "definir"
+  ],
+  "prueba": {
+   "params": {
+    "nombre": "doble",
+    "args": "x",
+    "cuerpo": "return x * 2"
+   },
+   "despues": "print(doble(4))",
+   "esperado": "8"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "si_sino",
+  "lenguaje": "python",
+  "descripcion": "Decide: si la condición se cumple hace una cosa, si no otra.",
+  "plantilla": "if {{condicion}}:\n    {{entonces}}\nelse:\n    {{sino}}",
+  "parametros": {
+   "condicion": {
+    "tipo": "codigo",
+    "defecto": "True",
+    "ayuda": "condición en Python"
+   },
+   "entonces": {
+    "tipo": "codigo",
+    "defecto": "pass",
+    "ayuda": "si se cumple"
+   },
+   "sino": {
+    "tipo": "codigo",
+    "defecto": "pass",
+    "ayuda": "si no se cumple"
+   }
+  },
+  "palabras": [
+   "si",
+   "sino",
+   "if",
+   "else",
+   "condicion",
+   "condición"
+  ],
+  "prueba": {
+   "antes": "x = 5",
+   "params": {
+    "condicion": "x > 3",
+    "entonces": "print('grande')",
+    "sino": "print('chico')"
+   },
+   "esperado": "grande"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "repetir_for",
+  "lenguaje": "python",
+  "descripcion": "Repite el cuerpo para cada elemento de una lista o rango.",
+  "plantilla": "for {{var}} in {{iterable}}:\n    {{cuerpo}}",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "x",
+    "ayuda": "variable de cada vuelta"
+   },
+   "iterable": {
+    "tipo": "codigo",
+    "defecto": "range(3)",
+    "ayuda": "lista, rango o texto"
+   },
+   "cuerpo": {
+    "tipo": "codigo",
+    "defecto": "print(x)",
+    "ayuda": "qué hacer en cada vuelta"
+   }
+  },
+  "palabras": [
+   "repetir",
+   "repite",
+   "for",
+   "cada",
+   "recorrer",
+   "recorre",
+   "bucle"
+  ],
+  "prueba": {
+   "params": {
+    "var": "i",
+    "iterable": "range(3)",
+    "cuerpo": "print(i)"
+   },
+   "esperado": "0\n1\n2"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "repetir_while",
+  "lenguaje": "python",
+  "descripcion": "Repite el cuerpo mientras la condición se cumpla (cuida que termine).",
+  "plantilla": "while {{condicion}}:\n    {{cuerpo}}",
+  "parametros": {
+   "condicion": {
+    "tipo": "codigo",
+    "defecto": "False",
+    "ayuda": "condición que en algún momento debe ser falsa"
+   },
+   "cuerpo": {
+    "tipo": "codigo",
+    "defecto": "pass",
+    "ayuda": "qué hacer en cada vuelta"
+   }
+  },
+  "palabras": [
+   "repetir",
+   "while",
+   "mientras",
+   "bucle"
+  ],
+  "prueba": {
+   "antes": "n = 3",
+   "params": {
+    "condicion": "n > 0",
+    "cuerpo": "print(n)\nn -= 1"
+   },
+   "esperado": "3\n2\n1"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "leer_archivo",
+  "lenguaje": "python",
+  "descripcion": "Lee un archivo de texto completo y lo guarda en una variable.",
+  "plantilla": "with open({{ruta}}, encoding='utf-8') as _f:\n    {{var}} = _f.read()",
+  "parametros": {
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.txt",
+    "ayuda": "ruta del archivo"
+   },
+   "var": {
+    "tipo": "codigo",
+    "defecto": "texto",
+    "ayuda": "variable donde queda el contenido"
+   }
+  },
+  "palabras": [
+   "leer",
+   "lee",
+   "lea",
+   "archivo",
+   "abrir",
+   "open",
+   "read",
+   "contenido"
+  ],
+  "prueba": {
+   "antes": "open('_t.txt', 'w').write('hola waix')",
+   "params": {
+    "ruta": "_t.txt",
+    "var": "texto"
+   },
+   "despues": "print(texto)",
+   "esperado": "hola waix"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "guardar_archivo",
+  "lenguaje": "python",
+  "descripcion": "Escribe un texto en un archivo (lo reemplaza).",
+  "plantilla": "with open({{ruta}}, 'w', encoding='utf-8') as _f:\n    _f.write({{contenido}})",
+  "parametros": {
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "salida.txt",
+    "ayuda": "ruta del archivo"
+   },
+   "contenido": {
+    "tipo": "codigo",
+    "defecto": "texto",
+    "ayuda": "expresión de texto a guardar"
+   }
+  },
+  "palabras": [
+   "guardar",
+   "guarda",
+   "escribir",
+   "archivo",
+   "write",
+   "salvar"
+  ],
+  "prueba": {
+   "params": {
+    "ruta": "_s.txt",
+    "contenido": "'guardado ok'"
+   },
+   "despues": "print(open('_s.txt').read())",
+   "esperado": "guardado ok"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "lista",
+  "lenguaje": "python",
+  "descripcion": "Crea una lista con elementos.",
+  "plantilla": "{{var}} = [{{elementos}}]",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "datos",
+    "ayuda": "nombre de la lista"
+   },
+   "elementos": {
+    "tipo": "codigo",
+    "defecto": "",
+    "ayuda": "elementos separados por coma"
+   }
+  },
+  "palabras": [
+   "lista",
+   "list",
+   "elementos",
+   "arreglo",
+   "numeros",
+   "números"
+  ],
+  "prueba": {
+   "params": {
+    "var": "nums",
+    "elementos": "3, 1, 2"
+   },
+   "despues": "print(sorted(nums))",
+   "esperado": "[1, 2, 3]"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "diccionario",
+  "lenguaje": "python",
+  "descripcion": "Crea un diccionario clave: valor.",
+  "plantilla": "{{var}} = {{{pares}}}",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "d",
+    "ayuda": "nombre del diccionario"
+   },
+   "pares": {
+    "tipo": "codigo",
+    "defecto": "",
+    "ayuda": "pares 'clave': valor separados por coma"
+   }
+  },
+  "palabras": [
+   "diccionario",
+   "dict",
+   "clave",
+   "valor"
+  ],
+  "prueba": {
+   "params": {
+    "var": "edad",
+    "pares": "'ana': 30, 'luis': 25"
+   },
+   "despues": "print(edad['luis'])",
+   "esperado": "25"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "mostrar",
+  "lenguaje": "python",
+  "descripcion": "Muestra un resultado en pantalla.",
+  "plantilla": "print({{valor}})",
+  "parametros": {
+   "valor": {
+    "tipo": "codigo",
+    "defecto": "resultado",
+    "ayuda": "expresión a mostrar"
+   }
+  },
+  "palabras": [
+   "mostrar",
+   "muestra",
+   "muestre",
+   "imprimir",
+   "imprime",
+   "print",
+   "resultado",
+   "pantalla"
+  ],
+  "prueba": {
+   "antes": "total = 7",
+   "params": {
+    "valor": "f'total: {total}'"
+   },
+   "esperado": "total: 7"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "probar_atrapar",
+  "lenguaje": "python",
+  "descripcion": "Intenta algo y, si da cierto error, hace otra cosa en vez de romperse (try/except).",
+  "plantilla": "try:\n    {{intento}}\nexcept {{error}} as e:\n    {{si_falla}}",
+  "parametros": {
+   "intento": {
+    "tipo": "codigo",
+    "defecto": "pass",
+    "ayuda": "lo que puede fallar"
+   },
+   "error": {
+    "tipo": "codigo",
+    "defecto": "Exception",
+    "ayuda": "tipo de error a atrapar, p. ej. ValueError"
+   },
+   "si_falla": {
+    "tipo": "codigo",
+    "defecto": "print(e)",
+    "ayuda": "qué hacer si falla"
+   }
+  },
+  "palabras": [
+   "probar",
+   "atrapar",
+   "try",
+   "except",
+   "error",
+   "fallar",
+   "validar"
+  ],
+  "prueba": {
+   "params": {
+    "intento": "n = int('x')",
+    "error": "ValueError",
+    "si_falla": "print('dato inválido')"
+   },
+   "esperado": "dato inválido"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "funcion",
+  "lenguaje": "bash",
+  "descripcion": "Define una función de Bash ($1, $2... son sus argumentos).",
+  "plantilla": "{{nombre}}() {\n    {{cuerpo}}\n}",
+  "parametros": {
+   "nombre": {
+    "tipo": "codigo",
+    "defecto": "f",
+    "ayuda": "nombre de la función"
+   },
+   "cuerpo": {
+    "tipo": "codigo",
+    "defecto": ":",
+    "ayuda": "comandos del cuerpo"
+   }
+  },
+  "palabras": [
+   "funcion",
+   "función",
+   "function",
+   "definir"
+  ],
+  "prueba": {
+   "params": {
+    "nombre": "saludar",
+    "cuerpo": "echo \"hola $1\""
+   },
+   "despues": "saludar Waix",
+   "esperado": "hola Waix"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "si",
+  "lenguaje": "bash",
+  "descripcion": "Decide con if/then/else/fi (la condición entre [ ] con espacios).",
+  "plantilla": "if {{condicion}}; then\n    {{entonces}}\nelse\n    {{sino}}\nfi",
+  "parametros": {
+   "condicion": {
+    "tipo": "codigo",
+    "defecto": "true",
+    "ayuda": "condición, p. ej. [ \"$x\" -gt 3 ]"
+   },
+   "entonces": {
+    "tipo": "codigo",
+    "defecto": ":",
+    "ayuda": "si se cumple"
+   },
+   "sino": {
+    "tipo": "codigo",
+    "defecto": ":",
+    "ayuda": "si no se cumple"
+   }
+  },
+  "palabras": [
+   "si",
+   "sino",
+   "if",
+   "condicion",
+   "condición"
+  ],
+  "prueba": {
+   "antes": "x=5",
+   "params": {
+    "condicion": "[ \"$x\" -gt 3 ]",
+    "entonces": "echo grande",
+    "sino": "echo chico"
+   },
+   "esperado": "grande"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "repetir_for",
+  "lenguaje": "bash",
+  "descripcion": "Repite comandos para cada elemento (for ... do ... done).",
+  "plantilla": "for {{var}} in {{lista}}; do\n    {{cuerpo}}\ndone",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "x",
+    "ayuda": "variable de cada vuelta"
+   },
+   "lista": {
+    "tipo": "codigo",
+    "defecto": "1 2 3",
+    "ayuda": "elementos separados por espacio"
+   },
+   "cuerpo": {
+    "tipo": "codigo",
+    "defecto": "echo \"$x\"",
+    "ayuda": "qué hacer en cada vuelta"
+   }
+  },
+  "palabras": [
+   "repetir",
+   "repite",
+   "for",
+   "cada",
+   "recorrer",
+   "recorre",
+   "bucle"
+  ],
+  "prueba": {
+   "params": {
+    "var": "i",
+    "lista": "1 2 3",
+    "cuerpo": "echo \"n$i\""
+   },
+   "esperado": "n1\nn2\nn3"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "leer_archivo",
+  "lenguaje": "bash",
+  "descripcion": "Lee un archivo línea por línea.",
+  "plantilla": "while IFS= read -r {{var}} || [ -n \"${{var}}\" ]; do\n    {{cuerpo}}\ndone < {{ruta}}",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "linea",
+    "ayuda": "variable de cada línea"
+   },
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.txt",
+    "ayuda": "ruta del archivo"
+   },
+   "cuerpo": {
+    "tipo": "codigo",
+    "defecto": "echo \"$linea\"",
+    "ayuda": "qué hacer con cada línea"
+   }
+  },
+  "palabras": [
+   "leer",
+   "lee",
+   "archivo",
+   "linea",
+   "línea",
+   "lineas",
+   "líneas",
+   "read",
+   "while"
+  ],
+  "prueba": {
+   "antes": "printf 'a\\nb\\n' > _t.txt",
+   "params": {
+    "var": "linea",
+    "ruta": "_t.txt",
+    "cuerpo": "echo \"-> $linea\""
+   },
+   "esperado": "-> a\n-> b"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "guardar_archivo",
+  "lenguaje": "bash",
+  "descripcion": "Guarda un texto en un archivo (lo reemplaza).",
+  "plantilla": "printf '%s\\n' {{contenido}} > {{ruta}}",
+  "parametros": {
+   "contenido": {
+    "tipo": "texto",
+    "defecto": "hola",
+    "ayuda": "texto a guardar"
+   },
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "salida.txt",
+    "ayuda": "ruta del archivo"
+   }
+  },
+  "palabras": [
+   "guardar",
+   "guarda",
+   "escribir",
+   "archivo",
+   "printf",
+   "salvar"
+  ],
+  "prueba": {
+   "params": {
+    "contenido": "guardado ok",
+    "ruta": "_s.txt"
+   },
+   "despues": "cat _s.txt",
+   "esperado": "guardado ok"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "mostrar",
+  "lenguaje": "bash",
+  "descripcion": "Muestra un texto o variable en pantalla.",
+  "plantilla": "echo {{valor}}",
+  "parametros": {
+   "valor": {
+    "tipo": "codigo",
+    "defecto": "\"$resultado\"",
+    "ayuda": "texto entre comillas dobles, puede usar $variables"
+   }
+  },
+  "palabras": [
+   "mostrar",
+   "muestra",
+   "imprimir",
+   "imprime",
+   "echo",
+   "resultado"
+  ],
+  "prueba": {
+   "antes": "n=7",
+   "params": {
+    "valor": "\"total: $n\""
+   },
+   "esperado": "total: 7"
+  },
+  "origen": "grok 27/11 (pedido FitoGF: bloques primero)"
+ },
+ {
+  "nombre": "leer_json",
+  "lenguaje": "python",
+  "descripcion": "Lee un archivo JSON a una variable.",
+  "plantilla": "import json\nwith open({{ruta}}, encoding='utf-8') as _f:\n    {{var}} = json.load(_f)",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "datos",
+    "ayuda": "resultado"
+   },
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.json",
+    "ayuda": "ruta"
+   }
+  },
+  "palabras": [
+   "leer",
+   "lee",
+   "json",
+   "cargar"
+  ],
+  "prueba": {
+   "antes": "open('_d.json', 'w').write('{\"a\": [1, 2]}')",
+   "params": {
+    "var": "d",
+    "ruta": "_d.json"
+   },
+   "despues": "print(d['a'][1])",
+   "esperado": "2"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "27/11/2026 00:05"
+ },
+ {
+  "nombre": "existe_archivo",
+  "lenguaje": "python",
+  "descripcion": "True si el archivo existe.",
+  "plantilla": "import os\n{{var}} = os.path.isfile({{ruta}})",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "existe",
+    "ayuda": "resultado"
+   },
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.txt",
+    "ayuda": "ruta"
+   }
+  },
+  "palabras": [
+   "existe",
+   "archivo",
+   "comprobar"
+  ],
+  "prueba": {
+   "antes": "open('_e.txt', 'w').close()",
+   "params": {
+    "var": "e",
+    "ruta": "_e.txt"
+   },
+   "despues": "print(e)",
+   "esperado": "True"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "27/11/2026 04:00"
+ },
+ {
+  "nombre": "ordenar_lineas",
+  "lenguaje": "bash",
+  "descripcion": "Ordena las líneas de un archivo y las guarda en otro.",
+  "plantilla": "sort {{ruta}} > {{destino}}",
+  "parametros": {
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.txt",
+    "ayuda": "origen"
+   },
+   "destino": {
+    "tipo": "texto",
+    "defecto": "ordenado.txt",
+    "ayuda": "destino"
+   }
+  },
+  "palabras": [
+   "ordenar",
+   "ordena",
+   "sort",
+   "lineas"
+  ],
+  "prueba": {
+   "antes": "printf 'c\\na\\nb\\n' > _t.txt",
+   "params": {
+    "ruta": "_t.txt",
+    "destino": "_o.txt"
+   },
+   "despues": "tr '\\n' ' ' < _o.txt",
+   "esperado": "a b c"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "27/11/2026 05:02"
+ },
+ {
+  "nombre": "palabra_mas_larga",
+  "lenguaje": "python",
+  "descripcion": "Encuentra la palabra más larga en un texto y la guarda en una variable",
+  "plantilla": "{{var}} = max({{texto}}.split(), key=len)",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "r"
+   },
+   "texto": {
+    "tipo": "codigo",
+    "defecto": "texto"
+   }
+  },
+  "palabras": [
+   "palabra",
+   "larga",
+   "maximo",
+   "texto"
+  ],
+  "prueba": {
+   "antes": "texto = 'hola waix programa con bloques la hormiga piensa'",
+   "params": {
+    "var": "r",
+    "texto": "texto"
+   },
+   "despues": "print(r)",
+   "esperado": "programa"
+  },
+  "creado": "27/11/2026 12:07"
+ },
+ {
+  "nombre": "ordenar_lista",
+  "lenguaje": "python",
+  "descripcion": "Ordena una lista de menor a mayor (sin cambiar la original).",
+  "plantilla": "{{var}} = sorted({{lista}})",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "ordenada",
+    "ayuda": "resultado"
+   },
+   "lista": {
+    "tipo": "codigo",
+    "defecto": "datos",
+    "ayuda": "lista a ordenar"
+   }
+  },
+  "palabras": [
+   "ordenar",
+   "ordena",
+   "sort",
+   "menor",
+   "mayor"
+  ],
+  "prueba": {
+   "antes": "l = [3, 1, 2]",
+   "params": {
+    "var": "o",
+    "lista": "l"
+   },
+   "despues": "print(o, l)",
+   "esperado": "[1, 2, 3] [3, 1, 2]"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "28/11/2026 00:32"
+ },
+ {
+  "nombre": "validar_numero",
+  "lenguaje": "bash",
+  "descripcion": "Decide si un dato es un número entero positivo.",
+  "plantilla": "case {{dato}} in\n    ''|*[!0-9]*) {{si_no}} ;;\n    *) {{si}} ;;\nesac",
+  "parametros": {
+   "dato": {
+    "tipo": "codigo",
+    "defecto": "\"$1\"",
+    "ayuda": "dato entre comillas"
+   },
+   "si": {
+    "tipo": "codigo",
+    "defecto": ":",
+    "ayuda": "si es número"
+   },
+   "si_no": {
+    "tipo": "codigo",
+    "defecto": ":",
+    "ayuda": "si no es"
+   }
+  },
+  "palabras": [
+   "validar",
+   "valida",
+   "numero",
+   "número",
+   "entero"
+  ],
+  "prueba": {
+   "antes": "d=12a",
+   "params": {
+    "dato": "\"$d\"",
+    "si": "echo num",
+    "si_no": "echo no_num"
+   },
+   "esperado": "no_num"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "28/11/2026 01:32"
+ },
+ {
+  "nombre": "existe_archivo",
+  "lenguaje": "bash",
+  "descripcion": "Hace una cosa si el archivo existe y otra si no.",
+  "plantilla": "if [ -f {{ruta}} ]; then\n    {{si_existe}}\nelse\n    {{si_no}}\nfi",
+  "parametros": {
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.txt",
+    "ayuda": "ruta"
+   },
+   "si_existe": {
+    "tipo": "codigo",
+    "defecto": ":",
+    "ayuda": "comandos"
+   },
+   "si_no": {
+    "tipo": "codigo",
+    "defecto": ":",
+    "ayuda": "comandos"
+   }
+  },
+  "palabras": [
+   "existe",
+   "archivo",
+   "comprobar"
+  ],
+  "prueba": {
+   "params": {
+    "ruta": "_no_esta.txt",
+    "si_existe": "echo si",
+    "si_no": "echo no"
+   },
+   "esperado": "no"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "28/11/2026 02:34"
+ },
+ {
+  "nombre": "filtrar_vacios",
+  "lenguaje": "python",
+  "descripcion": "Quita los elementos vacíos o con solo espacios de una lista.",
+  "plantilla": "{{var}} = [x for x in {{lista}} if str(x).strip()]",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "limpia",
+    "ayuda": "resultado"
+   },
+   "lista": {
+    "tipo": "codigo",
+    "defecto": "datos",
+    "ayuda": "lista"
+   }
+  },
+  "palabras": [
+   "filtrar",
+   "vacios",
+   "vacíos",
+   "limpiar"
+  ],
+  "prueba": {
+   "antes": "l = ['a', '', '  ', 'b']",
+   "params": {
+    "var": "f",
+    "lista": "l"
+   },
+   "despues": "print(f)",
+   "esperado": "['a', 'b']"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "29/11/2026 00:42"
+ },
+ {
+  "nombre": "contar_lineas",
+  "lenguaje": "python",
+  "descripcion": "Cuenta las líneas de un texto.",
+  "plantilla": "{{var}} = len({{texto}}.splitlines())",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "n",
+    "ayuda": "resultado"
+   },
+   "texto": {
+    "tipo": "codigo",
+    "defecto": "texto",
+    "ayuda": "variable con el texto"
+   }
+  },
+  "palabras": [
+   "contar",
+   "cuenta",
+   "lineas",
+   "líneas"
+  ],
+  "prueba": {
+   "antes": "t = 'a\\nb\\nc'",
+   "params": {
+    "var": "n",
+    "texto": "t"
+   },
+   "despues": "print(n)",
+   "esperado": "3"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "29/11/2026 01:46"
+ },
+ {
+  "nombre": "invertir_texto",
+  "lenguaje": "python",
+  "descripcion": "Da vuelta un texto (o lista).",
+  "plantilla": "{{var}} = {{texto}}[::-1]",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "al_reves",
+    "ayuda": "resultado"
+   },
+   "texto": {
+    "tipo": "codigo",
+    "defecto": "texto",
+    "ayuda": "texto o lista"
+   }
+  },
+  "palabras": [
+   "invertir",
+   "invierte",
+   "reves",
+   "revés"
+  ],
+  "prueba": {
+   "antes": "t = 'waix'",
+   "params": {
+    "var": "r",
+    "texto": "t"
+   },
+   "despues": "print(r)",
+   "esperado": "xiaw"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "29/11/2026 07:39"
+ },
+ {
+  "nombre": "sumar_lista",
+  "lenguaje": "python",
+  "descripcion": "Suma los números de una lista.",
+  "plantilla": "{{var}} = sum({{lista}})",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "total",
+    "ayuda": "resultado"
+   },
+   "lista": {
+    "tipo": "codigo",
+    "defecto": "datos",
+    "ayuda": "lista de números"
+   }
+  },
+  "palabras": [
+   "sumar",
+   "suma",
+   "total"
+  ],
+  "prueba": {
+   "antes": "l = [1, 2, 3.5]",
+   "params": {
+    "var": "s",
+    "lista": "l"
+   },
+   "despues": "print(s)",
+   "esperado": "6.5"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "04/12/2026 11:14"
+ },
+ {
+  "nombre": "promedio",
+  "lenguaje": "python",
+  "descripcion": "Promedio de una lista de números (0 si está vacía).",
+  "plantilla": "{{var}} = sum({{lista}}) / len({{lista}}) if {{lista}} else 0",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "prom",
+    "ayuda": "resultado"
+   },
+   "lista": {
+    "tipo": "codigo",
+    "defecto": "datos",
+    "ayuda": "lista de números"
+   }
+  },
+  "palabras": [
+   "promedio",
+   "media"
+  ],
+  "prueba": {
+   "antes": "l = [2, 4]",
+   "params": {
+    "var": "p",
+    "lista": "l"
+   },
+   "despues": "print(p, sum([]) / 1 if [] else 0)",
+   "esperado": "3.0 0"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "04/12/2026 22:50"
+ },
+ {
+  "nombre": "contar_coincidencias",
+  "lenguaje": "bash",
+  "descripcion": "Cuenta las líneas de un archivo que contienen un texto.",
+  "plantilla": "{{var}}=$(grep -c -- {{texto}} {{ruta}})",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "n",
+    "ayuda": "variable resultado"
+   },
+   "texto": {
+    "tipo": "texto",
+    "defecto": "hola",
+    "ayuda": "texto a buscar"
+   },
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.txt",
+    "ayuda": "ruta"
+   }
+  },
+  "palabras": [
+   "contar",
+   "buscar",
+   "grep",
+   "coincidencias"
+  ],
+  "prueba": {
+   "antes": "printf 'hola\\nchau\\nhola waix\\n' > _t.txt",
+   "params": {
+    "var": "n",
+    "texto": "hola",
+    "ruta": "_t.txt"
+   },
+   "despues": "echo $n",
+   "esperado": "2"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "04/12/2026 23:56"
+ },
+ {
+  "nombre": "validar_entero",
+  "lenguaje": "python",
+  "descripcion": "Convierte un dato a entero; si no es un número, deja None.",
+  "plantilla": "try:\n    {{var}} = int({{dato}})\nexcept (ValueError, TypeError):\n    {{var}} = None",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "n",
+    "ayuda": "resultado"
+   },
+   "dato": {
+    "tipo": "codigo",
+    "defecto": "dato",
+    "ayuda": "texto a convertir"
+   }
+  },
+  "palabras": [
+   "validar",
+   "valida",
+   "entero",
+   "numero",
+   "número",
+   "int"
+  ],
+  "prueba": {
+   "antes": "d = 'x12'",
+   "params": {
+    "var": "n",
+    "dato": "d"
+   },
+   "despues": "print(n)",
+   "esperado": "None"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "05/12/2026 00:57"
+ },
+ {
+  "nombre": "sumar",
+  "lenguaje": "bash",
+  "descripcion": "Suma dos enteros con aritmética de Bash.",
+  "plantilla": "{{var}}=$(( {{a}} + {{b}} ))",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "total",
+    "ayuda": "variable resultado"
+   },
+   "a": {
+    "tipo": "codigo",
+    "defecto": "1",
+    "ayuda": "número o $variable"
+   },
+   "b": {
+    "tipo": "codigo",
+    "defecto": "1",
+    "ayuda": "número o $variable"
+   }
+  },
+  "palabras": [
+   "sumar",
+   "suma",
+   "total"
+  ],
+  "prueba": {
+   "antes": "x=4",
+   "params": {
+    "var": "t",
+    "a": "$x",
+    "b": "3"
+   },
+   "despues": "echo $t",
+   "esperado": "7"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "05/12/2026 01:57"
+ },
+ {
+  "nombre": "contar_lineas",
+  "lenguaje": "bash",
+  "descripcion": "Cuenta las líneas de un archivo.",
+  "plantilla": "{{var}}=$(wc -l < {{ruta}})",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "n",
+    "ayuda": "variable resultado"
+   },
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.txt",
+    "ayuda": "ruta"
+   }
+  },
+  "palabras": [
+   "contar",
+   "cuenta",
+   "lineas",
+   "líneas",
+   "wc"
+  ],
+  "prueba": {
+   "antes": "printf 'a\\nb\\nc\\n' > _t.txt",
+   "params": {
+    "var": "n",
+    "ruta": "_t.txt"
+   },
+   "despues": "echo $n",
+   "esperado": "3"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "05/12/2026 02:58"
+ },
+ {
+  "nombre": "contar_palabras",
+  "lenguaje": "python",
+  "descripcion": "Cuenta las palabras de un texto.",
+  "plantilla": "{{var}} = len({{texto}}.split())",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "n",
+    "ayuda": "resultado"
+   },
+   "texto": {
+    "tipo": "codigo",
+    "defecto": "texto",
+    "ayuda": "variable con el texto"
+   }
+  },
+  "palabras": [
+   "contar",
+   "cuenta",
+   "palabras"
+  ],
+  "prueba": {
+   "antes": "t = 'hola waix hola'",
+   "params": {
+    "var": "n",
+    "texto": "t"
+   },
+   "despues": "print(n)",
+   "esperado": "3"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "06/12/2026 00:37"
+ },
+ {
+  "nombre": "validar_email",
+  "lenguaje": "python",
+  "descripcion": "True si el texto tiene forma de correo (algo@algo.algo).",
+  "plantilla": "import re\n{{var}} = bool(re.fullmatch(r'[^@\\s]+@[^@\\s]+\\.[^@\\s]+', {{dato}}))",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "valido",
+    "ayuda": "resultado"
+   },
+   "dato": {
+    "tipo": "codigo",
+    "defecto": "dato",
+    "ayuda": "texto"
+   }
+  },
+  "palabras": [
+   "validar",
+   "valida",
+   "email",
+   "correo"
+  ],
+  "prueba": {
+   "params": {
+    "var": "v",
+    "dato": "'waix@mail.com'"
+   },
+   "despues": "print(v, bool(__import__('re').fullmatch(r'[^@\\s]+@[^@\\s]+\\.[^@\\s]+', 'mal@')))",
+   "esperado": "True False"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "06/12/2026 01:41"
+ },
+ {
+  "nombre": "unicos",
+  "lenguaje": "python",
+  "descripcion": "Quita repetidos de una lista manteniendo el orden.",
+  "plantilla": "{{var}} = list(dict.fromkeys({{lista}}))",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "sin_repetir",
+    "ayuda": "resultado"
+   },
+   "lista": {
+    "tipo": "codigo",
+    "defecto": "datos",
+    "ayuda": "lista"
+   }
+  },
+  "palabras": [
+   "unicos",
+   "únicos",
+   "repetidos",
+   "duplicados"
+  ],
+  "prueba": {
+   "antes": "l = [3, 1, 3, 2, 1]",
+   "params": {
+    "var": "u",
+    "lista": "l"
+   },
+   "despues": "print(u)",
+   "esperado": "[3, 1, 2]"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "06/12/2026 02:44"
+ },
+ {
+  "nombre": "guardar_json",
+  "lenguaje": "python",
+  "descripcion": "Guarda una variable como JSON en un archivo.",
+  "plantilla": "import json\nwith open({{ruta}}, 'w', encoding='utf-8') as _f:\n    json.dump({{valor}}, _f, ensure_ascii=False)",
+  "parametros": {
+   "valor": {
+    "tipo": "codigo",
+    "defecto": "datos",
+    "ayuda": "lo que se guarda"
+   },
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.json",
+    "ayuda": "ruta"
+   }
+  },
+  "palabras": [
+   "guardar",
+   "guarda",
+   "json"
+  ],
+  "prueba": {
+   "params": {
+    "valor": "{'ñ': 1}",
+    "ruta": "_g.json"
+   },
+   "despues": "print(open('_g.json', encoding='utf-8').read())",
+   "esperado": "{\"ñ\": 1}"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "07/12/2026 00:34"
+ },
+ {
+  "nombre": "contar_palabras",
+  "lenguaje": "bash",
+  "descripcion": "Cuenta las palabras de un archivo.",
+  "plantilla": "{{var}}=$(wc -w < {{ruta}})",
+  "parametros": {
+   "var": {
+    "tipo": "codigo",
+    "defecto": "n",
+    "ayuda": "variable resultado"
+   },
+   "ruta": {
+    "tipo": "texto",
+    "defecto": "datos.txt",
+    "ayuda": "ruta"
+   }
+  },
+  "palabras": [
+   "contar",
+   "cuenta",
+   "palabras",
+   "wc"
+  ],
+  "prueba": {
+   "antes": "printf 'hola waix\\nhola\\n' > _t.txt",
+   "params": {
+    "var": "n",
+    "ruta": "_t.txt"
+   },
+   "despues": "echo $n",
+   "esperado": "3"
+  },
+  "origen": "practica_bloques (al azar)",
+  "creado": "07/12/2026 06:13"
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "slug": "practica_err_syntaxerror",
+ "nombre": "Práctica del error SyntaxError",
+ "tipo": "entrenamiento",
+ "prioridad": 6,
+ "urgente": false,
+ "pedido": "Práctica corta tras 8 intentos con el mismo error en aprender_de_errores paso 2: SyntaxError: invalid syntax)",
+ "creado": 1796660014.82297,
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "27/11 autonomia GROK: práctica por tope de intentos.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe sangria.py con def pares(l) que devuelve la lista de números pares, usando for e if bien sangrados (4 espacios).",
+   "archivo": "sangria.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from sangria import pares\nprint(pares([1, 2, 3, 4]))",
+    "esperado": "[2, 4]"
+   },
+   "contexto": "Práctica corta del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "pistas": [],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  }
+ ]
+}

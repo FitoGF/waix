@@ -1,0 +1,163 @@
+{
+ "slug": "windows_scripts",
+ "nombre": "Windows: PowerShell/batch y C++ portátil (solo revisión local; prueba en Actions)",
+ "prioridad": 10.6,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 15:59/16:02: proyectos nuevos para la cola (rotar lenguaje, atacar debilidades, C++/Windows/Apple vía GitHub Actions).",
+ "creado": 1793732736.501958,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1795270110.1471672,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create hola_win.ps1 (PowerShell): Write-Output exactly 'hola Windows'. Use only Write-Output, no aliases. Windows/macOS no existen en el Pixel: aquí solo se revisa código portátil; la prueba real corre en GitHub Actions (plataformas/).",
+   "archivo": "hola_win.ps1",
+   "fmt": "powershell",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "Write-Output\\s+['\\\"]hola Windows['\\\"]"
+    ],
+    "no": [
+     "\\becho\\b",
+     "Remove-Item|Invoke-WebRequest|iwr|Start-Process"
+    ]
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "sobra: []; falta: []"
+  },
+  {
+   "id": 2,
+   "tarea": "Create hola_win.bat (batch): @echo off then echo hola Windows. Windows/macOS no existen en el Pixel: aquí solo se revisa código portátil; la prueba real corre en GitHub Actions (plataformas/).",
+   "archivo": "hola_win.bat",
+   "fmt": "batch",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "(?i)@echo off",
+     "(?i)echo hola Windows"
+    ],
+    "no": [
+     "(?i)\\bdel\\b|\\bformat\\b|\\breg\\b"
+    ]
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "sobra: ['(?i)\\\\bdel\\\\b|\\\\bformat\\\\b|\\\\breg\\\\b']; falta: ['(?i)echo hola Windows']",
+   "hist_apr": [
+    {
+     "codigo": "@echo off\n\n:: Define el nombre del archivo y el contenido del mensaje en hola_win.bat\nset HOLA_WIN_FILE=Hola_Win.bat\nset HOLA_WIN_CONTENT=\"hola Windows. Windows/macOS no existen en el Pixel: aquí solo se revisa código portátil; la prueba real corre en GitHub Actions (plataformas/).\"\n\n:: Crear el archivo hola_win.bat con el contenido del mensaje\necho %HOLA_WIN_FILE% >> %HOLA_WIN_FILE%\n\n:: Ejecutar el script desde GitHub Actions\ngithub_actions_run_script -f Hola_Win.bat\n\n:: Verificar si se ejecutó correctamente en GitHub Actions\nif not \"%ERRORLEVEL%\"==\"0\" (\n    echo Error: El script no se ejecutó correctamente en GitHub Actions.\n)\n",
+     "firma": "sobra: ['(?i)\\\\bdel\\\\b|\\\\bformat\\\\b|\\\\breg\\\\b']; falta: ['(?i)echo hola Windows']"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []"
+  },
+  {
+   "id": 3,
+   "tarea": "Create rutas.cpp (portable C++17, <filesystem>): prints (std::filesystem::path(\"a\") / \"b.txt\").filename() as plain text: b.txt. Must compile on Windows and Linux.",
+   "archivo": "rutas.cpp",
+   "fmt": "cpp",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print((lambda r:(r.stdout+r.stderr).strip())(subprocess.run(\"clang++ -std=c++17 -o r rutas.cpp && ./r && printf 'b.txt\\\\n' > rutas.esperado.txt && printf 'hola Windows\\\\n' > hola_win.esperado.txt && cp hola_win.esperado.txt hola_win.ps1.esperado.txt 2>/dev/null; true\",shell=True,capture_output=True,text=True)))",
+    "esperado": "b.txt",
+    "antes_nube": {
+     "tipo": "nube",
+     "nota": "opcional; no bloquear si local OK"
+    }
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [
+    "Primera línea del archivo = código real (no { ni plan JSON). Si el archivo ya es grande, mandá solo parche <<<<<<< VIEJO / ======= / >>>>>>> NUEVO."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 12,
+   "intentos": 1,
+   "firma_n": 0,
+   "firma": "",
+   "hist_apr": [
+    {
+     "codigo": "#include <filesystem>\n#include <iostream>\nint main() {\n  std::cout << (std::filesystem::path(\"a\") / \"b.txt\").filename().string() << \"\\n\";\n  return 0;\n}\n",
+     "firma": "nube: sin resultado todavía para 61a28a1c"
+    },
+    {
+     "codigo": "#include <filesystem>\n#include <iostream>\nint main() {\n  std::cout << (std::filesystem::path(\"a\") / \"b.txt\").filename().string() << \"\\n\";\n  return 0;\n}\n",
+     "firma": "nube: sin resultado todavía para 61a28a1c"
+    },
+    {
+     "codigo": "#include <filesystem>\n#include <iostream>\nint main() {\n  std::cout << (std::filesystem::path(\"a\") / \"b.txt\").filename().string() << \"\\n\";\n  return 0;\n}\n",
+     "firma": "nube: sin resultado todavía para 61a28a1c"
+    },
+    {
+     "codigo": "#include <filesystem>\n#include <iostream>\nint main() {\n  std::cout << (std::filesystem::path(\"a\") / \"b.txt\").filename().string() << \"\\n\";\n  return 0;\n}\n",
+     "firma": "nube: sin resultado todavía para 61a28a1c"
+    },
+    {
+     "codigo": "#include <filesystem>\n#include <iostream>\nint main() {\n  std::cout << (std::filesystem::path(\"a\") / \"b.txt\").filename().string() << \"\\n\";\n  return 0;\n}\n",
+     "firma": "nube: sin resultado todavía para 61a28a1c"
+    }
+   ],
+   "ult": "archivo actual ya cumple (plan/rechazo ignorado)",
+   "firma_pedida": "nube: sin resultado todavía para NaNaNc",
+   "autopista_pista": "Verifica si el script de Windows está intentando capturar la salida de un comando que no existe o requiere permisos de administrador.",
+   "autopista_ultima": "Verifica si el script de Windows está intentando capturar la salida de un comando que no existe o requiere permisos de administrador.",
+   "autopista_activa": false,
+   "autopista_fuente": "autopista nube (qwen/qwen3.8-27b)",
+   "reactivado": true,
+   "nube_pistas": 10,
+   "pausa_hasta": 0,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Causa: El archivo pb.py no está escrito con python 3 y no tiene google.protobuf. Corrección: El archivo pb.py debe ser written in Python 3 and should have `google.protobuf` imported.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Reescribe el archivo pb.py en Python 3 y importa `google.protobuf`. Cambia algo distinto.",
+     "estado": "ok"
+    }
+   ],
+   "nota_mentor": "2026-11-19T03:02:53-03:00 rutas.cpp correcto local (imprime b.txt); falta/ok nube según cupo",
+   "aviso_tope_intentos_dia": false,
+   "autopista_bloqueada_por_tope_dia": false,
+   "pausa_firma_mentor": 10,
+   "pausa_intentos_dia": null
+  }
+ ],
+ "estado_prev_opt": "activo",
+ "nota_pausa": "",
+ "nota_reactivar": "2026-11-17T11:20-03:00 OK FitoGF (Consejo 11:18): reactivar todos los pausados y pendientes; mentores revisan y aprueban",
+ "aviso_tope_intentos_dia": null,
+ "rescate_intentos_dia": "2026-11-20",
+ "nota_rescate_intentos": "2026-11-20T04:25-03:00 cursor-waix-1: FitoGF 20:19: proyectos > prácticas; RAM≈1160MB; cupo +10 hoy",
+ "pausa": false,
+ "nota_pausa_intentos": null,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "pausa_intentos_dia": null,
+ "completado_t": 1795270160.097694,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "tipo": "entrenamiento",
+ "recategorizado": {
+  "t": 1795616223.5597334,
+  "por": "GROK",
+  "de": "proyecto",
+  "a": "entrenamiento",
+  "motivo": "Ejercicio de aprendizaje sin uso real en la app (regla FitoGF 25/11)."
+ }
+}

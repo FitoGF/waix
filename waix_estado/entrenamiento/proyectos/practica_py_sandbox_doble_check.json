@@ -1,0 +1,80 @@
+{
+ "slug": "practica_py_sandbox_doble_check",
+ "nombre": "Práctica difícil (Python): dos chequeos y salida exacta",
+ "estado": "produccion",
+ "prioridad": 8,
+ "tipo": "entrenamiento",
+ "pasos": [
+  {
+   "id": 1,
+   "estado": "ok",
+   "tarea": "Escribe max_seguro.py con def max_seguro(xs): que devuelva el máximo de una lista no vacía de enteros, o None si está vacía. Luego imprime exactamente: max_seguro([3,-1,9]) y en la siguiente línea max_seguro([]). Salida esperada:\\n9\\nNone",
+   "archivo": "max_seguro.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import runpy,io,contextlib\nb=io.StringIO()\nwith contextlib.redirect_stdout(b): g=runpy.run_path('max_seguro.py')\nassert b.getvalue().strip()=='9\\nNone', 'salida del archivo: '+repr(b.getvalue())\nassert g['max_seguro']([3,-1,9])==9\nassert g['max_seguro']([]) is None\nprint('OK')",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 21,
+   "firma_n": 1,
+   "firma": "OK",
+   "hist_apr": [
+    {
+     "codigo": "def max_seguro(xs):\n    if not xs:\n        return None\n    else:\n        return max(xs)\n\n\ndef maximo(nums):\n    if not nums:\n        return None\n    \n    else:\n        return max(nums)\n\nprint(maximo([3, -1, 9]))\nprint(maximo([]))\n",
+     "firma": "OK"
+    },
+    {
+     "codigo": "# max_seguro.py\n\ndef max_seguro(xs):\n    if not xs:\n        return None\n    else:\n        return max(xs)\n\nprint(max_seguro([3, -1, 9]))\nprint(max_seguro([]))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "# max_seguro.py\n\ndef max_seguro(xs):\n    if not xs:\n        return None\n    else:\n        return max(xs)\n\nprint(max_seguro([3, -1, 9]))\nprint(max_seguro([]))\n",
+     "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "# max_seguro.py\n\ndef max_seguro(xs):\n    if not xs:\n        return None\n    else:\n        return max(xs)\n\nprint(max_seguro([3, -1, 9]))\nprint(max_seguro([]))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def max_seguro(xs):\n    if not xs:\n        return None\n    else:\n        return max(xs)\n\n\ndef maximo(nums):\n    if not nums:\n        return None\n    \n    else:\n        return max(nums)\n\nprint(maximo([3, -1, 9]))\nprint(maximo([]))\n",
+     "firma": "OK"
+    }
+   ],
+   "ult": "archivo actual ya cumple (plan/rechazo ignorado)",
+   "pistas": [],
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "maximo.py",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "suma.py",
+     "estado": "ok"
+    }
+   ],
+   "pausa_hasta": 1795402800.0,
+   "pausa_intentos_dia": "2026-11-22",
+   "autopista_bloqueada_por_tope_dia": true,
+   "nota_mentor_check": "22/11 GROK: la prueba vieja mezclaba la salida del archivo (9/None) con OK y nunca podía pasar; ahora separa ambas."
+  }
+ ],
+ "creado": "2026-11-21T21:34:18-03:00",
+ "pedido": "FitoGF 21/11: sustituir entrenamientos por mayor dificultad",
+ "nota_mentor": "Creado 2026-11-21T21:34:18-03:00 por cursor-waix-1 tras OK dificultad",
+ "saltar": false,
+ "pausa": false,
+ "ult_t": 1795403596.8815186,
+ "pausa_intentos_dia": false,
+ "aviso_tope_intentos_dia": false,
+ "nota_pausa_intentos": "",
+ "completado_t": 1795403637.794004,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

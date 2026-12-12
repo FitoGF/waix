@@ -1,0 +1,568 @@
+{
+ "slug": "dibujo_por_etapas",
+ "nombre": "Dibujo por etapas",
+ "prioridad": 1,
+ "urgente": false,
+ "pedido": "Aprender a dibujar POR ETAPAS, con código propio (sin difusión): 1) trazos finos y gruesos, 2) geometría en contorno, 3) silueta como conjunto geométrico, solo el borde. Cada etapa tiene manual, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía no): 4 línea interna, 5 valores, 6 color plano, 7 luces, 8 texto.",
+ "creado": 1794318594.1984105,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "[Etapa 1] Escribe e1_grosor.py: con trazos.lienzo(200, 200) dibuja una línea horizontal FINA de 2 px en y=50 (de x=20 a x=180) y una GRUESA de 8 px en y=150; guarda con trazos.guardar(img, 'e1_grosor.png'). Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e1_grosor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e1_grosor','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0, p1, p2, p3], g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrece | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(img)`, `lineas_internas(img)` |\n\nRegla: primero el trazo grueso, que da la forma, y después el fino, que agrega detalle. Toda prueba se verifica midiendo los píxeles, no leyendo el código.\n\nEjercicio tipo: dibujar una línea de 6 px en `e.png`, y comprobar que `medidor.grosor(medidor.cargar('e.png'))` da 6 ± 1.\n\nExamen: `python etap",
+   "pistas": [
+    "trazos.linea(img, (20, 50), (180, 50), 2)",
+    "La gruesa: trazos.linea(img, (20, 150), (180, 150), 8)",
+    "Al final: trazos.guardar(img, 'e1_grosor.png')."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar l",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\n\nfrom trazos import *\nfrom geometria import *\nfrom silueta_geo import *\nfrom medidor import *\n\nProject «dibujo_por_etapas» — request: Aprender a dibujar POR ETAPAS, con código propio (sin difusión): 1) trazos finos y gruesos, 2) geometría en contorno, 3) silueta como conjunto geométrico, solo el borde. Cada etapa tiene manual, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía no): 4 línea interna, 5 valores, 6 color plano, 7 luces, 8 texto.\n\nReal context:\nManual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0,p1,p2,...],g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrege | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(i\n\nMICRO STEPS (one function at a time, in order):\n1. [Etapa 1] Escribe e1_grosor\n2. py: con trazos\n3\n",
+     "firma": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía'"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "[Etapa 1] Escribe e1_curva.py: dibuja una curva de Bézier cúbica de 4 px con puntos de control (20,160), (60,20), (140,180), (180,40) y guárdala en e1_curva.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e1_curva.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e1_curva','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0, p1, p2, p3], g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrece | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(img)`, `lineas_internas(img)` |\n\nRegla: primero el trazo grueso, que da la forma, y después el fino, que agrega detalle. Toda prueba se verifica midiendo los píxeles, no leyendo el código.\n\nEjercicio tipo: dibujar una línea de 6 px en `e.png`, y comprobar que `medidor.grosor(medidor.cargar('e.png'))` da 6 ± 1.\n\nExamen: `python etap",
+   "pistas": [
+    "trazos.curva(img, [(20,160), (60,20), (140,180), (180,40)], 4)",
+    "Usa un lienzo nuevo de 200×200.",
+    "Guarda con trazos.guardar(img, 'e1_curva.png')."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar l",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\n\nfrom trazos import *\nfrom geometria import *\nfrom silueta_geo import *\nfrom medidor import *\n\nProject «dibujo_por_etapas» — request: Aprender a dibujar POR ETAPAS, con código propio (sin difusión): 1) trazos finos y gruesos, 2) geometría en contorno, 3) silueta como conjunto geométrico, solo el borde. Cada etapa tiene manual, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía no): 4 línea interna, 5 valores, 6 color plano, 7 luces, 8 texto.\n\nReal context:\nManual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0, p1, p2, p3], g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrege | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(i\n\nMICRO STEPS (one function at a time, in order):\n1. [Etapa 1] Escribe e1_curva\n2. py: dibuja una\n",
+     "firma": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía'"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "[Etapa 1] Escribe e1_presion.py: un trazo con PRESIÓN variable de izquierda a derecha (por ejemplo la curva bezier_puntos((20,150),(100,20),(180,150))) cuyo grosor crezca de 1 px a 10 px en el medio y vuelva a 1 px (puntas afinadas). Guarda e1_presion.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e1_presion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e1_presion','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0, p1, p2, p3], g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrece | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(img)`, `lineas_internas(img)` |\n\nRegla: primero el trazo grueso, que da la forma, y después el fino, que agrega detalle. Toda prueba se verifica midiendo los píxeles, no leyendo el código.\n\nEjercicio tipo: dibujar una línea de 6 px en `e.png`, y comprobar que `medidor.grosor(medidor.cargar('e.png'))` da 6 ± 1.\n\nExamen: `python etap",
+   "pistas": [
+    "pts = trazos.bezier_puntos((20,150), (100,20), (180,150))",
+    "trazos.trazo_presion(img, pts, 1, 10, 1)",
+    "Puntas afinadas = grosor inicial y final chicos."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 4,
+   "firma_n": 1,
+   "firma": "salida='FALLA: no existe eN_presion.png' error=",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\n\nProject «dibujo_por_etapas» — request: Aprender a dibujar POR ETAPAS, con código propio (sin difusión): 1) trazos finos y gruesos, 2) geometría en contorno, 3) silueta como conjunto geométrico, solo el borde. Cada etapa tiene manual, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía no): 4 línea interna, 5 valores, 6 color plano, 7 luces, 8 texto.\n\nReal context:\nManual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0, p1, p2, p3], g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrece | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(i\n\nMICRO STEPS (one function at a time, in order):\n1. [Etapa 1] Escribe e1_presion\n2. py: un trazo con PRESIÓN variable de izquierda a derecha\n",
+     "firma": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía'"
+    },
+    {
+     "codigo": "import sys\n\n# Define the path to the modules directory.\nsys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\n\nfrom trazos import *\nfrom geometria import *\nfrom silueta_geo import *\nfrom medidor import *\n\nProject «dibujo_por_etapas» — request: Aprender a dibujar POR ETAPAS, con código propio (sin difusión): 1) trazos finos y gruesos, 2) geometría en contorno, 3) silueta como conjunto geométrico, solo el borde. Cada etapa tiene manual, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía no): 4 línea interna, 5 valores, 6 color plano, 7 luces, 8 texto.\n\nReal context:\nManual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0, p1, p2, p3], g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrece | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(i\n\nMICRO STEPS (one function at a time, in order):\n1. [Etapa 1] Escribe e1_presion\n",
+     "firma": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía'"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\n\nProject «dibujo_por_etapas» — request: Aprender a dibujar POR ETAPAS, con código propio (sin difusión): 1) trazos finos y gruesos, 2) geometría en contorno, 3) silueta como conjunto geométrico, solo el borde. Cada etapa tiene manual, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía no): 4 línea interna, 5 valores, 6 color plano, 7 luces, 8 texto.\n\nReal context:\nManual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0,p1,p2,...],g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrece | `grosor_en(img,x,y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(i\n\nMICRO STEPS (one function at a time, in order):\n1. [Etapa 1] Escribe e1_presion\n2. py: un trazo con PRESIÓN variable de izquierda a derecha (por ejemplo la curva\n",
+     "firma": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía'"
+    },
+    {
+     "codigo": "{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Escribe e1_presion.py\"\n        },\n        {\n            \"tarea\": \"Guarda e1_presion.png\"\n        }\n    ]\n}\n",
+     "firma": "salida='FALLA: no existe e1_presion.png' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "firma_pedida": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar l"
+  },
+  {
+   "id": 4,
+   "tarea": "[Etapa 1] Escribe e1_cortado.py: arriba (y=50) un trazo CORTADO de 3 px de x=20 a x=180 con al menos 5 tramos; abajo (y=150) el mismo trazo CONTINUO. Guarda e1_cortado.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e1_cortado.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e1_cortado','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0, p1, p2, p3], g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrece | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(img)`, `lineas_internas(img)` |\n\nRegla: primero el trazo grueso, que da la forma, y después el fino, que agrega detalle. Toda prueba se verifica midiendo los píxeles, no leyendo el código.\n\nEjercicio tipo: dibujar una línea de 6 px en `e.png`, y comprobar que `medidor.grosor(medidor.cargar('e.png'))` da 6 ± 1.\n\nExamen: `python etap",
+   "pistas": [
+    "trazos.trazo_cortado(img, [(20,50),(180,50)], 3, 10, 6)",
+    "El continuo: trazos.polilinea(img, [(20,150),(180,150)], 3)",
+    "Largo 10 y hueco 6 dan unos 10 tramos."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='FALLA: el script dio error:   File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/eN_cor",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os\n\n# Módulos de Waix (normas primero; usa solo lo que aplique):\nNORMA_dividir_paso_grande = True  # Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respuesta.\n\nif NORMA_dividir_paso_grande:\n    def e1_cortado():\n        # Arriba (y=50) un trazo CORTADO de 3 px de x=20 a x=180 con al menos 5 tramos\n        for y in range(20, 181):\n            print(f\"Tramo {y}\")\n        \n        return e1_cortado\n\n    # Guarda e1_cortado.png\n    filename = \"e1_cortado.png\"\n    \n    with open(filename, 'wb') as f:\n        f.write(e1_cortado().tobytes())\n\nprint(\"Escribe aquí las dos primeras líneas del archivo: \")\n",
+     "firma": "salida='FALLA: el script dio error: File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/e1_cortado.py\", line N, in <module> | f'"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 5,
+   "tarea": "[Etapa 1] Escribe e1_contorno.py: un CONTORNO cerrado grueso (5 px) de un cuadrilátero, por ejemplo [(30,30),(170,40),(160,170),(40,160)], y adentro una LÍNEA INTERNA fina de 2 px que no toque el contorno. Guarda e1_contorno.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e1_contorno.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e1_contorno','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0, p1, p2, p3], g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrece | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(img)`, `lineas_internas(img)` |\n\nRegla: primero el trazo grueso, que da la forma, y después el fino, que agrega detalle. Toda prueba se verifica midiendo los píxeles, no leyendo el código.\n\nEjercicio tipo: dibujar una línea de 6 px en `e.png`, y comprobar que `medidor.grosor(medidor.cargar('e.png'))` da 6 ± 1.\n\nExamen: `python etap",
+   "pistas": [
+    "trazos.contorno(img, pts, 5) cierra la figura sola.",
+    "La línea interna: trazos.linea(img, (60,100), (140,100), 2)",
+    "Que la línea interna no toque el contorno."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar l",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\n\nProject «dibujo_por_etapas» — request: Aprender a dibujar POR ETAPAS, con código propio (sin difusión): 1) trazos finilos y gruesos, 2) geometría en contorno, 3) silueta como conjunto geométrico, solo el borde. Cada etapa tiene manual, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía no): 4 línea interna, 5 valores, 6 color plano, 7 luces, 8 texto.\n\nReal context:\nManual de la etapa 1 (resumen):\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0,p1,p2,...],g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini,g_max,g_fin):` el grosor crece y después decrese | `grosor_en(img,x,y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1,...)`: grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts,g, largo,hueco):` `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img,pts,g)` (cerrado) vs una línea abierta adentro | `es_cerrado(i)\n\nMICRO STEPS (one function at a time, in order):\n1. [Etapa 1] Escribe e1_contorno\n2. py: un CONTORNO cerrado grueso (5 px) de un cuadrilátero, por ejemplo [(30,3\n",
+     "firma": "salida='FALLA: el script dio error: al, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía'"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 6,
+   "tarea": "[Etapa 1] Escribe notas_etapa1.md con al menos 3 líneas que empiecen con '-' sobre lo que aprendiste en la etapa 1. Al aprobar este paso se toma el EXAMEN de la etapa 1 (se re-corrigen todos tus ejercicios y se examina el módulo); solo así se desbloquea la etapa 2.",
+   "archivo": "notas_etapa1.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.examen_etapa(1,'.'))",
+    "esperado": "APROBADA"
+   },
+   "contexto": "Manual de la etapa 1:\n# Etapa 1 — Trazos (manual corto)\n\nAntes de dibujar figuras hay que dominar la línea. Un trazo es una polilínea con un grosor en cada punto. El lienzo es `trazos.lienzo(200, 200)`: 255 es papel y 0 es tinta.\n\n| Concepto | Cómo se hace (`trazos.py`) | Cómo se mide (`medidor.py`) |\n|---|---|---|\n| Línea **fina** vs **gruesa** | `linea(img, a, b, grosor)`: fino ≤ 3 px, grueso ≥ 5 px | `grosor(img)` (±1 px), `clase(g)` → fino / medio / grueso |\n| Recta | `linea(img, (x0,y0), (x1,y1), g)` | 1 tramo y no cerrada |\n| Curva | `curva(img, [p0, p1, p2, p3], g)` (Bézier cúbica) o `bezier_puntos(...)` | se aleja de la recta entre los extremos |\n| **Presión variable** | `trazo_presion(img, pts, g_ini, g_max, g_fin)`: el grosor crece y después decrece | `grosor_en(img, x, y)` al principio, en el medio y al final |\n| **Puntas afinadas** | `trazo_presion(..., g_ini=1, g_fin=1)` | grosor en las puntas ≤ 2 px |\n| Continuo vs **cortado** | `polilinea(...)` vs `trazo_cortado(img, pts, g, largo, hueco)` | `n_tramos(img)`: 1 = continuo, más de 1 = cortado |\n| **Contorno** vs **línea interna** | `contorno(img, pts, g)` (cerrado) vs una línea abierta adentro | `es_cerrado(img)`, `lineas_internas(img)` |\n\n",
+   "pistas": [
+    "Una línea por idea, empezando con '-'.",
+    "Si el examen dice REPROBADA, mira qué ejercicio falló y corrígelo.",
+    "BLOQUEADA = falta aprobar la etapa anterior."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "salida='APROBADA' error=''"
+  },
+  {
+   "id": 7,
+   "tarea": "[Etapa 2] Escribe e2_circulo.py: con geometria dibuja SOLO EL CONTORNO de un círculo de radio 40 con centro (100,100) y grosor 3, sin relleno. Guarda e2_circulo.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e2_circulo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e2_circulo','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 2 (resumen):\n# Etapa 2 — Geometría (manual corto)\n\nTodo dibujo se arma con figuras simples. En esta etapa las figuras se dibujan **solo en contorno, sin relleno**.\n\n- **Figuras** (`geometria.py`):\n  - `punto`, `segmento`, `angulo(vertice, a1, a2)`\n  - `circulo(cx, cy, r)`, `elipse(cx, cy, rx, ry, rot)`\n  - `triangulo(a, b, c)`, `cuadrado(x, y, lado)`, `rectangulo(x, y, ancho, alto)`\n  - `poligono(pts)`, `poligono_regular(cx, cy, r, lados)`, `arco(cx, cy, r, a_ini, a_fin)`\n- **Dibujar:** `dibujar(img, figura, grosor)` traza el borde y nunca rellena.\n- **Transformaciones:** `trasladar(f, dx, dy)`, `escalar(f, sx, sy)`, `rotar(f, grados)`, `espejo(f)` y `proporcion(f, ancho/alto)`. Devuelven una figura nueva.\n- **Unión / superposición:**\n  - `dibujar` una figura sobre otra deja las líneas que se cruzan adentro (superposición).\n  - `union_contorno(img, [f1, f2], g)` traza solo el borde exterior de la unión.\n- **Verificar por píxeles:**\n  - `verificar_circulo(img, cx, cy, r)`: la tinta está a distancia r, cubre los 360° y el centro queda vacío.\n  - `reconocer(img)` devuelve círculo, elipse, triángulo, cuadrado, rectángulo, polígono o abierta.\n  - `medidor.interior_vacio(img)` comprueba que no haya relleno.\n\nEjercicio tipo: dibujar un círculo de radio 40 en (100, 100) con grosor 3. `verificar_circulo` debe dar True y `reconocer` debe dar «circulo».\n\nExamen: `python etapas.py examen 2`. Requiere la etapa 1 aprobada.\n",
+   "pistas": [
+    "f = geometria.circulo(100, 100, 40)",
+    "geometria.dibujar(img, f, 3) traza solo el borde.",
+    "Lienzo: trazos.lienzo(200, 200)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 6,
+   "firma_n": 1,
+   "firma": "salida='FALLA: el script dio error: File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/eN_circu",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    img = trazos.nueva(200, 200)\n    c = geometria.circulo(100, 100, 40)\n    geometria.dibujar(img, c, 3)\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "salida='FALLA: el script dio error: File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/e2_circulo.py\", line N, in main | img = tr'"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    img = trazos.nueva(200, 200)\n    c = geometria.circulo(100, 100, 40)\n    geometria.dibujar(img, c, 3)\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "salida='FALLA: el script dio error: File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/e2_circulo.py\", line N, in main | img = tr'"
+    },
+    {
+     "codigo": "200) \n    c = geometria.circulo(100, 100, 40)\n    geometria.dibujar(img, c, 3)\n    trazos.guardar(img, 'e2_circulo.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "salida='FALLA: el script dio error: File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/e2_circulo.py\", line N | N) | ^ '"
+    },
+    {
+     "codigo": "# E2 Circulo.py\n\nimport sys, os\nfrom geometria import circulo, trazos, silueta_geo, medidor\n\nProject 'dibujo_por_etapas' - request: Aprender a dibujar POR ETAPAS, con código propio (sin difusión): 1) trazos finos y gruesos, 2) geometría en contorno, 3) silueta como conjunto geométrico, solo el borde. Cada etapa tiene manual, módulo, ejercicios y examen medido sobre los píxeles; se desbloquea al aprobar la anterior. Etapas siguientes (todavía no): 4 línea interna, 5 valores, 6 color plano, 7 luces, 8 texto.\n\nReal context:\nManual de la etapa 2 (resumen):\n# Etapa 2 — Geometría (manual corto)\n\nTodo dibujo se arma con figuras simples. En esta etapa las figuras se dibujan **solo en contorno, sin relleno**.\n\n- **Figuras** (`geometria.py`):\n  - `punto`, `segmento`, `angulo(vertice, a1, a2)`\n  - `circulo(cx, cy, r)`, `elipse(cx, cy, rx, ry, rot)`\n  - `triangulo(a, b, c)`, `cuadrado(x, y, lado)`, `rectangulo(x, y, ancho, alto)`\n  - `poligono(pts)`, `poligono_regular(cx, cy, r, lados)`, `arco(cx, cy, r, a_ini, a_fin)`\n- **Dibujar:** `dibujar(img, figura, grosor)` traza el borde y nunca rellena.\n- **Transformaciones:** `trasladar(f, dx, dy)`, `escalar(f, sx, sy)`, `rotar(f, grados)`, `espejo(f)` y `proporcion(f, ancho/alto)`. Devuelven una figura nueva.\n- **Unión / superposición:**\n  - `dibujar` una figura sobre otra deja las líneas que se cruzan adentro (superposición).\n  - `union_contorno(img, [f1, f2], g)` traza solo el borde exterior de la unión.\n- **Verificar por píxeles:**\n  - `verificar_circulo(img, cx, cy, r)`: la tinta está a distancia r, cubre los 360° y el centro queda vacío.\n  - `reconocer(img)` devuelve círculo, elipse, triángulo, cuadrado, rectángulo, polígono o abierta.\n  - `medidor.interior_vacuo` (not implemented): devuelve una figura con interior vacío.\n\nPASO GRANDE: tras 3 fallos o archivo >~40 líneas, divídelo tú (norma «dividir pasos grandes»).\n\nPropón 3 a 5 subpasos propios en un bloque JSON así:\n",
+     "firma": "salida='FALLA: el script dio error: ar la anterior. Etapas siguientes (todavía no): N línea interna, N valores, N color plano, N luces, N texto. | '"
+    },
+    {
+     "codigo": "200)\n    c = geometria.circulo(100, 100, 40)\n\n    # Dibujar el circulo con grosor 3 sin relleno.\n    trazos.dibujar(img, c, 3)\n\n    # Guarda e2_circulo.png en la raíz del proyecto.\n    if __name__ == '__main__':\n        main()\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "salida='FALLA: el script dio error: File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/e2_circulo.py\", line N | N) | ^ |'"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "firma_pedida": "salida='FALLA: el script dio error: File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/eN_circu"
+  },
+  {
+   "id": 8,
+   "tarea": "[Etapa 2] Escribe e2_figuras.py: cuatro archivos, cada uno con UNA figura en contorno (grosor 3) y usando transformaciones: e2_triangulo.png (triángulo), e2_cuadrado.png (cuadrado ROTADO 30°), e2_rectangulo.png (rectángulo 140×70 en ESPEJO y TRASLADADO 5 px) y e2_elipse.png (elipse 70×35). Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e2_figuras.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e2_figuras','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 2 (resumen):\n# Etapa 2 — Geometría (manual corto)\n\nTodo dibujo se arma con figuras simples. En esta etapa las figuras se dibujan **solo en contorno, sin relleno**.\n\n- **Figuras** (`geometria.py`):\n  - `punto`, `segmento`, `angulo(vertice, a1, a2)`\n  - `circulo(cx, cy, r)`, `elipse(cx, cy, rx, ry, rot)`\n  - `triangulo(a, b, c)`, `cuadrado(x, y, lado)`, `rectangulo(x, y, ancho, alto)`\n  - `poligono(pts)`, `poligono_regular(cx, cy, r, lados)`, `arco(cx, cy, r, a_ini, a_fin)`\n- **Dibujar:** `dibujar(img, figura, grosor)` traza el borde y nunca rellena.\n- **Transformaciones:** `trasladar(f, dx, dy)`, `escalar(f, sx, sy)`, `rotar(f, grados)`, `espejo(f)` y `proporcion(f, ancho/alto)`. Devuelven una figura nueva.\n- **Unión / superposición:**\n  - `dibujar` una figura sobre otra deja las líneas que se cruzan adentro (superposición).\n  - `union_contorno(img, [f1, f2], g)` traza solo el borde exterior de la unión.\n- **Verificar por píxeles:**\n  - `verificar_circulo(img, cx, cy, r)`: la tinta está a distancia r, cubre los 360° y el centro queda vacío.\n  - `reconocer(img)` devuelve círculo, elipse, triángulo, cuadrado, rectángulo, polígono o abierta.\n  - `medidor.interior_vacio(img)` comprueba que no haya relleno.\n\nEjercicio tipo: dibujar un círculo de radio 40 en (100, 100) con grosor 3. `verificar_circulo` debe dar True y `reconocer` debe dar «circulo».\n\nExamen: `python etapas.py examen 2`. Requiere la etapa 1 aprobada.\n",
+   "pistas": [
+    "geometria.rotar(geometria.cuadrado(55,55,90), 30)",
+    "geometria.trasladar(geometria.espejo(geometria.rectangulo(30,65,140,70)), 5, 0)",
+    "Un lienzo nuevo por cada archivo."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 28,
+   "firma_n": 1,
+   "firma": "salida='FALLA: el script dio error: ande (N fallos seguidos o el archivo supera ~N líneas), lo divido yo en subpasos de ",
+   "hist_apr": [
+    {
+     "codigo": "import trazos, geometria, silueta_geo, medidor\n\n# E2_figuras.py\n\nimport sys, os\n\ndef dibujar_triangulo():\n    print(\"DIBUJAR TRIANGULO\")\n\nif __name__ == '__main__':\n    dibujar_triangulo()\n",
+     "firma": "salida='FALLA: el script dio error: raceback (most recent call last): | File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/e2_figur'"
+    },
+    {
+     "codigo": "import trazos, geometria, silueta_geo, medidor\n\n# E2_Figuras.py\n\nimport sys, os\n\ndef dibujar_triangulo():\n    print(\"DIBUJAR TRIANGULO\")\n    # Traza el borde y nunca rellena.\n    trazos.trasladar(trasla, dx=50, dy=-10)\n    \nif __name__ == '__main__':\n    dibujar_triangulo()\n",
+     "firma": "salida='FALLA: el script dio error: raceback (most recent call last): | File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/e2_figur'"
+    },
+    {
+     "codigo": "import sys, os\nimport trazos, geometria, silueta_geo, medidor\n\ndef dibujar_triangulo():\n    fig = geometria.triangulo((50, 50), (150, 50), (100, 150))\n    img = trazos.lienzo(200, 200)\n    trazos.dibujar(img, fig, 3)\n    trazos.guardar(img, 'e2_triangulo.png')\n\n\n{\"subpasos\":[{\"tarea\":\"e2_triangulo\"},{\"tarea\":\"e2_cuadrado\"},{\"tarea\":\"e2_rectangulo\"},{\"tarea\":\"e2_elipse\"}]}\n",
+     "firma": "salida='FALLA: el script dio error: raceback (most recent call last): | File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/e2_figur'"
+    },
+    {
+     "codigo": "import sys, os\nimport trazos, geometria, silueta_geo, medidor\n\ndef dibujar_triangulo():\n    fig = geometria.triangulo((50, 50), (150, 50), (100, 150))\n    img = trazos.lienzo(200, 200)\n    trazos.dibujar(img, fig, 3)\n    trazos.guardar(img, 'e2_triangulo.png')\n\n\n{\n  \"subpasos\": [\n    {\n      \"tarea\": \"e2_triangulo.png\"\n    },\n    {\n      \"tarea\": \"e2_cuadrado.png\"\n    },\n    {\n      \"tarea\": \"e2_rectangulo.png\"\n    },\n    {\n      \"tarea\": \"e2_elipse.png\"\n    }\n  ]\n}\n",
+     "firma": "salida='FALLA: el script dio error: raceback (most recent call last): | File \"/data/data/com.termux/files/home/waix/work/proyecto_dibujo_por_etapas/e2_figur'"
+    },
+    {
+     "codigo": "import sys, os\n\n# Módulos de Waix (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respaldo (.ultimo_aprobado) si el archivo compila/pasa node --check.\n\nApproved solutions (signatures only, already proven):\nnotas_etapa1.md (dibujo_por_etapas/6): script sin funciones; usa: trazos.py, notas_etapa1.md\n",
+     "firma": "salida='FALLA: el script dio error: ande (N fallos seguidos o el archivo supera ~N líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo gu'"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "firma_pedida": "salida='FALLA: el script dio error: raceback (most recent call last): |   File \"/data/data/com.termux/files/home/waix/wo",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "DIBUJAR TRIANGULO",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "dibujar_triangulo",
+     "estado": "ok"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "tarea": "[Etapa 2] Escribe e2_union.py: dos círculos superpuestos de radio 45 en (80,100) y (130,100) UNIDOS: dibuja solo el borde exterior de la unión (sin las líneas que se cruzan adentro), grosor 4. Guarda e2_union.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e2_union.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e2_union','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 2 (resumen):\n# Etapa 2 — Geometría (manual corto)\n\nTodo dibujo se arma con figuras simples. En esta etapa las figuras se dibujan **solo en contorno, sin relleno**.\n\n- **Figuras** (`geometria.py`):\n  - `punto`, `segmento`, `angulo(vertice, a1, a2)`\n  - `circulo(cx, cy, r)`, `elipse(cx, cy, rx, ry, rot)`\n  - `triangulo(a, b, c)`, `cuadrado(x, y, lado)`, `rectangulo(x, y, ancho, alto)`\n  - `poligono(pts)`, `poligono_regular(cx, cy, r, lados)`, `arco(cx, cy, r, a_ini, a_fin)`\n- **Dibujar:** `dibujar(img, figura, grosor)` traza el borde y nunca rellena.\n- **Transformaciones:** `trasladar(f, dx, dy)`, `escalar(f, sx, sy)`, `rotar(f, grados)`, `espejo(f)` y `proporcion(f, ancho/alto)`. Devuelven una figura nueva.\n- **Unión / superposición:**\n  - `dibujar` una figura sobre otra deja las líneas que se cruzan adentro (superposición).\n  - `union_contorno(img, [f1, f2], g)` traza solo el borde exterior de la unión.\n- **Verificar por píxeles:**\n  - `verificar_circulo(img, cx, cy, r)`: la tinta está a distancia r, cubre los 360° y el centro queda vacío.\n  - `reconocer(img)` devuelve círculo, elipse, triángulo, cuadrado, rectángulo, polígono o abierta.\n  - `medidor.interior_vacio(img)` comprueba que no haya relleno.\n\nEjercicio tipo: dibujar un círculo de radio 40 en (100, 100) con grosor 3. `verificar_circulo` debe dar True y `reconocer` debe dar «circulo».\n\nExamen: `python etapas.py examen 2`. Requiere la etapa 1 aprobada.\n",
+   "pistas": [
+    "geometria.union_contorno(img, [c1, c2], 4)",
+    "No uses dibujar() dos veces: eso deja las líneas internas.",
+    "c1 = geometria.circulo(80,100,45)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 8,
+   "intentos": 88,
+   "firma_n": 2,
+   "firma": "AttributeError: module 'silueta_geo' has no attribute 'union_contorno",
+   "hist_apr": [
+    {
+     "codigo": "import math\n\ndef union_contorno(img, c1, c2):\n    # Define los trazos finales y gruesos necesarios para el borde exterior.\n    traza_final = 4.0\n    \n    # Borrar las líneas que se cruzan adentro\n    img_borrar_adentro = silueta_geo.borrar_línea(img, c1)\n    \n    # Dibujar la unión de los contornos con el borde exterior.\n    return silueta_geo.union_contorno(img, [c1, c2], traza_final)\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    import numpy as np\n    from PIL import Image, ImageDraw\n    \n    # Crear imagen en blanco\n    img = Image.new('L', (200, 200), 255)\n    draw = ImageDraw.Draw(img)\n    \n    # Definir los dos círculos\n    c1 = geometria.circulo(80, 100, 45)\n    c2 = geometria.circulo(130, 100, 45)\n    \n    # Dibujar la unión de contorno\n    silueta_geo.union_contorno(img, [c1, c2], 4)\n    \n    # Guardar la imagen\n    img.save('e2_union.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "AttributeError: module 'silueta_geo' has no attribute 'union_contorno"
+    },
+    {
+     "codigo": "import math\n\ndef union_contorno(img, c1, c2):\n    # Guarda la imagen\n    img.save('e2_union.png')\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    import numpy as np\n    from PIL import Image, ImageDraw\n    \n    # Crear imagen en blanco\n    img = Image.new('L', (200, 200), 255)\n    draw = ImageDraw.Draw(img)\n    \n    # Definir los dos círculos\n    c1 = geometria.circulo(80, 100, 45)\n    c2 = geometria.circulo(130, 100, 45)\n    \n    # Dibujar la unión de contorno\n    silueta_geo.union_contorno(img, [c1, c2], 4)\n    \n    # Guardar la imagen\n    img.save('e2_union.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "AttributeError: module 'silueta_geo' has no attribute 'union_contorno"
+    },
+    {
+     "codigo": "import math\n\ndef union_contorno(img, c1, c2):\n    # Guarda la imagen\n    img.save('e2_union.png')\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    import numpy as np\n    from PIL import Image, ImageDraw\n    \n    # Crear imagen en blanco\n    img = Image.new('L', (200, 200), 255)\n    draw = ImageDraw.Draw(img)\n    \n    # Definir los dos círculos\n    c1 = geometria.circulo(80, 100, 45)\n    c2 = geometria.circulo(130, 100, 45)\n    \n    # Dibujar la unión de contorno\n    silueta_geo.union_contorno(img, [c1, c2], 4)\n    \n    # Guardar la imagen\n    img.save('e2_union.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "AttributeError: module 'silueta_geo' has no attribute 'union_contorno"
+    },
+    {
+     "codigo": "import math\n\ndef union_contorno(img, pts):\n    # Borrar los rellenos y el borde exterior del conjunto geométrico.\n    return img.dibujo(contorno=pts)\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    import numpy as np\n    from PIL import Image, ImageDraw\n    \n    # Crear imagen en blanco\n    img = Image.new('L', (200, 200), 255)\n    draw = ImageDraw.Draw(img)\n    \n    # Definir los dos círculos\n    c1 = geometria.circulo(80, 100, 45)\n    c2 = geometria.circulo(130, 100, 45)\n    \n    # Dibujar la unión de contorno\n    silueta_geo.union_contorno(img, [c1, c2], 4)\n    \n    # Guardar la imagen\n    img.save('e2_union.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "AttributeError: module 'silueta_geo' has no attribute 'union_contorno"
+    },
+    {
+     "codigo": "import math\n\ndef union_contorno(img, figuras, grosor):\n    \"\"\"\n    Dibuja el contorno exterior de la unión de varias figuras.\n    \"\"\"\n    # 1. Crear una máscara de relleno para la unión\n    # Usamos un tamaño de imagen un poco mayor para evitar recortes, aunque aquí usamos el tamaño de img\n    w, h = img.size\n    mask = Image.new('L', (w, h), 0)\n    draw_mask = ImageDraw.Draw(mask)\n    \n    # Rellenar todas las figuras en la máscara\n    for f in figuras:\n        if hasattr(f, 'tipo') and f.tipo == 'circulo':\n            # f tiene cx, cy, r\n            x0 = f.cx - f.r\n            y0 = f.cy - f.r\n            x1 = f.cx + f.r\n            y1 = f.cy + f.r\n            draw_mask.ellipse([x0, y0, x1, y1], fill=255)\n        elif hasattr(f, 'tipo') and f.tipo == 'rectangulo':\n            # Asumiendo que rectangulo tiene x, y, ancho, alto\n            x0 = f.x\n            y0 = f.y\n            x1 = f.x + f.ancho\n            y1 = f.y + f.alto\n            draw_mask.rectangle([x0, y0, x1, y1], fill=255)\n        elif hasattr(f, 'tipo') and f.tipo == 'poligono':\n            # Asumiendo que poligono tiene pts\n            draw_mask.polygon(f.pts, fill=255)\n        # Se pueden añadir más tipos de figuras aquí si es necesario\n\n    # 2. Encontrar el borde exterior de la máscara\n    # Usamos un enfoque simple: para cada píxel blanco en la máscara,\n    # si tiene algún vecino negro (o fuera de la imagen), es parte del borde.\n    # Para grosor > 1, dilataríamos el borde, pero aquí dibujamos líneas con grosor.\n    # Mejor: usar el borde de la máscara y dibujar con grosor.\n    \n    # Método alternativo más robusto para \"solo el borde exterior\":\n    # 1. Rellenar la unión.\n    # 2. Calcular el borde (por ejemplo, usando un filtro de borde o lógica vecinal).\n    # 3. Dibujar ese borde con el grosor deseado.\n    \n    # Para simplificar y cumplir con \"dibuja solo el borde exterior\",\n    # podemos usar la lógica de que el borde es la diferencia entre la unión\n    # y la unión erosionada. Pero PIL no tiene erode directo fácil sin numpy.\n    \n    # Enfoque práctico:\n    # 1. Rellenar la unión en una imagen blanca.\n    # 2. Rellenar la unión erosionada (un poco más pequeña) en otra.\n    # 3. La diferencia es el borde.\n    # 4. Dibujar esa diferencia con el grosor.\n    \n    # Dado que no tenemos numpy, usaremos una aproximación:\n    # Dibujar el contorno de cada figura, pero luego \"borrar\" las partes interiores.\n    # Esto es complejo sin operaciones booleanas de imágenes.\n    \n    # Solución más simple y efectiva para este caso específico (dos círculos):\n    # Dibujar los dos círculos completos.\n    # Luego, dibujar el interior de la intersección con el color de fondo (blanco) para \"cortar\" las líneas interiores.\n    # Pero esto no es general.\n    \n    # Mejor: usar la máscara para dibujar el borde.\n    # Convertimos la máscara a una imagen RGB donde el borde es negro y el resto blanco.\n    # Luego usamos esa imagen como plantilla para dibujar con grosor.\n    \n    # Para este ejercicio, como solo hay dos círculos, podemos calcular los puntos de intersección\n    # y dibujar solo los arcos exteriores.\n    \n    # Cálculo de intersección de dos círculos:\n    c1 = figuras[0]\n    c2 = figuras[1]\n    \n    r1 = c1.r\n    r2 = c2.r\n    d = math.sqrt((c1.cx - c2.cx)**2 + (c1.cy - c2.cy)**2)\n    \n    if d > r1 + r2 or d < abs(r1 - r2):\n        # No se intersectan o uno contiene al otro, dibujar ambos contornos\n        draw = ImageDraw.Draw(img)\n        for c in figuras:\n            draw.ellipse([c.cx - c.r, c.cy - c.r, c.cx + c.r, c.cy + c.r], outline=0, width=grosor)\n        return img\n    \n    # Calcular puntos de intersección\n    a = (r1**2 - r2**2 + d**2) / (2 * d)\n    h = math.sqrt(r1**2 - a**2)\n    \n    # Punto medio entre los centros\n    px = c1.cx + a * (c2.cx - c1.cx) / d\n\n\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    import numpy as np\n    from PIL import Image, Image",
+     "firma": "AttributeError: module 'silueta_geo' has no attribute 'union_contorno"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Crear e2_union.py con imports y main que dibuja la unión de dos círculos usando silueta_geo.union_contorno",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Verificar que e2_union.png se genera correctamente",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "Probar que no hay líneas internas en la unión",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "AttributeError: module 'silueta_geo' has no attribute 'union_contorno",
+   "nube_pistas": 5,
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "autopista_pista": "La función `union_contorno` no existe en ningún módulo de tu proyecto, por lo que el error persiste porque estás llamando a un método inexistente.",
+   "autopista_ultima": "La función `union_contorno` no existe en ningún módulo de tu proyecto, por lo que el error persiste porque estás llamando a un método inexistente.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (qwen/qwen3.8-27b)"
+  },
+  {
+   "id": 10,
+   "tarea": "[Etapa 2] Escribe notas_etapa2.md con al menos 3 líneas que empiecen con '-' sobre lo que aprendiste en la etapa 2. Al aprobar este paso se toma el EXAMEN de la etapa 2 (se re-corrigen todos tus ejercicios y se examina el módulo); solo así se desbloquea la etapa 3.",
+   "archivo": "notas_etapa2.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.examen_etapa(2,'.'))",
+    "esperado": "APROBADA"
+   },
+   "contexto": "Manual de la etapa 2:\n# Etapa 2 — Geometría (manual corto)\n\nTodo dibujo se arma con figuras simples. En esta etapa las figuras se dibujan **solo en contorno, sin relleno**.\n\n- **Figuras** (`geometria.py`):\n  - `punto`, `segmento`, `angulo(vertice, a1, a2)`\n  - `circulo(cx, cy, r)`, `elipse(cx, cy, rx, ry, rot)`\n  - `triangulo(a, b, c)`, `cuadrado(x, y, lado)`, `rectangulo(x, y, ancho, alto)`\n  - `poligono(pts)`, `poligono_regular(cx, cy, r, lados)`, `arco(cx, cy, r, a_ini, a_fin)`\n- **Dibujar:** `dibujar(img, figura, grosor)` traza el borde y nunca rellena.\n- **Transformaciones:** `trasladar(f, dx, dy)`, `escalar(f, sx, sy)`, `rotar(f, grados)`, `espejo(f)` y `proporcion(f, ancho/alto)`. Devuelven una figura nueva.\n- **Unión / superposición:**\n  - `dibujar` una figura sobre otra deja las líneas que se cruzan adentro (superposición).\n  - `union_contorno(img, [f1, f2], g)` traza solo el borde exterior de la unión.\n- **Verificar por píxeles:**\n  - `verificar_circulo(img, cx, cy, r)`: la tinta está a distancia r, cubre los 360° y el centro queda vacío.\n  - `reconocer(img)` devuelve círculo, elipse, triángulo, cuadrado, rectángulo, polígono o abierta.\n  - `medidor.interior_vacio(img)` comprueba que no haya r",
+   "pistas": [
+    "Una línea por idea, empezando con '-'.",
+    "Si el examen dice REPROBADA, mira qué ejercicio falló y corrígelo.",
+    "BLOQUEADA = falta aprobar la etapa anterior."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='APROBADA' error=''"
+  },
+  {
+   "id": 11,
+   "tarea": "[Etapa 3] Escribe e3_casa.py: arma una CASA como conjunto geométrico (cuadrado + triángulo de techo, con chimenea si quieres) y dibuja solo el borde exterior grueso con silueta_geo.dibujar_contorno(figs, grosor=5). Guarda e3_casa.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e3_casa.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e3_casa','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 3 (resumen):\n# Etapa 3 — La silueta es un conjunto geométrico (manual corto)\n\nUna silueta es una **receta de figuras** de la etapa 2, unidas. Se dibuja **solo el borde exterior**: sin relleno y sin las líneas que quedan adentro donde las piezas se superponen. El contorno exterior va con trazo **grueso**; los detalles, si los hay, con trazo **fino**.\n\n**Recetas** (`silueta_geo.py`):\n- personaje = círculo (cabeza) + rectángulo (torso) + rectángulos finos (brazos y piernas)\n- casa = cuadrado + triángulo (techo) + rectángulo (chimenea)\n- árbol = círculos (copa) + rectángulo (tronco)\n- dragón = elipses (cuerpo, cuello, cabeza, patas) + triángulos (ala, cola, cuerno)\n\n**Cómo se dibuja:**\n1. Se calcula la unión de las piezas como región.\n2. Se tapan los huecos entre piezas.\n3. Se traza el borde de esa región con `dibujar_contorno(figs, grosor=5)`.\n4. Para ver cómo se arma la silueta, `dibujar_piezas(figs)` muestra cada pieza en fino.\n\n**Diccionario de prediseños:** en `modulos/siluetas`, `siluetas.receta(id)` da las figuras de cada silueta y `siluetas.contorno(id, salida, mods)` la exporta en modo contorno. Las modificaciones (escala, espejo, rotación, proporción, partes, pose y combinar) operan sobre las piezas geométricas. Las versiones rellenas siguen en `png/` y `svg/`.\n\n**Prueba** (`silueta_geo.verificar(img)`), medida sobre los píxeles:\n- el contorno es cerrado;\n- el interior está vacío (menos del 1 % de tinta);\n- no hay líneas internas (tinta lejos del borde exterior por debajo del 2 %);\n",
+   "pistas": [
+    "figs = silueta_geo.receta_casa() o tu propia lista [('paredes', geometria.cuadrado(...)), ('techo', geometria.triangulo(...))]",
+    "img = silueta_geo.dibujar_contorno(figs, grosor=5)",
+    "trazos.guardar(img, 'e3_casa.png')."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 7,
+   "intentos": 58,
+   "firma_n": 3,
+   "firma": "SyntaxError: invalid syntax)",
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    figs = [geometria.cuadrado(x=50.0, y=100.0, lado=20.0), \n            geometria.triangulo(a=40.0, b=30.0, c=20.0)]\n    \n    silueta_geo.dibujar_contorno(figs, grosor=5)\n    trazos.lienzo(w=160.0, h=80.0)\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "TypeError: cannot unpack non-iterable float object"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    # Crear lienzo\n    img = trazos.nuevo_lienzo(400, 300, color_fondo=(255, 255, 255))\n    \n    # Definir figuras de la casa (cuadrado base + triángulo techo + rectángulo chimenea)\n    # Cuadrado base: esquina superior izquierda (100, 150), lado 200\n    base = geometria.cuadrado(100, 150, 200)\n    \n    # Triángulo techo: vértices en (100, 150), (300, 150), (200, 50)\n    techo = geometria.triangulo((100, 150), (300, 150), (200, 50))\n    \n    # Chimenea: rectángulo en (220, 50) ancho 40, alto 80\n    chimenea = geometria.rectangulo(220, 50, 40, 80)\n    \n    # Lista de figuras que componen la casa\n    figuras_casa = [base, techo, chimenea]\n    \n    # Dibujar solo el contorno exterior grueso (grosor=5)\n    silueta_geo.dibujar_contorno(img, figuras_casa, grosor=5, color=(0, 0, 0))\n    \n    # Guardar imagen\n    trazos.guardar(img, 'e3_casa.png')\n    print(\"e3_casa.png guardado\")\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: positional argument follows keyword argument)"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    # Crear lienzo\n    img = trazos.nuevo_lienzo(400, 300, color_fondo=(255, 255, 255))\n    \n    # Definir figuras de la casa (cuadrado base + triángulo techo + rectángulo chimenea)\n    # Cuadrado base: esquina superior izquierda (100, 150), lado 200\n    base = geometria.cuadrado(100, 150, 200)\n    \n    # Triángulo techo: vértices en (100, 150), (300, 150), (200, 50)\n    techo = geometria.triangulo((100, 150), (300, 150), (200, 50))\n    \n    # Chimenea: rectángulo en (220, 50) ancho 40, alto 80\n    chimenea = geometria.rectangulo(220, 50, 40, 80)\n    \n    # Lista de figuras que componen la casa\n    figuras_casa = [base, techo, chimenea]\n    \n    # Dibujar solo el contorno exterior grueso (grosor=5)\n    silueta_geo.dibujar_contorno(img, figuras_casa, grosor=5, color=(0, 0, 0))\n    \n    # Guardar imagen\n    trazos.guardar(img, 'e3_casa.png')\n    print(\"e3_casa.png guardado\")\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    # Crear lienzo\n    img = trazos.nuevo_lienzo(400, 300, color_fondo=(255, 255, 255))\n    \n    # Definir figuras de la casa (cuadrado base + triángulo techo + rectángulo chimenea)\n    # Cuadrado base: esquina superior izquierda (100, 150), lado 200\n    base = geometria.cuadrado(100, 150, 200)\n    \n    # Triángulo techo: vértices en (100, 150), (300, 150), (200, 50)\n    techo = geometria.triangulo((100, 150), (300, 150), (200, 50))\n    \n    # Chimenea: rectángulo en (220, 50) ancho 40, alto 80\n    chimenea = geometria.rectangulo(220, 50, 40, 80)\n    \n    # Lista de figuras que componen la casa\n    figuras_casa = [base, techo, chimenea]\n    \n    # Dibujar solo el contorno exterior grueso (grosor=5)\n    silueta_geo.dibujar_contorno(img, figuras_casa, grosor=5, color=(0, 0, 0))\n    \n    # Guardar imagen\n    trazos.guardar(img, 'e3_casa.png')\n    print(\"e3_casa.png guardado\")\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    # Crear lienzo\n    img = trazos.nuevo_lienzo(400, 300, color_fondo=(255, 255, 255))\n    \n    # Definir figuras de la casa (cuadrado base + triángulo techo + rectángulo chimenea)\n    # Cuadrado base: esquina superior izquierda (100, 150), lado 200\n    base = geometria.cuadrado(100, 150, 200)\n    \n    # Triángulo techo: vértices en (100, 150), (300, 150), (200, 50)\n    techo = geometria.triangulo((100, 150), (300, 150), (200, 50))\n    \n    # Chimenea: rectángulo en (220, 50) ancho 40, alto 80\n    chimenea = geometria.rectangulo(220, 50, 40, 80)\n    \n    # Lista de figuras que componen la casa\n    figuras_casa = [base, techo, chimenea]\n    \n    # Dibujar solo el contorno exterior grueso (grosor=5)\n    silueta_geo.dibujar_contorno(img, figuras_casa, grosor=5, color=(0, 0, 0))\n    \n    # Guardar imagen\n    trazos.guardar(img, 'e3_casa.png')\n    print(\"e3_casa.png guardado\")\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: invalid syntax)"
+    }
+   ],
+   "firma_pedida": "SyntaxError: invalid syntax)",
+   "nube_pistas": 4
+  },
+  {
+   "id": 12,
+   "tarea": "[Etapa 3] Escribe e3_persona.py: arma una PERSONA con figuras (círculo de cabeza + rectángulo de torso + rectángulos para brazos y piernas) y dibuja solo el contorno exterior unido, sin relleno ni líneas internas. Guarda e3_persona.png. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e3_persona.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e3_persona','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 3 (resumen):\n# Etapa 3 — La silueta es un conjunto geométrico (manual corto)\n\nUna silueta es una **receta de figuras** de la etapa 2, unidas. Se dibuja **solo el borde exterior**: sin relleno y sin las líneas que quedan adentro donde las piezas se superponen. El contorno exterior va con trazo **grueso**; los detalles, si los hay, con trazo **fino**.\n\n**Recetas** (`silueta_geo.py`):\n- personaje = círculo (cabeza) + rectángulo (torso) + rectángulos finos (brazos y piernas)\n- casa = cuadrado + triángulo (techo) + rectángulo (chimenea)\n- árbol = círculos (copa) + rectángulo (tronco)\n- dragón = elipses (cuerpo, cuello, cabeza, patas) + triángulos (ala, cola, cuerno)\n\n**Cómo se dibuja:**\n1. Se calcula la unión de las piezas como región.\n2. Se tapan los huecos entre piezas.\n3. Se traza el borde de esa región con `dibujar_contorno(figs, grosor=5)`.\n4. Para ver cómo se arma la silueta, `dibujar_piezas(figs)` muestra cada pieza en fino.\n\n**Diccionario de prediseños:** en `modulos/siluetas`, `siluetas.receta(id)` da las figuras de cada silueta y `siluetas.contorno(id, salida, mods)` la exporta en modo contorno. Las modificaciones (escala, espejo, rotación, proporción, partes, pose y combinar) operan sobre las piezas geométricas. Las versiones rellenas siguen en `png/` y `svg/`.\n\n**Prueba** (`silueta_geo.verificar(img)`), medida sobre los píxeles:\n- el contorno es cerrado;\n- el interior está vacío (menos del 1 % de tinta);\n- no hay líneas internas (tinta lejos del borde exterior por debajo del 2 %);\n",
+   "pistas": [
+    "silueta_geo.receta_personaje() ya devuelve las figuras.",
+    "Puedes cambiar los brazos: receta_personaje(brazos=(40, -40)).",
+    "img = silueta_geo.dibujar_contorno(figs, grosor=5)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 8,
+   "firma_n": 1,
+   "firma": "SyntaxError: expected '(')",
+   "hist_apr": [
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    # Definir las figuras de la persona\n    # Cabeza: circulo\n    cabeza = geometria.Circulo(cx=100, cy=50, r=20)\n    # Torso: rectangulo\n    torso = geometria.Rectangulo(x=80, y=70, ancho=40, alto=60)\n    # Brazo izquierdo\n    brazo_izq = geometria.Rectangulo(x=60, y=70, ancho=20, alto=50)\n    # Brazo derecho\n    brazo_der = geometria.Rectangulo(x=120, y=70, ancho=20, alto=50)\n    # Pierna izquierda\n    pierna_izq = geometria.Rectangulo(x=80, y=130, ancho=15, alto=50)\n    # Pierna derecha\n    pierna_der = geometria.Rectangulo(x=105, y=130, ancho=15, alto=50)\n    \n    figuras = [cabeza, torso, brazo_izq, brazo_der, pierna_izq, pierna_der]\n    \n    # Dibujar solo el contorno exterior unido\n    silueta_geo.dibujar_contorno(figuras, grosor=5, salida='e3_persona.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    # Definir las figuras de la persona\n    # Cabeza: circulo\n    cabeza = geometria.Circulo(cx=100, cy=50, r=20)\n    # Torso: rectangulo\n    torso = geometria.Rectangulo(x=80, y=70, ancho=40, alto=60)\n    # Brazo izquierdo\n    brazo_izq = geometria.Rectangulo(x=60, y=70, ancho=20, alto=50)\n    # Brazo derecho\n    brazo_der = geometria.Rectangulo(x=120, y=70, ancho=20, alto=50)\n    # Pierna izquierda\n    pierna_izq = geometria.Rectangulo(x=80, y=130, ancho=15, alto=50)\n    # Pierna derecha\n    pierna_der = geometria.Rectangulo(x=105, y=130, ancho=15, alto=50)\n    \n    figuras = [cabeza, torso, brazo_izq, brazo_der, pierna_izq, pierna_der]\n    \n    # Dibujar solo el contorno exterior unido\n    silueta_geo.dibujar_contorno(figuras, grosor=5, salida='e3_persona.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: expected '(')"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    # Definir las figuras de la persona\n    # Cabeza: circulo\n    cabeza = geometria.Circulo(cx=100, cy=50, r=20)\n    # Torso: rectangulo\n    torso = geometria.Rectangulo(x=80, y=70, ancho=40, alto=60)\n    # Brazo izquierdo\n    brazo_izq = geometria.Rectangulo(x=60, y=70, ancho=20, alto=50)\n    # Brazo derecho\n    brazo_der = geometria.Rectangulo(x=120, y=70, ancho=20, alto=50)\n    # Pierna izquierda\n    pierna_izq = geometria.Rectangulo(x=80, y=130, ancho=15, alto=50)\n    # Pierna derecha\n    pierna_der = geometria.Rectangulo(x=105, y=130, ancho=15, alto=50)\n    \n    figuras = [cabeza, torso, brazo_izq, brazo_der, pierna_izq, pierna_der]\n    \n    # Dibujar solo el contorno exterior unido\n    silueta_geo.dibujar_contorno(figuras, grosor=5, salida='e3_persona.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: expected '(')"
+    },
+    {
+     "codigo": "# Dibujar solo el contorno exterior unido\n\ndef silueta_geo_dibujar_contorno(figuras, grosor=5):\n    return silueta_geo.dibujar_contorno(figuras, grosor=grosor)\n\nif __name__ == '__main__':\n    figuras = [circular_cicle(), rectangular_torre()]\n    print(silueta_geo_dibujar_contorno(figuras))\n",
+     "firma": "NameError: name 'circular_cicle' is not defined"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n\ndef main():\n    # Definir las figuras de la persona\n    # Cabeza: circulo\n    cabeza = geometria.Circulo(cx=100, cy=50, r=20)\n    # Torso: rectangulo\n    torso = geometria.Rectangulo(x=80, y=70, ancho=40, alto=60)\n    # Brazo izquierdo\n    brazo_izq = geometria.Rectangulo(x=60, y=70, ancho=20, alto=50)\n    # Brazo derecho\n    brazo_der = geometria.Rectangulo(x=120, y=70, ancho=20, alto=50)\n    # Pierna izquierda\n    pierna_izq = geometria.Rectangulo(x=80, y=130, ancho=15, alto=50)\n    # Pierna derecha\n    pierna_der = geometria.Rectangulo(x=105, y=130, ancho=15, alto=50)\n    \n    figuras = [cabeza, torso, brazo_izq, brazo_der, pierna_izq, pierna_der]\n    \n    # Dibujar solo el contorno exterior unido\n    silueta_geo.dibujar_contorno(figuras, grosor=5, salida='e3_persona.png')\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "SyntaxError: expected '(')"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 13,
+   "tarea": "[Etapa 3] Escribe e3_diccionario.py: toma la silueta 'dragon' del diccionario (~/waix/modulos/siluetas) y guarda una COPIA MODIFICADA en MODO CONTORNO (por ejemplo espejo y cabeza 1,4 veces) en e3_dragon.png con siluetas.contorno. Las dos primeras líneas del archivo deben ser:\nimport sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\n",
+   "archivo": "e3_diccionario.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.corregir('e3_diccionario','.'))",
+    "esperado": "OK"
+   },
+   "contexto": "Manual de la etapa 3 (resumen):\n# Etapa 3 — La silueta es un conjunto geométrico (manual corto)\n\nUna silueta es una **receta de figuras** de la etapa 2, unidas. Se dibuja **solo el borde exterior**: sin relleno y sin las líneas que quedan adentro donde las piezas se superponen. El contorno exterior va con trazo **grueso**; los detalles, si los hay, con trazo **fino**.\n\n**Recetas** (`silueta_geo.py`):\n- personaje = círculo (cabeza) + rectángulo (torso) + rectángulos finos (brazos y piernas)\n- casa = cuadrado + triángulo (techo) + rectángulo (chimenea)\n- árbol = círculos (copa) + rectángulo (tronco)\n- dragón = elipses (cuerpo, cuello, cabeza, patas) + triángulos (ala, cola, cuerno)\n\n**Cómo se dibuja:**\n1. Se calcula la unión de las piezas como región.\n2. Se tapan los huecos entre piezas.\n3. Se traza el borde de esa región con `dibujar_contorno(figs, grosor=5)`.\n4. Para ver cómo se arma la silueta, `dibujar_piezas(figs)` muestra cada pieza en fino.\n\n**Diccionario de prediseños:** en `modulos/siluetas`, `siluetas.receta(id)` da las figuras de cada silueta y `siluetas.contorno(id, salida, mods)` la exporta en modo contorno. Las modificaciones (escala, espejo, rotación, proporción, partes, pose y combinar) operan sobre las piezas geométricas. Las versiones rellenas siguen en `png/` y `svg/`.\n\n**Prueba** (`silueta_geo.verificar(img)`), medida sobre los píxeles:\n- el contorno es cerrado;\n- el interior está vacío (menos del 1 % de tinta);\n- no hay líneas internas (tinta lejos del borde exterior por debajo del 2 %);\n",
+   "pistas": [
+    "sys.path.insert(0, os.path.expanduser('~/waix/modulos/siluetas')); import siluetas",
+    "siluetas.contorno('dragon', 'e3_dragon.png', {'espejo': True, 'partes': {'cabeza': 1.4}})",
+    "El tamaño por defecto es 384 px."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 6,
+   "firma_n": 1,
+   "firma": "NameError: name 'main' is not defined. Did you mean: 'min'?",
+   "hist_apr": [
+    {
+     "codigo": "# E3_diccionario.py: toma la silueta 'dragon' del diccionario (~/waix/modulos/siluetas) y guarda una COPIA MODIFICADA en MODO CONTORNO (p.png, 4.4 veces)\n\nimport sys, os\n\nsys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\n\nfrom trazos import *\nfrom geometria import *\nfrom silueta_geo import *\nfrom medidor import *\n\ndef main():\n    mods = {'espejo': True, 'escala_cabeza': 1.4}\n    \n    # DIBUJAR LA SILUETA 'DRAGON'\n    figuras = ['cubo', 'toro', 'gato']\n    silueta.contorno('dragon', p.png, mods)\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "NameError: name 'silueta' is not defined"
+    },
+    {
+     "codigo": "import sys, os\n\n# Define the path to the dictionary of pre-made etudes.\npath = 'modulos/pre_made'\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "NameError: name 'main' is not defined. Did you mean: 'min'?"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\nimport siluetas\n\ndef main():\n    mods = {'espejo': True, 'escala_cabeza': 1.4}\n    siluetas.contorno('dragon', 'e3_dragon.png', mods)\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "import sys, os; sys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\nimport trazos, geometria, silueta_geo, medidor\nimport siluetas\n\ndef main():\n    mods = {'espejo': True, 'escala_cabeza': 1.4}\n    siluetas.contorno('dragon', 'e3_dragon.png', mods)\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "import sys, os\n\n# Import the necessary modules from the project.\nsys.path.insert(0, os.path.expanduser('~/waix/modulos/dibujo'))\n\nfrom trazos import *\nfrom geometria import *\nfrom silueta_geo import *\nfrom medidor import *\n\ndef e3_diccionario():\n    mods = {'espejo': True, 'escala_cabeza': 1.4}\n    \n    # Creates a copy of the silhouette 'dragon' in mode contorno.\n    siluetas.contorno('dragon', 'e3_dragon.png', mods)\n\nif __name__ == '__main__':\n    main()\n",
+     "firma": "NameError: name 'main' is not defined. Did you mean: 'min'?"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''"
+  },
+  {
+   "id": 14,
+   "tarea": "[Etapa 3] Escribe notas_etapa3.md con al menos 3 líneas que empiecen con '-' sobre lo que aprendiste en la etapa 3. Al aprobar este paso se toma el EXAMEN de la etapa 3 (se re-corrigen todos tus ejercicios y se examina el módulo); solo así se desbloquea la etapa 4.",
+   "archivo": "notas_etapa3.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import sys,os;sys.path.insert(0,os.path.expanduser('~/waix/modulos/dibujo'));import ejercicios as X;print(X.examen_etapa(3,'.'))",
+    "esperado": "APROBADA"
+   },
+   "contexto": "Manual de la etapa 3:\n# Etapa 3 — La silueta es un conjunto geométrico (manual corto)\n\nUna silueta es una **receta de figuras** de la etapa 2, unidas. Se dibuja **solo el borde exterior**: sin relleno y sin las líneas que quedan adentro donde las piezas se superponen. El contorno exterior va con trazo **grueso**; los detalles, si los hay, con trazo **fino**.\n\n**Recetas** (`silueta_geo.py`):\n- personaje = círculo (cabeza) + rectángulo (torso) + rectángulos finos (brazos y piernas)\n- casa = cuadrado + triángulo (techo) + rectángulo (chimenea)\n- árbol = círculos (copa) + rectángulo (tronco)\n- dragón = elipses (cuerpo, cuello, cabeza, patas) + triángulos (ala, cola, cuerno)\n\n**Cómo se dibuja:**\n1. Se calcula la unión de las piezas como región.\n2. Se tapan los huecos entre piezas.\n3. Se traza el borde de esa región con `dibujar_contorno(figs, grosor=5)`.\n4. Para ver cómo se arma la silueta, `dibujar_piezas(figs)` muestra cada pieza en fino.\n\n**Diccionario de prediseños:** en `modulos/siluetas`, `siluetas.receta(id)` da las figuras de cada silueta y `siluetas.contorno(id, salida, mods)` la exporta en modo contorno. Las modificaciones (escala, espejo, rotación, proporción, partes, pose y combinar) operan sobre",
+   "pistas": [
+    "Una línea por idea, empezando con '-'.",
+    "Si el examen dice REPROBADA, mira qué ejercicio falló y corrígelo.",
+    "BLOQUEADA = falta aprobar la etapa anterior."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "ult": "salida='APROBADA' error=''"
+  }
+ ],
+ "copiar": [],
+ "destino": [],
+ "plan": "~/waix/modulos/dibujo/plan.md",
+ "saltar": false,
+ "ult_t": 1794671366.8918931,
+ "completado_t": 1794671588.8690047,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

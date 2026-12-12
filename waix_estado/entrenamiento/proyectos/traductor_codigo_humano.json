@@ -1,0 +1,288 @@
+{
+ "slug": "traductor_codigo_humano",
+ "nombre": "Traductor: código ↔ lenguaje humano",
+ "urgente": false,
+ "creado": "2026-11-28T21:36-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2.0,
+ "dir": "~/waix/work/proyecto_traductor_codigo_humano",
+ "chat_claves": [
+  "traductor",
+  "codigo humano",
+  "code to human",
+  "human to code"
+ ],
+ "leccion": "Código y lenguaje humano son dos caras del mismo mensaje: primero detecto el tipo, después traduzco con reglas chicas y pruebas locales.",
+ "pedido": "FitoGF 28/11 21:34 (Consejo): Nuevo proyecto para Waix — Traductor de código de programación a lenguaje humano y viceversa.",
+ "nota_mentor": "2026-11-28T21:36:59-03:00 COMPOSER (profesor): proyecto creado con 6 pasos; Waix empieza por detectar.py. Sin UI (eso es grok-bot).",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe detectar.py con tipo(texto)->str: 'codigo' si parece código (tiene 'def ', 'return ', o un '=' de asignación sin '?'); 'humano' si está vacío, termina en '?', empieza con explica/haz/crea/escribe, o no parece código. Preferí 'humano' si dudas.",
+   "archivo": "detectar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from detectar import tipo as t\nok=(\n t('def suma(a,b):\\n    return a+b')=='codigo'\n and t('return 3')=='codigo'\n and t('x = 1')=='codigo'\n and t('¿Qué hace este programa?')=='humano'\n and t('explica esta función')=='humano'\n and t('haz una función que sume')=='humano'\n and t('')=='humano'\n)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Traductor código↔humano (pedido FitoGF 28/11 21:34). Waix aprende a explicar código en palabras y a pasar pedidos claros a código, todo local, sin internet. Empieza detectando el tipo de texto.",
+   "pistas": [
+    "Primero texto.strip(); vacío → 'humano'.",
+    "Marcadores de código: 'def ', 'return ', o ' = ' sin '?'.",
+    "Marcadores humanos: endswith('?') o startswith explica/haz/crea/escribe.",
+    "Si no encaja, devolvés 'humano'."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 5,
+   "intentos": 27,
+   "mochila_hecha": "2026-11-28 21:37",
+   "mochila_palabras": "python,diccionario,humanos",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA no sé: Si no sé algo, lo digo. No invento datos: busco (buscar/colmena), pruebo o pregunto al mentor/usuario.\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "falta tipo en detectar.py; tu archivo define: ['guardar_archivo', 'funcion', 'repetir_while']; escribe def tipo( arriba ",
+   "hist_apr": [
+    {
+     "codigo": "import os\n\ndef guardar_archivo(texto):\n    if not os.path.exists('salida.txt'):\n        with open('salida.txt', 'w', encoding='utf-8') as _f:\n            _f.write(texto)\n    else:\n        print(\"Archivo ya existente. No lo borro ni se creó salidas.txt\")\n\ndef funcion():\n    pass\n\ndef repetir_while():\n    while False:\n        pass\n",
+     "firma": "falta tipo en detectar.py; tu archivo define: ['guardar_archivo', 'funcion', 'repetir_while']; escribe def tipo( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "TypeError",
+   "micro_on": false,
+   "micro_sig": "tipo",
+   "micro_hechas": [
+    "tipo"
+   ],
+   "micro_vuelta": 23,
+   "autopista_pista": "Solo el nombre `texto`. Archivo solo con def tipo(texto). Vacío/?/explica→humano; def /return /= →codigo.",
+   "autopista_activa": true,
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-11-28 22:56"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe tokens.py con partir(codigo:str)->list[str]: parte una línea o bloque corto en tokens. Separá por espacios y también cortá estos símbolos solos: ( ) : = + - * /. Ejemplo: 'def f(x):' → ['def','f','(','x',')',':']. Ignorá líneas vacías.",
+   "archivo": "tokens.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from tokens import partir as p\nok=p('def f(x):')==['def','f','(','x',')',':'] and p('a = 1+2')==['a','=','1','+','2'] and p('')==[]\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Traductor código↔humano (pedido FitoGF 28/11 21:34). Waix aprende a explicar código en palabras y a pasar pedidos claros a código, todo local, sin internet. Empieza detectando el tipo de texto.",
+   "pistas": [
+    "Recorré carácter a carácter o usá replace para poner espacios alrededor de ( ) : = + - * /.",
+    "Después split() y descartá vacíos.",
+    "No uses el tokenizer de la stdlib aparte de str.split."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "mochila_hecha": "2026-11-28 23:56",
+   "mochila_palabras": "python,diccionario,resumen",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "falta partir en tokens.py; tu archivo define: ['f']; escribe def partir( arriba del todo, sin clase ni self",
+   "hist_apr": [
+    {
+     "codigo": "def f():\n    pass\n\nrepetir_for = lambda x: print(x)\n\nguardar_archivo = open('salida.txt', 'w', encoding='utf-8')\n\nwith open('salida.txt', 'r+', encoding='utf-8') as _f:\n    _f.write(\"Hola mundo\")\n",
+     "firma": "falta partir en tokens.py; tu archivo define: ['f']; escribe def partir( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:FALLA",
+   "micro_on": false,
+   "micro_sig": "partir",
+   "micro_hechas": [
+    "partir"
+   ],
+   "micro_vuelta": 1
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe a_humano.py con explicar(linea:str)->str: si la línea es 'return X' (X número o nombre), devolvé 'Devuelve X.'. Si es 'def nombre(...):', devolvé 'Define la función nombre.'. Si no reconocés, devolvé 'No entiendo esa línea.'.",
+   "archivo": "a_humano.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from a_humano import explicar as e\nok=e('return 3')=='Devuelve 3.' and e('def suma(a, b):')=='Define la función suma.' and e('xyz')=='No entiendo esa línea.'\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Traductor código↔humano (pedido FitoGF 28/11 21:34). Waix aprende a explicar código en palabras y a pasar pedidos claros a código, todo local, sin internet. Empieza detectando el tipo de texto.",
+   "pistas": [
+    "strip() y mirá el comienzo con startswith('return ') o startswith('def ').",
+    "Para def, el nombre está entre 'def ' y '('.",
+    "Mensaje fijo si no matchea."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 00:13",
+   "mochila_palabras": "python,lincuentes,diccionario",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "falta explicar en a_humano.py; tu archivo define: ['f', 'guardar_archivo']; escribe def explicar( arriba del todo, sin c",
+   "hist_apr": [
+    {
+     "codigo": "def f():\n    return 'Devuelve X.'\n\ndef guardar_archivo(texto):\n    with open('salida.txt', 'w', encoding='utf-8') as _f:\n        _f.write(texto)\n\nlista = []\n",
+     "firma": "falta explicar en a_humano.py; tu archivo define: ['f', 'guardar_archivo']; escribe def explicar( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 4,
+   "tarea": "Escribe a_codigo.py con generar(pedido:str)->str: si el pedido (minúsculas) contiene 'suma' y 'función'/'funcion', devolvé exactamente:\\ndef suma(a, b):\\n    return a + b\\nSi contiene 'hola', devolvé:\\ndef hola():\\n    return \\\"hola\\\"\\nSi no, devolvé '# no se como'.",
+   "archivo": "a_codigo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from a_codigo import generar as g\ns=g('haz una función que sume')\nh=g('crea hola')\nok=s=='def suma(a, b):\\n    return a + b\\n' and h=='def hola():\\n    return \"hola\"\\n' and g('xyz')=='# no se como'\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Traductor código↔humano (pedido FitoGF 28/11 21:34). Waix aprende a explicar código en palabras y a pasar pedidos claros a código, todo local, sin internet. Empieza detectando el tipo de texto.",
+   "pistas": [
+    "Trabajá con pedido.lower().",
+    "Buscá 'suma' y ('funcion' in t or 'función' in t) — o normalizá quitando acentos.",
+    "Los strings deben coincidir exactamente, con salto final \\n."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 11,
+   "mochila_hecha": "2026-11-29 00:14",
+   "mochila_palabras": "python,diccionario,buscar",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA pedido del usuario: Si el usuario pide un juego gráfico HTML5/JavaScript (canvas o Phaser), no propongas pygame ni un juego solo textual. Cumple el formato pedido; un proyecto no e\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "# a_codigo.py con generar(pedido:str)->str:\ndef generar(pedido:str):\n    if 'suma' in pedido.lower() and 'función' or 'funcion' in pedido.lower():\n        return f'def suma(a, b):\\n    return a + b\\n'\n    elif 'hola' in pedido.lower():\n        return '\\ndef hola():\\n    return \"hola\"'\n    else:\n        raise ValueError('Pedido no válido')\n",
+     "firma": "ValueError: Pedido no válido"
+    },
+    {
+     "codigo": "def generar(pedido: str) -> str:\n    p = pedido.lower()\n    \n    if \"suma\" in p and (\"función\" in p or \"funcion\" in p):\n        return \"def suma(a, b):\\n    return a + b\"\n    \n    if \"hola\" in p:\n        return 'def hola():\\n    return \"hola\"'\n    \n    return \"# no se como\"\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:respuesta cortada: el bloque de código n",
+   "micro_on": false,
+   "micro_sig": "generar",
+   "micro_hechas": [
+    "generar"
+   ],
+   "micro_vuelta": 3
+  },
+  {
+   "id": 5,
+   "tarea": "Escribe pares.py con guardar(ruta, humano, codigo)->None y listar(ruta)->list[dict]: cada ítem es {'humano':..., 'codigo':...}. Guardá en JSON (lista). Si el archivo no existe, listar devuelve [].",
+   "archivo": "pares.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os, tempfile\nfrom pares import guardar, listar\np=tempfile.mktemp(suffix='.json')\ntry:\n ok=listar(p)==[]\n guardar(p,'suma','def suma(a,b):\\n return a+b\\n')\n L=listar(p)\n ok=ok and len(L)==1 and L[0]['humano']=='suma' and 'def suma' in L[0]['codigo']\nfinally:\n if os.path.exists(p): os.remove(p)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Traductor código↔humano (pedido FitoGF 28/11 21:34). Waix aprende a explicar código en palabras y a pasar pedidos claros a código, todo local, sin internet. Empieza detectando el tipo de texto.",
+   "pistas": [
+    "import json; Path o open.",
+    "listar: si no existe → []; si existe json.load.",
+    "guardar: listar, append, json.dump."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 6,
+   "mochila_hecha": "2026-11-29 00:28",
+   "mochila_palabras": "Humanos, Codigos, Tareas",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal\nventana.tareas_proyectos(carpeta): lee cada .json de la carpeta de proyectos y devuelve {pendientes, en_curso, hechas} con textos 'slug: tarea del paso'. e.g. tareas_proyectos(carpeta)",
+   "micro_on": false,
+   "micro_sig": "guardar",
+   "ult": "",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "micro_hechas": [
+    "guardar"
+   ],
+   "micro_vuelta": 2
+  },
+  {
+   "id": 6,
+   "tarea": "Escribe ronda.py con ida_y_vuelta(pedido:str)->bool: usá a_codigo.generar y a_humano.explicar sobre la primera línea de código generada (strip). Debe ser True para 'haz una función que sume' (el código empieza con def suma y explicar entiende def).",
+   "archivo": "ronda.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from ronda import ida_y_vuelta as r\nok=r('haz una función que sume') is True and r('xyz') is False\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Traductor código↔humano (pedido FitoGF 28/11 21:34). Waix aprende a explicar código en palabras y a pasar pedidos claros a código, todo local, sin internet. Empieza detectando el tipo de texto.",
+   "pistas": [
+    "from a_codigo import generar; from a_humano import explicar.",
+    "Tomá la primera línea no vacía del código generado.",
+    "Si generar devolvió '# no se como' → False.",
+    "True si explicar(linea).startswith('Define la función')."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 4,
+   "mochila_hecha": "2026-11-29 00:36",
+   "mochila_palabras": "python,diccionario,ricerca",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA pedido del usuario: Si el usuario pide un juego gráfico HTML5/JavaScript (canvas o Phaser), no propongas pygame ni un juego solo textual. Cumple el formato pedido; un proyecto no e\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 2,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "import a_codigo\n\ndef ida_y_vuelta(pedido: str) -> bool:\n    try:\n        codigo = a_codigo.generar(pedido)\n        if not codigo:\n            return False\n        primera_linea = codigo.strip().split('\\n')[0].strip()\n        explicacion = a_humano.explicar(primera_linea)\n        return bool(explication)\n    except Exception as e:\n        return False\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "import a_codigo\n\ndef ida_y_vuelta(pedido: str) -> bool:\n    try:\n        codigo = a_codigo.generar(pedido)\n        if not codigo:\n            return False\n        \n        primera_linea = codigo.strip().split('\\n')[0].strip()\n        \n        explicacion = a_humano.explicar(primera_linea)\n        return bool(explication)\n\n    except Exception as e:\n        return False\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "checker:FALLA",
+   "micro_on": false,
+   "micro_sig": "ida_y_vuelta",
+   "micro_hechas": [
+    "ida_y_vuelta"
+   ]
+  }
+ ],
+ "mentor": "cursor-waix-1",
+ "ult_t": 1795923870.9517055,
+ "autopista_pista": "Check pares: finally indent fixed (.bak). Ver PISTA_AHORA.md",
+ "autopista_actualizada": "2026-11-29T00:36:22-03:00",
+ "completado_t": 1795923901.5252352,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795924022.4513235,
+  "nota": "6 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1795924022.4708338,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "pasos_validos",
+ "nombre": "Arreglar pasos vacíos 'proyecto ?'",
+ "prioridad": 1.3,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 15:59/16:02: proyectos nuevos para la cola (rotar lenguaje, atacar debilidades, C++/Windows/Apple vía GitHub Actions).",
+ "creado": 1793732736.501958,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/work/pasos_validos/validar.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793738540.3054109,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create validar.py with paso_ok(p): p is a dict; return False if 'tarea' is missing, empty, or only '?' (after strip), or if 'archivo' is missing; else True.",
+   "archivo": "validar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import validar as v;print(v.paso_ok({'tarea':'x','archivo':'a.py'}),v.paso_ok({'tarea':' ? ','archivo':'a'}),v.paso_ok({'archivo':'a'}),v.paso_ok({'tarea':'x'}))",
+    "esperado": "True False False False"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'validar' has no attribute 'paso_ok",
+   "hist_apr": [
+    {
+     "codigo": "def validar(paso_ok):\n    if 'tarea' not in paso_ok or 'archivo' not in paso_ok:\n        return False\n\n    tarea = paso_ok['tarea']\n    \n    if '?' in tarea:\n        return False\n    \n    archivo = paso_ok.get('archivo', None)\n    \n    if all([tarea, archivo]):\n        return True\n",
+     "firma": "AttributeError: module 'validar' has no attribute 'paso_ok"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True False False False' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Add to validar.py limpiar(pasos): returns only the pasos where paso_ok is True, keeping order.",
+   "archivo": "validar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import validar as v;print(len(v.limpiar([{'tarea':'a','archivo':'x'},{'tarea':'?','archivo':'y'},{'tarea':'b','archivo':'z'}])))",
+    "esperado": "2"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'validar' has no attribute 'limpiar",
+   "hist_apr": [
+    {
+     "codigo": "def paso_ok(p):\n    # Check if the input is a dictionary and contains keys like \"tarea\" and \"archivo\"\n    if not isinstance(p, dict) or ('tarea' not in p or 'archivo' not in p):  \n        return False\n\n    # Strip any leading/trailing whitespace from the tarea\n    tarea_stripped = p['tarea'].strip()\n\n    # Check if the stripped task is empty (i.e., '' or '?')\n    if len(tarea_stripped) == 0:\n        return False\n    \n    # Return True only if all checks pass\n    return True\n\n# Example usage:\npaso_ok({'tarea': 'C++', 'archivo': 'test.txt'})\n",
+     "firma": "AttributeError: module 'validar' has no attribute 'limpiar"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='2' error=''"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "interfaz_de_la_app_waix_buscador_en_el_h",
+ "pedido": "Interfaz de la app Waix: buscador en el historial del chat con Waix (escribir una palabra y ver los mensajes que la contienen, resaltados, y saltar a ese mensaje)",
+ "creado": 1797072974.4182673,
+ "estado": "activo",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe plan.md: parte el pedido en al menos 3 pasos chicos y concretos (lista con '-'), cada uno verificable.",
+   "archivo": "plan.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "plan"
+   },
+   "contexto": "Pedido del usuario: Interfaz de la app Waix: buscador en el historial del chat con Waix (escribir una palabra y ver los mensajes que la contienen, resaltados, y saltar a ese mensaje)",
+   "pistas": [
+    "¿Cada paso es una acción concreta?",
+    "Usa una línea por paso, empezando con '-'.",
+    "Piensa: entrada → proceso → salida."
+   ],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe solucion.py con el núcleo del primer paso de tu plan (que compile y tenga una función).",
+   "archivo": "solucion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "compila"
+   },
+   "contexto": "Pedido del usuario: Interfaz de la app Waix: buscador en el historial del chat con Waix (escribir una palabra y ver los mensajes que la contienen, resaltados, y saltar a ese mensaje)",
+   "pistas": [
+    "¿Compila con py_compile?",
+    "Empieza con una sola función pequeña.",
+    "Mira el primer paso de plan.md."
+   ],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe prueba.py que importe solucion y verifique con assert lo que hace, imprimiendo OK.",
+   "archivo": "prueba.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import runpy;runpy.run_path('prueba.py')",
+    "esperado": "OK"
+   },
+   "contexto": "Pedido del usuario: Interfaz de la app Waix: buscador en el historial del chat con Waix (escribir una palabra y ver los mensajes que la contienen, resaltados, y saltar a ese mensaje)",
+   "pistas": [
+    "¿Imprimes exactamente OK?",
+    "¿El assert usa una función de solucion?",
+    "Ejecuta mentalmente: import, assert, print."
+   ],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 0
+  }
+ ],
+ "copiar": [],
+ "destino": []
+}

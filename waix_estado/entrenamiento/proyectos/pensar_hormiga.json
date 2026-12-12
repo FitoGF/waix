@@ -1,0 +1,198 @@
+{
+ "slug": "pensar_hormiga",
+ "nombre": "Pensar como hormiga",
+ "prioridad": 9.0,
+ "urgente": true,
+ "pedido": "Pedido del usuario 03/11 08:56: pensar como hormiga — dividir en micro pasos de una función, consultar sus diccionarios con 1-2 palabras clave al fallar, y dejar rastro de qué consulta ayudó para reusar el camino más corto. Prioridad alta: justo después del paso en curso de aprender_seccion.",
+ "creado": 1793707085.9028041,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/hormiga.py"
+ ],
+ "saltar": false,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create hormiga.py with dividir(tarea) -> list: split the task text into one-function micro steps. Split on ';', ' and ', ' then ' and '.'; strip spaces, drop a leading 'then ', drop empty pieces. Keep order.",
+   "archivo": "hormiga.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport hormiga as H\nprint(H.dividir('read the file and count lines; then print total.'), H.dividir(''))",
+    "esperado": "['read the file', 'count lines', 'print total'] []"
+   },
+   "contexto": "Think like an ant: tiny one-function steps, short dictionary lookups, leave a trail of what helped. No network, standard library only (json, re, os).",
+   "pistas": [
+    "re.split(r';| and | then |\\.', tarea)"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "SyntaxError: expected '(",
+   "hist_apr": [
+    {
+     "codigo": "def dividir(tarea):\n    # Split the task text into one function micro steps.\n    # Use ';', ' and ', ' then ' and '.' to strip spaces.\n    # Keep order.\n\n    # Step 1: Create hormiga.py with this code\n\n    def consultar(diccionario, clave):\n        if clave in diccionario:\n            return f\"{diccionario[clave]}\"\n        else:\n            return \"No encontrado\"\n\n    def reusar camino():\n        pass  # Placeholder for the function to be called after each micro step.\n\n    def pensar_hormiga(tarea):\n        # Step 2: Create a list of one-function steps\n        paso = [f\"Consultando {consultar(diccionario, clave)}\", f\"{reusar_camino()}\", \"Finalizando hormiga\"]\n\n        return paso\n\n    # Step 3: Call the function to create micro steps and reus them after each step.\n    paso_hormigas = pensar_hormiga(tarea)\n\n    # Step 4: Return a list of one-function steps\n    resultado = [paso_hormigas]\n\n    return resultado\n",
+     "firma": "SyntaxError: expected '("
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['read the file', 'count lines', 'print total'] []\" error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "In hormiga.py add claves(err, n=2) -> list of at most n short lookup keywords: first every exception name in err (regex \\b\\w+(?:Error|Exception)\\b), then every name in single quotes ('x'); no duplicates, keep order, cut to n.",
+   "archivo": "hormiga.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport hormiga as H\nprint(H.claves(\"NameError: name 'y' is not defined\"), H.claves('KeyError: \\'k\\' in TypeError', 3), H.claves('all fine'))",
+    "esperado": "['NameError', 'y'] ['KeyError', 'TypeError', 'k'] []"
+   },
+   "contexto": "Think like an ant: tiny one-function steps, short dictionary lookups, leave a trail of what helped. No network, standard library only (json, re, os).",
+   "pistas": [
+    "re.findall(r\"\\b\\w+(?:Error|Exception)\\b\", err) + re.findall(r\"'([^']+)'\", err)"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'hormiga' has no attribute 'claves",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef dividir(tarea):\n    if not isinstance(tarea, str):\n        return []\n    \n    # Split on '.', ';', ' and ', ' then ' and '.'\n    parts = re.split(r';| and | then |\\.', tarea)\n    \n    result = []\n    for part in parts:\n        p = part.strip()\n        \n        # Drop a leading 'then '\n        if p.startswith('then ') or (p.endswith('') and not p.endswith('.')):\n            continue\n        \n        # Check if it starts with 'then '\n        if p.startswith('then '):\n            p = p[len('then '):].strip()\n\n        result.append(p)\n    \n    return result\n",
+     "firma": "AttributeError: module 'hormiga' has no attribute 'claves"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['NameError', 'y'] ['KeyError', 'TypeError', 'k'] []\" error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "In hormiga.py add buscar(cl, dic='diccionario.json', errs='errores.json') -> (texto, fuente). errs is a JSON list of {pattern,cause,fix}: the first entry whose pattern re.search-es ' '.join(cl) (ignore case) returns (cause+' '+fix, 'errores'). Else dic is a JSON list of {name,does,keywords,...}: first entry whose name or any keyword equals a key in cl (lowercased) returns (name+': '+does, 'diccionario'). Else ('', ''). Missing files count as empty lists.",
+   "archivo": "hormiga.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport hormiga as H\njson.dump([{'name':'contar','module':'contador','args':'s','does':'Count words.','example':'contar(s)','keywords':['count','words']}],open('d.json','w'))\njson.dump([{'pattern':'NameError','cause':'Name not defined.','fix':'Define it.'}],open('e.json','w'))\nprint(H.buscar(['NameError','y'],'d.json','e.json'), H.buscar(['Count'],'d.json','e.json'), H.buscar(['zzz'],'d.json','e.json'), H.buscar(['x'],'no.json','no2.json'))",
+    "esperado": "('Name not defined. Define it.', 'errores') ('contar: Count words.', 'diccionario') ('', '') ('', '')"
+   },
+   "contexto": "Think like an ant: tiny one-function steps, short dictionary lookups, leave a trail of what helped. No network, standard library only (json, re, os).",
+   "pistas": [
+    "json.load(open(ruta)) if os.path.exists(ruta) else []"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "SyntaxError: expected 'except' or 'finally' block",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef dividir(tarea):\n    if not isinstance(tarea, str):  \n        return []  \n\n    parts = re.split(r';| and | then |\\.', tarea)  # Split on ';' ' and ', ' then ', '.'\n    \n    result = []\n    for part in parts:\n        p = part.strip()  # Strip spaces\n        try: \n            if len(p) > n:  \n                raise ValueError('Too long')  # Raise error when too long\n\n            keywords = claves(err, n=2)\n            \n            for keyword in keywords:\n                result.append(keyword)\n\n    return result\n\ndef claves(err, n=2):\n    if not isinstance(err, str): \n        return []  \n\n    keywords = []\n    \n    exc_matches = re.findall(r'\\b\\w+(?:Error|Exception)\\b', err)  # Exception names: regex \\b\\w+(?:Error|Exception)\\b\n    quote_matches = re.findall(r\"'([^']*)'\", err)  # Names in single quotes: 'x'\n    \n    for m in exc_matches:\n        keywords.append(m)\n        \n    for m in quote_matches:\n        if len(m) > n: \n            raise ValueError('Too long')  # Raise error when too long\n\n    return keywords[:n]\n",
+     "firma": "SyntaxError: expected 'except' or 'finally' block"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"('Name not defined. Define it.', 'errores') ('contar: Count words.', 'diccionario') ('', '') ('', '')\" error=''"
+  },
+  {
+   "id": 4,
+   "tarea": "In hormiga.py add anotar(tipo, cl, fuente, ruta='rastro.json') and mejor(tipo, ruta='rastro.json'). anotar loads the JSON dict at ruta ({} if missing), appends {'claves': cl, 'fuente': fuente} to data[tipo] and writes it back. mejor returns the claves list with the fewest keys recorded for tipo (the first one on ties), or None if there is none.",
+   "archivo": "hormiga.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport hormiga as H\nprint(H.mejor('NameError','r.json')); H.anotar('NameError',['NameError','y'],'errores','r.json'); H.anotar('NameError',['NameError'],'errores','r.json'); H.anotar('NameError',['y'],'diccionario','r.json'); print(H.mejor('NameError','r.json'), len(json.load(open('r.json'))['NameError']))",
+    "esperado": "None\n['NameError'] 3"
+   },
+   "contexto": "Think like an ant: tiny one-function steps, short dictionary lookups, leave a trail of what helped. No network, standard library only (json, re, os).",
+   "pistas": [
+    "min(lista, key=lambda x: len(x['claves']))"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after 'if' statement on line N",
+   "hist_apr": [
+    {
+     "codigo": "def dividir(tarea):\n    # Divide the task into smaller parts based on spaces or other delimiters.\n    if not isinstance(tarea, str):\n        return []\n    \n    parts = re.split(r';| and | then |\\.', tarea)\n    \n    result = []\n    for part in parts:\n        p = part.strip()\n        \n        if p.startswith('then '):\n            p = p[len('then '):].strip()\n\n        if p:\n            result.append(p)\n\n    return result\n\ndef claves(err, n=2):\n    # Return the keywords with fewer keys.\n    if not isinstance(err, str):\n        return []\n    \n    keywords = []\n\n    exc_matches = re.findall(r'\\b\\w+(?:Error|Exception)\\b', err)\n    for m in exc_matches:\n        if m not in keywords:\n            keywords.append(m)\n\n    quote_matches = re.findall(r\"'([^']*)'\", err)\n    for m in quote_matches:\n        if m not in keywords:\n            keywords.append(m)\n\n    return keywords[:n]\n\ndef buscar(cl, dic='diccionario.json', errs='errores.json'):\n    # Load errors\n    errs_data = []\n    \n    try:\n        with open(errs, 'r', encoding='utf-8') as f:\n            err_data = json.load(f)\n    except (json.JSONDecodeError, IOError):\n        pass\n    \n    if not isinstance(err_data, list):\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"None\\n['NameError'] 3\" error=''"
+  },
+  {
+   "id": 5,
+   "tarea": "In hormiga.py add pensar(err, dic='diccionario.json', errs='errores.json', ruta='rastro.json') -> dict. k=claves(err); tipo=k[0] if k else 'desconocido'. Try paths in this order: mejor(tipo, ruta) if not None, then k[:1], then k[:2]. For the first path where buscar(path, dic, errs) gives non-empty texto: anotar(tipo, path, fuente, ruta) and return {'texto': texto, 'fuente': fuente, 'claves': path}. If none helps return {'texto': '', 'fuente': '', 'claves': []}.",
+   "archivo": "hormiga.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport hormiga as H\njson.dump([{'name':'contar','module':'contador','args':'s','does':'Count words.','example':'contar(s)','keywords':['count','words']}],open('d.json','w'))\njson.dump([{'pattern':'NameError','cause':'Name not defined.','fix':'Define it.'}],open('e.json','w'))\na=H.pensar(\"NameError: name 'y'\",'d.json','e.json','r.json'); b=H.pensar('ValueError: bad','d.json','e.json','r.json'); c=H.pensar(\"NameError: name 'z'\",'d.json','e.json','r.json'); print(a['claves'], a['fuente'], b, c['claves'], len(json.load(open('r.json'))['NameError']))",
+    "esperado": "['NameError'] errores {'texto': '', 'fuente': '', 'claves': []} ['NameError'] 2"
+   },
+   "contexto": "Think like an ant: tiny one-function steps, short dictionary lookups, leave a trail of what helped. No network, standard library only (json, re, os).",
+   "pistas": [
+    "for path in ([m] if m else []) + [k[:1], k[:2]]:"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 20,
+   "firma_n": 20,
+   "firma": "AttributeError: module 'hormiga' has no attribute 'pensar",
+   "hist_apr": [
+    {
+     "codigo": "import re\nimport json\nimport os\n\ndef dividir(tarea):\n    if not isinstance(tarea, str):\n        return []\n    \n    parts = re.split(r';| and | then |\\.', tarea)\n    \n    result = []\n    for part in parts:\n        p = part.strip()\n        \n        if p.startswith('then '):\n            p = p[len('then '):].strip()\n            \n        if p:\n            result.append(p)\n            \n    return result\n\ndef claves(err, n=2):\n    if not isinstance(err, str):\n        return []\n    \n    keywords = []\n    \n    exc_matches = re.findall(r'\\b\\w+(?:Error|Exception)\\b', err)\n    for m in exc_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    quote_matches = re.findall(r\"'([^']*)'\", err)\n    for m in quote_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    return keywords[:n]\n\ndef buscar(cl, dic='diccionario.json', errs='errores.json'):\n    # Load errors\n    errs_data = []\n    if os.path.exists(errs):\n        try:\n            with open(errs, 'r', encoding='utf-8') as f:\n                errs_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            errs_data = []\n    if not isinstance(errs_data, list):\n        errs_data = []\n\n    # Load dictionary\n    dic_data = []\n    if os.path.exists(dic):\n        try:\n            with open(dic, 'r', encoding='utf-8') as f:\n                dic_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            dic_data = []\n    if not isinstance(dic_data, list):\n        dic_data = []\n\n    # Check errors first\n    if cl:\n        text_to_search = ' '.join(cl).lower()\n        for entry in errs_data:\n            if not isinstance(entry, dict):\n                continue\n            pattern = entry.get('pattern', '')\n            if pattern:\n                try:\n                    if re.search(pattern, text_to_search, re.IGNORECASE):\n                        cause = entry.get('cause', '')\n                        fix = entry.get('fix', '')\n                        return (cause + ' ' + fix, 'errores')\n                except re.error:\n                    pass\n\n    # Check dictionary\n    if cl:\n        cl_lower = [c.lower() for c in cl]\n        for entry in dic_data:\n            if not isinstance(entry, dict):\n                continue\n            name = entry.get('name', '')\n            keywords = entry.get('keywords', [])\n            if not isinstance(keywords, list):\n                keywords = []\n            \n            # Check if name matches any key in cl\n            if name and name.lower() in cl_lower:\n                does = entry.get('does', '')\n                return (name + ': ' + does, 'diccionario')\n            \n            # Check if any keyword matches any key in cl\n            for kw in keywords:\n                if isinstance(kw, str) and kw.lower() in cl_lower:\n                    does = entry.get('does', '')\n                    return (name + ': ' + does, 'diccionario')\n\n    return ('', '')\n\ndef anotar(tipo, cl, fuente, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    if tipo not in data or not isinstance(data[tipo], list):\n        data[tipo] = []\n    \n    data[tipo].append({'claves': cl, 'fuente': fuente})\n    \n    with open(ruta, 'w', encoding='utf-8') as f:\n        json.dump(data, f, ensure_ascii=False, indent=2)\n\ndef mejor(tipo, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    registros = data.get(tipo, [])\n    if not isinstance(registros, list):\n        return None\n    \n    if not regis",
+     "firma": "AttributeError: module 'hormiga' has no attribute 'pensar"
+    },
+    {
+     "codigo": "import re\nimport json\nimport os\n\ndef dividir(tarea):\n    if not isinstance(tarea, str):\n        return []\n    \n    parts = re.split(r';| and | then |\\.', tarea)\n    \n    result = []\n    for part in parts:\n        p = part.strip()\n        \n        if p.startswith('then '):\n            p = p[len('then '):].strip()\n            \n        if p:\n            result.append(p)\n            \n    return result\n\ndef claves(err, n=2):\n    if not isinstance(err, str):\n        return []\n    \n    keywords = []\n    \n    exc_matches = re.findall(r'\\b\\w+(?:Error|Exception)\\b', err)\n    for m in exc_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    quote_matches = re.findall(r\"'([^']*)'\", err)\n    for m in quote_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    return keywords[:n]\n\ndef buscar(cl, dic='diccionario.json', errs='errores.json'):\n    # Load errors\n    errs_data = []\n    if os.path.exists(errs):\n        try:\n            with open(errs, 'r', encoding='utf-8') as f:\n                errs_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            errs_data = []\n    if not isinstance(errs_data, list):\n        errs_data = []\n\n    # Load dictionary\n    dic_data = []\n    if os.path.exists(dic):\n        try:\n            with open(dic, 'r', encoding='utf-8') as f:\n                dic_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            dic_data = []\n    if not isinstance(dic_data, list):\n        dic_data = []\n\n    # Check errors first\n    if cl:\n        text_to_search = ' '.join(cl).lower()\n        for entry in errs_data:\n            if not isinstance(entry, dict):\n                continue\n            pattern = entry.get('pattern', '')\n            if pattern:\n                try:\n                    if re.search(pattern, text_to_search, re.IGNORECASE):\n                        cause = entry.get('cause', '')\n                        fix = entry.get('fix', '')\n                        return (cause + ' ' + fix, 'errores')\n                except re.error:\n                    pass\n\n    # Check dictionary\n    if cl:\n        cl_lower = [c.lower() for c in cl]\n        for entry in dic_data:\n            if not isinstance(entry, dict):\n                continue\n            name = entry.get('name', '')\n            keywords = entry.get('keywords', [])\n            if not isinstance(keywords, list):\n                keywords = []\n            \n            # Check if name matches any key in cl\n            if name and name.lower() in cl_lower:\n                does = entry.get('does', '')\n                return (name + ': ' + does, 'diccionario')\n            \n            # Check if any keyword matches any key in cl\n            for kw in keywords:\n                if isinstance(kw, str) and kw.lower() in cl_lower:\n                    does = entry.get('does', '')\n                    return (name + ': ' + does, 'diccionario')\n\n    return ('', '')\n\ndef anotar(tipo, cl, fuente, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    if tipo not in data or not isinstance(data[tipo], list):\n        data[tipo] = []\n    \n    data[tipo].append({'claves': cl, 'fuente': fuente})\n    \n    with open(ruta, 'w', encoding='utf-8') as f:\n        json.dump(data, f, ensure_ascii=False, indent=2)\n\ndef mejor(tipo, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    registros = data.get(tipo, [])\n    if not isinstance(registros, list):\n        return None\n    \n    if not regis",
+     "firma": "AttributeError: module 'hormiga' has no attribute 'pensar"
+    },
+    {
+     "codigo": "import re\nimport json\nimport os\n\ndef dividir(tarea):\n    if not isinstance(tarea, str):\n        return []\n    \n    parts = re.split(r';| and | then |\\.', tarea)\n    \n    result = []\n    for part in parts:\n        p = part.strip()\n        \n        if p.startswith('then '):\n            p = p[len('then '):].strip()\n            \n        if p:\n            result.append(p)\n            \n    return result\n\ndef claves(err, n=2):\n    if not isinstance(err, str):\n        return []\n    \n    keywords = []\n    \n    exc_matches = re.findall(r'\\b\\w+(?:Error|Exception)\\b', err)\n    for m in exc_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    quote_matches = re.findall(r\"'([^']*)'\", err)\n    for m in quote_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    return keywords[:n]\n\ndef buscar(cl, dic='diccionario.json', errs='errores.json'):\n    # Load errors\n    errs_data = []\n    if os.path.exists(errs):\n        try:\n            with open(errs, 'r', encoding='utf-8') as f:\n                errs_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            errs_data = []\n    if not isinstance(errs_data, list):\n        errs_data = []\n\n    # Load dictionary\n    dic_data = []\n    if os.path.exists(dic):\n        try:\n            with open(dic, 'r', encoding='utf-8') as f:\n                dic_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            dic_data = []\n    if not isinstance(dic_data, list):\n        dic_data = []\n\n    # Check errors first\n    if cl:\n        text_to_search = ' '.join(cl).lower()\n        for entry in errs_data:\n            if not isinstance(entry, dict):\n                continue\n            pattern = entry.get('pattern', '')\n            if pattern:\n                try:\n                    if re.search(pattern, text_to_search, re.IGNORECASE):\n                        cause = entry.get('cause', '')\n                        fix = entry.get('fix', '')\n                        return (cause + ' ' + fix, 'errores')\n                except re.error:\n                    pass\n\n    # Check dictionary\n    if cl:\n        cl_lower = [c.lower() for c in cl]\n        for entry in dic_data:\n            if not isinstance(entry, dict):\n                continue\n            name = entry.get('name', '')\n            keywords = entry.get('keywords', [])\n            if not isinstance(keywords, list):\n                keywords = []\n            \n            # Check if name matches any key in cl\n            if name and name.lower() in cl_lower:\n                does = entry.get('does', '')\n                return (name + ': ' + does, 'diccionario')\n            \n            # Check if any keyword matches any key in cl\n            for kw in keywords:\n                if isinstance(kw, str) and kw.lower() in cl_lower:\n                    does = entry.get('does', '')\n                    return (name + ': ' + does, 'diccionario')\n\n    return ('', '')\n\ndef anotar(tipo, cl, fuente, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    if tipo not in data or not isinstance(data[tipo], list):\n        data[tipo] = []\n    \n    data[tipo].append({'claves': cl, 'fuente': fuente})\n    \n    with open(ruta, 'w', encoding='utf-8') as f:\n        json.dump(data, f, ensure_ascii=False, indent=2)\n\ndef mejor(tipo, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    registros = data.get(tipo, [])\n    if not isinstance(registros, list):\n        return None\n    \n    if not regis",
+     "firma": "AttributeError: module 'hormiga' has no attribute 'pensar"
+    },
+    {
+     "codigo": "import re\nimport json\nimport os\n\ndef dividir(tarea):\n    if not isinstance(tarea, str):\n        return []\n    \n    parts = re.split(r';| and | then |\\.', tarea)\n    \n    result = []\n    for part in parts:\n        p = part.strip()\n        \n        if p.startswith('then '):\n            p = p[len('then '):].strip()\n            \n        if p:\n            result.append(p)\n            \n    return result\n\ndef claves(err, n=2):\n    if not isinstance(err, str):\n        return []\n    \n    keywords = []\n    \n    exc_matches = re.findall(r'\\b\\w+(?:Error|Exception)\\b', err)\n    for m in exc_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    quote_matches = re.findall(r\"'([^']*)'\", err)\n    for m in quote_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    return keywords[:n]\n\ndef buscar(cl, dic='diccionario.json', errs='errores.json'):\n    # Load errors\n    errs_data = []\n    if os.path.exists(errs):\n        try:\n            with open(errs, 'r', encoding='utf-8') as f:\n                errs_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            errs_data = []\n    if not isinstance(errs_data, list):\n        errs_data = []\n\n    # Load dictionary\n    dic_data = []\n    if os.path.exists(dic):\n        try:\n            with open(dic, 'r', encoding='utf-8') as f:\n                dic_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            dic_data = []\n    if not isinstance(dic_data, list):\n        dic_data = []\n\n    # Check errors first\n    if cl:\n        text_to_search = ' '.join(cl).lower()\n        for entry in errs_data:\n            if not isinstance(entry, dict):\n                continue\n            pattern = entry.get('pattern', '')\n            if pattern:\n                try:\n                    if re.search(pattern, text_to_search, re.IGNORECASE):\n                        cause = entry.get('cause', '')\n                        fix = entry.get('fix', '')\n                        return (cause + ' ' + fix, 'errores')\n                except re.error:\n                    pass\n\n    # Check dictionary\n    if cl:\n        cl_lower = [c.lower() for c in cl]\n        for entry in dic_data:\n            if not isinstance(entry, dict):\n                continue\n            name = entry.get('name', '')\n            keywords = entry.get('keywords', [])\n            if not isinstance(keywords, list):\n                keywords = []\n            \n            # Check if name matches any key in cl\n            if name and name.lower() in cl_lower:\n                does = entry.get('does', '')\n                return (name + ': ' + does, 'diccionario')\n            \n            # Check if any keyword matches any key in cl\n            for kw in keywords:\n                if isinstance(kw, str) and kw.lower() in cl_lower:\n                    does = entry.get('does', '')\n                    return (name + ': ' + does, 'diccionario')\n\n    return ('', '')\n\ndef anotar(tipo, cl, fuente, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    if tipo not in data or not isinstance(data[tipo], list):\n        data[tipo] = []\n    \n    data[tipo].append({'claves': cl, 'fuente': fuente})\n    \n    with open(ruta, 'w', encoding='utf-8') as f:\n        json.dump(data, f, ensure_ascii=False, indent=2)\n\ndef mejor(tipo, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    registros = data.get(tipo, [])\n    if not isinstance(registros, list):\n        return None\n    \n    if not regis",
+     "firma": "AttributeError: module 'hormiga' has no attribute 'pensar"
+    },
+    {
+     "codigo": "import re\nimport json\nimport os\n\ndef dividir(tarea):\n    if not isinstance(tarea, str):\n        return []\n    \n    parts = re.split(r';| and | then |\\.', tarea)\n    \n    result = []\n    for part in parts:\n        p = part.strip()\n        \n        if p.startswith('then '):\n            p = p[len('then '):].strip()\n            \n        if p:\n            result.append(p)\n            \n    return result\n\ndef claves(err, n=2):\n    if not isinstance(err, str):\n        return []\n    \n    keywords = []\n    \n    exc_matches = re.findall(r'\\b\\w+(?:Error|Exception)\\b', err)\n    for m in exc_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    quote_matches = re.findall(r\"'([^']*)'\", err)\n    for m in quote_matches:\n        if m not in keywords:\n            keywords.append(m)\n            \n    return keywords[:n]\n\ndef buscar(cl, dic='diccionario.json', errs='errores.json'):\n    # Load errors\n    errs_data = []\n    if os.path.exists(errs):\n        try:\n            with open(errs, 'r', encoding='utf-8') as f:\n                errs_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            errs_data = []\n    if not isinstance(errs_data, list):\n        errs_data = []\n\n    # Load dictionary\n    dic_data = []\n    if os.path.exists(dic):\n        try:\n            with open(dic, 'r', encoding='utf-8') as f:\n                dic_data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            dic_data = []\n    if not isinstance(dic_data, list):\n        dic_data = []\n\n    # Check errors first\n    if cl:\n        text_to_search = ' '.join(cl).lower()\n        for entry in errs_data:\n            if not isinstance(entry, dict):\n                continue\n            pattern = entry.get('pattern', '')\n            if pattern:\n                try:\n                    if re.search(pattern, text_to_search, re.IGNORECASE):\n                        cause = entry.get('cause', '')\n                        fix = entry.get('fix', '')\n                        return (cause + ' ' + fix, 'errores')\n                except re.error:\n                    pass\n\n    # Check dictionary\n    if cl:\n        cl_lower = [c.lower() for c in cl]\n        for entry in dic_data:\n            if not isinstance(entry, dict):\n                continue\n            name = entry.get('name', '')\n            keywords = entry.get('keywords', [])\n            if not isinstance(keywords, list):\n                keywords = []\n            \n            # Check if name matches any key in cl\n            if name and name.lower() in cl_lower:\n                does = entry.get('does', '')\n                return (name + ': ' + does, 'diccionario')\n            \n            # Check if any keyword matches any key in cl\n            for kw in keywords:\n                if isinstance(kw, str) and kw.lower() in cl_lower:\n                    does = entry.get('does', '')\n                    return (name + ': ' + does, 'diccionario')\n\n    return ('', '')\n\ndef anotar(tipo, cl, fuente, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    if tipo not in data or not isinstance(data[tipo], list):\n        data[tipo] = []\n    \n    data[tipo].append({'claves': cl, 'fuente': fuente})\n    \n    with open(ruta, 'w', encoding='utf-8') as f:\n        json.dump(data, f, ensure_ascii=False, indent=2)\n\ndef mejor(tipo, ruta='rastro.json'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n    \n    if not isinstance(data, dict):\n        data = {}\n    \n    registros = data.get(tipo, [])\n    if not isinstance(registros, list):\n        return None\n    \n    if not regis",
+     "firma": "AttributeError: module 'hormiga' has no attribute 'pensar"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['NameError'] errores {'texto': '', 'fuente': '', 'claves': []} ['NameError'] 2\" error=''",
+   "firma_pedida": "AttributeError: module 'hormiga' has no attribute 'pensar",
+   "nube_pistas": 1
+  }
+ ],
+ "ult_t": 1793711076.6680725,
+ "recomendacion_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-20T23:50:56-03:00",
+  "si": true,
+  "como": "diccionario",
+  "motivo": "amplía consulta de significado/origen; 1 destino(s) hacia rutas vivas; marcado producción",
+  "prioridad": 5
+ },
+ "pausa": false,
+ "detenido_manual": false,
+ "auto_implementar": true,
+ "cola_auto_impl": {
+  "por": "cursor-waix-1",
+  "hora": "2026-11-21T00:01:43-03:00",
+  "motivo": "OK FitoGF: encolar recomendadas"
+ },
+ "nota_mentor": "\n[2026-11-21T00:01:43-03:00] En cola de auto-implementación (mentor). Usar .ultimo_aprobado → destino.\n[2026-11-21T10:37:50-03:00] cursor-waix-1: FitoGF 10:32 — ya revisada; estado→aprobado (Hechas).",
+ "completado_t": 1795618584.2413104,
+ "conexion": {
+  "t": 1795618584.2413151,
+  "por": "auto_revision_mentor",
+  "nota": "la app ya tiene lo del proyecto"
+ }
+}

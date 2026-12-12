@@ -1,0 +1,136 @@
+[
+ {
+  "name": "Formación del clima y estaciones",
+  "module": "cultura_general",
+  "args": "Cómo se forman el clima y las estaciones",
+  "does": "El clima resulta de la interacción de atmósfera, océanos y superficie; las estaciones nacen de la inclinación axial terrestre y su órbita alrededor del Sol.",
+  "example": "En el ecuador la variación anual de temperatura es <2 °C",
+  "keywords": [
+   "formación",
+   "clima",
+   "estaciones",
+   "inclinación",
+   "axial",
+   "ciclo",
+   "solar",
+   "atmósfera",
+   "océanos",
+   "geografía"
+  ],
+  "probado": "nutrido 05/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Clima del Ecuador (https://es.wikipedia.org/?curid=9830032); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-05",
+  "origen": "nutrir",
+  "detalle": "El clima de una región es el conjunto de condiciones atmosféricas promedio (temperatura, precipitación, humedad, viento) que resultan de la interacción constante entre la radiación solar, la composición y dinámica de la atmósfera, la superficie terrestre (continentes, océanos, vegetación) y los procesos oceánicos. La radiación solar varía con la latitud y con la altitud, generando gradientes térmicos que impulsan corrientes de aire y de agua. Los océanos almacenan y redistribuyen calor mediante corrientes superficiales y profundas, moderando el clima costero y afectando zonas continentales. Las estaciones aparecen porque el eje de la Tierra está inclinado unos 23,5 ° respecto al plano de su órbita. Durante el año, diferentes hemisferios se inclinan hacia o alejándose del Sol, lo que modifica la intensidad y duración de la radiación solar recibida y produce los ciclos de verano, invierno, primavera y otoño."
+ },
+ {
+  "name": "Inflación económica",
+  "module": "cultura_general",
+  "args": "Qué es la inflación",
+  "does": "Aumento sostenido y generalizado de los precios de bienes y servicios, que reduce el poder adquisitivo de la moneda.",
+  "example": "Si el IPC sube 5 % en un año, con 100 € se compran menos bienes que antes.",
+  "keywords": [
+   "inflación",
+   "económica",
+   "aumento",
+   "precios",
+   "poder",
+   "adquisitivo",
+   "índice",
+   "consumidor",
+   "ipc"
+  ],
+  "probado": "nutrido 05/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Inflación (https://es.wikipedia.org/?curid=29163); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-05",
+  "origen": "nutrir",
+  "detalle": "En economía, la inflación es el incremento continuo y generalizado del nivel de precios de los bienes y servicios que se comercializan en una economía durante un periodo determinado. Cuando los precios promedio suben, cada unidad monetaria compra menos, lo que implica una pérdida del valor real del dinero como medio de intercambio y como unidad de cuenta. La inflación se mide habitualmente mediante indicadores como el índice de precios al consumidor (IPC), que sigue la variación de una canasta representativa de consumo, el deflactor del PIB o el índice de precios al productor. Sus causas pueden ser de demanda (exceso de gasto), de costos (aumento de salarios o materias primas) o estructurales (expectativas inflacionarias). Entre sus efectos destacan la erosión del ahorro, la distorsión de decisiones de inversión y la necesidad de ajustes en políticas monetarias y fiscales."
+ },
+ {
+  "name": "El método científico",
+  "module": "cultura_general",
+  "args": "El método científico",
+  "does": "Metodología para obtener conocimiento mediante observación, experimentación y formulación de hipótesis. Se basa en la falsabilidad, reproducibilidad y revisión por pares para minimizar la subjetividad y validar resultados científicos.",
+  "example": "La prueba de una vacuna requiere ensayos clínicos replicables para confirmar su eficacia y seguridad.",
+  "keywords": [
+   "método",
+   "científico",
+   "metodo",
+   "cientifico",
+   "hipotesis",
+   "falsabilidad",
+   "experimentacion",
+   "observacion",
+   "reproducibilidad"
+  ],
+  "probado": "nutrido 05/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Método científico (https://es.wikipedia.org/?curid=1810); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-05",
+  "origen": "nutrir",
+  "detalle": "El método científico es el proceso sistemático que utiliza la comunidad científica para generar y validar conocimiento. Comienza con la observación y la medición de fenómenos, seguida de la formulación de hipótesis. Estas se someten a experimentación y análisis para ser confirmadas o refutadas. Sus pilares fundamentales son la falsabilidad (posibilidad de demostrar que una hipótesis es falsa) y la reproducibilidad (que otros investigadores obtengan los mismos resultados). Las técnicas lógicas empleadas incluyen la deducción, la inducción y la abducción. El objetivo principal es minimizar la influencia de la subjetividad del investigador, asegurando así la objetividad y validez del conocimiento adquirido a través de la revisión por pares."
+ },
+ {
+  "name": "Ciclo del agua",
+  "module": "cultura_general",
+  "args": "El ciclo del agua",
+  "does": "El agua circula entre océanos, atmósfera, tierra y hielo mediante evaporación, condensación, precipitación, escorrentía y filtración, manteniendo el balance hídrico.",
+  "example": "Cada año, aproximadamente 505 000 km³ de agua evaporan de los océanos.",
+  "keywords": [
+   "ciclo",
+   "agua",
+   "evaporación",
+   "precipitación",
+   "escorrentía",
+   "hidrología",
+   "balance",
+   "hídrico",
+   "atmosfera"
+  ],
+  "probado": "nutrido 06/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Ciclo hidrológico (https://es.wikipedia.org/?curid=276469); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-06",
+  "origen": "nutrir",
+  "detalle": "El ciclo hidrológico es un proceso continuo que transporta el agua entre los componentes de la hidrósfera. La energía solar provoca la evaporación del agua de océanos, lagos y suelos, y la transpiración de la vegetación, formando vapor. Este vapor asciende, se enfría y se condensa en nubes. Cuando las gotas alcanzan un tamaño suficiente, ocurre la precipitación (lluvia, nieve, granizo) que devuelve el agua a la superficie. Parte del agua precipitada fluye superficialmente como escorrentía hacia ríos y mares; otra parte se infiltra en el suelo, recargando acuíferos subterráneos. En zonas frías, el agua puede acumularse como hielo o nieve, que más tarde se derrite y reingresa al ciclo. Estas etapas se equilibran a escala global, regulando el clima y suministrando agua dulce a los ecosistemas y a la actividad humana."
+ },
+ {
+  "name": "Fotosíntesis oxigénica",
+  "module": "cultura_general",
+  "args": "La fotosíntesis",
+  "does": "Proceso biológico donde el agua dona electrones, el CO2 se reduce a glucosa y se libera O2 como subproducto, realizado por cianobacterias, algas y plantas.",
+  "example": "Una hoja de trigo bajo luz plena puede liberar aproximadamente 1,5 g de O₂ al día.",
+  "keywords": [
+   "fotosíntesis",
+   "oxigénica",
+   "cianobacterias",
+   "planta",
+   "co2",
+   "glucosa",
+   "oxígeno"
+  ],
+  "probado": "nutrido 06/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Fotosíntesis oxigénica (https://es.wikipedia.org/?curid=144825); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-06",
+  "origen": "nutrir",
+  "detalle": "La fotosíntesis oxigénica es la forma más extendida de fotosíntesis y se basa en la oxidación del agua (H₂O) como donante primario de electrones. La energía luminosa captada por pigmentos como la clorofila impulsa la cadena de transporte de electrones en los tilacoides, generando ATP y NADPH. En el ciclo de Calvin, el CO₂ se fija y se reduce, formando glucosa y otros carbohidratos que sirven como reserva energética y estructural. El oxígeno producido se libera al medio ambiente, proceso que, tras su aparición en cianobacterias hace ~2.4 mil millones de años, transformó la atmósfera terrestre, permitiendo la evolución de la vida aeróbica. En plantas superiores, los cloroplastos, derivados de cianobacterias endosimbiontes, llevan a cabo este proceso en las células del mesófilo, principalmente en los cloroplastos de las hojas."
+ },
+ {
+  "name": "Geografía de Sudamérica",
+  "module": "cultura_general",
+  "args": "Geografía básica de Sudamérica",
+  "does": "Sudamérica, el cuarto continente más extenso, comprende 12 países, cordilleras como los Andes, cuencas fluviales (Amazonas, Paraná) y climas que varían de tropicales a fríos de alta montaña.",
+  "example": "El río Amazonas recorre 6.400 km, siendo el más largo del mundo por volumen.",
+  "keywords": [
+   "geografía",
+   "sudamérica",
+   "países",
+   "ríos",
+   "cordilleras",
+   "climas"
+  ],
+  "probado": "nutrido 07/12 por consenso de dos IAs gratis",
+  "fuente": "es.wikipedia.org: Ingeniería civil en geografía (https://es.wikipedia.org/?curid=4090196); consenso de Groq:qwen/qwen3.8-27b + Groq:openai/gpt-oss-120b (juez Groq:openai/gpt-oss-20b)",
+  "fecha": "2026-12-07",
+  "origen": "nutrir",
+  "detalle": "Situada entre los océanos Atlántico y Pacífico, Sudamérica cubre aproximadamente 17,8 millones de km² y alberga más de 430 millones de habitantes. Sus límites incluyen el Caribe al norte, el océano Atlántico al este, el Pacífico al oeste y la Antártida al sur. Los Andes, la cadena montañosa más larga del planeta, atraviesan la costa occidental y generan climas diversos, desde desiertos como el de Atacama hasta bosques tropicales en la cuenca amazónica. Los principales ríos son el Amazonas, con la mayor cuenca hidrográfica del mundo, y el Paraná, que forma la cuenca del Río de la Plata. La región posee recursos naturales abundantes, como minerales, petróleo y biodiversidad, y enfrenta desafíos ambientales como la deforestación y el cambio climático."
+ }
+]

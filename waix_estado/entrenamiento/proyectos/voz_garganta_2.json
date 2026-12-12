@@ -1,0 +1,155 @@
+{
+ "slug": "voz_garganta_2",
+ "urgente": false,
+ "creado": "2026-11-24T12:02:53-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nombre": "Garganta 2: voz con anatomía",
+ "prioridad": 3.5,
+ "dir": "~/waix/work/proyecto_voz_garganta",
+ "chat_claves": [
+  "garganta 2",
+  "garganta"
+ ],
+ "leccion": "La voz y la boca del avatar siguen la anatomía real: dónde se forma cada letra, si vibran las cuerdas y cómo se abre la boca.",
+ "pedido": "FitoGF 24/11 08:14: aplicar el proyecto garganta y mejorarlo con anatomía y medicina.",
+ "pasos": [
+  {
+   "id": 1,
+   "titulo": "Dónde se forma cada letra",
+   "tarea": "Escribe articulacion.py con punto_articulacion(letra)->str: labios (m,p,b), dientes (f,t,d), alveolos (s,n,l,r), paladar (ñ,y), velo (k,g,j), vocal (a,e,i,o,u), muda (h). Sin importar mayúsculas.",
+   "archivo": "articulacion.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from articulacion import punto_articulacion as p\nok=p('m')=='labios' and p('B')=='labios' and p('f')=='dientes' and p('t')=='dientes' and p('s')=='alveolos' and p('ñ')=='paladar' and p('k')=='velo' and p('a')=='vocal' and p('h')=='muda'\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca anatomía: «punto de articulación»"
+   ],
+   "contexto": "Anatomía de la boca.",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 37,
+   "firma_n": 1,
+   "firma": "SyntaxError: invalid syntax)",
+   "hist_apr": [
+    {
+     "codigo": "def articulacion(letra):\n    if letra == 'm':\n        return \"f\"\n    elif letra == 'p':\n        return \"t\"\n    elif letra == 'b':\n        return \"d\"\n    else:\n        raise ValueError(\"Invalid letter\")\n\n# Test cases\nprint(articulacion('a'))  # Output: f\nprint(articulacion('e'))   # Output: t\nprint(articulacion('o'))   # Output: d\n",
+     "firma": "ValueError: Invalid letter"
+    },
+    {
+     "codigo": "def articulacion(letra):\n    if letra == 'm':\n        return \"f\"\n    elif letra == 'p':\n        return \"t\"\n    elif letra == 'b':\n        return \"d\"\n    else:\n        raise ValueError(\"Invalid letter\")\n\n# Test cases\nprint(articulacion('a'))  # Output: f\nprint(articulacion('e'))   # Output: t\nprint(articulacion('o'))   # Output: d\n",
+     "firma": "ValueError: Invalid letter"
+    },
+    {
+     "codigo": "def articulacion(letra):\n    if letra == 'm':\n        return \"f\"\n    elif letra == 'p':\n        return \"t\"\n    elif letra == 'b':\n        return \"d\"\n    else:\n        raise ValueError(\"Invalid letter\")\n\n# Test cases\nprint(articulacion('a'))  # Output: f\nprint(articulacion('e'))   # Output: t\nprint(articulacion('o'))   # Output: d\n",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "def articulacion(letra):\n    if letra == 'm':\n        return \"f\"\n    elif letra == 'p':\n        return \"t\"\n    elif letra == 'b':\n        return \"d\"\n    else:\n        raise ValueError(\"Invalid letter\")\n\n# Test cases\nprint(articulacion('a'))  # Output: f\nprint(articulacion('e'))   # Output: t\nprint(articulacion('o'))   # Output: d\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def articulacion(letra):\n    if letra == 'm':\n        return \"f\"\n    elif letra == 'p':\n        return \"t\"\n    elif letra == 'b':\n        return \"d\"\n    else:\n        raise ValueError(\"Invalid letter\")\n\n# Test cases\nprint(articulacion('a'))  # Output: f\nprint(articulacion('e'))   # Output: t\nprint(articulacion('o'))   # Output: d\n",
+     "firma": "SyntaxError: invalid syntax)"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "firma_pedida": "ValueError: Invalid letter",
+   "pausa_hasta": 1795575600.0,
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "reactivado": true,
+   "pausa_intentos_dia": "2026-11-24",
+   "autopista_bloqueada_por_tope_dia": true
+  },
+  {
+   "id": 2,
+   "titulo": "Sonora o sorda",
+   "tarea": "Escribe sonora.py con es_sonora(letra)->bool: True si vibran las cuerdas (vocales y b,d,g,m,n,l,r,y), False si no (p,t,k,f,s,j,h).",
+   "archivo": "sonora.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from sonora import es_sonora as s\nok=s('a') and s('m') and s('b') and not s('p') and not s('s') and not s('f')\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca anatomía: «sonidos sonoros y sordos»"
+   ],
+   "contexto": "Cuerdas vocales.",
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "ImportError: cannot import name 'es_sonora' from 'sonora' (~/waix/work/proyecto_voz_garganta/sonora.py)",
+   "hist_apr": [
+    {
+     "codigo": "import os\n\ndef es_sonora(letra):\n    if letra in \"aeiou\":\n        return True\n    else:\n        return False\n\n# Request: FitoGF 24/11 08:14: aplicar el proyecto garganta y mejorarlo con anatomía y medicina.\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "import os\n\ndef existe_archivo(archivo):\n    return os.path.isfile(archivo) and not archivo.startswith(\"_\")\n\n# Prueba archivos existentes y non-existentes\nprint(existe_archivo(\"archivo.txt\"))  # True, False, True, False\n",
+     "firma": "ImportError: cannot import name 'es_sonora' from 'sonora' (~/waix/work/proyecto_voz_garganta/sonora.py)"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  },
+  {
+   "id": 3,
+   "titulo": "Boca del avatar",
+   "tarea": "Escribe boca.py con boca_para(letra)->dict con apertura (0 a 1), labios_cerrados (bool) y redondeado (bool): m,p,b cerrados con apertura 0; a más abierta que e, y e más que i; o y u redondeados.",
+   "archivo": "boca.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from boca import boca_para as b\nm,a,e,i,u=[b(x) for x in 'maeiu']\nok=m['labios_cerrados'] and m['apertura']==0 and a['apertura']>e['apertura']>i['apertura'] and u['redondeado'] and not a['labios_cerrados']\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca anatomía: «boca al hablar»"
+   ],
+   "contexto": "Boca que sigue la voz.",
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "ValueError: Invalid letter",
+   "hist_apr": [
+    {
+     "codigo": "def boca_para(letra):\n    if letra == 'a':\n        return {'0': ['m'], '1': ['p', 'b']}\n    elif letra == 'e':\n        return {'0': [], '1': ['u']}\n    else:\n        raise ValueError(\"Invalid letter\")\n\n# Apertura (0 a 1), labios_cerrados (bool) y redondeado (bool): m,p,b cerrados con apertura 0; a más abierta que e, y e más que i;\nboca = boca_para('e')\nprint(boca)\n",
+     "firma": "ValueError: Invalid letter"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  }
+ ],
+ "nota_mentor": "2026-11-24T12:02:53-03:00 creado por grok-bot (mentoría 12 h, pedidos de FitoGF).",
+ "ult_t": 1795600183.3090208,
+ "aviso_tope_intentos_dia": "2026-11-24",
+ "rescate_intentos_dia": "2026-11-24",
+ "nota_rescate_intentos": "2026-11-24T19:19-03:00 cursor-waix-1: FitoGF 20:19: proyectos > prácticas; RAM≈895MB; cupo +10 hoy",
+ "pausa_intentos_dia": "2026-11-24",
+ "nota_pausa_intentos": "2026-11-24: 21 intentos; reanuda tras medianoche local.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "completado_t": 1795600256.3159156,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795608183.6723042,
+  "nota": "3 pasos vueltos a probar: todos OK"
+ }
+}

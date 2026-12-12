@@ -1,0 +1,170 @@
+{
+ "slug": "motor_estudio",
+ "nombre": "Motor de estudio (juguete)",
+ "prioridad": 3,
+ "urgente": false,
+ "pedido": "Pedido del usuario 02/11 (t598u): proyecto de estudio para entender un motor de lenguaje: tokenizar, softmax, muestreo, bigramas, tokens/s. Solo sandbox; nunca reemplaza llama-server.",
+ "creado": 1793674386.953397,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/work/motor_estudio/motor.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793695496.2835197,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create motor.py with tokenize(text, vocab) -> list of ints: lowercase, split on spaces, map each word to vocab[word], unknown words to vocab['<unk>']. vocab is a dict.",
+   "archivo": "motor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport motor as m\nv={'<unk>':0,'the':1,'cat':2}\nprint(m.tokenize('The cat  sat',v), m.tokenize('',v))",
+    "esperado": "[1, 2, 0] []"
+   },
+   "contexto": "Study project: how a tiny language engine works. Small functions, standard library only. Never touches llama-server.",
+   "pistas": [
+    "Rung 1: text.lower().split() gives the words; dict.get(w, default) handles unknown ones."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "learn what a tokenizer does",
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after 'else' statement on line N",
+   "hist_apr": [
+    {
+     "codigo": "import nltk\n\n# Tokenize text using the provided tokenizer function and vocab dictionary\ndef tokenize(text, vocab):\n    tokens = []\n    for word in nltk.word_tokenize(text.lower()):\n        if word not in ['<unk>', '']:\n            tokens.append(vocab[word])\n    \n    return tokens\n\n# Function to calculate softmax probabilities given a list of tokenized words\ndef softmax(tokens):\n    exps = [math.exp(t) / sum(math.exp([t] for t in tokens)) for t in tokens]\n    return [p * (1.0 - p) if i < 2 else p for i, p in enumerate(exps)]\n\n# Function to generate bigrams from the tokenized words\ndef get_bigram(tokens):\n    bigrams = []\n    \n    # Iterate over all pairs of consecutive tokens and add them as a tuple to the list\n    for i in range(len(tokens) - 1):\n        if len(bigrams) < 2:\n            bigrams.append((tokens[i], tokens[i+1]))\n        \n        else:\n            bigram = (tokens[i-1], tokens[i])\n            \n            # Check if this is a new pair of consecutive words\n            if i + 1 == len(tokens) - 1 or not nltk.word_tokenize(bigrams[-2][0]).lower().strip() in ['<unk>', '']:\n                bigrams.append((bigram[0], bigram[1]))\n    \n    return bigrams\n\n# Function to generate tokens from the tokenized words\ndef get_tokens(tokens):\n    # Convert list of tuples into a set for quick lookup\n    unique_words = {tup[0] for tup in tokens}\n    \n    # Generate all possible pairs of consecutive words and add them as a tuple to the list\n    bigrams = []\n    for i, (word1, word2) in enumerate(unique_words):\n        if len(bigrams) < 2:\n            bigrams.append((word1, word2))\n        \n        else:\n            # Check if this is a new pair of consecutive words\n            if i + 1 == len(tokens) - 1 or not nltk.word_tokenize(word2).lower().strip() in ['<unk>', '']:\n                bigrams.append((bigram[0], bigram[1]))\n    \n    return [tup for tup in unique_words]\n\n# Function to calculate the softmax probabilities of a list of tokenized words\ndef get_softmax(tokens):\n    exps = []\n    for word, _ in tokens:\n        if len(exps) < 2:\n            exps.append(math.exp(word))\n        \n        else:\n",
+     "firma": "IndentationError: expected an indented block after 'else' statement on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='[1, 2, 0] []' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "In motor.py add softmax(xs) -> list of floats: subtract max(xs) first for stability, then exp and divide by the sum. Empty list returns []. Keep earlier functions.",
+   "archivo": "motor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport motor as m\nr=m.softmax([1.0,2.0,3.0])\nprint([round(x,3) for x in r], round(sum(m.softmax([1000,1000])),3), m.softmax([]))",
+    "esperado": "[0.09, 0.245, 0.665] 1.0 []"
+   },
+   "contexto": "Study project: how a tiny language engine works. Small functions, standard library only. Never touches llama-server.",
+   "pistas": [
+    "Rung 1: import math; e=[math.exp(x-mx) for x in xs]; return [v/sum(e) for v in e]."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "turn scores into probabilities",
+   "firma_n": 1,
+   "firma": "SyntaxError: invalid character '«' (U+NAB)",
+   "hist_apr": [
+    {
+     "codigo": "# Step 2/5: In motor.py add softmax(xs) -> list of floats: subtract max(xs) first for stability, then exp and divide by the sum. Empty list returns []. Keep earlier functions.\n\nProject «motor_estudio» — request: Pedido del usuario 02/11 (t598u): proyecto de estudio para entender un motor de lenguaje: tokenizar, softmax, muestreo, bigramas, tokens/s. Solo sandbox; nunca reemplaza llama-server.\n\nReal context:\nStudy project: how a tiny language engine works. Small functions, standard library only. Never touches llama-server.\n\nCurrent file motor.py:\n",
+     "firma": "SyntaxError: invalid character '«' (U+00AB)"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='[0.09, 0.245, 0.665] 1.0 []' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "In motor.py add sample(probs, temp, r) -> int index: if temp == 0 return the index of the largest prob (greedy). Else raise each prob to 1/temp, renormalize, and walk the cumulative sum until it passes r (a float in [0,1)). Keep earlier functions.",
+   "archivo": "motor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport motor as m\np=[0.1,0.6,0.3]\nprint(m.sample(p,0,0.99), m.sample(p,1,0.05), m.sample(p,1,0.5), m.sample(p,1,0.95), m.sample(p,0.01,0.5))",
+    "esperado": "1 0 1 2 1"
+   },
+   "contexto": "Study project: how a tiny language engine works. Small functions, standard library only. Never touches llama-server.",
+   "pistas": [
+    "Rung 1: q=[x**(1/temp) for x in probs]; s=sum(q); acc=0; for i,x in enumerate(q): acc+=x/s; if r<acc: return i."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "meta": "pick the next token",
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after function definition on line N",
+   "hist_apr": [
+    {
+     "codigo": "import math\n\n\ndef tokenize(text, vocab):\n    words = text.lower().split()\n    unk_token = vocab['<unk>']\n    \n    # Tokenize the input and remove unknown tokens (if any).\n    tokenized_words = [word for word in words if word not in vocab['<unk>']]\n    \n    return tokenized_words\n\n\ndef softmax(xs):\n    \"\"\"\n    Compute the softmax function of a list of numbers.\n    \n    Parameters:\n        xs: List of floats\n    \n    Returns:\n        A float array containing the soft-softmax values\n    \"\"\"\n    # If there are no elements, raise an error.\n    if not xs:\n        return []\n    \n    max_x = max(xs)\n    \n    exps = [math.exp(x - max_x) for x in xs]\n    \n    total = sum(exps)\n    \n    return [e / total for e in exps]\n",
+     "firma": "AttributeError: module 'motor' has no attribute 'sample"
+    },
+    {
+     "codigo": "import math\n\n\ndef tokenize(text, vocab):\n    words = text.lower().split()\n    unk_token = vocab['<unk>']\n    return [vocab.get(word, unk_token) for word in words]\n\n\ndef softmax(xs):\n    if not xs:\n        return []\n    max_x = max(xs)\n    exps = [math.exp(x - max_x) for x in xs]\n    total = sum(exps)\n    return [e / total for e in exps]\n\n# Define sample(probs, temp, r) function\ndef sample(probs, temp, r):\n    if not probs:\n        raise ValueError(\"Proba list is empty\")\n    \n    # If the probability of a word equals 0 or exceeds 'r', \n    # return the index of the largest prob (greedy)\n    max_prob = -math.inf\n    for i in range(len(probs)):\n        if probs[i] > temp:\n            max_prob = probs[i]\n            break\n    \n    # If no valid probability is found, raise an error\n    if not max_prob:\n        raise ValueError(\"No valid prob exists\")\n    \n    # Normalize the probabilities and walk until it passes 'r'\n    total = sum(probs)\n    for i in range(len(probs)):\n        probs[i] /= total\n    \n    return [i * temp + (1 - temp) / r if probs[i] > 0 else max_prob for i in range(len(probs))]\n",
+     "firma": "salida='[N.N, N.N, N.N] [N.N, N.N, N.N] [N.N, N.N, N.N] [N.N, N.N, N.N] [N.N, N.N, N.N]' error="
+    },
+    {
+     "codigo": "import math\n\n\ndef tokenize(text, vocab):\n    words = text.lower().split()\n    unk_token = vocab['<unk>']\n    return [vocab.get(word, unk_token) for word in words]\n\n\ndef softmax(xs):\n    if not xs:\n        return []\n    max_x = max(xs)\n    exps = [math.exp(x - max_x) for x in xs]\n    total = sum(exps)\n    return [e / total for e in exps]\n\n# Define the function\ndef aprender_lecciones_relevantes(firma, lecciones):\n    # Implement this function here\n",
+     "firma": "IndentationError: expected an indented block after function definition on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='1 0 1 2 1' error=''"
+  },
+  {
+   "id": 4,
+   "tarea": "In motor.py add train(tokens) -> dict {word: {next_word: count}} counting each pair of neighbours. generate(model, start, n) -> list: start with [start], n times append the most frequent next word (ties: alphabetical first); stop early if the last word has no next. Keep earlier functions.",
+   "archivo": "motor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport motor as m\nt='a b a c a b'.split()\nmo=m.train(t)\nprint(mo['a'], m.generate(mo,'a',4), m.generate(mo,'c',1), m.generate(mo,'z',3))",
+    "esperado": "{'b': 2, 'c': 1} ['a', 'b', 'a', 'b', 'a'] ['c', 'a'] ['z']"
+   },
+   "contexto": "Study project: how a tiny language engine works. Small functions, standard library only. Never touches llama-server.",
+   "pistas": [
+    "Rung 1: best = sorted(nexts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "a toy language model that writes text",
+   "firma_n": 1,
+   "firma": "NameError: name 'next_words' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "import math\n\n\ndef tokenize(text, vocab):\n    words = text.lower().split()\n    unk_token = vocab['<unk>']\n    \n    # Tokenize the input and add to a dictionary of word-to-word counts.\n    return {word: {'next_word': count} for word, next_words in zip(words, [0] * len(next_words))}\n\ndef softmax(xs):\n    if not xs:\n        return []\n    \n    max_x = max(xs)\n    \n    exps = [math.exp(x - max_x) for x in xs]\n    \n    total = sum(exps)\n    \n    return [e / total for e in exps]\n\ndef sample(probs, temp, r):\n    # If the temperature is zero, just return a random word.\n    if temp == 0:\n        return max(range(len(probs)), key=lambda i: probs[i])\n    \n    adjusted = [p ** (1 / temp) for p in probs]\n    \n    total = sum(adjusted)\n    \n    normalized = [a / total for a in adjusted]\n    \n    cumulative = 0.0\n    \n    # Calculate the cumulative probability of each word.\n    for i, p in enumerate(normalized):\n        cumulative += p\n        \n        if r < cumulative:\n            return i\n\n# Example usage\ntext = \"Hello world\"\nvocab = {\"<unk>\": 1}  # Unkown token to indicate unknown words\n    \ntokens = tokenize(text, vocab)\nprint(tokens)\n\nprobs = softmax(tokens.values())\ntemp = 0.95\nr = 0.75\n\nsample(probs, temp, r)  # Should return a random word from the vocabulary.\n",
+     "firma": "NameError: name 'next_words' is not defined"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"{'b': 2, 'c': 1} ['a', 'b', 'a', 'b', 'a'] ['c', 'a'] ['z']\" error=''"
+  },
+  {
+   "id": 5,
+   "tarea": "In motor.py add tokens_per_s(fn, n) -> float: call fn() n times, measure with time.perf_counter(), return n / elapsed (elapsed at least 1e-9). Keep earlier functions.",
+   "archivo": "motor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,tempfile\nsys.path.insert(0,os.getcwd())\nos.chdir(tempfile.mkdtemp())\nimport motor as m\nc=[]\nr=m.tokens_per_s(lambda:c.append(1),50)\nprint(len(c), r>0, isinstance(r,float))",
+    "esperado": "50 True True"
+   },
+   "contexto": "Study project: how a tiny language engine works. Small functions, standard library only. Never touches llama-server.",
+   "pistas": [
+    "Rung 1: t0=time.perf_counter(); loop; dt=max(time.perf_counter()-t0,1e-9); return n/dt."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "measure speed like llama-bench",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'motor' has no attribute 'tokens_per_s",
+   "hist_apr": [
+    {
+     "codigo": "import math\n\n\ndef tokenize(text, vocab):\n    words = text.lower().split()\n    unk_token = vocab['<unk>']\n    return [vocab.get(word, unk_token) for word in words]\n\n\ndef softmax(xs):\n    if not xs:\n        return []\n    max_x = max(xs)\n    exps = [math.exp(x - max_x) for x in xs]\n    total = sum(exps)\n    return [e / total for e in exps]\n\n\ndef sample(probs, temp, r):\n    if temp == 0:\n        return max(range(len(probs)), key=lambda i: probs[i])\n    \n    adjusted = [p ** (1 / temp) for p in probs]\n    total = sum(adjusted)\n    normalized = [a / total for a in adjusted]\n    \n    cumulative = 0.0\n    for i, p in enumerate(normalized):\n        cumulative += p\n        if r < cumulative:\n            return i\n    \n    return len(probs) - 1\n\n\ndef train(tokens):\n    model = {}\n    for i in range(len(tokens) - 1):\n        current = tokens[i]\n        next_word = tokens[i + 1]\n        if current not in model:\n            model[current] = {}\n        if next_word not in model[current]:\n            model[current][next_word] = 0\n        model[current][next_word] += 1\n    return model\n\n\ndef generate(model, start, n):\n    result = [start]\n    for _ in range(n):\n        last_word = result[-1]\n        if last_word not in model or not model[last_word]:\n            break\n        next_words = model[last_word]\n        max_count = max(next_words.values())\n        candidates = [w for w, c in next_words.items() if c == max_count]\n        candidates.sort()\n        \n        while len(candidates) > 1:\n            candidate = candidates.pop(0)\n            result.append(candidate)\n            \n    return result\n",
+     "firma": "AttributeError: module 'motor' has no attribute 'tokens_per_s"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='50 True True' error=''"
+  }
+ ]
+}

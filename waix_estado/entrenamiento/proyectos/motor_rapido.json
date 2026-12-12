@@ -1,0 +1,163 @@
+{
+ "slug": "motor_rapido",
+ "prioridad": -2,
+ "urgente": true,
+ "pedido": "Pedido del usuario 29/10 ('Que tal hacer una mezcla de lo mejor de las 3 propuestas?'): -t 2, --cache-reuse 256 con texto fijo al principio, y modelo Q8_0 con respaldo Q4_K_M. Medir después.",
+ "creado": 1793300779.9739907,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "En local_llm.py cambiá '-t', '4' por '-t', '2' y agregá '-tb', '4' (hilos de lectura del prompt) en el arranque de llama-server. Devolvé el archivo completo; tiene que compilar.",
+   "archivo": "local_llm.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "regex",
+    "compilar": "py",
+    "si": [
+     "[\\\"']-t[\\\"']\\s*,\\s*[\\\"']2[\\\"']",
+     "[\\\"']-tb[\\\"']\\s*,\\s*[\\\"']4[\\\"']"
+    ],
+    "no": [
+     "[\\\"']-t[\\\"']\\s*,\\s*[\\\"']4[\\\"']"
+    ]
+   },
+   "contexto": "Medido sin ruido 29/10 (producción parada, pedido fijo de 623 tokens): -t genera y -tb lee. Q4_K_M -t4 -tb4: lectura 26,2, generación 9,3 t/s. Q8_0 -t2 -tb4: lectura 34,7, generación 11,9 t/s, el mejor. Leer el prompt aprovecha más núcleos; generar no.",
+   "pistas": [
+    "Buscá todas las apariciones de '-t' en el archivo, no solo la primera.",
+    "En una lista de Popen cada argumento es un string aparte: el número va como texto.",
+    "-tb es un argumento aparte de -t: agregalo como otro par de strings en la lista."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 11,
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []",
+   "resumen": "Repartí mejor el trabajo del procesador para pensar más rápido",
+   "meta": "repartir mejor el trabajo del procesador para pensar más rápido"
+  },
+  {
+   "id": 2,
+   "tarea": "En watchdog.sh dejá TODOS los arranques de llama-server con '-t 2 -tb 4' y agregá '--cache-reuse 256'. Tiene que pasar 'sh -n'.",
+   "archivo": "watchdog.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "regex",
+    "compilar": "sh",
+    "si": [
+     "llama-server[^\\n]*-t 2\\b",
+     "llama-server[^\\n]*-tb 4\\b",
+     "llama-server[^\\n]*--cache-reuse 256"
+    ],
+    "no": [
+     "llama-server[^\\n]*-t 4\\b"
+    ]
+   },
+   "contexto": "--cache-reuse 256 deja que llama-server reutilice el comienzo del pedido que ya procesó. En la prueba, el segundo pedido procesó 14 tokens en vez de 535.",
+   "pistas": [
+    "Puede haber más de una línea que arranca llama-server; revisá todas.",
+    "La opción va en la misma línea que el resto de argumentos, separada por espacios.",
+    "Probá tu archivo con 'sh -n watchdog.sh' antes de entregarlo."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "resumen": "Hice que mi vigilante arranque el modelo en modo rápido",
+   "ult": "sobra: []; falta: []",
+   "meta": "que el vigilante arranque el modelo en modo rápido"
+  },
+  {
+   "id": 3,
+   "tarea": "Creá prompt_fijo.py con SISTEMA (constante str con tus reglas e identidad, siempre igual) y def armar(usuario, extra='') -> list que devuelve [{'role':'system','content':SISTEMA}, {'role':'user','content': (extra+'\\n\\n' if extra else '')+usuario}]. El texto fijo siempre va primero y nunca cambia entre llamadas.",
+   "archivo": "prompt_fijo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import prompt_fijo as p\na=p.armar('hola');b=p.armar('chau','lección x')\nprint(a[0]==b[0], a[0]['role'], isinstance(p.SISTEMA,str) and len(p.SISTEMA)>20, a[1]['content'], b[1]['content'].startswith('lección x') and b[1]['content'].endswith('chau'))",
+    "esperado": "True system True hola True"
+   },
+   "contexto": "La caché solo sirve si el comienzo del pedido es idéntico, letra por letra. Si ponés la fecha, lecciones o pistas antes de las reglas, se rompe y vuelve a leer todo.",
+   "pistas": [
+    "Lo que cambia (lecciones, pistas, la pregunta) va al final, nunca antes del texto fijo.",
+    "Nada de fechas ni números al azar dentro de SISTEMA.",
+    "armar() solo junta piezas; no llama al modelo."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 19,
+   "resumen": "Armé un mensaje base fijo para responder más rápido",
+   "ult": "salida='True system True hola True' error=''",
+   "meta": "armar un mensaje base fijo para responder más rápido"
+  },
+  {
+   "id": 4,
+   "tarea": "Cambio de modelo a Q8_0: el mentor mueve ~/gpu_prueba/q8_0.gguf a ~/waix/models/qwen0.5-q8_0.gguf. Vos, en local_llm.py, hacé que MODEL apunte a qwen0.5-q8_0.gguf y agregá MODEL_RESPALDO apuntando a qwen0.5.gguf (el Q4_K_M actual), usado si el Q8_0 no existe. Tiene que compilar.",
+   "archivo": "local_llm.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "regex",
+    "compilar": "py",
+    "si": [
+     "qwen0\\.5-q8_0\\.gguf",
+     "MODEL_RESPALDO\\s*=.*qwen0\\.5\\.gguf",
+     "os\\.path\\.(exists|isfile)"
+    ],
+    "no": []
+   },
+   "contexto": "Q8_0 fue el único formato que resolvió bien las manzanas ('quedan 2') y casi no pierde velocidad (19,2 t/s contra 20,1). El Q4_K_M queda como respaldo para volver atrás.",
+   "pistas": [
+    "No borres el modelo viejo: es tu salida de emergencia.",
+    "Elegí el modelo con os.path.exists antes de arrancar.",
+    "Hacé lo mismo en watchdog.sh si ahí está la ruta (MODEL=...)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "resumen": "Pasé a un modelo más preciso y rápido",
+   "meta": "pasar a un modelo más preciso y rápido",
+   "firma_n": 1,
+   "firma": "SyntaxError: unmatched ')",
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []"
+  },
+  {
+   "id": 5,
+   "tarea": "Creá medir.py con def aprobar(gen_antes, gen_despues, ram_libre_mb) -> bool: True solo si gen_despues >= gen_antes*0.95 y ram_libre_mb > 500. Y def medir(url) que haga un pedido fijo (max_tokens 64, temperature 0) y devuelva timings['predicted_per_second']. Medí después del cambio y anotá los números en una lección.",
+   "archivo": "medir.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import medir as m\nprint(m.aprobar(10.7,12,900), m.aprobar(10.7,8,900), m.aprobar(10.7,12,400), callable(m.medir))",
+    "esperado": "True False False True"
+   },
+   "contexto": "Objetivo, medido sin ruido: generación >= 11,3 t/s (95 % de 11,9) y lectura cerca de 34 t/s con Q8_0 -t2 -tb4; antes (Q4_K_M -t4) 9,3 y 26,2. RAM disponible > 500 MB (medida 1306 MB).",
+   "pistas": [
+    "La RAM libre que importa es la columna 'available' de free -m, no 'free'.",
+    "Usá un margen del 5 % para que el ruido no te frene.",
+    "medir() recibe la URL: así el revisor no necesita el modelo."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 8,
+   "resumen": "Aprendí a medir si el cambio de verdad me hizo más rápido",
+   "meta": "medir si el cambio de verdad lo hizo más rápido",
+   "firma_n": 1,
+   "firma": "salida='True True True True' error=",
+   "ult": "[nube qwen/qwen3.8-27b] salida='True False False True' error=''"
+  }
+ ],
+ "objetivo": "Prueba del mentor 29/10 en el puerto 8092 (-t 2, Q8_0, --cache-reuse 256, con producción cargada): primer pedido 535 tokens de prompt a 13 t/s y generación 5,9 t/s; los siguientes solo procesaron 14-18 tokens nuevos gracias a la caché (generación 4,5-7,3 t/s); RAM disponible 1144-1394 MB; manzanas: '3 manzanas - 1 manzana' (Q8_0 en llama-cli respondió 'quedan 2'). llama-bench sin ruido: Q4_K_M -t4 gen 10,7; Q4_K_M -t2 gen 20,1; Q8_0 -t2 gen 19,2. | Sin ruido (prod parada, 623 tokens): Q4_K_M t4/tb4 26,2/9,3; Q4_K_M t2/tb4 24,2/9,7; Q8_0 t2/tb2 30,1/11,5; Q8_0 t2/tb4 34,7/11,9 (elegido); Q8_0 t4/tb4 35,7/10,7; Q8_0 t2/tb6 26,7/11,6.",
+ "leccion": "Más hilos no es más rápido en un teléfono: se pisan. Repetir el comienzo idéntico deja reutilizar la caché. Un formato más grande puede ser casi igual de rápido y responder mejor. Siempre medir antes y después.",
+ "mentor": "Waix escribe los cambios. Aplicar en producción requiere aprobación del mentor y OK del usuario. El mentor mueve q8_0.gguf cuando se apruebe el paso 4.",
+ "saltar": false,
+ "ult_t": 1793512048.1642601,
+ "nombre": "Motor rápido",
+ "nota_espera": "02/11 en espera: Q8_0 (645 MB) necesita ctx 2048 y más RAM libre (hoy ~300-650 MB disponibles, swap llena). Retomar cuando haya margen.",
+ "completado_t": 1793798151.1356664,
+ "nota_mentor": "Pasado a práctica por GROK 25/11 (piezas del motor ya cubiertas de otra forma; no se borró nada).",
+ "destino": [],
+ "tipo": "entrenamiento"
+}

@@ -1,0 +1,84 @@
+{
+ "slug": "practica_nombre_exacto",
+ "nombre": "Práctica: la función con el nombre exacto que pide la prueba",
+ "prioridad": 1.4,
+ "urgente": false,
+ "pedido": "Error repetido 24-25/11 (detector_vr y gigu_copiloto, >150 intentos): ImportError cannot import name / AttributeError no attribute. Práctica corta (regla Consejo 17/11).",
+ "creado": 1795661820.6414204,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "dir": "~/waix/work/proyecto_practica_nombre_exacto",
+ "nota_mentor": "2026-11-25T23:57-03:00 grok-bot (mentoría 00 h): práctica por error repetido de nombre de función e import a sí mismo.",
+ "pausa": false,
+ "pausa_hasta": 0,
+ "detenido_manual": false,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe precio.py con una función llamada exactamente doble(n) que devuelva n*2. No escribas otras funciones ni from precio import dentro del archivo.",
+   "archivo": "precio.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from precio import doble\ns=open('precio.py').read()\nok=doble(4)==8 and 'from precio' not in s and 'import precio' not in s\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. La prueba importa el nombre exacto: doble. Solo código Python, sin plan JSON. Sin red.",
+   "pistas": [
+    "La prueba hace from precio import doble: la función tiene que llamarse doble.",
+    "Un archivo no se importa a sí mismo: no escribas from precio import dentro de precio.py.",
+    "Forma: def doble(n): return n * 2"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 2,
+   "firma": "ImportError: cannot import name 'doble' from 'precio' (~/waix/work/proyecto_practica_nombre_exacto/precio.py)",
+   "hist_apr": [
+    {
+     "codigo": "def exactamente_doble(n):\n    return n * 2\n\n# Prueba: imprime el doble de un número específico\nprint(exactamente_doble(5))\n",
+     "firma": "ImportError: cannot import name 'doble' from 'precio' (~/waix/work/proyecto_practica_nombre_exacto/precio.py)"
+    },
+    {
+     "codigo": "def exactamente_doble(n):\n    return n * 2\n\n# Prueba: print(exactamente_doble(5))\n",
+     "firma": "ImportError: cannot import name 'doble' from 'precio' (~/waix/work/proyecto_practica_nombre_exacto/precio.py)"
+    }
+   ],
+   "ult": "salida='OK' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe cuentas.py con dos funciones con estos nombres exactos: suma(a, b) que devuelve a+b y resta(a, b) que devuelve a-b. Nada más en el archivo.",
+   "archivo": "cuentas.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from cuentas import suma, resta\nok=suma(2,3)==5 and resta(5,2)==3\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. Copie los nombres de la tarea letra por letra. Solo código Python.",
+   "pistas": [
+    "Busque en su diccionario de errores: ImportError cannot import name.",
+    "Dos def: def suma(a, b): y def resta(a, b):"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1795690253.8641686,
+ "completado_t": 1795690287.3370848,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795690408.5021305,
+  "nota": "2 pasos vueltos a probar: todos OK"
+ }
+}

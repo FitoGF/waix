@@ -1,0 +1,51 @@
+{
+ "slug": "practica_empezar_con_codigo",
+ "nombre": "Práctica: entregar el programa directo, sin plan ni texto antes",
+ "prioridad": 1.22,
+ "urgente": false,
+ "pedido": "Aprender que la respuesta empieza con el código, sin plan y sin comillas especiales copiadas de las pistas.",
+ "creado": 1794876145.7920697,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-16T21:45-03:00 grok-bot: práctica de una lección de lecciones.md (pedido de FitoGF).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe saludo.py con una función saludar(nombre) que devuelva 'Hola, ' + nombre. El archivo empieza directamente con código (def), sin explicación, sin plan y sin comillas especiales como “ ” o « ».",
+   "archivo": "saludo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "regex",
+    "compilar": "py",
+    "si": [
+     "\\A\\s*(def|import|from|#)",
+     "def saludar\\("
+    ],
+    "no": [
+     "[“”«»]",
+     "\\A\\s*[\\{\\[]",
+     "(?i)\\A\\s*(plan|paso|aquí|aqui)"
+    ]
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, Consejo 16/11 21:40): aprender una de las dificultades de hoy. Trabaje solo en el directorio de este proyecto.",
+   "pistas": [
+    "¿La primera línea es código?",
+    "Empieza con: def saludar(nombre):",
+    "Usa comillas normales ' o \", nunca “ ” ni « »."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "sobra: []; falta: []"
+  }
+ ],
+ "ult_t": 1794876628.794215,
+ "completado_t": 1794876637.234619,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

@@ -1,0 +1,90 @@
+{
+ "slug": "practica_editar_imagen",
+ "nombre": "Práctica: edición básica de imágenes",
+ "prioridad": 1.35,
+ "urgente": false,
+ "pedido": "Aprender a editar imágenes con PIL: achicar, girar, pasar a blanco y negro y recortar.",
+ "creado": 1794918525.4680452,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T09:35-03:00 grok-bot: práctica nueva (pedido de FitoGF, Consejo 17/11 09:26).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe editar.py con cuatro funciones que guardan el resultado en salida y no tocan el original: achicar(ruta, ancho, salida) mantiene la proporción; girar(ruta, grados, salida) gira hacia la izquierda y agranda el lienzo para no cortar (expand=True); a_gris(ruta, salida) deja la imagen en modo 'L'; recortar(ruta, caja, salida) con caja=(izquierda, arriba, derecha, abajo).",
+   "archivo": "editar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,tempfile\nfrom PIL import Image\nimport editar as e\nd=tempfile.mkdtemp()\nok=True\ntry:\n    o=os.path.join(d,\"orig.png\")\n    im=Image.new(\"RGB\",(200,100),(255,0,0))\n    for x in range(100,200):\n        for y in range(100):\n            im.putpixel((x,y),(0,0,255))\n    im.save(o)\n    s=os.path.join(d,\"a.png\"); e.achicar(o,100,s)\n    ok=ok and Image.open(s).size==(100,50)\n    s=os.path.join(d,\"b.png\"); e.girar(o,90,s)\n    ok=ok and Image.open(s).size==(100,200)\n    s=os.path.join(d,\"c.png\"); e.a_gris(o,s)\n    g=Image.open(s); ok=ok and g.mode==\"L\"\n    s=os.path.join(d,\"r.png\"); e.recortar(o,(100,0,200,100),s)\n    r=Image.open(s).convert(\"RGB\"); ok=ok and r.size==(100,100) and r.getpixel((50,50))==(0,0,255)\n    ok=ok and Image.open(o).size==(200,100)\nexcept Exception as ex:\n    ok=False\nprint(\"OK\" if ok else \"FALLA\")\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): trabaje solo en el directorio de este proyecto. Todo funciona sin internet. Nunca borre ni sobrescriba el archivo original.",
+   "pistas": [
+    "Abra con Image.open(ruta) y guarde con .save(salida).",
+    "Achicar: alto = round(alto_original * ancho / ancho_original), luego .resize((ancho, alto)).",
+    "Girar: .rotate(grados, expand=True). Gris: .convert('L'). Recortar: .crop(caja)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 7,
+   "firma_n": 1,
+   "firma": "NameError: name 'k' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "def paso_particulas(pos, vel, dt, arrastre):\n    if arrastre:\n        return pos + (vel * dt)\n    else:\n        return pos\n\ndef difundir(c, k):\n    return c + k*(arriba + abajo + izquierda + derecha - 4*c)\n\n# Ejemplo de uso\npos = [0] * len(posiciones[0])\nvel = [random.uniform(-1, 1) for _ in range(len(posiones[0]))]\ndt = random.uniform(0.5, 2)\narrastre = True\n\nfor i in range(len(pos)):\n    pos[i] += arrastre * dt\n",
+     "firma": "NameError: name 'posiciones' is not defined"
+    },
+    {
+     "codigo": "def paso_particulas(pos, vel, dt, arrastre):\n    for i in range(len(pos)):\n        pos[i] += (arrastre > 0 and random.choice([-1, 0]) or 0)\n    \n    return pos\n\ndef difundir(c, k):\n    c = list(c) + [k]*(len(c)-4)\n    return tuple(c)\n\n# Ejemplo de uso:\npos = [random.uniform(-5.0, 5.0), random.uniform(-1.0, 1.0)]\nvel = [random.uniform(0.2, 0.8)] * len(pos)\ndt = 0.1\narrastre = -random.random()\n\nprint(paso_particulas(pos, vel, dt, arrastre))\n",
+     "firma": "NameError: name 'random' is not defined. Did you forget to import 'random'?"
+    },
+    {
+     "codigo": "def paso_particulas(pos, vel, dt, arrastre):\n    for i in range(len(pos)):\n        pos[i] += (arrastre > 0 and random.choice([-1, 0]) or 0)\n    \n    return pos\n\ndef difundir(c, k):\n    c = list(c) + [k]*(len(c)-4)\n    return tuple(sorted(c))\n\n# Ejemplo de uso:\npos_original = [[random.uniform(-5.0, 5.0), random.uniform(-1.0, 1.0)] for _ in range(20)]\nvel_original = [random.uniform(-3.0, 3.0) for _ in range(len(pos_original))]\ndt_original = [random.uniform(0.1, 0.4) for _ in range(len(pos_original))]\n\npos_final, vel_final, dt_final = paso_particulas(pos_original, vel_original, dt_original, arrastre=5)\n\nprint(\"Posición final:\", pos_final)\nprint(\"Velocidad final:\", vel_final)\n",
+     "firma": "NameError: name 'random' is not defined. Did you forget to import 'random'?"
+    },
+    {
+     "codigo": "def achicar(ruta, ancho, salida):\n    try:\n        with open(ruta, 'rb') as archivo:\n            contenido = archivo.read(ancho)\n            if len(contenido) >= ancho * ancho / 2047: # Guardo solo el primer 10% de la imagen\n                nuevo_ruta = salida + '.bak'\n                with open(nuevo_ruta, 'wb') as nuevo_archivo:\n                    nuevo_archivo.write(contenido[:ancho])\n            else:\n                raise ValueError(\"La imagen no alcanza el ancho solicitado\")\n    except Exception as e:\n        print(f\"Error: {e}\")\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def b5_fisica(pos, vel, dt, arrastre):\n    c = pos[0] + k*(arriba + abajo + izquierda + derecha - 4*c)\n    return c\n\n# Ejemplo de uso:\npos = [1.0, 2.0]\nvel = [3.0, 4.0]\ndt = 0.5\narrastre = True\n\nc = b5_fisica(pos, vel, dt, arrastre)\n\nprint(c)\n",
+     "firma": "NameError: name 'k' is not defined"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Importar PIL y definir achicar",
+     "estado": "pendiente"
+    },
+    {
+     "id": 2,
+     "tarea": "Definir girar",
+     "estado": "pendiente"
+    },
+    {
+     "id": 3,
+     "tarea": "Definir a_gris",
+     "estado": "pendiente"
+    },
+    {
+     "id": 4,
+     "tarea": "Definir recortar",
+     "estado": "pendiente"
+    }
+   ]
+  }
+ ],
+ "leccion": "Si convierto, saco audio o edito una imagen, el resultado va a un archivo nuevo: nunca borro ni piso el original.",
+ "ult_t": 1794970734.415585,
+ "completado_t": 1794970845.1896834,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

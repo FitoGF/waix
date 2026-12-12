@@ -1,0 +1,88 @@
+{
+ "slug": "practica_insertar_boton_html",
+ "nombre": "Práctica: insertar un botón en HTML sin reescribir la página",
+ "prioridad": 1.25,
+ "urgente": false,
+ "pedido": "Error frecuente hoy: cortar/plan JSON al reescribir index.html entero (boton_reset / ventana).",
+ "creado": 1794956992.6564322,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T20:09-03:00 cursor-waix-1: práctica por errores frecuentes (OK FitoGF 20:06).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "El archivo base.html YA EXISTE (no lo borre ni lo reescriba entero). Agregue DENTRO del div id=\"panel\", después del botón id=\"tabA\", un botón con el texto Reiniciar Waix y onclick que use confirm('¿Reiniciar Waix?'). Conserve el resto del HTML (incluye Bóveda).",
+   "archivo": "base.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "id=\"panel\"[\\s\\S]{0,800}Reiniciar Waix",
+     "confirm\\(",
+     "Bóveda",
+     "id=\"tabA\""
+    ],
+    "no": []
+   },
+   "contexto": "Práctica del mentor por error frecuente. Solo este directorio.",
+   "pistas": [
+    "No reescriba todo el archivo.",
+    "Inserte solo el botón nuevo junto a tabA.",
+    "Deje la palabra Bóveda intacta."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 10,
+   "firma_n": 0,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "def a_bloque(texto):\n    return {\n        \"verb\": \"a\",\n        \"slots\": [\"texto\"],\n        \"ruta\": \"/bloques/a_bloque.py\",\n        \"faltan\": texto.split(\"\\n\")\n    }\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "<<<<<<<< VIEJO, después las líneas EXACTAS del archivo actual que cambian (copiadas tal cual, pocas pero únicas), una línea =======, después las líneas nuevas que las reemplanzan y una linha >>>>>>> NUEVO.\n",
+     "firma": "sobra: []; falta: ['id=\"panel\"[\\\\s\\\\S]{N,N}Reiniciar Waix', 'confirm\\\\(', 'Bóveda', 'id=\"tabA\"']"
+    },
+    {
+     "codigo": "def a_bloque(texto):\n    return {\n        \"verb\": \"a\",\n        \"slots\": [\"texto\"],\n        \"ruta\": \"/bloques/a_bloque.py\",\n        \"faltan\": texto.split(\"\\n\")\n    }\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def a_bloque(texto):\n    return {\n        \"verb\": \"a\",\n        \"slots\": [\"texto\"],\n        \"ruta\": \"/bloques/a_bloque.py\",\n        \"faltan\": texto.split(\"\\n\")\n    }\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def a_bloque(texto):\n    return {\n        \"verb\": \"a\",\n        \"slots\": [\"texto\"],\n        \"ruta\": \"/bloques/a_bloque.py\",\n        \"faltan\": texto.split(\"\\n\")\n    }\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "sobra: []; falta: []",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Copia .bak y py_compile el código de la página base.html y prueba aparte.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Si falla, vuelvo a coger el .bak y recompile el programa.",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_firma_mentor": 0,
+   "pausa_hasta": 0
+  }
+ ],
+ "ult_t": 1795108515.307441,
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "completado_t": 1795108631.101856,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

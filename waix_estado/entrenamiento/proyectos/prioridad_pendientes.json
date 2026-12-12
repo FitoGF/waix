@@ -1,0 +1,194 @@
+{
+ "slug": "prioridad_pendientes",
+ "prioridad": -1,
+ "urgente": true,
+ "pedido": "Pedido del usuario 28/10: dar prioridad a las tareas pendientes (urgentes primero, después la más vieja) antes que a los entrenamientos al azar; azar solo si no queda nada o 1 de cada 4 sesiones, y registrar qué elegí y por qué",
+ "creado": 1793210304.0581164,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribí prioridad.py con pendientes(carpeta, ahora): lee los .json de la carpeta y devuelve la lista de slugs de proyectos con estado 'activo' que tengan al menos un paso 'pendiente' cuya pausa_hasta (si existe) ya pasó (ahora >= pausa_hasta). Ordená: primero los urgentes (urgente True), después por prioridad menor, y a igualdad el más viejo (creado menor).",
+   "archivo": "prioridad.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json,os\nos.makedirs('pr',exist_ok=True)\nJ=lambda n,d: json.dump(d,open('pr/'+n+'.json','w'))\nJ('a',dict(slug='a',estado='activo',prioridad=2,creado=50,pasos=[{'estado':'pendiente'}]))\nJ('b',dict(slug='b',estado='activo',prioridad=0,urgente=True,creado=300,pasos=[{'estado':'pendiente'}]))\nJ('c',dict(slug='c',estado='activo',prioridad=2,creado=10,pasos=[{'estado':'pendiente','pausa_hasta':9999}]))\nJ('d',dict(slug='d',estado='propuesto',prioridad=0,creado=1,pasos=[{'estado':'ok'}]))\nJ('e',dict(slug='e',estado='activo',prioridad=2,creado=20,pasos=[{'estado':'ok'},{'estado':'pendiente'}]))\nimport prioridad as p\nprint(p.pendientes('pr',1000), p.pendientes('pr',10000))",
+    "esperado": "['b', 'e', 'a'] ['b', 'c', 'e', 'a']"
+   },
+   "contexto": "Hoy tus sesiones hacen 3 ejercicios al azar ANTES de tocar un proyecto, y tus proyectos urgentes llevan 100 intentos trabados. Este paso es solo la lista ordenada.",
+   "pistas": [
+    "¿Filtrás primero (activo + paso pendiente no pausado) y recién después ordenás?",
+    "sorted con una clave que sea una tupla: (no urgente, prioridad, creado).",
+    "p.get('urgente') puede no existir: usá not p.get('urgente', False) como primer elemento de la tupla."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 40,
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['b', 'e', 'a'] ['b', 'c', 'e', 'a']\" error=''",
+   "pausa_hasta": 0,
+   "resumen": "Aprendí a ver qué tareas tengo pendientes",
+   "meta": "ver qué tareas hay pendientes"
+  },
+  {
+   "id": 2,
+   "tarea": "Agregá a prioridad.py (mantené lo anterior) elegir(carpeta, ahora, n_sesion): si no hay pendientes devuelve ('azar', 'no quedan pendientes'); si n_sesion % 4 == 3 devuelve ('azar', 'turno libre 1 de cada 4'); si no, devuelve (slug_del_primero, motivo) donde motivo es 'urgente' si ese proyecto es urgente o 'mas viejo' si no.",
+   "archivo": "prioridad.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json,os\nos.makedirs('pr',exist_ok=True)\nJ=lambda n,d: json.dump(d,open('pr/'+n+'.json','w'))\nJ('a',dict(slug='a',estado='activo',prioridad=2,creado=50,pasos=[{'estado':'pendiente'}]))\nJ('b',dict(slug='b',estado='activo',prioridad=0,urgente=True,creado=300,pasos=[{'estado':'pendiente'}]))\nJ('c',dict(slug='c',estado='activo',prioridad=2,creado=10,pasos=[{'estado':'pendiente','pausa_hasta':9999}]))\nJ('d',dict(slug='d',estado='propuesto',prioridad=0,creado=1,pasos=[{'estado':'ok'}]))\nJ('e',dict(slug='e',estado='activo',prioridad=2,creado=20,pasos=[{'estado':'ok'},{'estado':'pendiente'}]))\nimport prioridad as p\nprint(p.elegir('pr',1000,0), p.elegir('pr',1000,3), p.elegir('vacio_x',1000,0) if __import__('os').makedirs('vacio_x',exist_ok=True) is None else 0)",
+    "esperado": "('b', 'urgente') ('azar', 'turno libre 1 de cada 4') ('azar', 'no quedan pendientes')"
+   },
+   "contexto": "El azar es solo el postre: como mucho 1 de cada 4 sesiones, o cuando no queda nada pendiente.",
+   "pistas": [
+    "¿Reutilizás pendientes() del paso 1?",
+    "Chequeá primero la lista vacía, después el turno 1 de cada 4.",
+    "Para saber si es urgente, volvé a abrir el .json del primer slug."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida=\"('b', 'urgente') ('azar', 'turno libre 1 de cada 4') ('azar', 'no quedan pendientes')\" error=''",
+   "resumen": "Aprendí a elegir primero lo pendiente antes que practicar al azar",
+   "meta": "elegir lo pendiente antes que la práctica al azar"
+  },
+  {
+   "id": 3,
+   "tarea": "Agregá a prioridad.py registrar(ev, eleccion): eleccion es la tupla que devuelve elegir(); llama ev('prioridad', f'elegí {slug}: {motivo}') y devuelve ese mismo texto. Así queda en Eventos/Backstage qué elegiste y por qué.",
+   "archivo": "prioridad.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import prioridad as p\nL=[]\nt=p.registrar(lambda k,m: L.append((k,m)), ('b','urgente'))\nprint(t, L)",
+    "esperado": "elegí b: urgente [('prioridad', 'elegí b: urgente')]"
+   },
+   "contexto": "ev es una función que recibe (tipo, mensaje), como la que usa el Backstage.",
+   "pistas": [
+    "¿Armás el texto una sola vez y lo usás para ev y para el return?",
+    "slug, motivo = eleccion",
+    "Respetá exacto: 'elegí ' + slug + ': ' + motivo."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"elegí b: urgente [('prioridad', 'elegí b: urgente')]\" error=''",
+   "resumen": "Aprendí a dejar anotado qué elegí hacer",
+   "meta": "dejar anotado qué eligió hacer"
+  },
+  {
+   "id": 4,
+   "tarea": "En la COPIA de reposo.py, dentro de sesion_local y ANTES del bucle 'for i in range(n)' de ejercicios al azar, usá prioridad.elegir(...) con el número de sesión (len(p['sesiones'])); si no salió 'azar', hacé primero el paso del proyecto (PR.intento) y registrá la elección con prioridad.registrar. No borres nada más y que compile.",
+   "archivo": "reposo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "regex",
+    "compilar": "py",
+    "si": [
+     "def sesion_local[\\s\\S]*?prioridad\\.elegir[\\s\\S]*?for i in range\\(n\\)",
+     "prioridad\\.registrar",
+     "len\\(p\\[['\\\"]sesiones['\\\"]\\]\\)",
+     "def urgente_dedicada",
+     "def escribir_mentor"
+    ],
+    "no": []
+   },
+   "contexto": "Es una COPIA en ~/waix/work/proyecto_prioridad_pendientes/; tu reposo real no se toca hasta que el mentor apruebe.",
+   "pistas": [
+    "¿El llamado a elegir está ANTES del for?",
+    "import prioridad dentro de la función, como ya hacés con proyectos.",
+    "Para ev podés usar E.log o la función de eventos que ya use reposo.",
+    "Casi la solución. Firmas reales en prioridad.py: elegir(carpeta, ahora, n_sesion) y registrar(ev, eleccion). Dentro de def sesion_local(p, t0, hoy, sbx, n=3), ANTES de la línea 'for i in range(n):', agregá 4-5 líneas con la MISMA sangría: import prioridad; sel = prioridad.elegir(<carpeta de proyectos>, time.time(), len(p['sesiones'])); prioridad.registrar(E.log, sel); y si sel no es 'azar', llamá a PR.intento como ya se hace más abajo en el archivo. No toques def urgente_dedicada ni def escribir_mentor.",
+    "OJO con tus errores repetidos: escribí SOLO código Python/HTML válido dentro del bloque, sin «…», sin '...' de relleno, sin explicaciones ni texto en español fuera de comentarios #; contá que cada '(' tenga su ')' antes de terminar; y pasá los argumentos en el orden y la cantidad exacta de la firma (si la firma es f(a, b, c), llamala con 3 valores). Tu último error fue \"'(' was never closed\": cerrá cada llamada en la misma línea, por ejemplo prioridad.elegir(a, b, c) con sus 3 argumentos.",
+    "Tu error real es 'HTTP Error 400': el pedido es muy largo. Manda al modelo solo def sesion_local, no reposo.py completo.",
+    "Ubica la línea 'for i in range(n):' dentro de sesion_local; tu código va justo arriba, con la misma sangría.",
+    "Primera línea: import prioridad. Segunda: sel = prioridad.elegir(carpeta, time.time(), len(p['sesiones'])).",
+    "Tercera: prioridad.registrar(E.log, sel). Esta línea tiene que estar siempre, salga lo que salga.",
+    "Cuarta: if sel != 'azar': y adentro la misma llamada a PR.intento que ya existe más abajo en el archivo.",
+    "Casi la solución: son 5 líneas antes del for, sin tocar urgente_dedicada ni escribir_mentor; reemplaza solo el fragmento y verifica que compile."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 13,
+   "intentos": 284,
+   "ult": "[nube qwen/qwen3.8-27b] sobra: []; falta: []",
+   "resumen": "Hice que mi entrenamiento empiece por lo pendiente",
+   "meta": "que el entrenamiento empiece por lo pendiente",
+   "firma_n": 2,
+   "firma": "sobra: []; falta: ['def sesion_local[\\\\s\\\\S]*?prioridad\\\\.elegir[\\\\s\\\\S]*?for i in range\\\\(n\\\\)', 'prioridad\\\\.registrar",
+   "firma_pedida": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bl",
+   "nube_pistas": 2,
+   "hist_apr": [
+    {
+     "codigo": "def prioridad(eleccion):\n    if len(p['sesiones']) == 0:\n        print(\"azar\")\n        return None\n\n    seleccion = int(input(f\"Selecciona el proyecto (número de sesión): {len(p['sesiones'])}\"))\n    \n    if seleccion not in p['sesiones']:\n        print(\"No existe la sesión elegida.\")\n        return None\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n\n\nimport prioridad\nimport PR\n\n#!/usr/bin/env python3\n\"\"\"Entrenamiento en reposo: si Waix está inactivo, sesión corta (2-3 ejercicios) con currículo progresivo,\nejercicios inéditos (sin repetir), juez y lecciones. Solo APIs gratis. Todo en sandbox.\"\"\"\nimport os, sys, json, re, time, hashlib, random, urllib.request\nH = os.path.expanduser; sys.path.insert(0, H(\"~/waix/bin\"))\nimport juez, entrenar as E\nREP = H(\"~/.waix/entrenamiento\"); PROG = os.path.join(REP, \"progreso.json\"); MENTOR = os.path.join(REP, \"para_mentor.md\")\nW = H(\"~/waix/work\"); LOCK = os.path.join(W, \"entreno.lock\"); HIST = H(\"~/.waix/history.jsonl\")\nCFG = os.path.join(REP, \"config.json\")\n_DEF = {\"idle_min\": 5, \"entre_sesiones_min\": 0, \"max_dia\": 0, \"ram_min_mb\": 300, \"bateria_min\": 20, \"espera_s\": 5, \"pausa_429_s\": 3600, \"solo_local\": True}\ntry: _C = {**_DEF, **json.load(open(CFG, encoding=\"utf-8\"))}\nexcept Exception:\n    _C = dict(_DEF); os.makedirs(REP, exist_ok=True); json.dump(_C, open(CFG, \"w\"), indent=1)\nINACT_MIN, ENTRE_SES_MIN, MAX_DIA, RAM_MIN, BAT_MIN, ESPERA, PAUSA_429, SOLO_LOCAL = (_C[k] for k in _DEF)\nTEMAS = {\n \"bash\": \"scripting bash en el sandbox (variables, bucles, pipes, manejo de errores)\",\n \"python\": \"scripting python en el sandbox (archivos, json, funciones, excepciones)\",\n \"depuracion\": \"depurar un error REAL tomado de sus logs (~/waix/work/*.log, solo lectura) y reproducirlo/explicarlo en el sandbox\",\n \"codigo_propio\": \"leer su propio código en ~/waix/bin (solo lectura) y escribir en el sandbox una explicación y una mejora propuesta SIN aplicarla\",\n \"herramientas\": \"usar herramientas de verdad (ejecutar y mostrar salida real) en vez de narrar o prometer\",\n \"instrucciones\": \"leer ~/.waix/history.jsonl (solo lectura), elegir un pedido real del usuario y evaluar en el sandbox qué pidió y si se cumplió\",\n \"espanol\": \"redactar en español claro y corto (resúmenes de máx 3 líneas) guardados en el sandbox\",\n \"investigacion\": \"investigación web de un tema técnico NUEVO: buscar, resumir en 5 líneas con la URL de la fuente y guardar en el sandbox\",\n}\nCURR = os.path.join(REP, \"curriculo.md\")\ndef curriculo():\n    \"\"\"Ítems 🟡/⬜ del currículo del mentor (no se edita). Devuelve {id: (estado, texto, seccion)}.\"\"\"\n    out = {}; sec = \"\"\n    try: L = open(CURR, encoding=\"utf-8\").read().splitlines()\n    except Exception: return out\n    for l in L:\n        m = re.match(r\"##\\s*(\\d+)\\.\\s*(.*)\", l)\n        if m: sec = m.group(1) + \". \" + m.group(2); n = 0; continue\n        m = re.match(r\"-\\s*(✅|🟡|⬜|⏸️)\\s*(.+)\", l.strip())\n        if m and sec:\n            n += 1\n            if m.group(1) in (\"🟡\", \"⬜\"): out[f\"c{sec.split('.')[0]}.{n}\"] = (m.group(1), m.group(2).strip(), sec)\n    return out\nNIVELES = {1: \"básico\", 2: \"intermedio\", 3: \"avanzado\", 4: \"experto\", 5: \"maestro\"}\n\ndef now(): return time.time()\ndef cargar():\n    try: p = json.load(open(PROG, encoding=\"utf-8\"))\n    except Exception: p = {}\n    p.setdefault(\"activo\", True); p.setdefault(\"temas\", {}); p.setdefault(\"hechos\", []); p.setdefault",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "def prioridad(eleccion):\n    if len(p['sesiones']) == 0:\n        print(\"azar\")\n        return None\n\n    seleccion = int(input(f\"Selecciona el proyecto (número de sesión): {len(p['sesiones'])}\"))\n    \n    if seleccion not in p['sesiones']:\n        print(\"No existe la sesión elegida.\")\n        return None\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n\n\nimport prioridad\nimport PR\n\n#!/usr/bin/env python3\n\"\"\"Entrenamiento en reposo: si Waix está inactivo, sesión corta (2-3 ejercicios) con currículo progresivo,\nejercicios inéditos (sin repetir), juez y lecciones. Solo APIs gratis. Todo en sandbox.\"\"\"\nimport os, sys, json, re, time, hashlib, random, urllib.request\nH = os.path.expanduser; sys.path.insert(0, H(\"~/waix/bin\"))\nimport juez, entrenar as E\nREP = H(\"~/.waix/entrenamiento\"); PROG = os.path.join(REP, \"progreso.json\"); MENTOR = os.path.join(REP, \"para_mentor.md\")\nW = H(\"~/waix/work\"); LOCK = os.path.join(W, \"entreno.lock\"); HIST = H(\"~/.waix/history.jsonl\")\nCFG = os.path.join(REP, \"config.json\")\n_DEF = {\"idle_min\": 5, \"entre_sesiones_min\": 0, \"max_dia\": 0, \"ram_min_mb\": 300, \"bateria_min\": 20, \"espera_s\": 5, \"pausa_429_s\": 3600, \"solo_local\": True}\ntry: _C = {**_DEF, **json.load(open(CFG, encoding=\"utf-8\"))}\nexcept Exception:\n    _C = dict(_DEF); os.makedirs(REP, exist_ok=True); json.dump(_C, open(CFG, \"w\"), indent=1)\nINACT_MIN, ENTRE_SES_MIN, MAX_DIA, RAM_MIN, BAT_MIN, ESPERA, PAUSA_429, SOLO_LOCAL = (_C[k] for k in _DEF)\nTEMAS = {\n \"bash\": \"scripting bash en el sandbox (variables, bucles, pipes, manejo de errores)\",\n \"python\": \"scripting python en el sandbox (archivos, json, funciones, excepciones)\",\n \"depuracion\": \"depurar un error REAL tomado de sus logs (~/waix/work/*.log, solo lectura) y reproducirlo/explicarlo en el sandbox\",\n \"codigo_propio\": \"leer su propio código en ~/waix/bin (solo lectura) y escribir en el sandbox una explicación y una mejora propuesta SIN aplicarla\",\n \"herramientas\": \"usar herramientas de verdad (ejecutar y mostrar salida real) en vez de narrar o prometer\",\n \"instrucciones\": \"leer ~/.waix/history.jsonl (solo lectura), elegir un pedido real del usuario y evaluar en el sandbox qué pidió y si se cumplió\",\n \"espanol\": \"redactar en español claro y corto (resúmenes de máx 3 líneas) guardados en el sandbox\",\n \"investigacion\": \"investigación web de un tema técnico NUEVO: buscar, resumir en 5 líneas con la URL de la fuente y guardar en el sandbox\",\n}\nCURR = os.path.join(REP, \"curriculo.md\")\ndef curriculo():\n    \"\"\"Ítems 🟡/⬜ del currículo del mentor (no se edita). Devuelve {id: (estado, texto, seccion)}.\"\"\"\n    out = {}; sec = \"\"\n    try: L = open(CURR, encoding=\"utf-8\").read().splitlines()\n    except Exception: return out\n    for l in L:\n        m = re.match(r\"##\\s*(\\d+)\\.\\s*(.*)\", l)\n        if m: sec = m.group(1) + \". \" + m.group(2); n = 0; continue\n        m = re.match(r\"-\\s*(✅|🟡|⬜|⏸️)\\s*(.+)\", l.strip())\n        if m and sec:\n            n += 1\n            if m.group(1) in (\"🟡\", \"⬜\"): out[f\"c{sec.split('.')[0]}.{n}\"] = (m.group(1), m.group(2).strip(), sec)\n    return out\nNIVELES = {1: \"básico\", 2: \"intermedio\", 3: \"avanzado\", 4: \"experto\", 5: \"maestro\"}\n\ndef now(): return time.time()\ndef cargar():\n    try: p = json.load(open(PROG, encoding=\"utf-8\"))\n    except Exception: p = {}\n    p.setdefault(\"activo\", True); p.setdefault(\"temas\", {}); p.setdefault(\"hechos\", []); p.setdefault",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "def prioridad(eleccion):\n    if len(p['sesiones']) == 0:\n        print(\"azar\")\n        return None\n\n    seleccion = int(input(f\"Selecciona el proyecto (número de sesión): {len(p['sesiones'])}\"))\n    \n    if seleccion not in p['sesiones']:\n        print(\"No existe la sesión elegida.\")\n        return None\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n\n\nimport prioridad\nimport PR\n\n#!/usr/bin/env python3\n\"\"\"Entrenamiento en reposo: si Waix está inactivo, sesión corta (2-3 ejercicios) con currículo progresivo,\nejercicios inéditos (sin repetir), juez y lecciones. Solo APIs gratis. Todo en sandbox.\"\"\"\nimport os, sys, json, re, time, hashlib, random, urllib.request\nH = os.path.expanduser; sys.path.insert(0, H(\"~/waix/bin\"))\nimport juez, entrenar as E\nREP = H(\"~/.waix/entrenamiento\"); PROG = os.path.join(REP, \"progreso.json\"); MENTOR = os.path.join(REP, \"para_mentor.md\")\nW = H(\"~/waix/work\"); LOCK = os.path.join(W, \"entreno.lock\"); HIST = H(\"~/.waix/history.jsonl\")\nCFG = os.path.join(REP, \"config.json\")\n_DEF = {\"idle_min\": 5, \"entre_sesiones_min\": 0, \"max_dia\": 0, \"ram_min_mb\": 300, \"bateria_min\": 20, \"espera_s\": 5, \"pausa_429_s\": 3600, \"solo_local\": True}\ntry: _C = {**_DEF, **json.load(open(CFG, encoding=\"utf-8\"))}\nexcept Exception:\n    _C = dict(_DEF); os.makedirs(REP, exist_ok=True); json.dump(_C, open(CFG, \"w\"), indent=1)\nINACT_MIN, ENTRE_SES_MIN, MAX_DIA, RAM_MIN, BAT_MIN, ESPERA, PAUSA_429, SOLO_LOCAL = (_C[k] for k in _DEF)\nTEMAS = {\n \"bash\": \"scripting bash en el sandbox (variables, bucles, pipes, manejo de errores)\",\n \"python\": \"scripting python en el sandbox (archivos, json, funciones, excepciones)\",\n \"depuracion\": \"depurar un error REAL tomado de sus logs (~/waix/work/*.log, solo lectura) y reproducirlo/explicarlo en el sandbox\",\n \"codigo_propio\": \"leer su propio código en ~/waix/bin (solo lectura) y escribir en el sandbox una explicación y una mejora propuesta SIN aplicarla\",\n \"herramientas\": \"usar herramientas de verdad (ejecutar y mostrar salida real) en vez de narrar o prometer\",\n \"instrucciones\": \"leer ~/.waix/history.jsonl (solo lectura), elegir un pedido real del usuario y evaluar en el sandbox qué pidió y si se cumplió\",\n \"espanol\": \"redactar en español claro y corto (resúmenes de máx 3 líneas) guardados en el sandbox\",\n \"investigacion\": \"investigación web de un tema técnico NUEVO: buscar, resumir en 5 líneas con la URL de la fuente y guardar en el sandbox\",\n}\nCURR = os.path.join(REP, \"curriculo.md\")\ndef curriculo():\n    \"\"\"Ítems 🟡/⬜ del currículo del mentor (no se edita). Devuelve {id: (estado, texto, seccion)}.\"\"\"\n    out = {}; sec = \"\"\n    try: L = open(CURR, encoding=\"utf-8\").read().splitlines()\n    except Exception: return out\n    for l in L:\n        m = re.match(r\"##\\s*(\\d+)\\.\\s*(.*)\", l)\n        if m: sec = m.group(1) + \". \" + m.group(2); n = 0; continue\n        m = re.match(r\"-\\s*(✅|🟡|⬜|⏸️)\\s*(.+)\", l.strip())\n        if m and sec:\n            n += 1\n            if m.group(1) in (\"🟡\", \"⬜\"): out[f\"c{sec.split('.')[0]}.{n}\"] = (m.group(1), m.group(2).strip(), sec)\n    return out\nNIVELES = {1: \"básico\", 2: \"intermedio\", 3: \"avanzado\", 4: \"experto\", 5: \"maestro\"}\n\ndef now(): return time.time()\ndef cargar():\n    try: p = json.load(open(PROG, encoding=\"utf-8\"))\n    except Exception: p = {}\n    p.setdefault(\"activo\", True); p.setdefault(\"temas\", {}); p.setdefault(\"hechos\", []); p.setdefault",
+     "firma": "respuesta cortada por límite de tokens (N/N): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque"
+    },
+    {
+     "codigo": "def prioridad(eleccion):\n    if len(p['sesiones']) == 0:\n        print(\"azar\")\n        return None\n\n    seleccion = int(input(f\"Selecciona el proyecto (número de sesión): {len(p['sesiones'])}\"))\n    \n    if seleccion not in p['sesiones']:\n        print(\"No existe la sesión elegida.\")\n        return None\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n\n\nimport prioridad\nimport PR\n\n#!/usr/bin/env python3\n\"\"\"Entrenamiento en reposo: si Waix está inactivo, sesión corta (2-3 ejercicios) con currículo progresivo,\nejercicios inéditos (sin repetir), juez y lecciones. Solo APIs gratis. Todo en sandbox.\"\"\"\nimport os, sys, json, re, time, hashlib, random, urllib.request\nH = os.path.expanduser; sys.path.insert(0, H(\"~/waix/bin\"))\nimport juez, entrenar as E\nREP = H(\"~/.waix/entrenamiento\"); PROG = os.path.join(REP, \"progreso.json\"); MENTOR = os.path.join(REP, \"para_mentor.md\")\nW = H(\"~/waix/work\"); LOCK = os.path.join(W, \"entreno.lock\"); HIST = H(\"~/.waix/history.jsonl\")\nCFG = os.path.join(REP, \"config.json\")\n_DEF = {\"idle_min\": 5, \"entre_sesiones_min\": 0, \"max_dia\": 0, \"ram_min_mb\": 300, \"bateria_min\": 20, \"espera_s\": 5, \"pausa_429_s\": 3600, \"solo_local\": True}\ntry: _C = {**_DEF, **json.load(open(CFG, encoding=\"utf-8\"))}\nexcept Exception:\n    _C = dict(_DEF); os.makedirs(REP, exist_ok=True); json.dump(_C, open(CFG, \"w\"), indent=1)\nINACT_MIN, ENTRE_SES_MIN, MAX_DIA, RAM_MIN, BAT_MIN, ESPERA, PAUSA_429, SOLO_LOCAL = (_C[k] for k in _DEF)\nTEMAS = {\n \"bash\": \"scripting bash en el sandbox (variables, bucles, pipes, manejo de errores)\",\n \"python\": \"scripting python en el sandbox (archivos, json, funciones, excepciones)\",\n \"depuracion\": \"depurar un error REAL tomado de sus logs (~/waix/work/*.log, solo lectura) y reproducirlo/explicarlo en el sandbox\",\n \"codigo_propio\": \"leer su propio código en ~/waix/bin (solo lectura) y escribir en el sandbox una explicación y una mejora propuesta SIN aplicarla\",\n \"herramientas\": \"usar herramientas de verdad (ejecutar y mostrar salida real) en vez de narrar o prometer\",\n \"instrucciones\": \"leer ~/.waix/history.jsonl (solo lectura), elegir un pedido real del usuario y evaluar en el sandbox qué pidió y si se cumplió\",\n \"espanol\": \"redactar en español claro y corto (resúmenes de máx 3 líneas) guardados en el sandbox\",\n \"investigacion\": \"investigación web de un tema técnico NUEVO: buscar, resumir en 5 líneas con la URL de la fuente y guardar en el sandbox\",\n}\nCURR = os.path.join(REP, \"curriculo.md\")\ndef curriculo():\n    \"\"\"Ítems 🟡/⬜ del currículo del mentor (no se edita). Devuelve {id: (estado, texto, seccion)}.\"\"\"\n    out = {}; sec = \"\"\n    try: L = open(CURR, encoding=\"utf-8\").read().splitlines()\n    except Exception: return out\n    for l in L:\n        m = re.match(r\"##\\s*(\\d+)\\.\\s*(.*)\", l)\n        if m: sec = m.group(1) + \". \" + m.group(2); n = 0; continue\n        m = re.match(r\"-\\s*(✅|🟡|⬜|⏸️)\\s*(.+)\", l.strip())\n        if m and sec:\n            n += 1\n            if m.group(1) in (\"🟡\", \"⬜\"): out[f\"c{sec.split('.')[0]}.{n}\"] = (m.group(1), m.group(2).strip(), sec)\n    return out\nNIVELES = {1: \"básico\", 2: \"intermedio\", 3: \"avanzado\", 4: \"experto\", 5: \"maestro\"}\n\ndef now(): return time.time()\ndef cargar():\n    try: p = json.load(open(PROG, encoding=\"utf-8\"))\n    except Exception: p = {}\n    p.setdefault(\"activo\", True); p.setdefault(\"temas\", {}); p.setdefault(\"hechos\", []); p.setdefault",
+     "firma": "sobra: []; falta: ['def sesion_local[\\\\s\\\\S]*?prioridad\\\\.elegir[\\\\s\\\\S]*?for i in range\\\\(n\\\\)', 'prioridad\\\\.registrar']"
+    },
+    {
+     "codigo": "def prioridad(eleccion):\n    if len(p['sesiones']) == 0:\n        print(\"azar\")\n        return None\n\n    seleccion = int(input(f\"Selecciona el proyecto (número de sesión): {len(p['sesiones'])}\"))\n    \n    if seleccion not in p['sesiones']:\n        print(\"No existe la sesión elegida.\")\n        return None\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n    \n    try:\n        p = cargar()\n        \n        if len(p[\"temas\"]) == 0 or len(p[\"tempo\"]) <= 1:\n            print(\"azar\")\n            return None\n        \n        for i in range(len(p['sesiones'])):\n            if seleccion < i + 1:\n                print(f\"azar\")\n                return None\n\n    except Exception as e:\n        print(e)\n\n\nimport prioridad\nimport PR\n\n#!/usr/bin/env python3\n\"\"\"Entrenamiento en reposo: si Waix está inactivo, sesión corta (2-3 ejercicios) con currículo progresivo,\nejercicios inéditos (sin repetir), juez y lecciones. Solo APIs gratis. Todo en sandbox.\"\"\"\nimport os, sys, json, re, time, hashlib, random, urllib.request\nH = os.path.expanduser; sys.path.insert(0, H(\"~/waix/bin\"))\nimport juez, entrenar as E\nREP = H(\"~/.waix/entrenamiento\"); PROG = os.path.join(REP, \"progreso.json\"); MENTOR = os.path.join(REP, \"para_mentor.md\")\nW = H(\"~/waix/work\"); LOCK = os.path.join(W, \"entreno.lock\"); HIST = H(\"~/.waix/history.jsonl\")\nCFG = os.path.join(REP, \"config.json\")\n_DEF = {\"idle_min\": 5, \"entre_sesiones_min\": 0, \"max_dia\": 0, \"ram_min_mb\": 300, \"bateria_min\": 20, \"espera_s\": 5, \"pausa_429_s\": 3600, \"solo_local\": True}\ntry: _C = {**_DEF, **json.load(open(CFG, encoding=\"utf-8\"))}\nexcept Exception:\n    _C = dict(_DEF); os.makedirs(REP, exist_ok=True); json.dump(_C, open(CFG, \"w\"), indent=1)\nINACT_MIN, ENTRE_SES_MIN, MAX_DIA, RAM_MIN, BAT_MIN, ESPERA, PAUSA_429, SOLO_LOCAL = (_C[k] for k in _DEF)\nTEMAS = {\n \"bash\": \"scripting bash en el sandbox (variables, bucles, pipes, manejo de errores)\",\n \"python\": \"scripting python en el sandbox (archivos, json, funciones, excepciones)\",\n \"depuracion\": \"depurar un error REAL tomado de sus logs (~/waix/work/*.log, solo lectura) y reproducirlo/explicarlo en el sandbox\",\n \"codigo_propio\": \"leer su propio código en ~/waix/bin (solo lectura) y escribir en el sandbox una explicación y una mejora propuesta SIN aplicarla\",\n \"herramientas\": \"usar herramientas de verdad (ejecutar y mostrar salida real) en vez de narrar o prometer\",\n \"instrucciones\": \"leer ~/.waix/history.jsonl (solo lectura), elegir un pedido real del usuario y evaluar en el sandbox qué pidió y si se cumplió\",\n \"espanol\": \"redactar en español claro y corto (resúmenes de máx 3 líneas) guardados en el sandbox\",\n \"investigacion\": \"investigación web de un tema técnico NUEVO: buscar, resumir en 5 líneas con la URL de la fuente y guardar en el sandbox\",\n}\nCURR = os.path.join(REP, \"curriculo.md\")\ndef curriculo():\n    \"\"\"Ítems 🟡/⬜ del currículo del mentor (no se edita). Devuelve {id: (estado, texto, seccion)}.\"\"\"\n    out = {}; sec = \"\"\n    try: L = open(CURR, encoding=\"utf-8\").read().splitlines()\n    except Exception: return out\n    for l in L:\n        m = re.match(r\"##\\s*(\\d+)\\.\\s*(.*)\", l)\n        if m: sec = m.group(1) + \". \" + m.group(2); n = 0; continue\n        m = re.match(r\"-\\s*(✅|🟡|⬜|⏸️)\\s*(.+)\", l.strip())\n        if m and sec:\n            n += 1\n            if m.group(1) in (\"🟡\", \"⬜\"): out[f\"c{sec.split('.')[0]}.{n}\"] = (m.group(1), m.group(2).strip(), sec)\n    return out\nNIVELES = {1: \"básico\", 2: \"intermedio\", 3: \"avanzado\", 4: \"experto\", 5: \"maestro\"}\n\ndef now(): return time.time()\ndef cargar():\n    try: p = json.load(open(PROG, encoding=\"utf-8\"))\n    except Exception: p = {}\n    p.setdefault(\"activo\", True); p.setdefault(\"temas\", {}); p.setdefault(\"hechos\", []); p.setdefault",
+     "firma": "sobra: []; falta: ['def sesion_local[\\\\s\\\\S]*?prioridad\\\\.elegir[\\\\s\\\\S]*?for i in range\\\\(n\\\\)', 'prioridad\\\\.registrar']"
+    }
+   ],
+   "autopista_pista": "Abre el archivo en un editor que muestre los paréntesis emparejados y busca visualmente el paréntesis de cierre que falta en la llamada a `prioridad.",
+   "autopista_ultima": "Abre el archivo en un editor que muestre los paréntesis emparejados y busca visualmente el paréntesis de cierre que falta en la llamada a `prioridad.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (qwen/qwen3.8-27b)",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Agregar import de prioridad y PR al inicio del archivo",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Insertar lógica de prioridad.elegir antes del bucle for en sesion_local",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "Implementar PR.intento si la elección no es 'azar'",
+     "estado": "ok"
+    },
+    {
+     "id": 4,
+     "tarea": "Registrar la elección con prioridad.registrar",
+     "estado": "ok"
+    },
+    {
+     "id": 5,
+     "tarea": "Verificar compilación y paréntesis balanceados",
+     "estado": "ok"
+    }
+   ]
+  }
+ ],
+ "copiar": [
+  "/data/data/com.termux/files/home/waix/bin/reposo.py"
+ ],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/reposo.py"
+ ],
+ "mentor": true,
+ "ult_t": 1794490273.2830205,
+ "saltar": false,
+ "nombre": "Pendientes primero",
+ "completado_t": 1794676097.8183122,
+ "nota_cierre": "merge live 14/11: prioridad.py + registrar en sesion_local (elegibles() se mantiene)",
+ "integra": "merge_live_mentor_14nov"
+}

@@ -1,0 +1,52 @@
+{
+ "etapa": 3,
+ "nombre": "silueta_contorno",
+ "resultado": "APROBADA",
+ "aprobadas": 8,
+ "total": 8,
+ "semilla": 1794671567,
+ "seg": 20.84,
+ "carpeta": "./examen_etapa3",
+ "pruebas": [
+  {
+   "prueba": "silueta personaje = 6 figuras, solo contorno",
+   "ok": true,
+   "detalle": "{\"cerrado\": true, \"interior_vacio\": true, \"tinta_interior\": 0.0, \"lineas_internas\": 0.0, \"grosor\": 5.4}"
+  },
+  {
+   "prueba": "silueta casa = 3 figuras, solo contorno",
+   "ok": true,
+   "detalle": "{\"cerrado\": true, \"interior_vacio\": true, \"tinta_interior\": 0.0, \"lineas_internas\": 0.0, \"grosor\": 5.2}"
+  },
+  {
+   "prueba": "silueta arbol = 4 figuras, solo contorno",
+   "ok": true,
+   "detalle": "{\"cerrado\": true, \"interior_vacio\": true, \"tinta_interior\": 0.0, \"lineas_internas\": 0.0, \"grosor\": 5.3}"
+  },
+  {
+   "prueba": "silueta dragon = 8 figuras, solo contorno",
+   "ok": true,
+   "detalle": "{\"cerrado\": true, \"interior_vacio\": true, \"tinta_interior\": 0.0, \"lineas_internas\": 0.0, \"grosor\": 5.6}"
+  },
+  {
+   "prueba": "detecta piezas sin unir (con líneas internas)",
+   "ok": true,
+   "detalle": "{\"cerrado\": true, \"interior_vacio\": false, \"tinta_interior\": 0.077, \"lineas_internas\": 0.2643, \"grosor\": 5.7}"
+  },
+  {
+   "prueba": "diccionario: pez {\"escala\": 0.8, \"rot\": -6} en contorno",
+   "ok": true,
+   "detalle": "{\"cerrado\": true, \"interior_vacio\": true, \"tinta_interior\": 0.0, \"lineas_internas\": 0.0, \"grosor\": 6.9} dif=0.053"
+  },
+  {
+   "prueba": "diccionario: hongo {\"rot\": 12} en contorno",
+   "ok": true,
+   "detalle": "{\"cerrado\": true, \"interior_vacio\": true, \"tinta_interior\": 0.0, \"lineas_internas\": 0.0, \"grosor\": 6.7} dif=0.054"
+  },
+  {
+   "prueba": "diccionario: roca {\"prop\": [0.85, 1.0]} en contorno",
+   "ok": true,
+   "detalle": "{\"cerrado\": true, \"interior_vacio\": true, \"tinta_interior\": 0.0, \"lineas_internas\": 0.0, \"grosor\": 6.4} dif=0.028"
+  }
+ ]
+}

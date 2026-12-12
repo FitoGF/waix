@@ -1,0 +1,6 @@
+[
+  {"bloque": "leer_archivo", "ruta": "datos.txt", "var": "texto"},
+  {"bloque": "mostrar", "valor": "len(texto.split())"},
+  {"bloque": "palabra_mas_larga", "texto": "texto", "var": "mas_larga"},
+  {"bloque": "mostrar", "valor": "mas_larga"}
+]

@@ -1,0 +1,19 @@
+/* Cambios de diseño hechos por FitoGF desde el Menú de desarrollador. Se genera solo: edite desde la app. */
+/* 28/11/2026, 18:31:32 · «lo que Waix está haciendo ahora (tarea o…»: ocultar */
+#enCursoPane > div:nth-of-type(1){display:none !important}
+/* 28/11/2026, 18:31:48 · «Ahora: Clonar Gigu: copiloto de viajes ·…»: ocultar */
+#enCursoBody > div:nth-of-type(1){display:none !important}
+/* 28/11/2026, 20:30:47 · «proyectos y maestrías»: ocultar */
+#tareasPane > div:nth-of-type(1){display:none !important}
+/* 28/11/2026, 20:30:57 · «Waix ahora: practica_bloques_existentes»: ocultar */
+#tareasBody > div:nth-of-type(1){display:none !important}
+/* 28/11/2026, 20:31:04 · «prácticas y ejercicios»: ocultar */
+#entrenoPane > div:nth-of-type(1){display:none !important}
+/* 28/11/2026, 20:31:10 · «Waix ahora: practica_bloques_existentes»: ocultar */
+#entrenoBody > div:nth-of-type(1){display:none !important}
+/* 28/11/2026, 20:43:21 · «CUPO DE LOS MENTORES 61.6% usado · se re…»: ocultar */
+#menteWaix > div:nth-of-type(7){display:none !important}
+/* 5/12/2026, 12:34:54 · «2622.3 MB desde que abrió · escala 39.4 …»: ocultar */
+#bsRed div:nth-of-type(1) > span:nth-of-type(2){display:none !important}
+/* 9/12/2026, 1:14:24 · «15:35»: ocultar */
+#timer-cursor-waix-1{display:none !important}

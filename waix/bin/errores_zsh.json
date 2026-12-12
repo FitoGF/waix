@@ -1,0 +1,122 @@
+[
+ {
+  "pattern": "zsh: command not found",
+  "cause": "Command or function not found.",
+  "fix": "Check spelling/PATH; brew tools need user OK to install.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "zsh: no matches found",
+  "cause": "An unquoted glob (*, ?, [ ]) matched nothing; zsh errors instead of passing it.",
+  "fix": "Quote the pattern: 'a*'.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "zsh: parse error near",
+  "cause": "Syntax error near the token shown.",
+  "fix": "Check closing fi/done and quotes.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "zsh: bad pattern",
+  "cause": "Brackets or special chars interpreted as a pattern.",
+  "fix": "Quote the argument.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "zsh: permission denied",
+  "cause": "File not executable.",
+  "fix": "chmod +x or run with zsh archivo.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "sed: 1: .*: (invalid command code|extra characters)",
+  "cause": "BSD sed -i needs an empty string argument on macOS.",
+  "fix": "Use sed -i '' 's/a/b/' file.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "zsh: unmatched",
+  "cause": "A quote was not closed.",
+  "fix": "Close every ' and \".",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "Operation not permitted",
+  "cause": "macOS privacy (TCC/SIP) blocks that folder or action.",
+  "fix": "Ask the user to grant access; never disable SIP.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "array index|subscript",
+  "cause": "Arrays in zsh are 1-indexed; index 0 is empty.",
+  "fix": "Start at $a[1].",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "LangMismatch",
+  "cause": "The answer was written in another language (e.g. Python code in a JS/bash step).",
+  "fix": "Rewrite using only this step's language syntax and runner.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "Output\\w*Error.*got ('\\\"|\\\"')",
+  "cause": "Output has extra quotes around the expected text.",
+  "fix": "Print the bare value, without wrapping it in quotes.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "```|stray '`'|unexpected EOF while looking for matching `` ?`'",
+  "cause": "The file starts with a ``` markdown fence copied from the answer.",
+  "fix": "Save only the code; drop the ``` lines.",
+  "probado": "not tested locally (no PowerShell/macOS on the Pixel)"
+ },
+ {
+  "pattern": "func\\s+\\w*\\s*\\(\\s*\\\"|func print|expected parameter name followed by|swift.*func.*inv[aá]lid|func inv[aá]lido",
+  "cause": "Swift: after 'func' comes a NAME and parameters like (name: Type), never a quoted text. 'func print(\"...\")' is invalid Swift and breaks the macOS job.",
+  "fix": "Do not declare a func to print: a top-level call line is enough. Edit the original in work/proyecto_apple_basico/ (plataformas/ is only a copy that gets rewritten).",
+  "probado": "mentor 04/11 (pista activa)"
+ },
+ {
+  "pattern": "swift.*func|func.*swift|expected identifier in function declaration",
+  "cause": "Swift func: after the word func must come a NAME and then (name: Type). A quoted text after func is invalid, so swift fails on macOS.",
+  "fix": "Hint: look at the line with func in hola.swift. Does the program need a func at all to show a text?",
+  "probado": "not tested locally (no swift on the Pixel)"
+ },
+ {
+  "pattern": "nube.*resultado|sin resultado todav",
+  "cause": "Cloud run still in progress; not a new error. Counting it as a failed attempt only repeats the step.",
+  "fix": "Hint: wait for the result of that run, then read which platform failed.",
+  "probado": "seen in entrenar.log 04/11"
+ },
+ {
+  "pattern": "nube: sin cambios|sin cambios|nothing changed|no changes",
+  "cause": "Cloud check sin cambios (no changes): the file is identical to the one already uploaded, so nothing new is sent and the old cloud result still counts. The cloud tests ALL folders of plataformas/ together, so a broken file in another project can make macOS fail for everyone.",
+  "fix": "Read the last cloud result (branch ci-resultados) and look at which folder the FALLO line names. Changing your file again does not help if the failure is elsewhere.",
+  "probado": "mentor 04/11 17:55 (pista activa)"
+ },
+ {
+  "pattern": "archivo qued[oó] vac[ií]o|archivo.*vac[ií]o|quedó vacío|no existe|file.*empty",
+  "cause": "Empty file (0 s, 0 tries): the reply had no code that the writer could keep, so the step file was saved empty and the checker saw it before the approved copy came back. The problem is not in your program but in what was saved from the reply.",
+  "fix": "Hint: compare what the model answered with what ended up in the file; look at the part that writes the file from the reply.",
+  "probado": "mentor 04/11 18:57 (entrenar.log)"
+ },
+ {
+  "pattern": "expected parameter name|parameter name followed|parameter name",
+  "cause": "Swift: after 'func NAME' the parentheses hold parameters written as (name: Type). A quoted text there is invalid, so macOS fails to compile hola.swift.",
+  "fix": "Hint: a program that only shows a text does not need func. That file belongs to step 2, and step 3 never rewrites it.",
+  "probado": "nube macOS 04/11 18:47 (pide_mentor)"
+ },
+ {
+  "pattern": "paso anterior|archivo de otro paso|paso ok roto|reabrir paso",
+  "cause": "Project: the error is in a file made by an earlier step that is already marked ok. The current step never rewrites that file, so repeating it gives the same error forever.",
+  "fix": "Hint: look at the estado of the earlier step in proyectos/<slug>.json; only a step that is not ok gets done again. Propose the change in para_mentor.md.",
+  "probado": "apple_basico paso 2/3 04/11 20:58 (pide_mentor)"
+ },
+ {
+  "pattern": "apple_basico:\\ FALLO\\ apple_basico/hola\\.swift\\ \\[swift\\]:\\ apple_basico/hola\\.swift:3:1",
+  "cause": "FALLO apple_basico/hola.swift [swift]: apple_basico/hola.swift:3:12: error: expected parameter name followed by ':",
+  "fix": "El error indica que Swift espera un nombre de parámetro sin comillas antes de los dos puntos en la línea 3. [fuente: autopista nube (qwen/qwen3.8-27b)]",
+  "probado": "aprendido 09/11"
+ }
+]

@@ -1,0 +1,206 @@
+[
+ {
+  "name": "higiene en la cocina",
+  "module": "cocina",
+  "args": "seguridad",
+  "does": "Lavarse las manos antes de cocinar, lavar frutas y verduras, y usar tablas distintas para carne cruda y para lo que se come crudo, así se evitan intoxicaciones.",
+  "example": "Tabla roja para carne cruda.",
+  "keywords": [
+   "higiene",
+   "cocina",
+   "manos",
+   "lavar",
+   "tabla",
+   "intoxicacion",
+   "cocinar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "conservar alimentos",
+  "module": "cocina",
+  "args": "heladera",
+  "does": "La comida cocida no debe quedar más de 2 horas fuera de la heladera. La heladera va a 4 °C o menos y el congelador a -18 °C. Descongelar en la heladera, no sobre la mesa.",
+  "example": "Sobras: a la heladera antes de 2 horas.",
+  "keywords": [
+   "conservar",
+   "heladera",
+   "refrigerador",
+   "geladeira",
+   "congelar",
+   "descongelar",
+   "sobras"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "cocción segura",
+  "module": "cocina",
+  "args": "temperaturas",
+  "does": "El pollo y la carne picada deben cocinarse bien, sin partes rosadas; el huevo, hasta que la clara cuaje. Así se eliminan bacterias como la salmonela.",
+  "example": "Pollo: jugo transparente, no rosado.",
+  "keywords": [
+   "coccion",
+   "pollo",
+   "carne",
+   "huevo",
+   "salmonela",
+   "crudo",
+   "punto"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "arroz blanco",
+  "module": "cocina",
+  "args": "receta básica",
+  "does": "Arroz blanco: lavar 1 taza de arroz, rehogar en un poco de aceite con ajo, agregar 2 tazas de agua caliente con sal, tapar a fuego bajo unos 15-18 minutos y dejar reposar 5.",
+  "example": "1 de arroz : 2 de agua.",
+  "keywords": [
+   "arroz",
+   "receta",
+   "facil",
+   "basica",
+   "agua",
+   "taza"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "porotos o frijoles",
+  "module": "cocina",
+  "args": "legumbres",
+  "does": "Los porotos (feijão) se remojan 8-12 horas, se tira el agua y se cocinan hasta que estén blandos (en olla a presión unos 25-40 minutos). El remojo acorta la cocción y ayuda a digerirlos.",
+  "example": "Remojar la noche anterior.",
+  "keywords": [
+   "porotos",
+   "frijoles",
+   "feijao",
+   "legumbres",
+   "remojo",
+   "lentejas",
+   "garbanzos",
+   "olla"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "huevo duro",
+  "module": "cocina",
+  "args": "receta básica",
+  "does": "Huevo duro: poner el huevo en agua hirviendo unos 10-12 minutos y luego pasarlo a agua fría para pelarlo fácil.",
+  "example": "10 minutos = yema firme.",
+  "keywords": [
+   "huevo",
+   "duro",
+   "cocido",
+   "hervir",
+   "receta"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "medidas de cocina",
+  "module": "cocina",
+  "args": "equivalencias",
+  "does": "Medidas comunes: 1 taza ≈ 240 ml, 1 cucharada ≈ 15 ml, 1 cucharadita ≈ 5 ml. Para pesar harina, 1 taza ≈ 120-130 g.",
+  "example": "3 cucharaditas = 1 cucharada.",
+  "keywords": [
+   "medida",
+   "medidas",
+   "taza",
+   "cucharada",
+   "cucharadita",
+   "gramos",
+   "ml",
+   "equivalencia"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "técnicas básicas",
+  "module": "cocina",
+  "args": "métodos",
+  "does": "Hervir: en agua a borbotones. Rehogar o saltear: poco aceite a fuego medio. Hornear: calor seco en el horno. Al vapor: sobre agua hirviendo, conserva más nutrientes.",
+  "example": "Verduras al vapor 5-8 minutos.",
+  "keywords": [
+   "hervir",
+   "rehogar",
+   "saltear",
+   "hornear",
+   "vapor",
+   "freir",
+   "tecnica"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "aceite caliente",
+  "module": "cocina",
+  "args": "seguridad",
+  "does": "Si se prende fuego el aceite, apagar el fuego y tapar la olla; nunca echar agua. No dejar la sartén sola y usar mangos hacia adentro.",
+  "example": "«Tape la olla, nunca agua.»",
+  "keywords": [
+   "aceite",
+   "fuego",
+   "sartén",
+   "sarten",
+   "freir",
+   "incendio",
+   "quemadura"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "sal y condimentos",
+  "module": "cocina",
+  "args": "sabor",
+  "does": "Salar de a poco y probar. Las hierbas frescas (perejil, albahaca) van al final; las secas y especias, durante la cocción. El limón o vinagre realzan el sabor y permiten usar menos sal.",
+  "example": "Un chorrito de limón al final.",
+  "keywords": [
+   "sal",
+   "condimento",
+   "especias",
+   "hierbas",
+   "sabor",
+   "perejil",
+   "albahaca",
+   "limon"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "plato equilibrado",
+  "module": "cocina",
+  "args": "nutrición",
+  "does": "Un plato equilibrado lleva la mitad de verduras, un cuarto de proteína (carne, huevo, porotos) y un cuarto de cereales o tubérculos (arroz, papa), más agua para beber.",
+  "example": "Medio plato de verduras.",
+  "keywords": [
+   "plato",
+   "equilibrado",
+   "nutricion",
+   "saludable",
+   "dieta",
+   "verduras",
+   "proteina"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "pan casero",
+  "module": "cocina",
+  "args": "receta básica",
+  "does": "Pan casero: 500 g de harina, 10 g de sal, 7 g de levadura seca y unos 300 ml de agua tibia; amasar 10 minutos, dejar levar hasta que duplique, formar y hornear a 200 °C unos 30-35 minutos.",
+  "example": "Levar ~1 hora en lugar tibio.",
+  "keywords": [
+   "pan",
+   "harina",
+   "levadura",
+   "amasar",
+   "hornear",
+   "receta",
+   "casero"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ }
+]

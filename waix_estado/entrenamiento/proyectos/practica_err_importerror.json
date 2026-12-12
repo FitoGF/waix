@@ -1,0 +1,49 @@
+{
+ "slug": "practica_err_importerror",
+ "nombre": "Práctica del error ImportError",
+ "tipo": "entrenamiento",
+ "prioridad": 6,
+ "urgente": false,
+ "pedido": "Práctica corta tras 8 intentos con el mismo error en gigu_copiloto paso 4: ImportError circular: historial.py se importa a sí mismo (from historial import ...); borra esa línea",
+ "creado": 1795846974.3544455,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "27/11 autonomia GROK: práctica por tope de intentos.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe mod_solo.py con def doble(x) que devuelve x*2. El archivo NO se importa a sí mismo (sin 'from mod_solo import').",
+   "archivo": "mod_solo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from mod_solo import doble\nprint(doble(4))",
+    "esperado": "8"
+   },
+   "contexto": "Práctica corta del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 01:32",
+   "mochila_palabras": "python,diccionario,jugada",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cuerpo: Mi cuerpo es el Pixel 4 XL: batería, temperatura, RAM y disco. Lo cuido: entreno solo en reposo, con batería y RAM suficientes, y paro si se calienta.\nError tip: El archivo se importa a sí mismo (import circular): dentro de x.py hay una línea 'from x import ...'. Python no puede sacar funciones de un archivo que todavía se está cargando. Fix: Borre la línea que importa el propio archivo: sus funciones ya están ahí. Si el nombre choca con un",
+   "ult": "salida='8' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  }
+ ],
+ "ult_t": 1795926761.4623067,
+ "completado_t": 1795926794.0507884,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795926914.3511555,
+  "nota": "1 pasos vueltos a probar: todos OK"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "practica_forma_raiz",
+ "nombre": "Práctica: reconocer la raíz o la forma de una palabra",
+ "prioridad": -9,
+ "urgente": false,
+ "pedido": "Aprender que un plural o una forma (como colmenas) se busca por su palabra de origen en el diccionario.",
+ "creado": 1794917056.096703,
+ "estado": "archivado",
+ "copiar": [],
+ "destino": [],
+ "saltar": true,
+ "nota_mentor": "2026-11-17T09:05-03:00 grok-bot: práctica para usar el diccionario etimológico (pedido de FitoGF).\n[2026-11-18T09:02-03:00 cursor-waix-1] archivado por redundancia (OK FitoGF «Si, reducir redundancia»). Matiz de raíz/plural cubierto por el cluster diccionario; ya estaba en saltar. Bak: proyectos_redundancia_202611180902/practica_forma_raiz.json",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe raiz.py con explicar(pregunta). Si preguntan por un plural (por ejemplo «qué son las colmenas» o «qué son las abejas»), consulte el diccionario etimológico y diga que es una forma de la palabra de origen (la raíz o lema) y su significado real. Use ruta_definicion.",
+   "archivo": "raiz.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\nsrc=open(\"raiz.py\",encoding=\"utf-8\").read()\nimport raiz as z\nimport diccionario_etimologico as d\nok_imp=(\"diccionario_etimologico\" in src and \"ruta_definicion\" in src)\npares=[(\"qué son las colmenas\",\"colmena\"),(\"qué son las abejas\",\"abeja\"),(\"qué son los libros\",\"libro\"),(\"qué son las ventanas\",\"ventana\")]\nok=True\nfor q,lema in pares:\n    a=(z.explicar(q) or \"\").strip()\n    r=d.ruta_definicion(q)\n    if not r or not a:\n        ok=False; break\n    if (\"forma de\" not in a.lower()) or (lema not in a.lower()):\n        ok=False; break\n    corto=r[0].split(\"---detalles---\")[0]\n    if \"forma de\" not in corto.lower():\n        ok=False; break\nprint(\"OK\" if ok and ok_imp else \"FALLA\")\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): usar el diccionario etimológico local, sin internet. Trabaje solo en el directorio de este proyecto. El módulo oficial está en ~/waix/modulos/diccionario_etimologico.py.",
+   "pistas": [
+    "Importe diccionario_etimologico y use ruta_definicion(pregunta).",
+    "El diccionario ya resuelve la forma: el texto empieza con «X» es una forma de «Y».",
+    "Devuelva al menos esa frase del diccionario, sin inventar la raíz."
+   ],
+   "estado": "pendiente",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 6,
+   "firma_n": 0,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "import sys\n\ndef mostrar_menu():\n    print(\"Menu:\")\n    print(\"1. Sumar\")\n    print(\"2. Restar\")\n    print(\"3. Salir\")\n\ndef main():\n    while True:\n        seleccion = input(\"Seleccione una operación (1, 2 o 3)? \")\n        if seleccion in (\"1\", \"2\", \"3\"):\n            break\n        else:\n            print(\"Selección incorrecta. Seleccione 1, 2 o 3.\")\n\nif __name__ == \"__main__\":\n    mostrar_menu()\n",
+     "firma": "AttributeError: module 'raiz' has no attribute 'explicar"
+    },
+    {
+     "codigo": "import sys\n\ndef mostrar_menu():\n    print(\"Menu:\")\n    print(\"1. Sumar\")\n    print(\"2. Restar\")\n    print(\"3. Salir\")\n\ndef calcular(x, y):\n    return x + y\n\nx = int(input(\"Digite el valor de x: \"))\ny = int(input(\"Digite el valor de y: \"))\n\nif not (0 <= x < 10 and 0 <= y < 10):\n    print(\"Los valores deben ser comprendidos entre 0 y 9.\")\nelse:\n    resultado = calcular(x, y)\n    mostrar_menu()\n",
+     "firma": "EOFError: EOF when reading a line"
+    },
+    {
+     "codigo": "import sys\nsys.path.insert(0, \"/home/waix/waix/modulos\")\nfrom diccionario_etimologico import ruta_definicion\n\ndef _es_pregunta_plural(pregunta: str) -> bool:\n    q = pregunta.lower().strip()\n    return q.startswith(\"qué son las \") or q.startswith(\"qué son los \") or q.startswith(\"que son las \") or q.startswith(\"que son los \")\n\ndef _extraer_palabra_plural(pregunta: str) -> str:\n    q = pregunta.lower().strip()\n    for prefijo in (\"qué son las \", \"qué son los \", \"que son las \", \"que son los \"):\n        if q.startswith(prefijo):\n            resto = q[len(prefijo):].rstrip(\"?¡!.\")\n            return resto.split()[0]\n    return \"\"\n\ndef _a_singular(palabra: str) -> str:\n    if palabra.endswith(\"es\"):\n        return palabra[:-2]\n    if palabra.endswith(\"s\"):\n        return palabra[:-1]\n    return palabra\n\ndef explicar(pregunta: str) -> str:\n    if not _es_pregunta_plural(pregunta):\n        return \"No es una pregunta de plural reconocida.\"\n    plural = _extraer_palabra_plural(pregunta)\n    if not plural:\n        return \"No se pudo extraer la palabra.\"\n    lema = _a_singular(plural)\n    definicion = ruta_definicion(lema)\n    if not definicion:\n        return f\"No se encontró la raíz «{lema}» en el diccionario etimológico.\"\n    return f\"«{plural}» es una forma plural de «{lema}»: {definicion}\"\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import sys\nsys.path.insert(0, \"/home/waix/waix/modulos\")\nfrom diccionario_etimologico import ruta_definicion\n\ndef _es_pregunta_plural(pregunta: str) -> bool:\n    q = pregunta.lower().strip()\n    return q.startswith(\"qué son las \") or q.startswith(\"qué son los \") or q.startswith(\"que son las \") or q.startswith(\"que son los \")\n\ndef _extraer_palabra_plural(pregunta: str) -> str:\n    q = pregunta.lower().strip()\n    for prefijo in (\"qué son las \", \"qué son los \", \"que son las \", \"que son los \"):\n        if q.startswith(prefijo):\n            resto = q[len(prefijo):].rstrip(\"?¡!.\")\n            return resto.split()[0]\n    return \"\"\n\ndef _a_singular(palabra: str) -> str:\n    if palabra.endswith(\"es\"):\n        return palabra[:-2]\n    if palabra.endswith(\"s\"):\n        return palabra[:-1]\n    return palabra\n\ndef explicar(pregunta: str) -> str:\n    if not _es_pregunta_plural(pregunta):\n        return \"No es una pregunta de plural reconocida.\"\n    plural = _extraer_palabra_plural(pregunta)\n    if not plural:\n        return \"No se pudo extraer la palabra.\"\n    lema = _a_singular(plural)\n    definicion = ruta_definicion(lema)\n    if not definicion:\n        return f\"No se encontró la raíz «{lema}» en el diccionario etimológico.\"\n    return f\"«{plural}» es una forma plural de «{lema}»: {definicion}\"\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import sys\nsys.path.insert(0, \"/home/waix/waix/modulos\")\nfrom diccionario_etimologico import ruta_definicion\n\ndef _es_pregunta_plural(pregunta: str) -> bool:\n    q = pregunta.lower().strip()\n    return q.startswith(\"qué son las \") or q.startswith(\"qué son los \") or q.startswith(\"que son las \") or q.startswith(\"que son los \")\n\ndef _extraer_palabra_plural(pregunta: str) -> str:\n    q = pregunta.lower().strip()\n    for prefijo in (\"qué son las \", \"qué son los \", \"que son las \", \"que son los \"):\n        if q.startswith(prefijo):\n            resto = q[len(prefijo):].rstrip(\"?¡!.\")\n            return resto.split()[0]\n    return \"\"\n\ndef _a_singular(palabra: str) -> str:\n    if palabra.endswith(\"es\"):\n        return palabra[:-2]\n    if palabra.endswith(\"s\"):\n        return palabra[:-1]\n    return palabra\n\ndef explicar(pregunta: str) -> str:\n    if not _es_pregunta_plural(pregunta):\n        return \"No es una pregunta de plural reconocida.\"\n    plural = _extraer_palabra_plural(pregunta)\n    if not plural:\n        return \"No se pudo extraer la palabra.\"\n    lema = _a_singular(plural)\n    definicion = ruta_definicion(lema)\n    if not definicion:\n        return f\"No se encontró la raíz «{lema}» en el diccionario etimológico.\"\n    return f\"«{plural}» es una forma plural de «{lema}»: {definicion}\"\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "salida='' error='File \"~/waix/work/proyecto_practica_forma_raiz/raiz.py\", line 34, in <module> | print(elaborar_raiz(\"Qué son las colmenas\")) | NameError: name \\'elaborar_raiz\\' is not defined'",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "pausa_firma_mentor": 0,
+   "pausa_hasta": 0
+  }
+ ],
+ "ult_t": 1794948747.0675561,
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+ "pausa": true
+}

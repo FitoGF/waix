@@ -1,0 +1,140 @@
+{
+ "slug": "practica_dos_archivos",
+ "nombre": "Práctica: si hay que cambiar dos archivos, hacer mi parte y avisar",
+ "prioridad": 1.2,
+ "urgente": false,
+ "pedido": "Aprender qué hacer cuando un paso pide cambiar dos archivos a la vez.",
+ "creado": 1794876145.7920697,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-16T21:45-03:00 grok-bot: práctica de una lección de lecciones.md (pedido de FitoGF).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe parte_a.py con una función sumar(a, b) que devuelva a + b. Solo este archivo: la otra parte (parte_b.py) la hará el mentor.",
+   "archivo": "parte_a.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import parte_a;print(parte_a.sumar(2,3))",
+    "esperado": "5"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, Consejo 16/11 21:40): aprender una de las dificultades de hoy. Trabaje solo en el directorio de este proyecto.",
+   "pistas": [
+    "¿Escribiste solo parte_a.py?",
+    "def sumar(a, b): return a + b",
+    "No toques parte_b.py: esa parte la pide el paso siguiente al mentor."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 6,
+   "intentos": 70,
+   "firma_n": 1,
+   "firma": "EOFError: EOF when reading a line",
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='5' error=''",
+   "hist_apr": [
+    {
+     "codigo": "def sumar(a, b):\n    return a + b\n\n# Parte_a.py\na = int(input(\"Ingrese el primer número: \"))\nb = int(input(\"Ingrese el segundo número: \"))\n\nprint(sumar(a, b))\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "def sumar(a, b):\n    return a + b\n\n# Parte_a.py\na = int(input(\"Ingrese el primer número: \"))\nb = int(input(\"Ingrese el segundo número: \"))\n\nprint(sumar(a, b))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def sumar(a, b):\n    return a + b\n\n# Parte_a.py\na = int(input(\"Ingrese el primer número: \"))\nb = int(input(\"Ingrese el segundo número: \"))\n\nprint(sumar(a, b))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def sumar(a, b):\n    return a + b\n\n# Parte_a.py\na = int(input(\"Ingrese el primer número: \"))\nb = int(input(\"Ingrese el segundo número: \"))\n\nprint(sumar(a, b))\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "def sumar(a, b):\n    return a + b\n\n# Parte_a.py\na = int(input(\"Ingrese el primer número: \"))\nb = int(input(\"Ingrese el segundo número: \"))\n\nprint(sumar(a, b))\n",
+     "firma": "EOFError: EOF when reading a line"
+    }
+   ],
+   "firma_pedida": "SyntaxError: invalid syntax)",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Escriba la función sumar(a, b) que suma dos números a + b en parte_a.py",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Copia .bak y py_compile parte_a.py para ver si se compilo sin errores",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "Prueba aparte en la API para ver si compilo sin errores",
+     "estado": "ok"
+    },
+    {
+     "id": 4,
+     "tarea": "Revertir partes_b_final.py y parta_final.py si fallaron",
+     "estado": "ok"
+    },
+    {
+     "id": 5,
+     "tarea": "Divídelo tú (norma «dividir pasos grandes»)",
+     "estado": "ok"
+    }
+   ],
+   "nube_pistas": 3,
+   "autopista_pista": "Abre el archivo `parte_a.",
+   "autopista_ultima": "Abre el archivo `parte_a.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (qwen/qwen3.8-27b)"
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe aviso_mentor.md: un aviso corto al mentor que diga que parte_a.py ya está hecho y probado, y que falta parte_b.py (que use sumar). Una línea por idea, empezando con '-'.",
+   "archivo": "aviso_mentor.md",
+   "fmt": "markdown",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "parte_a\\.py",
+     "parte_b\\.py",
+     "(?i)falta",
+     "(?i)mentor",
+     "(?m)^\\s*-\\s+\\S"
+    ],
+    "no": [
+     "\\A\\s*[\\{\\[]"
+    ]
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, Consejo 16/11 21:40): aprender una de las dificultades de hoy. Trabaje solo en el directorio de este proyecto.",
+   "pistas": [
+    "¿El aviso dice qué hiciste y qué falta?",
+    "Nombra los dos archivos: parte_a.py (hecho) y parte_b.py (falta).",
+    "Ejemplo de línea: - Mentor: falta parte_b.py"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['parte_a\\\\.py', 'parte_b\\\\.py', '(?i)falta', '(?m)^\\\\s*-\\\\s+\\\\S']",
+   "hist_apr": [
+    {
+     "codigo": "# Aviso_mentor.md\n\nEste aviso corto se debe al mentor (FitoGF) para el paso de la práctica «practica_dos_archivos»:\n\n---\n\nPráctica del mentor (pedido de FitoGF, Consejo 16/11 21:40): aprender una de las dificultades de hoy. Trabaje solo en el directorio de este proyecto.\n\nReal context:\nPráctica del mentor ( pedido de FitoGF, Consejo 16/11 21:40): Aprender cómo verificar si un archivo existe sin importar errores; la tarea es simplificar algo que ya está hecho. \n\nMÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA mentor: El mentor es el asistente (no es FitoGF) que revisa mi trabajo y me deja pistyas. Le escribo en ~/.waix/entrenamiento/para_mentor.md (avisos, pausas, proyectos completos).\n\n---\n",
+     "firma": "sobra: []; falta: ['parte_a\\\\.py', 'parte_b\\\\.py', '(?i)falta', '(?m)^\\\\s*-\\\\s+\\\\S']"
+    }
+   ],
+   "ult": "sobra: []; falta: []"
+  }
+ ],
+ "ult_t": 1794888584.6870918,
+ "completado_t": 1794888611.1971006,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

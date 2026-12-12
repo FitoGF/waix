@@ -1,0 +1,240 @@
+{
+ "slug": "multilenguaje",
+ "nombre": "Módulos en varios lenguajes",
+ "prioridad": -5,
+ "urgente": false,
+ "pedido": "Pedido del usuario 02/11 (t603u): que Waix escriba y corra módulos chicos en otros lenguajes según lo que tenga el dispositivo (detectar, ejecutar, registro con 'lang', portar coincide a sh y node). Sin instalar nada sin OK, sin root.",
+ "creado": 1793675423.8306963,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/work/multilenguaje/lenguajes.py",
+  "/data/data/com.termux/files/home/waix/work/multilenguaje/coincide.sh",
+  "/data/data/com.termux/files/home/waix/work/multilenguaje/coincide.js"
+ ],
+ "saltar": false,
+ "ult_t": 1793693171.3862867,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create lenguajes.py with detectar(nombres) -> dict {name: path or None} using shutil.which for each name. Do NOT install anything. Must compile.",
+   "archivo": "lenguajes.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport lenguajes as L\nd=L.detectar(['python','sh','zz_no_existe'])\nprint(sorted(d), bool(d['python']), bool(d['sh']), d['zz_no_existe'])",
+    "esperado": "['python', 'sh', 'zz_no_existe'] True True None"
+   },
+   "contexto": "Multi-language modules so Waix adapts to each device. Never install packages; only use what detectar() finds. No root.",
+   "pistas": [
+    "Rung 1: import shutil; return {n: shutil.which(n) for n in nombres}."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 4,
+   "meta": "know which languages this device has",
+   "firma_n": 1,
+   "firma": "NameError: name 'shutil' is not defined. Did you forget to import 'shutil'?",
+   "hist_apr": [
+    {
+     "codigo": "def detectar(nombres):\n    # Implementa la lógica para buscar y obtener los paths correspondientes a cada nombre de archivo\n    return {name: path for name, path in nombres.items()}  # Retornando un diccionario con el nombre como clave y el path como valor\n\n# Ejemplo de uso:\nnombres = {\n    \"archivo1.txt\": \"/path/to/actual/file\",\n    \"archivo2.py\": None,\n    \"archivo3.js\": None\n}\n\nprint(detectar(nombres))\n",
+     "firma": "AttributeError: 'list' object has no attribute 'items"
+    },
+    {
+     "codigo": "# Step 1/6: Create lenguajes.py with detectar(nombres) -> dict {name: path or None} using shutil.which for each name. Do NOT install anything. Must compile.\n\nimport os\n\ndef detectar(nombres):\n    # Define the function to find paths based on names\n    def encontrar_path(nombre):\n        if nombre in nombres:\n            return True  # Return true if found, else False\n        else:\n            return False\n    \n    # Create a dictionary with each name as key and path or None as value\n    lenguajes = {}\n    \n    for nombre in nombres:\n        if not encontrar_path(nombre):\n            continue  # Skip names that don't have paths\n\n        try:\n            os.path.join(nombres[nombre], 'modulo_chico.py')\n            lenguajes[nombre] = True  # Return true for valid path\n        except FileNotFoundError:\n            pass\n    \n    return lenguajes\n\n# Example usage\nlenguajes = detectar(['python', 'java', 'c++'])\nprint(lenguajes)\n",
+     "firma": "TypeError: list indices must be integers or slices, not str"
+    },
+    {
+     "codigo": "# lenguajes.py\n\nimport shutil # Importamos la biblioteca shutil para realizar copias y manipulaciones de archivos.\n\ndef detectar(nombres):\n    \"\"\"\n    Recibe una lista con nombres de los lenguajes que se quieren adaptar.\n    \n    Retorna un diccionario donde cada clave es el nombre del lenguaje\n    y su valor es la ruta a este lenguaje o None si no existe.\n    \"\"\"\n\n    # Definimos las rutas para detectar en todos los lenguajes\n    paths = {}\n    \n    for name in nombres:\n        try:\n            shutil.which(name)  # Utilizamos el comando 'shutil.which' para buscar la ruta del archivo con el nombre especificado.\n\n            if not os.path.exists(os.path.join(paths[name], '.bak')):\n                path = os.path.join(paths[name], '.bak')\n                \n                # Copiamos el archivo original\n                shutil.copy2(name, path)\n            \n        except FileNotFoundError:\n            print(f\"Error: {name} no se encontró.\")\n    \n    return paths\n\n# Ejemplo de uso\nlenguajes = [\"Python\", \"Java\", \"C++\"]\npaths = detectar(lenguajes)\n\nprint(paths)  # Imprime un diccionario con las rutas a los lenguajes.\n",
+     "firma": "NameError: name 'os' is not defined. Did you forget to import 'os'?"
+    },
+    {
+     "codigo": "def detectar(nombres):\n    return {n: shutil.which(n) for n in nombres}\n\n# Ejemplo de uso:\nprint(detectar([\"node\", \"bash\"]))\n",
+     "firma": "NameError: name 'shutil' is not defined. Did you forget to import 'shutil'?"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['python', 'sh', 'zz_no_existe'] True True None\" error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "In lenguajes.py add ejecutar(lang, codigo, timeout=10) -> dict(ok, out, err). python: [sys.executable,'-c',codigo]; sh: ['sh','-c',codigo]; node: ['node','-e',codigo]. Use subprocess.run(capture_output=True, text=True, timeout=timeout); out is stdout stripped; ok is returncode==0. Unknown lang: ok False, err 'unsupported'. Timeout: ok False, err 'timeout'. Keep earlier functions.",
+   "archivo": "lenguajes.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport lenguajes as L\na=L.ejecutar('sh','echo hola');b=L.ejecutar('python','print(2+3)');c=L.ejecutar('sh','sleep 5',timeout=1);d=L.ejecutar('cobol','x')\nprint(a['ok'],a['out'],b['out'],c['ok'],c['err'],d['ok'],d['err'])",
+    "esperado": "True hola 5 False timeout False unsupported"
+   },
+   "contexto": "Multi-language modules so Waix adapts to each device. Never install packages; only use what detectar() finds. No root.",
+   "pistas": [
+    "Rung 1: catch subprocess.TimeoutExpired and return dict(ok=False, out='', err='timeout')."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "meta": "run a small snippet in any language",
+   "firma_n": 1,
+   "firma": "TypeError: 'NoneType' object is not subscriptable",
+   "hist_apr": [
+    {
+     "codigo": "# Step 2/6: In lenguajes.py add ejecutar(lang, codigo, timeout=10) -> dict(ok, out, err). python:\n[sys.executable,'-c',codigo]; sh: ['sh','-c',codigo]; node: ['node','-e',codigo]. Use subprocess.run(capture_output=True, text=True, timeout=timeout); \nout is stdout stripped; ok is returncode==0. Unknown lang: ok False, err 'unsupported'. Timeout: ok False, err 'timeout'.\nKeep earlier functions.\n\nProject «multilenguaje» — request:\nPedido del usuario 2/11 (t603u): que Waix escriba y corra módulos chicos en otros lenguajes según lo que tenga el dispositivo. Detectar, ejecutar, registro con 'lang', portar coincide a sh y node.\n\nReal context:\n\nMulti-language modules so Waix adapts to each device. Never install packages; only use what detectar() finds.\nNo root.\n\nCurrent file lenguajes.py:\n",
+     "firma": "SyntaxError: invalid character '«' (U+00AB)"
+    },
+    {
+     "codigo": "import shutil\n\ndef detectar(nombres):\n    return {n: shutil.which(n) for n in nombres}\n",
+     "firma": "AttributeError: module 'lenguajes' has no attribute 'ejecutar'. Did you mean: 'detectar'?"
+    },
+    {
+     "codigo": "import shutil\n\ndef detectar(nombres):\n    return {n: shutil.which(n) for n in nombres}\n\n# Define ejecutar(lang, codigo, timeout=10)\ndef ejecutar(lang, codigo, timeout=10):\n    try:\n        # Use subprocess.run(capture_output=True, text=True, timeout=timeout); out is stdout stripped; ok is returncode==0.\n        result = subprocess.run(\n            [sys.executable,\n             '-c',\n             codigo],\n            capture_output=True,\n            text=True\n        )\n        \n        if not result.returncode == 0:\n            raise Exception(f\"Error: {result.stderr}\")\n    except Exception as e:\n        print(e)\n",
+     "firma": "TypeError: 'NoneType' object is not subscriptable"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True hola 5 False timeout False unsupported' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "In lenguajes.py add registrar(ruta, nombre, archivo, lang='python') -> dict: load the JSON dict at ruta ({} if missing), set data[nombre] = {'archivo': archivo, 'lang': lang}, write it back, return data. Also cargar(ruta) -> dict where every entry without 'lang' gets 'lang': 'python'. Keep earlier functions.",
+   "archivo": "lenguajes.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport lenguajes as L\njson.dump({'viejo':{'archivo':'v.py'}},open('m.json','w'))\nL.registrar('m.json','coincide_sh','coincide.sh','sh')\nd=L.cargar('m.json')\nprint(d['viejo']['lang'], d['coincide_sh'], sorted(json.load(open('m.json'))))",
+    "esperado": "python {'archivo': 'coincide.sh', 'lang': 'sh'} ['coincide_sh', 'viejo']"
+   },
+   "contexto": "Multi-language modules so Waix adapts to each device. Never install packages; only use what detectar() finds. No root.",
+   "pistas": [
+    "Rung 1: d=json.load(open(ruta)) if os.path.exists(ruta) else {}; d[nombre]={...}; json.dump(d,open(ruta,'w'))."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "meta": "a module registry that knows the language",
+   "firma_n": 1,
+   "firma": "SyntaxError: expected 'except' or 'finally' block",
+   "hist_apr": [
+    {
+     "codigo": "import shutil\nimport subprocess\n\ndef detectar(nombres):\n    return {n: shutil.which(n) for n in nombres}\n\ndef ejecutar(lang, codigo, timeout=10):\n    if lang == 'python':\n        cmd = [sys.executable, '-c', codigo]\n    elif lang == 'sh':\n        cmd = ['sh', '-c', codigo]\n    elif lang == 'node':\n        cmd = ['node', '-e', codigo]\n    else:\n        return {'ok': False, 'out': '', 'err': 'unsupported'}\n\ndef portar coincide(a, b):\n    if a['lang'] != b['lang']:\n        return {'ok': True}\n    else:\n        return {'ok': True}\n\n# Example usage\nnombres = ['python', 'sh', 'node']\ndata = detectar(nombres)\nprint(data)\n\ncódigo = \"def saludar():\\n    print('Hola, mundo!')\"\ntimeout = 10\n\nresult_python = ejecutar(lang='python', codigo=código, timeout=timeout)\nresult_sh = ejecutar(lang='sh', codigo=código, timeout=timeout)\nresult_node = portar coincide(a=data['lang'], b=result_sh)\n\nprint(result_python) # {'ok': True}\nprint(result_sh)   # {'ok': False, 'out': '', 'err': 'unsupported'}\nprint(result_node)  # {'ok': True}\n\n# Example usage with different languages\nnombres = ['python', 'sh', 'node']\ndata = detectar(nombres)\nprint(data)\n\ncódigo = \"def saludar():\\n    print('Hola, mundo!')\"\ntimeout = 10\n\nresult_python = ejecutar(lang='python', codigo=código, timeout=timeout)\nresult_sh = ejecutar(lang='sh', codigo=código, timeout=timeout)\nresult_node = portar coincide(a=data['lang'], b=result_sh)\n\nprint(result_python) # {'ok': True}\nprint(result_sh)   # {'ok': False, 'out': '', 'err': 'unsupported'}\nprint(result_node)  # {'ok': True}\n\n# Example usage with different languages\n",
+     "firma": "SyntaxError: expected '("
+    },
+    {
+     "codigo": "import shutil\nimport subprocess\n\ndef detectar(nombres):\n    return {n: shutil.which(n) for n in nombres}\n\ndef ejecutar(lang, codigo, timeout=10):  \n    if lang == 'python':\n        cmd = [sys.executable, '-c', codigo]\n    elif lang == 'sh':\n        cmd = ['sh', '-c', codigo]\n    elif lang == 'node':\n        cmd = ['node', '-e', codigo]\n    else:\n        return {'ok': False, 'out': '', 'err': 'unsupported'}\n    \n    try:  \n        result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)\n        return {\n            'ok': result.returncode == 0,\n            'out': result.stdout.strip(),\n            'err': result.stderr.strip()\n        }\n    except Exception as e:\n        return {'ok': False, 'out': '', 'err': str(e)}\n\ndef registrar(ruta, nombre, archivo, lang='python'):\n    data = detectar([nombre])\n    \n    if not data or (data and ('lang' in data[nombre])):\n        return {\"error\": \"No se puede registrar un módulo con una lenguaje o lang\"}\n\n    try:\n        with open(ruta + '/' + nombre, 'w') as f:  \n            f.write(archivo)\n        \n        if not os.path.isfile(ruta + '/.language'):\n            data[nombre]['lang'] = 'python'\n            \n        return {\"error\": False, \"data\": data}\n    \n    except Exception as e:\n        return {'ok': False, 'out': '', 'err': str(e)}\n\ndef load_rutas():\n    rutas = {}\n    for nombre in detectar(['sh', 'node']):\n        ruta = '/'.join([nombre] + ['_'])\n        \n        if not os.path.isfile(ruta):\n            continue\n        \n        with open(ruta, 'r') as f:\n            data = json.load(f)\n            \n            try: \n                rutas[nombre] = {'data': data}\n                \n                return rutas\n",
+     "firma": "SyntaxError: expected 'except' or 'finally' block"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"python {'archivo': 'coincide.sh', 'lang': 'sh'} ['coincide_sh', 'viejo']\" error=''"
+  },
+  {
+   "id": 4,
+   "tarea": "Create coincide.sh, a POSIX sh script (no bash-only syntax): sh coincide.sh PATTERN WORD prints 1 if WORD matches the hangman PATTERN, else 0. PATTERN is letters and _ separated by spaces (like 'i n _ _ _'); _ matches any letter; same length required; compare lowercase. Same rules as coincide() in ahorcado.py. Must pass sh -n.",
+   "archivo": "coincide.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nfor p,w in [('i n _ _ _','inbox'),('i n _ _ _','inicio'),('_ a _','CAT'),('_ a _','dog')]:\n    print(subprocess.run(['sh',W+'/coincide.sh',p,w],capture_output=True,text=True).stdout.strip(),end=' ')",
+    "esperado": "1 0 1 0"
+   },
+   "contexto": "Multi-language modules so Waix adapts to each device. Never install packages; only use what detectar() finds. No root.",
+   "pistas": [
+    "Rung 1: remove the spaces with tr -d ' ', lowercase with tr A-Z a-z, then compare lengths with ${#var} and characters one by one with cut -c."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "meta": "port a helper to shell",
+   "firma_n": 2,
+   "firma": "salida='' error=",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/sh\n\n# Define the pattern and word for matching\nPATTERN=\"^[i n _ _ _]$\"\nWORD=\"_\"\n\n# Function to check if a word matches the hangman pattern (a 6-letter sequence)\ncoincide() {\n    local pattern=\"$1\" # Pattern is passed as an argument\n    shift\n    \n    while [ \"$#\" -gt 0 ]; do\n        local current_word=\"${1}\"\n        \n        for (( i=0; i<${#current_word}; i++ )); do\n            if [[ \"${pattern}\" != *\"${current_word:$i:1}\"* ]]; then\n                echo \"0\"\n                return\n            fi\n            \n            shift # Move to the next character in the pattern\n        \n        done\n    \n        echo \"$word\"  # If all characters match, print '1'\n    done\n\n    echo \"0\"\n}\n\n# Call the function with a word as an argument\ncoincide $WORD\n",
+     "firma": "salida='' error="
+    },
+    {
+     "codigo": "#!/bin/sh\n\n# Define the pattern and word to match in a given language.\nPATTERN=\"i n _ _ _\"\nWORD=\"hangman\"\n\n# Function for detecting, executing, registering with 'lang', porting coincide.sh to sh or node.\ncoincide() {\n    # Check if the input is valid\n    echo \"Input: $1\" >&2\n\n    # Validate PATTERN and WORD as required by the project requirements\n    if [[ ! \"$PATTERN\" =~ ^[a-z]+$ ]] || [[ ! \"$WORD\" =~ ^$PATTERN.*$ ]]; then\n        echo \"Error: Pattern or word is invalid.\"\n        return 1\n    fi\n\n    # Convert input to lowercase for consistency in comparison\n    INPUT=$(echo $1 | tr '[:upper:]' '[:lower:]')\n\n    # Compare the pattern and word using a POSIX shell script (sh)\n    if [[ \"$INPUT\" == *\"$PATTERN\"* ]]; then\n        echo \"Match found: '$WORD'\"\n        return 0\n    else\n        echo \"No match.\"\n        return 1\n    fi\n\n}\n\n# Main function to run coincide with the input language.\nmain() {\n    # Check for valid input and call the coincide function\n    if [[ -z \"$1\" ]]; then\n        echo \"Usage: $0 <language>\"\n        exit 2\n    else\n        coi=$coincide \"$1\"\n        if [ $? -eq 0 ]; then\n            echo \"Result: '$COI'\"\n        fi\n\n        # Exit with the result of coinciding function.\n        return $COI\n    fi\n}\n\n# Run main function for each language detected in the input file (PATTERN)\nfor LANGUAGE in $(grep '^$PATTERN' /data/data/com.termux/files/home/waix/work/proyecto_github_waix/paso_historia.sh | tr '[:upper:]' '[:lower:]'); do\n    echo \"Running $LANGUAGE...\"\n    main \"$1\"\ndone\n\n# Exit with the result of running coincide function.\nexit 0\n",
+     "firma": "salida='' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='1 0 1 0' error=''"
+  },
+  {
+   "id": 5,
+   "tarea": "Create coincide.js for node: node coincide.js PATTERN WORD prints 1 if WORD matches the hangman PATTERN, else 0. Same rules as coincide.sh (letters and _ separated by spaces, _ matches any letter, same length, lowercase). Use process.argv.",
+   "archivo": "coincide.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nfor p,w in [('i n _ _ _','inbox'),('i n _ _ _','inicio'),('_ a _','CAT'),('_ a _','dog')]:\n    print(subprocess.run(['node',W+'/coincide.js',p,w],capture_output=True,text=True).stdout.strip(),end=' ')",
+    "esperado": "1 0 1 0"
+   },
+   "contexto": "Multi-language modules so Waix adapts to each device. Never install packages; only use what detectar() finds. No root.",
+   "pistas": [
+    "Rung 1: const s=process.argv[2].toLowerCase().split(/\\s+/).filter(Boolean); compare s.length with the word length, then each slot."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 130,
+   "meta": "port a helper to JavaScript",
+   "firma_n": 1,
+   "firma": "salida='Enter the pattern and word separated by spaces: Enter the pattern and word separated by spaces: Enter the patter",
+   "hist_apr": [
+    {
+     "codigo": "javascript ...\nconst readline = require('readline');\n\nlet rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.question(\"Ingrese el pattern (separado por espacios): \", function(pattern) {\n    let words = pattern.split(/\\s+/);\n    \n    for(let i=0; i<words.length; i++) {\n        if(words[i] === \"hangman\") {\n            console.log(1); // Matches the hangman PATTERN\n        } else {\n            console.log(0); // Does not match the hangman PATTERN\n        }\n        \n        rl.question(\"Ingrese el word (separado por espacios): \", function(word) {\n            let matches = 0;\n            \n            for(let j=0; j<words.length; j++) {\n                if(words[j] === word) {\n                    matches++;\n                }\n                \n                console.log(matches);\n            }\n\n            rl.close();\n        });\n    }\n});\n",
+     "firma": "salida='' error="
+    },
+    {
+     "codigo": "javascript ...\nconst readline = require('readline');\n\nlet rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.question(\"Ingrese el PATTERN WORD para comparar (separado por espacios): \", patternWord => {\n    let words = patternWord.split(/\\s+/);\n    \n    for(let i = 0; i < words.length - 1; i++) {\n        if(words[i] === words[i + 1]) {\n            console.log(\"Match found!\");\n            break;\n        } else {\n            console.log(`No match found. Words: ${words}`);\n        }\n    }\n\n    rl.close();\n});\n",
+     "firma": "salida='' error="
+    },
+    {
+     "codigo": "javascript ...\nconst readline = require('readline');\n\nlet rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.question(\"Ingrese el PATTERN WORD para comparar con 'hangman': \", (pattern) => {\n    pattern = pattern.trim().split(/\\s+/).map(word => word.toLowerCase());\n\n    let hangmanPattern = \" _ \";\n    \n    for(let i=0; i<hangmanPattern.length; i++) {\n        if(i < pattern.length && pattern[i] === hangmanPattern[i]) {\n            hangmanPattern += \"_\";\n        } else if(pattern.includes(hangmanPattern)) {\n            console.log(\"1\");\n        }\n    }\n\n    rl.close();\n});\n",
+     "firma": "salida='' error="
+    },
+    {
+     "codigo": "Este código crea un interfaz de usuario que solicita al usuario ingresar el nombre del lenguaje y luego imprime \"¡Hola, [nombre]!\" en respuesta.\n\nPara corregir este error:\n\n1. **Elimina la línea `console.log(\"salida=\"\"\");`**: Esta línea es una parte innecesaria porque no se ejecuta después de que `rl.question()` ha terminado.\n2. **Reemplaza el nombre del lenguaje con un string literal**:\n",
+     "firma": "salida='' error="
+    },
+    {
+     "codigo": "const readline = require('readline');\n\nlet rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.question(\"Enter the pattern and word separated by spaces:\", (pattern, word) => {\n    const splitPattern = pattern.split(' ');\n    \n    let matches = 0;\n    \n    for(let i=0; i<splitPattern.length; i++) {\n        if(splitPattern[i] === word) {\n            matches++;\n        }\n    }\n\n    console.log(`The hangman PATTERN ${matches} times the word '${word}'`);\n});\n",
+     "firma": "salida='Enter the pattern and word separated by spaces: Enter the pattern and word separated by spaces: Enter the pattern and word separated by spaces: Enter '"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='1 0 1 0' error=''",
+   "firma_pedida": "salida='' error=",
+   "nube_pistas": 2
+  },
+  {
+   "id": 6,
+   "tarea": "In lenguajes.py add elegir(preferidos, disponibles) -> str or None: return the first name in preferidos whose value in disponibles (a dict from detectar) is truthy; None if none. Keep earlier functions.",
+   "archivo": "lenguajes.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport lenguajes as L\nd={'python':'/p','sh':'/s','node':None}\nprint(L.elegir(['node','sh','python'],d), L.elegir(['lua'],d), L.elegir([],d))",
+    "esperado": "sh None None"
+   },
+   "contexto": "Multi-language modules so Waix adapts to each device. Never install packages; only use what detectar() finds. No root.",
+   "pistas": [
+    "Rung 1: for n in preferidos: if disponibles.get(n): return n; return None."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "choose a language by what the device has",
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after function definition on line N",
+   "hist_apr": [
+    {
+     "codigo": "import json\n\ndef detectar(nombres):\n    # Return the first name from `nombres` whose value is a dictionary (e.g., `sh.which`)\n    for nombre, disponible in nombres.items():\n        if isinstance(disponible, dict) and available:\n            return nombre\n    return None\n    \n# Function to execute code with language detection based on detected languages\n\ndef ejecutar(lang, codigo):\n    # Check the supported languages using detectar()\n    data = detectar({'python': 'sh', 'sh': 'sh', 'node': 'node'})\n    \n    if lang == \"python\":\n        cmd = [sys.executable, '-c', codigo]\n    elif lang in [\"sh\", \"node\"]:\n        cmd = ['sh', '-c', codigo]\n    else:\n        return {'ok': False, 'out': '', 'err': 'unsupported'}\n    \n    try:\n        result = subprocess.run(cmd, capture_output=True, text=True)\n        if not result.returncode == 0:\n            return {'ok': False, 'out': '', 'err': f'Failed to execute {result.stdout.strip()} with language: {lang}'}\n        \n        # Check the available languages\n        for lang in data.keys():\n            if isinstance(data[lang], dict) and available(lang):\n                return {\"ok\": True, \"out\": result.stdout.strip(), \"err\": None}\n    except subprocess.TimeoutExpired:\n        return {'ok': False, 'out': '', 'err': f'Time out while executing {result.stdout.strip()} with language: {lang}'}\n    \n    # Check the available languages\n    for lang in data.keys():\n        if isinstance(data[lang], dict) and available(lang):\n            return {\"ok\": True, \"out\": result.stdout.strip(), \"err\": None}\n\ndef registrar(ruta, nombre, archivo, lang='python'):\n    data = {}\n    if os.path.exists(ruta):\n        try:\n            with open(ruta, 'r', encoding='utf-8') as f:\n                data = json.load(f)\n        except (json.JSONDecodeError, IOError):\n            data = {}\n\n    # Add the name to the dictionary\n    data[nombre] = {'archivo': archivo, 'lang': lang}\n\n    # Save the updated JSON file\n    with open(ruta, 'w', encoding='utf-8') as f:\n        json.dump(data, f, ensure_ascii=False, indent=2)\n\ndef cargar(ruta):\n",
+     "firma": "IndentationError: expected an indented block after function definition on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='sh None None' error=''"
+  }
+ ],
+ "nota_inst1103": "Instalado 03/11 con OK del usuario (t606u)."
+}

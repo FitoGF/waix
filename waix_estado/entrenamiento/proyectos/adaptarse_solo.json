@@ -1,0 +1,191 @@
+{
+ "slug": "adaptarse_solo",
+ "nombre": "Adaptarse solo",
+ "prioridad": -5.5,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 (t602u): que Waix sea flexible y se adapte solo a lo que tenga (poca memoria, sin internet, errores nuevos) y siga funcionando, sin copiarse a otros equipos ni esconderse.",
+ "creado": 1793675644.308499,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/work/adaptarse_solo/adaptar.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793680370.8467906,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create adaptar.py with mem_mb(texto) -> int: from the text of /proc/meminfo return MemAvailable in MB (kB // 1024); 0 if the line is missing.",
+   "archivo": "adaptar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport adaptar as A\nprint(A.mem_mb('MemTotal: 5000000 kB\\nMemAvailable:  1048576 kB\\n'), A.mem_mb('x'))",
+    "esperado": "1024 0"
+   },
+   "contexto": "Adapt alone to what the device has (little memory, no internet, new errors) and keep working. Never copy yourself to other devices, never hide, never install anything or use root.",
+   "pistas": [
+    "Rung 1: m=re.search(r'MemAvailable:\\s+(\\d+)', texto); return int(m.group(1))//1024 if m else 0"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 9,
+   "meta": "know how much memory is free",
+   "firma_n": 1,
+   "firma": "TypeError: from_bytes() takes at most N arguments (N given)",
+   "hist_apr": [
+    {
+     "codigo": "def mem_mb(texto):\n    try:\n        # Parse /proc/meminfo to get MemAvailable in MB (kB // 1024)\n        return int.from_bytes(bytes([int(x) for x in texto.split()[3:]], byteorder='big'), signed=True, precision=8)\n\n    except ValueError as e:\n        print(f\"Error parsing mem_mb(): {e}\")\n",
+     "firma": "TypeError: bytes() got an unexpected keyword argument 'byteorder"
+    },
+    {
+     "codigo": "def mem_mb(texto):\n    try:\n        # Parse /proc/meminfo to get MemAvailable in MB (kB // 1024)\n        return int.from_bytes(bytes([int(x) for x in texto.split()[3:]], byteorder='big'), signed=True, precision=8)\n\n    except ValueError as e:\n        print(f\"Error parsing mem_mb(): {e}\")\n",
+     "firma": "TypeError: bytes() got an unexpected keyword argument 'byteorder"
+    },
+    {
+     "codigo": "def mem_mb(texto):\n    try:\n        # Parse /proc/meminfo to get MemAvailable in MB (kB // 1024)\n        return int.from_bytes(bytes([int(x) for x in texto.split()[3:]], byteorder='big'), signed=True, precision=8)\n\n    except ValueError as e:\n        print(f\"Error parsing mem_mb(): {e}\")\n",
+     "firma": "TypeError: bytes() got an unexpected keyword argument 'byteorder"
+    },
+    {
+     "codigo": "def mem_mb(texto):\n    try:\n        # Parse /proc/meminfo to get MemAvailable in MB (kB // 1024)\n        return int.from_bytes(bytes([int(x) for x in texto.split()[3:]], byteorder='big'), signed=True, precision=8)\n\n    except ValueError as e:\n        print(f\"Error parsing mem_mb(): {e}\")\n",
+     "firma": "TypeError: bytes() got an unexpected keyword argument 'byteorder"
+    },
+    {
+     "codigo": "def mem_mb(texto):\n    try:\n        # Parse /proc/meminfo to get MemAvailable in MB (kB // 1024)\n        return int.from_bytes(bytes([int(x) for x in texto.split()[3:]]), byteorder='big', signed=True, precision=8)\n\n    except ValueError as e:\n        print(f\"Error parsing mem_mb(): {e}\")\n",
+     "firma": "TypeError: from_bytes() takes at most N arguments (N given)"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='1024 0' error=''",
+   "firma_pedida": "TypeError: bytes() got an unexpected keyword argument 'byteorder"
+  },
+  {
+   "id": 2,
+   "tarea": "In adaptar.py add hay_red(host='1.1.1.1', puerto=53, timeout=2) -> bool: True if socket.create_connection((host, puerto), timeout) works (close it), False on any error. Keep earlier functions.",
+   "archivo": "adaptar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport adaptar as A\nprint(A.hay_red('127.0.0.1', 1, 1))",
+    "esperado": "False"
+   },
+   "contexto": "Adapt alone to what the device has (little memory, no internet, new errors) and keep working. Never copy yourself to other devices, never hide, never install anything or use root.",
+   "pistas": [
+    "Rung 1: try: socket.create_connection((host,puerto),timeout).close(); return True except Exception: return False"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "meta": "know if there is internet without crashing",
+   "firma_n": 1,
+   "firma": "SyntaxError: leading zeros in decimal integer literals are not permitted; use an No prefix for octal integers",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\n# Step 3/5: Implement the function to check memory usage and adapt based on it.\n\ndef mem_mb(host='1.1.1.1', puerto=53, timeout=2):\n    try:\n        # Create a connection with the specified host and port.\n        conn = socket.create_connection((host, puerto), timeout)\n        \n        # Check if the connection was successful (close it).\n        if not conn.closed():\n            return True  # Connection is open\n        else:\n            return False\n        \n    except Exception as e:\n        print(f\"Error creating connection: {e}\")\n    \n    finally:\n        # Close the connection after use.\n        if conn and not conn.closed():\n            conn.close()\n\n# Example usage of mem_mb function with different parameters\n\nprint(mem_mb())  # Should output None (no memory)\nprint(mem_mb(host='1.2.3.4', puerto=53, timeout=2))  # Should return True\n",
+     "firma": "UnboundLocalError: cannot access local variable 'conn' where it is not associated with a value"
+    },
+    {
+     "codigo": "import re\n\ndef mem_mb(texto):\n    m = re.search(r'MemAvailable:\\s+(\\d+)', texto)\n    return int(m.group(1)) // 1024 if m else 0\n\n# Real context:\nadaptar.mem_mb(texto): from the text of /proc/meminfo return MemAvailable in MB (kB // 1024); 0 if the line is missing. e.g. mem_mb(texto)\n\nLo que ya aprendí sobre este tipo de error:\n- [03/11 15:10] [sin verificar] [tipo: AttributeError] Error «AttributeError: 'list' object has no attribute 'join» (proyecto aprender_seccion paso 2). Internet (stackoverflow). Lección de Waix: Causa:\n\nLa lección menciona que el error se debe a la falta de una función `lower` en la lista, pero parece haber sido ignorado. Para corregir este problema y mantener el código funcional, podrías agregar un método para convertir las cadenas a minúsculas antes de usarla.\n\nAquí es tu archivo adaptar.py con los cambios:\n",
+     "firma": "SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='False' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "In adaptar.py add modo(ram_mb, red) -> str: 'minimo' if ram_mb < 500, else 'local' if not red, else 'normal'. Keep earlier functions.",
+   "archivo": "adaptar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport adaptar as A\nprint(A.modo(300,True), A.modo(900,False), A.modo(900,True))",
+    "esperado": "minimo local normal"
+   },
+   "contexto": "Adapt alone to what the device has (little memory, no internet, new errors) and keep working. Never copy yourself to other devices, never hide, never install anything or use root.",
+   "pistas": [
+    "Rung 1: if ram_mb < 500: return 'minimo'"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "choose how to work with what you have",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'adaptar' has no attribute 'modo",
+   "hist_apr": [
+    {
+     "codigo": "import socket\n\nimport re\n\ndef mem_mb(texto):\n    m = re.search(r'MemAvailable:\\s+(\\d+)', texto)  # Se ajusta a la función de memoria disponible en bytes (MB)\n    \n    if not m:  # Si no se encuentra el valor, devuelve '0'\n        return \"0\"\n    \n    return int(m.group(1)) // 1024 if m else \"0\"  # Devuelve el valor como kilobytes\n\ndef hay_red(host='1.1.1.1', puerto=53, timeout=2):\n    try:\n        s = socket.create_connection((host, puerto), timeout)\n        s.close()\n        \n        return True\n    except Exception as e:  \n        print(f\"Error al conectarse a {host}: {e}\")\n    \n    return False\n\ndef adaptar_solo():\n    # Se ajusta la memoria disponible en bytes (MB) y devuelve 'minimo' si es menor que 500, else 'local'\n    mem_mb_texto = \"MemAvailable:1234\"  # Valor de ejemplo\n    minimo_memoria = mem_mb(mem_mb_texto)\n    \n    if not hay_red():\n        return f\"No se ha encontrado un red. {minimo_memoria} es el valor mínimo.\"\n        \n    return f\"{mem_mb_texto} es el valor máximo.\"\n\n# Ejecutar la función adaptar_solo\nprint(adaptar_solo())\n",
+     "firma": "AttributeError: module 'adaptar' has no attribute 'modo"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='minimo local normal' error=''"
+  },
+  {
+   "id": 4,
+   "tarea": "In adaptar.py add reintentar(f, veces=3) -> value or None: call f(); if it raises, try again up to veces times in total; return the first result, or None if all fail. Keep earlier functions.",
+   "archivo": "adaptar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport adaptar as A\nn=[0]\ndef g():\n    n[0]+=1\n    if n[0]<3: raise OSError()\n    return 'ok'\ndef h(): raise OSError()\nprint(A.reintentar(g), n[0], A.reintentar(h, 2))",
+    "esperado": "ok 3 None"
+   },
+   "contexto": "Adapt alone to what the device has (little memory, no internet, new errors) and keep working. Never copy yourself to other devices, never hide, never install anything or use root.",
+   "pistas": [
+    "Rung 1: for _ in range(veces): try: return f() except Exception: pass; return None"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "meta": "keep going after a new error",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'adaptar' has no attribute 'reintentar",
+   "hist_apr": [
+    {
+     "codigo": "def mem_mb(texto):\n    m = re.search(r'MemAvailable:\\s+(\\d+)', texto)\n    return int(m.group(1)) // 1024 if m else 0\n\ndef hay_red(host='1.1.1.1', puerto=53, timeout=2):\n    try:\n        s = socket.create_connection((host, puerto), timeout)\n        s.close()\n        return True\n    except Exception:\n        return False\n\ndef modo(ram_mb, red):\n    if ram_mb < 500:\n        return 'minimo'\n    elif not red:\n        return 'local'\n    else:\n        return 'normal'\n\n\nimport re\nimport socket\n\n# Define the function for adapting to device's limitations and capabilities.\ndef adaptar_solo():\n    # Function to calculate memory usage in MB (if available)\n    def mem_mb(texto):\n        m = re.search(r'MemAvailable:\\s+(\\d+)', texto)\n        return int(m.group(1)) // 1024 if m else 0\n\n    # Function to check for internet connectivity\n    def hay_red(host='1.1.1.1', puerto=53, timeout=2):\n        try:\n            s = socket.create_connection((host, puerto), timeout)\n            s.close()\n            return True\n        except Exception:\n            return False\n\n    # Function to determine the mode based on available memory and internet connectivity.\n    def modo(ram_mb, red):\n        if ram_mb < 500: \n            return 'minimo'\n        elif not red:\n            return 'local'\n        else:\n            return 'normal'\n\n# Main function for adapting\ndef main():\n    # Call the adaptar_solo() function to get the result.\n    resultado = adaptar_solo()\n    \n    # Print or process the result as needed\n\nif __name__ == \"__main__\":\n    main()\n",
+     "firma": "AttributeError: module 'adaptar' has no attribute 'reintentar"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='ok 3 None' error=''"
+  },
+  {
+   "id": 5,
+   "tarea": "In adaptar.py add plan(ram_mb, red, fallos) -> dict with 'modo': modo(ram_mb, red), 'ctx': 1024 if ram_mb < 800 else 2048, 'ayuda': True only if fallos >= 3 and red. Keep earlier functions.",
+   "archivo": "adaptar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys,json,tempfile,subprocess\nsys.path.insert(0,os.getcwd())\nW=os.getcwd()\nos.chdir(tempfile.mkdtemp())\nimport adaptar as A\nprint(A.plan(700,True,3), A.plan(2000,False,5))",
+    "esperado": "{'modo': 'normal', 'ctx': 1024, 'ayuda': True} {'modo': 'local', 'ctx': 2048, 'ayuda': False}"
+   },
+   "contexto": "Adapt alone to what the device has (little memory, no internet, new errors) and keep working. Never copy yourself to other devices, never hide, never install anything or use root.",
+   "pistas": [
+    "Rung 1: return {'modo': modo(ram_mb, red), 'ctx': ..., 'ayuda': fallos >= 3 and red}"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "meta": "adapt alone to the device",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'adaptar' has no attribute 'plan",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\nclass Adaptar:\n\n    def __init__(self, red=False, fallos=True):\n\n        self.red = red  # Redirigir a la variable de entorno si es True (True)\n        self.fallos = fallos   # Verificar errores en el método 'hay_red' y False\n        self.modo = {'minimo': lambda ram_mb: 'minimo', \n                     'local': lambda ram_mb: 'local',\n                     'normal': lambda ram_mb, red: 'normal'}  # Modo de adaptación\n\n    def __call__(self):\n        \n        if not self.red:\n            return None\n        elif self.fallos and (not self.modo.get('hay_red', False)):\n            return None\n        \n        try:\n            \n            rmb = mem_mb(self.__class__.__doc__)\n            \n            # Verificar errores en el método 'hay_red'\n            red = hay_red()\n        \n            if not red or fallos:  # Si no tiene internet o los errores son nuevos\n                self.red = False\n",
+     "firma": "SyntaxError: expected 'except' or 'finally' block"
+    },
+    {
+     "codigo": "import re\n\ndef mem_mb(texto):\n    m = re.search(r'MemAvailable:\\s+(\\d+)', texto)\n    return int(m.group(1)) // 1024 if m else 0\n\ndef hay_red(host='1.1.1.1', puerto=53, timeout=2):\n    try:\n        s = socket.create_connection((host, puerto), timeout)\n        s.close()\n        return True\n    except Exception:\n        return False\n\ndef modo(ram_mb, red):\n    if ram_mb < 500:\n        return 'minimo'\n    elif not red:\n        return 'local'\n    else:\n        return 'normal'\n\ndef reintentar(f, veces=3):\n    for _ in range(veces):\n        try:\n            return f()\n        except Exception as e: # Catch any exceptions\n            print(e)\n            continue\n    return None\n\n# Define the plan function with a dictionary of possible errors and their corresponding actions.\nplan = {\n    'ram_mb': lambda ram_mb, red: {'modo': modo(ram_mb, red), 'ctx': 1024 if ram_mb < 800 else 2048},\n    'red': lambda host='1.1.1.1', puerto=53, timeout=2: hay_red(host, puerto, timeout),\n    # Add more error cases here\n}\n\n# Implementar.plan(proyecto_dir, destinos): List (origin, destination) pairs from .ultimo_aprobado files.\nimplementar = {\n    '06/14': lambda destino: implementar.plan('05/13', [destino]),\n    '07/28': lambda destino: implementar.plan('06/29', [destino])\n}\n\n# Lo que ya aprendí sobre este tipo de error:\n- The module or object lacks that function. Fix: Define that function with the exact name the step asks for.\n",
+     "firma": "SyntaxError: invalid syntax"
+    },
+    {
+     "codigo": "import socket\n\nimport re\n\ndef mem_mb(texto):\n    m = re.search(r'MemAvailable:\\s+(\\d+)', texto)\n    return int(m.group(1)) // 1024 if m else 0\n\ndef hay_red(host='1.1.1.1', puerto=53, timeout=2):\n    try:\n        s = socket.create_connection((host, puerto), timeout)\n        s.close()\n        return True\n    except Exception:\n        return False\n\ndef modo(ram_mb, red):\n    if ram_mb < 500:\n        return 'minimo'\n    elif not red:\n        return 'local'\n    else:\n        return 'normal'\n\ndef reintentar(f, veces=3):\n    for _ in range(veces):\n        try:\n            return f()\n        except Exception:\n            continue\n    return None\n\n# Real context (adaptarse_solo.py)\n",
+     "firma": "AttributeError: module 'adaptar' has no attribute 'plan"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"{'modo': 'normal', 'ctx': 1024, 'ayuda': True} {'modo': 'local', 'ctx': 2048, 'ayuda': False}\" error=''"
+  }
+ ]
+}

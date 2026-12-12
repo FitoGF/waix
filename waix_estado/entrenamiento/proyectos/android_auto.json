@@ -1,0 +1,133 @@
+{
+ "slug": "android_auto",
+ "urgente": false,
+ "creado": "2026-11-24T12:02:53-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nombre": "Android Auto: Waix útil al manejar",
+ "prioridad": 4.0,
+ "dir": "~/waix/work/proyecto_android_auto",
+ "chat_claves": [
+  "android auto"
+ ],
+ "leccion": "Al manejar: respuestas cortas, por voz y nada que distraiga. Primero entender Android Auto; mostrar Waix en la pantalla del auto es un paso grande que necesita OK de FitoGF.",
+ "pedido": "FitoGF 24/11 07:14: proyecto Android Auto, empezando por lo básico, respuestas cortas y por voz.",
+ "pasos": [
+  {
+   "id": 1,
+   "titulo": "Respuesta corta",
+   "tarea": "Escribe modo_auto.py con respuesta_corta(texto, max_palabras=15)->str: se queda con la primera oración (hasta el primer punto, ! o ?) y la corta a max_palabras palabras.",
+   "archivo": "modo_auto.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from modo_auto import respuesta_corta as r\nok=r('Gire a la derecha. Luego siga recto.')=='Gire a la derecha.' and len(r(' '.join(['uno']*30)).split())==15 and r('')==''\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca tecnología: «Android Auto»",
+    "re.split"
+   ],
+   "contexto": "Escuchar, no leer.",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 25,
+   "firma_n": 0,
+   "firma": "no se guardó: parche: el bloque VIEJO no está tal cual en el archivo (copiar las líneas exactas, con algo más de context",
+   "hist_apr": [
+    {
+     "codigo": "def respuesta_corta(texto, max_palabras=15):\n    if len(texto) <= max_palabras:\n        return texto[:max_palabras]\n    else:\n        return \"No hay punto ni coma en la frase.\"\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def respuesta_corta(texto, max_palabras=15):\n    if len(texto) <= max_palabras:\n        return texto[:max_palabras]\n    else:\n        return \"No hay punto ni coma en la frase.\"\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def respuesta_corta(texto, max_palabras=15):\n    if len(texto) <= max_palabras:\n        return texto[:max_palabras]\n    else:\n        return \"No hay punto ni coma en la frase.\"\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def respuesta_corta(texto, max_palabras=15):\n    if len(texto) <= max_palabras:\n        return texto[:max_palabras]\n    else:\n        return \"No hay punto ni coma en la frase.\"\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def respuesta_corta(texto, max_palabras=15):\n    if len(texto) <= max_palabras:\n        return texto[:max_palabras]\n    else:\n        return \"No hay punto ni coma en la frase.\"\n",
+     "firma": "no se guardó: parche: el bloque VIEJO no está tal cual en el archivo (copiar las líneas exactas, con algo más de contexto)"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "firma_pedida": "FALLA",
+   "pausa_hasta": 0,
+   "pausa_intentos_dia": "2026-11-24",
+   "autopista_bloqueada_por_tope_dia": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Modificar función respuesta_corta para recibir más de una palabra y dejar el último punto.",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Implementar la nueva función en modo_auto.py.",
+     "estado": "pendiente"
+    }
+   ],
+   "reactivado": true
+  },
+  {
+   "id": 2,
+   "titulo": "Seguro al manejar",
+   "tarea": "Escribe seguro_auto.py con es_seguro_en_auto(accion)->bool: True para musica, llamar, navegar, responder_voz; False para video, leer_largo, escribir, foto y cualquier otra.",
+   "archivo": "seguro_auto.py",
+   "fmt": "python",
+   "estado": "ok",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from seguro_auto import es_seguro_en_auto as s\nok=s('musica') and s('navegar') and s('responder_voz') and not s('video') and not s('escribir') and not s('jugar')\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pistas": [
+    "Biblioteca tecnología: «Android Auto»"
+   ],
+   "contexto": "Nada que distraiga.",
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "ImportError: cannot import name 'es_seguro_en_auto' from 'seguro_auto' (~/waix/work/proyecto_android_auto/seguro_auto.py",
+   "hist_apr": [
+    {
+     "codigo": "def es_seguro_en_auto(accion):\n    if accion == \"musica\":\n        return True\n    elif accion == \"llamar\":\n        return False\n    elif accion == \"navegar\":\n        return False\n    elif accion == \"responder_voz\":\n        return False\n    else:\n        return None\n\n# Prueba con varias acciones para ver la salida correcta\nprint(es_seguro_en_auto(\"musica\"))\nprint(es_seguro_en_auto(\"llamar\"))\nprint(es_seguro_en_auto(\"navegar\"))\nprint(es_seguro_en_auto(\"responder_voz\"))\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def seguro_auto(accion):\n    if accion == 'musica':\n        return True, \"Musicalo\"\n    elif accion == 'llamar':\n        return False, \"No lo voy a llamar\"\n    elif accion == 'navegar':\n        return False, \"Nunca doy导游as\"\n    elif accion == 'responder_voz':\n        return False, \"No respondo para voz\"\n    else:\n        return False, \"Acción desconocida\"\n\n# Ejemplo de uso\nprint(seguro_auto('musica'))\n",
+     "firma": "ImportError: cannot import name 'es_seguro_en_auto' from 'seguro_auto' (~/waix/work/proyecto_android_auto/seguro_auto.py)"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  }
+ ],
+ "nota_mentor": "2026-11-24T12:02:53-03:00 creado por grok-bot (mentoría 12 h, pedidos de FitoGF).",
+ "ult_t": 1795600695.6469693,
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "pausa_intentos_dia": "2026-11-24",
+ "aviso_tope_intentos_dia": "2026-11-24",
+ "nota_pausa_intentos": "2026-11-24: 21 intentos; reanuda tras medianoche local.",
+ "completado_t": 1795600749.5741897,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795608183.102742,
+  "nota": "2 pasos vueltos a probar: todos OK"
+ }
+}

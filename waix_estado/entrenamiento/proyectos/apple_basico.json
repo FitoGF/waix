@@ -1,0 +1,153 @@
+{
+ "slug": "apple_basico",
+ "nombre": "Apple: zsh/bash compatible con macOS y Swift básico (revisión local; prueba en Actions)",
+ "prioridad": 1.7000000000000002,
+ "urgente": false,
+ "pedido": "Pedido del usuario 03/11 15:59/16:02: proyectos nuevos para la cola (rotar lenguaje, atacar debilidades, C++/Windows/Apple vía GitHub Actions).",
+ "creado": 1793732736.501958,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1794685678.5615602,
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create portable.sh: POSIX shell compatible with macOS (no GNU-only flags like sed -i without suffix, no readlink -f): prints the number of arguments. Windows/macOS no existen en el Pixel: aquí solo se revisa código portátil; la prueba real corre en GitHub Actions (plataformas/).",
+   "archivo": "portable.sh",
+   "fmt": "bash",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run('sh portable.sh a b c',shell=True,capture_output=True,text=True).stdout.strip())",
+    "esperado": "3"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='' error=",
+   "hist_apr": [
+    {
+     "codigo": "#!/bin/bash\n\n# Create portable.sh: POSIX shell compatible with macOS (no GNU-only flags like sed -i without suffix, no readlink -f): prints the number of arguments.\n# Windows/macOS no existen en el Pixel: aquí solo se revisa código portátil; la prueba real corre en GitHub Actions.\n\nportable() {\n    echo \"Número de argumentos: $1\"\n}\n",
+     "firma": "salida='' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='3' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Create hola.swift (Swift): print(\"hola Apple\"). No imports needed. Windows/macOS no existen en el Pixel: aquí solo se revisa código portátil; la prueba real corre en GitHub Actions (plataformas/).",
+   "archivo": "hola.swift",
+   "fmt": "swift",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "print\\(\\s*\\\"hola Apple\\\"\\s*\\)"
+    ],
+    "no": [
+     "Process\\(|FileManager.*remove"
+    ]
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "ult": "sobra: []; falta: []"
+  },
+  {
+   "id": 3,
+   "tarea": "Create hola_mac.zsh (zsh): print -r -- 'hola Apple'. Then it runs with zsh and swift on macOS in GitHub Actions.",
+   "archivo": "hola_mac.zsh",
+   "fmt": "zsh",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;print(subprocess.run(\"grep -q 'hola Apple' hola_mac.zsh && test -f hola_mac.esperado.txt && echo ok\",shell=True,capture_output=True,text=True).stdout.strip())",
+    "esperado": "ok"
+   },
+   "contexto": "Proyecto de práctica; nunca instales nada ni uses red salvo la prueba nube.",
+   "pistas": [
+    "Primera línea del archivo = código real (no { ni plan JSON). Si el archivo ya es grande, mandá solo parche <<<<<<< VIEJO / ======= / >>>>>>> NUEVO."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 27,
+   "intentos": 395,
+   "firma_n": 0,
+   "firma": null,
+   "hist_apr": [
+    {
+     "codigo": "#!/usr/bin/env zsh\nprint -r -- 'hola Apple'\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "#!/usr/bin/env zsh\nprint -r -- 'hola Apple'\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "#!/usr/bin/env zsh\nprint -r -- 'hola Apple'\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "#!/usr/bin/env zsh\nprint -r -- 'hola Apple'\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "#!/usr/bin/env zsh\nprint -r -- 'hola Apple'\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "mentor cursor-waix-1 20261117214221",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "nube_pistas": 25,
+   "reactivado": true,
+   "autopista_pista": "El error indica que Swift espera un nombre de parámetro sin comillas antes de los dos puntos en la línea 3.",
+   "autopista_ultima": "El error indica que Swift espera un nombre de parámetro sin comillas antes de los dos puntos en la línea 3.",
+   "autopista_activa": false,
+   "autopista_fuente": "autopista nube (qwen/qwen3.8-27b)",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Corregir hola.swift para que no declare funciones inválidas",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Verificar hola_mac.zsh y su ejecución",
+     "estado": "ok"
+    },
+    {
+     "id": 3,
+     "tarea": "Preparar GitHub Actions para macOS",
+     "estado": "ok"
+    },
+    {
+     "id": 4,
+     "tarea": "Integrar y probar el flujo completo",
+     "estado": "ok"
+    }
+   ],
+   "pausa_hasta": 0,
+   "autopista_bloqueada_por_tope_dia": false,
+   "pausa_intentos_dia": false
+  }
+ ],
+ "estado_prev_opt": "activo",
+ "nota_pausa": "2026-11-14T16:47-03:00 OK FitoGF opt: pausado (zombie plan-JSON / muchos intentos); reanudar con tip o a mano",
+ "nota_reactivar": "2026-11-17T11:20-03:00 OK FitoGF (Consejo 11:18): reactivar todos los pausados y pendientes; mentores revisan y aprueban",
+ "nota_mentor": "\n2026-11-17T21:35-03:00 cursor-waix-1: hola_mac.zsh OK; check local",
+ "completado_t": 1795032027.5559733,
+ "nota_cierre": "2026-11-18T17:00-03:00 cursor-waix-1: todos los pasos ok; cerrado a producción para liberar cola (Waix sin elegibles).",
+ "tipo": "entrenamiento",
+ "recategorizado": {
+  "t": 1795616223.5597334,
+  "por": "GROK",
+  "de": "proyecto",
+  "a": "entrenamiento",
+  "motivo": "Ejercicio de aprendizaje sin uso real en la app (regla FitoGF 25/11)."
+ }
+}

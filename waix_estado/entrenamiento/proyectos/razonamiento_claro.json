@@ -1,0 +1,107 @@
+{
+  "slug": "razonamiento_claro",
+  "nombre": "Razonamiento claro: claves sin vacíos, error sintético y resumen real",
+  "prioridad": -9,
+  "urgente": false,
+  "pedido": "Pedido del usuario 04/11 (t648u): optimizar el razonamiento de Waix; desafíos 3 y 4 del diagnóstico.",
+  "creado": 1793822800.0645843,
+  "estado": "archivado",
+  "copiar": [],
+  "destino": [],
+  "saltar": false,
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Create propuesta_claves.py with claves(err, n=2): same as claves() in ~/waix/bin/hormiga.py (Error/Exception names, then texts between single quotes, no repeats, first n), but NEVER return an empty or blank key. If err is not a str, return [].",
+      "archivo": "propuesta_claves.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import propuesta_claves as h\nprint(h.claves(\"local: salida='' error=''\"),h.claves(\"NameError: name 'x' is not defined\"),h.claves(''),h.claves(None))",
+        "esperado": "[] ['NameError', 'x'] [] []"
+      },
+      "pistas": [
+        "Busca en tu diccionario: «filtrar vacíos».",
+        "Mira claves() en ~/waix/bin/hormiga.py: las comillas vacías '' dan la clave ''.",
+        "Antes de agregar, comprueba m.strip()."
+      ],
+      "contexto": "Proyecto razonamiento_claro: Waix mejora su propia búsqueda y su resumen de sesión. Escribe SOLO el archivo de propuesta; no edites hormiga.py ni proyectos.py (el mentor integra con OK del usuario). Nunca uses red ni instales nada.",
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "firma_n": 1,
+      "firma": "salida='[] [] [] []' error=",
+      "hist_apr": [
+        {
+          "codigo": "# Propuesta_claves.py\n\ndef claves(err, n=2):\n    if err is not str:\n        return []\n    \n    # Return a list of keys based on the error message and number of errors\n    \n    return [err] * n  # Example: If there are two errors, return ['Error1', 'Error2']\n",
+          "firma": "salida='[] [] [] []' error="
+        }
+      ],
+      "ult": "[nube qwen/qwen3.8-27b] salida=\"[] ['NameError', 'x'] [] []\" error=''"
+    },
+    {
+      "id": 2,
+      "tarea": "Create propuesta_busqueda.py with texto_busqueda(err, det, esperado, sintetico): if err.strip() is not empty return err. Otherwise read the output from det, written as salida='...' or salida=\"...\" (both quote styles), and return sintetico(salida, esperado). If det has no salida, return det.",
+      "archivo": "propuesta_busqueda.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import propuesta_busqueda as b\ns=lambda o,e:'S:'+o+'|'+e\nprint(b.texto_busqueda('',\"local: salida='' error=''\",'hola',s),b.texto_busqueda(\"KeyError: 'a'\",'x','h',s),b.texto_busqueda('','salida=\"abc\" error=\"\"','hola',s))",
+        "esperado": "S:|hola KeyError: 'a' S:abc|hola"
+      },
+      "pistas": [
+        "Busca en tu diccionario: «regex comillas».",
+        "En proyectos.py la búsqueda usa salida=\"(.*?)\", pero det escribe salida='' con comilla simple: por eso _sintetico nunca se usa.",
+        "re.search(r\"salida=(['\\\"])(.*?)\\1 error=\", det, re.S)"
+      ],
+      "contexto": "Proyecto razonamiento_claro: Waix mejora su propia búsqueda y su resumen de sesión. Escribe SOLO el archivo de propuesta; no edites hormiga.py ni proyectos.py (el mentor integra con OK del usuario). Nunca uses red ni instales nada.",
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "firma_n": 1,
+      "firma": "SyntaxError: unterminated string literal (detected at line N)",
+      "hist_apr": [
+        {
+          "codigo": "# Step 2/3: Create propuesta_busqueda.py with texto_busqueda(err, det, esperado, sintetico): if err.strip() is not empty return err. Otherwise read the output from det, written as salida='...' or salida=\"...\" (both quote styles), and return sintetico(salida, esperado). If det has no salida, return det.\n\n# Project 'razonamiento_claro' - request: Pedido del usuario 04/11 (t648u): optimizar el razonamiento de Waix; desafíos 3 y 4 del diagnóstico.\nReal context:\nProyecto razonamiento_claro - Waix mejora su propia búsqueda y resumen de sesión. Escribe solo propuesta.\n\nMICRO STEPS (one function at a time, in order):\n1. Create propuesta_busqueda\n2. py with texto_busqueda(err, det, esperado, sintetico): if err.strip() is not empty return err.\n3. strip() is not empty return err\n4. Otherwise read the output from det, written as salida='...\n5. ' or salida=\"...\" (both quote styles),\n6. return sintetico(salida, esperado)\n7. If det has no salida, return det\n\n# Propuesta_busqueda.py\n",
+          "firma": "SyntaxError: unterminated string literal (detected at line N)"
+        }
+      ],
+      "ult": "[nube qwen/qwen3.8-27b] salida=\"S:|hola KeyError: 'a' S:abc|hola\" error=''"
+    },
+    {
+      "id": 3,
+      "tarea": "Create propuesta_resultado.py with cerrar(d, t0, fuentes) -> dict: return a COPY of d (do not change d) with 's' = seconds since t0 rounded to 1 decimal (time.time() - t0) and 'intentos' = list(fuentes), one item per model call (e.g. 'local', 'local2', 'nube').",
+      "archivo": "propuesta_resultado.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import time,propuesta_resultado as r\nd=dict(ok=False,s=0,intentos=[])\nx=r.cerrar(d,time.time()-3.2,['local','local2','nube'])\nprint(x['s']>=3,x['s']<5,x['intentos'],d['intentos'],x['ok'])",
+        "esperado": "True True ['local', 'local2', 'nube'] [] False"
+      },
+      "pistas": [
+        "Busca en tu diccionario: «duración» y «copia dict».",
+        "intento() en proyectos.py devuelve s=0 e intentos=[] fijos: por eso la sesión dice 0s, 0 intento/s.",
+        "x = dict(d); x['s'] = round(time.time() - t0, 1)"
+      ],
+      "contexto": "Proyecto razonamiento_claro: Waix mejora su propia búsqueda y su resumen de sesión. Escribe SOLO el archivo de propuesta; no edites hormiga.py ni proyectos.py (el mentor integra con OK del usuario). Nunca uses red ni instales nada.",
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "firma_n": 1,
+      "firma": "el archivo quedó vacío o no existe",
+      "hist_apr": [
+        {
+          "codigo": "\n",
+          "firma": "el archivo quedó vacío o no existe"
+        }
+      ],
+      "ult": "[nube qwen/qwen3.8-27b] salida=\"True True ['local', 'local2', 'nube'] [] False\" error=''"
+    }
+  ],
+  "ult_t": 1793823842.0454323,
+  "completado_t": 1794279259.2062073,
+  "nota_mentor": "09/11 23:5x: cerrado por el mentor: todos los pasos pasaron su checker y no tiene archivos que integrar (antes quedaba en «propuesto» y se mostraba como pendiente).\n[2026-11-18T09:02-03:00 cursor-waix-1] archivado por redundancia (OK FitoGF «Si, reducir redundancia»). Solapa con razonamiento (ambos en producción y completos). Bak: proyectos_redundancia_202611180902/razonamiento_claro.json"
+}

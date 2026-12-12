@@ -1,0 +1,17 @@
+{
+  "nombre": "palabra_mas_larga",
+  "lenguaje": "python",
+  "descripcion": "Encuentra la palabra más larga en un texto y la guarda en una variable",
+  "plantilla": "{{var}} = max({{texto}}.split(), key=len)",
+  "parametros": {
+    "var": {"tipo": "codigo", "defecto": "r"},
+    "texto": {"tipo": "codigo", "defecto": "texto"}
+  },
+  "palabras": ["palabra", "larga", "maximo", "texto"],
+  "prueba": {
+    "antes": "texto = 'hola waix programa con bloques la hormiga piensa'",
+    "params": {"var": "r", "texto": "texto"},
+    "despues": "print(r)",
+    "esperado": "programa"
+  }
+}

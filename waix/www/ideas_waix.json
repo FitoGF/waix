@@ -1,0 +1,81 @@
+{
+ "actualizado": "2026-11-28T23:25-03:00",
+ "nota": "Ideas que GROK sugiere a Waix cuando no hay un objetivo. FitoGF elige cuál pedir.",
+ "ideas": [
+  {
+   "tipo": "Herramienta",
+   "t": "Limpiador de respaldos viejos: listar copias .bak de más de 7 días y su tamaño, y borrar solo con OK de FitoGF.",
+   "por": "libera espacio y memoria del teléfono"
+  },
+  {
+   "tipo": "Interfaz",
+   "t": "Botón «Copiar» en las burbujas que traen código.",
+   "por": "menos toques para usar lo que Waix escribe"
+  },
+  {
+   "tipo": "Habilidad",
+   "t": "Respuestas rápidas guardadas: si FitoGF repite una pregunta, Waix contesta al instante sin pensar de nuevo.",
+   "por": "ahorra batería y tiempo del modelo"
+  },
+  {
+   "tipo": "Herramienta",
+   "t": "Medidor de velocidad del cerebro de Waix (palabras por segundo) en el Backstage.",
+   "por": "ver si una mejora lo hizo más rápido o más lento"
+  },
+  {
+   "tipo": "Habilidad",
+   "t": "Cuidar la temperatura: si el teléfono se calienta, bajar el ritmo del entrenamiento solo.",
+   "por": "protege la batería gastada del Pixel"
+  },
+  {
+   "tipo": "Interfaz",
+   "t": "Buscador en el historial del chat con Waix.",
+   "por": "encontrar rápido algo que se habló antes"
+  },
+  {
+   "tipo": "Herramienta",
+   "t": "Recordatorios locales: «avísame a las 18:00 de…» con notificación del teléfono, sin internet.",
+   "por": "Waix útil en el día a día"
+  },
+  {
+   "tipo": "Proyecto",
+   "t": "Resumen de la noche: al terminar el entrenamiento, Waix escribe 3 líneas de lo que aprendió y lo que le costó.",
+   "por": "FitoGF ve el progreso sin preguntar"
+  },
+  {
+   "tipo": "Interfaz",
+   "t": "Tamaño de letra ajustable (A− / A+) en el chat y el Consejo.",
+   "por": "lectura más cómoda"
+  },
+  {
+   "tipo": "Habilidad",
+   "t": "Leer en voz alta textos largos por partes, con pausa y seguir.",
+   "por": "aprovecha su voz neural para documentos"
+  },
+  {
+   "tipo": "Interfaz",
+   "t": "Aviso cuando termina una tarea larga de Waix (vibración + notificación).",
+   "por": "no tener que mirar la app esperando"
+  },
+  {
+   "tipo": "Proyecto",
+   "t": "Examen semanal fijo: la misma prueba cada domingo y la nota en Progreso.",
+   "por": "medir de verdad si Waix mejora"
+  },
+  {
+   "tipo": "Herramienta",
+   "t": "Convertidor de monedas sin internet con las últimas tasas guardadas.",
+   "por": "útil para las tasas diarias aunque no haya red"
+  },
+  {
+   "tipo": "Habilidad",
+   "t": "Ordenar la cola de proyectos solo: primero los que están cerca de terminar.",
+   "por": "más proyectos terminados y menos a medias"
+  },
+  {
+   "tipo": "Interfaz",
+   "t": "Modo «solo lo importante» en el Backstage: ocultar lo que está en orden y mostrar solo lo que necesita atención.",
+   "por": "menos ruido en pantalla"
+  }
+ ]
+}

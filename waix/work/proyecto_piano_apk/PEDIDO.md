@@ -1,0 +1,1 @@
+Cuando dibujo_por_etapas esté en producción (ya lo está): hacer un 🎹 teclado piano como aplicación Android EXTERNA a Waix (no meterlo en com.waix.body / ~/waix/apk-src). applicationId/paquete distinto (com.waix.piano). Compilar .apk. No instalar en el teléfono sin OK de FitoGF.

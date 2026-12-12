@@ -1,0 +1,132 @@
+[
+ {
+  "name": "verificar sintaxis",
+  "module": "buenas_practicas_bash",
+  "args": "antes de ejecutar un script",
+  "does": "Comprobar con bash -n script.sh (no lo ejecuta, solo revisa). Empezar el script con #!/data/data/com.termux/files/usr/bin/bash o #!/usr/bin/env bash.",
+  "example": "bash -n arreglo.sh && echo OK",
+  "keywords": [
+   "sintaxis",
+   "bash -n",
+   "verificar",
+   "shebang",
+   "script"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "comillas en variables",
+  "module": "buenas_practicas_bash",
+  "args": "usar variables",
+  "does": "Poner siempre comillas dobles: \"$archivo\". Sin comillas, un nombre con espacios se rompe. Sin espacios alrededor del = al asignar.",
+  "example": "nombre=\"mi archivo.txt\"; cat \"$nombre\"",
+  "keywords": [
+   "comillas",
+   "variable",
+   "espacios",
+   "asignar",
+   "$"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "cortar si falla",
+  "module": "buenas_practicas_bash",
+  "args": "scripts de varios pasos",
+  "does": "Usar set -e (o &&) para que el script se detenga si un paso falla, en vez de seguir y empeorar el problema.",
+  "example": "cp a a.bak && sed -i 's/x/y/' a",
+  "keywords": [
+   "set -e",
+   "&&",
+   "fallo",
+   "detener"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "mayúsculas y nombres",
+  "module": "buenas_practicas_bash",
+  "args": "comandos",
+  "does": "Los comandos y rutas distinguen mayúsculas: Ls no existe, ls sí. 'command not found' = comando mal escrito o no instalado.",
+  "example": "ls ~/waix",
+  "keywords": [
+   "mayusculas",
+   "command not found",
+   "ls",
+   "comando"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "nunca borrar sin OK",
+  "module": "buenas_practicas_bash",
+  "args": "rm, kill",
+  "does": "No usar rm, pkill -f ni pgrep -f. Matar procesos solo por PID exacto. Antes de editar, copia .bak. Borrar o instalar necesita OK de FitoGF.",
+  "example": "cp canal.md canal.md.bak && echo '...' >> canal.md",
+  "keywords": [
+   "rm",
+   "borrar",
+   "kill",
+   "pkill",
+   "bak",
+   "seguridad"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "añadir sin reescribir",
+  "module": "buenas_practicas_bash",
+  "args": "agregar texto a un archivo",
+  "does": "Para agregar al final usar >> (dos signos). Un solo > borra todo lo anterior.",
+  "example": "echo 'nueva linea' >> notas.txt",
+  "keywords": [
+   ">>",
+   "agregar",
+   "reescribir",
+   "redireccion"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "if con corchetes",
+  "module": "buenas_practicas_bash",
+  "args": "condiciones",
+  "does": "Dejar espacios dentro de los corchetes: [ -f \"$a\" ], no [-f $a]. Cerrar if con fi, for/while con done.",
+  "example": "if [ -f \"$a\" ]; then echo si; fi",
+  "keywords": [
+   "if",
+   "corchetes",
+   "fi",
+   "done",
+   "condicion"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "shebang Termux",
+  "module": "buenas_practicas_bash",
+  "args": "primera línea",
+  "does": "Primera línea: #!/data/data/com.termux/files/usr/bin/bash (o #!/usr/bin/env bash). Después bash -n script.sh.",
+  "example": "#!/data/data/com.termux/files/usr/bin/bash\nset -e",
+  "keywords": [
+   "shebang",
+   "termux",
+   "bash",
+   "script"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026"
+ },
+ {
+  "name": "archivo con líneas",
+  "module": "buenas_practicas_bash",
+  "args": "crear y contar",
+  "does": "Para un archivo con una palabra por línea use printf '%s\\n' a b c > f.txt; para contar, wc -l < f.txt (solo el número).",
+  "example": "printf '%s\\n' a b c > f.txt; wc -l < f.txt",
+  "keywords": [
+   "líneas",
+   "wc",
+   "printf"
+  ],
+  "probado": "pixel 17/11"
+ }
+]

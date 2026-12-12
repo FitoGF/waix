@@ -1,0 +1,59 @@
+{
+ "slug": "practica_entregar_html",
+ "nombre": "Práctica: entregar el archivo HTML, no un plan",
+ "prioridad": 1.25,
+ "urgente": false,
+ "pedido": "Ejercicio corto del mentor (OK FitoGF 15/11 09:16): practicar entregar el contenido real de un archivo HTML (que empiece con <) en vez de un plan en JSON.",
+ "creado": 1794745417.93931,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1794745860.793428,
+ "nota_mentor": "2026-11-15T09:23-03:00 Ejercicio corto previo a reanudar cuenta_existente paso 4.",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe pagina.html: una página HTML mínima. El archivo debe empezar con < (por ejemplo <!DOCTYPE html> o <html>), incluir un <h1>Hola</h1> y no ser un plan ni un objeto JSON. Entrega el contenido real del archivo, no una lista de pasos ni un JSON con claves como tarea o plan.",
+   "archivo": "pagina.html",
+   "fmt": "html",
+   "check": {
+    "tipo": "regex",
+    "si": [
+     "^\\s*<",
+     "<h1>\\s*Hola\\s*</h1>",
+     "(?i)html"
+    ],
+    "no": [
+     "^\\s*[\\{\\[]"
+    ]
+   },
+   "contexto": "Ejercicio corto del mentor (OK FitoGF 15/11 09:16), para practicar el mismo fallo de cuenta_existente paso 4. Trabajá solo en el directorio de este proyecto. Hay que entregar el contenido real del archivo, no un plan.",
+   "pistas": [
+    "La primera línea del archivo que entregue, ¿empieza con < o con {?",
+    "No entregue un plan con claves como pasos o tarea: entregue el HTML completo.",
+    "El archivo tiene que empezar con <!DOCTYPE html> o <html> y contener <h1>Hola</h1>."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "resumen": "pagina.html empieza con < y tiene un h1 Hola",
+   "meta": "pagina.html empieza con < y tiene un h1 Hola",
+   "firma_n": 1,
+   "firma": "sobra: []; falta: ['(?i)html']",
+   "hist_apr": [
+    {
+     "codigo": "<template>\n  <div class=\"container\">\n    <h1>Hola</h1>\n  </div>\n</template>\n",
+     "firma": "sobra: []; falta: ['(?i)html']"
+    }
+   ],
+   "ult": "sobra: []; falta: []"
+  }
+ ],
+ "completado_t": 1794745886.295799,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

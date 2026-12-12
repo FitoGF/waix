@@ -1,0 +1,41 @@
+{
+ "titulo": "Práctica: manifest Android sin package (AGP 8)",
+ "estado": "produccion",
+ "pausa": false,
+ "prioridad": 1.2,
+ "motivo_practica": "piano_apk_10 ≥3 ayudas hoy: package inválido en AndroidManifest",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Reescriba AndroidManifest.xml sin atributo package. Deje una activity com.waix.piano.PianoActivity exported=true con intent-filter android.intent.action.MAIN y android.intent.category.LAUNCHER. El namespace vive en build.gradle, no en el manifest.",
+   "archivo": "AndroidManifest.xml",
+   "fmt": "xml",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from pathlib import Path\np=Path('AndroidManifest.xml').read_text(encoding='utf-8',errors='replace')\nok=('package=' not in p) and ('com.waix.piano.PianoActivity' in p) and ('android.intent.action.MAIN' in p) and ('android.intent.category.LAUNCHER' in p)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    package=\".activity.LAUNCHER\">\n\n  <application>\n    <activity android:name=\".LAUNCHER\"/>\n  </application>\n</manifest>\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''"
+  }
+ ],
+ "slug": "practica_android_manifest_agp8",
+ "nombre": "Práctica: manifest Android sin package (AGP 8)",
+ "pedido": "Práctica corta: escribir un AndroidManifest.xml válido para AGP 8 (sin atributo package; el namespace va en build.gradle), con la activity del piano como lanzador.",
+ "saltar": false,
+ "ult_t": 1795446093.3331335,
+ "completado_t": 1795446211.044591,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar"
+}

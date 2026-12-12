@@ -1,0 +1,202 @@
+{
+  "slug": "cola_cerca_terminar",
+  "nombre": "Cola: primero los cerca de terminar",
+  "urgente": false,
+  "creado": "2026-11-29T07:52:12-03:00",
+  "estado": "produccion",
+  "copiar": [],
+  "destino": [],
+  "saltar": false,
+  "prioridad": 1.5,
+  "dir": "~/waix/work/proyecto_cola_cerca_terminar",
+  "chat_claves": [
+    "cerca de terminar",
+    "ordenar cola",
+    "cola proyectos",
+    "habilidad cola"
+  ],
+  "leccion": "Para no dejar proyectos a medio cerrar: mido cuánto falta (ok/total) y atiendo primero lo que ya está casi listo.",
+  "pedido": "FitoGF 29/11 07:49 (Para COMPOSER): Quiero que Waix haga esto (Habilidad): Ordenar la cola de proyectos solo: primero los que están cerca de terminar.",
+  "nota_mentor": "2026-11-29T07:52:12-03:00 COMPOSER (profesor): 4 pasos chicos (avance→cerca→ordenar→elegir). Sin tocar UI (grok-bot). Integrar a elegibles() cuando Waix lo tenga OK.\n2026-11-29T08:11:45-03:00 COMPOSER: arreglé check paso2 (2/3≠cerca; ahora 3/4).\n2026-11-29T08:21:39-03:00 COMPOSER: integrado en elegibles() (sort por -fraccion, pend, prioridad, ult_t, slug). bak=proyectos.py.bak-cola-cerca-2026-11-29T0821",
+  "pausa": false,
+  "detenido_manual": false,
+  "pausa_hasta": 0,
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Escribe avance.py con fraccion(pasos)->float: pasos es una lista de dicts con clave 'estado'. Devolvé (cantidad con estado 'ok') / (total). Si la lista está vacía, devolvé 0.0.",
+      "archivo": "avance.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from avance import fraccion as f\nok=(f([{'estado':'ok'},{'estado':'pendiente'},{'estado':'ok'}])==2/3 and f([])==0.0 and f([{'estado':'pendiente'}])==0.0 and f([{'estado':'ok'}])==1.0)\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Pedido FitoGF 29/11 07:49: habilidad para ordenar la cola de proyectos poniendo primero los que están cerca de terminar. Todo local, sin UI.",
+      "pistas": [
+        "Contá los 'ok' y dividí por len(pasos).",
+        "Vacío → 0.0 (no dividas por cero).",
+        "Usá float."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 2,
+      "mochila_hecha": "2026-11-29 07:55",
+      "mochila_palabras": "python, avance, listas",
+      "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA secretos: Nunca revelo ni leo claves: ni la bóveda, ni tokens, ni credenciales de rclone, ni ~/.waix/ayuda_enlace.txt. Tampoco las subo a git.\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+      "firma_n": 2,
+      "firma": "TypeError: 'Fraction' object is not iterable",
+      "hist_apr": [
+        {
+          "codigo": "# avance.py con fraccion(pasos)->float: pasos es una lista de dicts con clave 'estado'. Devolvé (cantidad con estado 'ok') / (total). Si la lista está vacía, devolvo 0.0.\n\nfrom fractions import Fraction\n\ndef avance(fraccion):\n    if not fraccion:\n        return 0.0\n    cantidad_con_estado_ok = len([x for x in fraccion if str(x).strip() == 'OK'])\n    total = len(fraccion)\n    return (cantidad_con_estado_ok / total) if total > 0 else 0.0\n\n# Test cases\nprint(avance(Fraction(1,2))) # Should be 0.5\nprint(avance(Fraction('3',4))) # Should be 0.75\n",
+          "firma": "TypeError: 'Fraction' object is not iterable"
+        },
+        {
+          "codigo": "# avance.py con fraccion(pasos)->float: pasos es una lista de dicts con clave 'estado'. Devolvé (cantidad_con_estado_ok) / (total). Si la lista está vacía, devolvi 0.0.\n\nfrom fractions import Fraction\n\ndef avance(fraccion):\n    if not fraccion:\n        return 0.0\n    cantidad_con_estado_ok = len([x for x in fraccion if str(x).strip() == 'OK'])\n    total = len(fraccion)\n    return (cantidad_con_estado_ok / total) if total > 0 else 0.0\n\n# Test cases\nprint(avance(Fraction(1,2))) # Should be 0.5\nprint(avance(Fraction('3',4))) # Should be 0.75\n",
+          "firma": "TypeError: 'Fraction' object is not iterable"
+        }
+      ],
+      "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+      "tope_n": 0,
+      "tope_clave": "TypeError",
+      "micro_on": false
+    },
+    {
+      "id": 2,
+      "tarea": "Escribe cerca.py con esta_cerca(pasos, umbral=0.7)->bool: True si fraccion(pasos) >= umbral. Importá fraccion desde avance.",
+      "archivo": "cerca.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from cerca import esta_cerca as c\nok=(c([{'estado':'ok'},{'estado':'ok'},{'estado':'ok'},{'estado':'pendiente'}]) is True and c([{'estado':'ok'},{'estado':'pendiente'},{'estado':'pendiente'},{'estado':'pendiente'}], 0.5) is False and c([], 0.1) is False)\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Pedido FitoGF 29/11 07:49: habilidad para ordenar la cola de proyectos poniendo primero los que están cerca de terminar. Todo local, sin UI.",
+      "pistas": [
+        "from avance import fraccion",
+        "Compará con >= umbral.",
+        "Lista vacía → False con umbral>0."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 3,
+      "intentos": 13,
+      "mochila_hecha": "2026-11-29 08:03",
+      "mochila_palabras": "python,diccionario,jugadores",
+      "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+      "firma_n": 1,
+      "firma": "falta esta_cerca en cerca.py; tu archivo define: ['guardar_archivo', 'existe_archivo']; escribe def esta_cerca( arriba d",
+      "hist_apr": [
+        {
+          "codigo": "# cerca.py con esta_cerca(pasos, umbral=0.7)->bool: True si fraccion(pasos) >= umbral.\n\nimport os\n\ndef guardar_archivo(texto):\n    with open('salida.txt', 'w', encoding='utf-8') as _f:\n        _f.write(texto)\n\ndef existe_archivo():\n    return os.path.isfile('datos.txt')\n\nif existe_archivo():\n    guardar_archivo(open('datos.txt').read())\n",
+          "firma": "falta esta_cerca en cerca.py; tu archivo define: ['guardar_archivo', 'existe_archivo']; escribe def esta_cerca( arriba del todo, sin clase ni self"
+        }
+      ],
+      "ult": "",
+      "tope_n": 0,
+      "tope_clave": "",
+      "micro_on": false,
+      "micro_sig": "esta_cerca",
+      "micro_hechas": [
+        "esta_cerca"
+      ],
+      "micro_vuelta": 11,
+      "pausa_hasta": 0,
+      "tope_ultimo": "2026-11-29 08:08"
+    },
+    {
+      "id": 3,
+      "tarea": "Escribe ordenar.py con ordenar_cola(proyectos)->list[str]: cada proyecto es {'slug':str,'pasos':list}. Devolvé los slugs ordenados: primero mayor fraccion(pasos); si empatan, menos pasos pendientes ('pendiente'); si empatan, slug alfabético. Importá fraccion desde avance.",
+      "archivo": "ordenar.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from ordenar import ordenar_cola as o\nA={'slug':'a','pasos':[{'estado':'ok'},{'estado':'ok'},{'estado':'pendiente'}]}\nB={'slug':'b','pasos':[{'estado':'ok'},{'estado':'pendiente'},{'estado':'pendiente'},{'estado':'pendiente'}]}\nC={'slug':'c','pasos':[{'estado':'ok'},{'estado':'ok'},{'estado':'ok'}]}\nD={'slug':'d','pasos':[{'estado':'ok'},{'estado':'ok'},{'estado':'pendiente'}]}\nok=(o([B,A,C])==['c','a','b'] and o([D,A])==['a','d'] and o([])==[])\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Pedido FitoGF 29/11 07:49: habilidad para ordenar la cola de proyectos poniendo primero los que están cerca de terminar. Todo local, sin UI.",
+      "pistas": [
+        "Clave de orden: (-fraccion, n_pendientes, slug).",
+        "n_pendientes = cuántos estado=='pendiente'.",
+        "sorted(..., key=...)."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "mochila_hecha": "2026-11-29 08:12",
+      "mochila_palabras": "python,jdic,collections",
+      "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+      "firma_n": 1,
+      "firma": "KeyError: 'slug",
+      "hist_apr": [
+        {
+          "codigo": "def ordenar(proyectos):\n    proyectos.sort(key=lambda x: len(x['pasos']) if 'pasos' in x else 0)\n    return [x['slug'] for x in proyectos]\n\n# Test cases:\nprint(ordenar([{'b':'leer','ruta':'a.txt'}, {'b':'anadir','ruta':'b.txt'}]))\n",
+          "firma": "KeyError: 'slug"
+        }
+      ],
+      "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+      "tope_n": 0,
+      "micro_on": false
+    },
+    {
+      "id": 4,
+      "tarea": "Escribe elegir.py con elegir_siguiente(proyectos)->str|None: de los que tienen al menos un paso 'pendiente', elegí el slug según ordenar_cola; si ninguno tiene pendiente, None. Reutilizá ordenar_cola.",
+      "archivo": "elegir.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from elegir import elegir_siguiente as e\nA={'slug':'a','pasos':[{'estado':'ok'},{'estado':'pendiente'}]}\nB={'slug':'b','pasos':[{'estado':'ok'},{'estado':'ok'},{'estado':'pendiente'}]}\nC={'slug':'c','pasos':[{'estado':'ok'},{'estado':'ok'}]}\nok=(e([A,B,C])=='b' and e([C]) is None and e([]) is None)\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Pedido FitoGF 29/11 07:49: habilidad para ordenar la cola de proyectos poniendo primero los que están cerca de terminar. Todo local, sin UI.",
+      "pistas": [
+        "Filtrá los que tienen algún 'pendiente'.",
+        "Pasá ese subconjunto a ordenar_cola.",
+        "Devolvé el primero o None."
+      ],
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 3,
+      "mochila_hecha": "2026-11-29 08:13",
+      "mochila_palabras": "proyectos, lista, diccionario",
+      "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal",
+      "firma_n": 1,
+      "firma": "falta elegir_siguiente en elegir.py; tu archivo define: ['guardar_archivo', 'ordenar_lista']; escribe def elegir_siguien",
+      "hist_apr": [
+        {
+          "codigo": "import os\n\ndef guardar_archivo(texto):\n    with open('salida.txt', 'w', encoding='utf-8') as _f:\n        _f.write(texto)\n\ndef ordenar_lista(datos):\n    # Guarda el primer archivo en la lista y lo vuelve a abrir si se rompe\n    if os.path.isfile(os.path.join('copia_cerca_terminar', datos[0])):\n        with open(os.path.join('copia_cerca_terminar', datos[0]), 'r') as _f:\n            return list(_f)\n    else:\n        return []\n\n# Ejemplo de uso: guardar_archivo('primero')\n",
+          "firma": "falta elegir_siguiente en elegir.py; tu archivo define: ['guardar_archivo', 'ordenar_lista']; escribe def elegir_siguiente( arriba del todo, sin clase ni self"
+        }
+      ],
+      "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+      "tope_n": 0,
+      "tope_clave": "AttributeError",
+      "micro_on": false,
+      "micro_sig": "elegir_siguiente",
+      "micro_hechas": [
+        "elegir_siguiente"
+      ],
+      "micro_vuelta": 1
+    }
+  ],
+  "mentor": "cursor-waix-1",
+  "ult_t": 1795950941.045904,
+  "completado_t": 1795950963.704291,
+  "nota_cierre": "todos los pasos ok; sin destino que integrar",
+  "revision_pendiente": false,
+  "mentor_revisado": {
+    "ok": true,
+    "por": "revision_auto",
+    "t": 1795951083.9680958,
+    "nota": "4 pasos vueltos a probar: todos OK"
+  },
+  "sin_uso": {
+    "t": 1795951083.9743283,
+    "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+  },
+  "integrado_elegibles": true,
+  "integrado_en": "2026-11-29T08:21:39-03:00"
+}

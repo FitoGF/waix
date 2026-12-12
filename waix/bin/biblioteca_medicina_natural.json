@@ -1,0 +1,186 @@
+[
+ {
+  "name": "aviso de medicina natural",
+  "module": "medicina_natural",
+  "args": "límite",
+  "does": "Natural no siempre es seguro. Muchas plantas tienen evidencia científica limitada y pueden mezclarse mal con medicamentos. No reemplaza a un médico; avisar siempre al médico o farmacéutico qué se toma.",
+  "example": "«Natural no significa sin riesgo; consulte a su médico.»",
+  "keywords": [
+   "natural",
+   "plantas",
+   "hierbas",
+   "infusion",
+   "fitoterapia"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "manzanilla",
+  "module": "medicina_natural",
+  "args": "digestión y calma",
+  "does": "La infusión de manzanilla se usa para molestias de estómago leves y para relajarse. Evidencia limitada pero es segura para la mayoría; puede dar alergia en quien es alérgico a margaritas.",
+  "example": "«Un té de manzanilla después de comer.»",
+  "keywords": [
+   "manzanilla",
+   "camomila",
+   "digestion",
+   "estomago",
+   "calma",
+   "relajar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "jengibre",
+  "module": "medicina_natural",
+  "args": "náuseas",
+  "does": "El jengibre tiene evidencia moderada para aliviar náuseas leves (mareo, embarazo con aval médico). En exceso irrita el estómago y puede sumar efecto a los anticoagulantes.",
+  "example": "«Jengibre para el mareo leve.»",
+  "keywords": [
+   "jengibre",
+   "gengibre",
+   "nauseas",
+   "mareo",
+   "vomito"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "miel",
+  "module": "medicina_natural",
+  "args": "tos",
+  "does": "La miel puede calmar la tos leve en adultos y niños mayores de 1 año (evidencia moderada). Nunca dar miel a bebés menores de 1 año por riesgo de botulismo.",
+  "example": "«Nada de miel antes del año.»",
+  "keywords": [
+   "miel",
+   "mel",
+   "tos",
+   "garganta",
+   "bebe"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "menta",
+  "module": "medicina_natural",
+  "args": "digestión",
+  "does": "El aceite de menta tiene alguna evidencia para el colon irritable. El té de menta puede empeorar la acidez o el reflujo.",
+  "example": "«Con reflujo, mejor evitar la menta.»",
+  "keywords": [
+   "menta",
+   "hortela",
+   "colon",
+   "reflujo",
+   "digestion"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "valeriana",
+  "module": "medicina_natural",
+  "args": "sueño",
+  "does": "La valeriana se usa para dormir o calmar nervios; la evidencia es limitada y mixta. Puede dar somnolencia y no se mezcla con alcohol ni con calmantes.",
+  "example": "«Evidencia limitada; no la mezcle con calmantes.»",
+  "keywords": [
+   "valeriana",
+   "dormir",
+   "insomnio",
+   "nervios",
+   "ansiedad",
+   "sueno"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "cúrcuma",
+  "module": "medicina_natural",
+  "args": "inflamación",
+  "does": "La cúrcuma se estudia como antiinflamatoria, pero la evidencia en personas es limitada. En suplementos concentrados puede interferir con anticoagulantes y con problemas de vesícula.",
+  "example": "«Como condimento está bien; los suplementos, consultar.»",
+  "keywords": [
+   "curcuma",
+   "acafrao",
+   "inflamacion",
+   "antiinflamatorio"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "ajo",
+  "module": "medicina_natural",
+  "args": "corazón",
+  "does": "El ajo puede bajar un poco la presión y el colesterol (efecto pequeño). En suplementos aumenta el riesgo de sangrado con anticoagulantes o antes de una cirugía.",
+  "example": "«Efecto pequeño; no reemplaza el remedio de la presión.»",
+  "keywords": [
+   "ajo",
+   "alho",
+   "presion",
+   "colesterol",
+   "corazon"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "aloe vera",
+  "module": "medicina_natural",
+  "args": "piel",
+  "does": "El gel de aloe vera se usa sobre quemaduras leves de sol y piel irritada, con evidencia limitada. Tomarlo por boca puede causar diarrea y no se recomienda.",
+  "example": "«Solo sobre la piel, no tomarlo.»",
+  "keywords": [
+   "aloe",
+   "sabila",
+   "babosa",
+   "quemadura",
+   "piel",
+   "sol"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "eucalipto",
+  "module": "medicina_natural",
+  "args": "vapor",
+  "does": "Inhalar vapor con eucalipto puede aliviar la nariz tapada por un rato. El aceite esencial es tóxico si se traga y no se usa en niños pequeños.",
+  "example": "«Solo vapor; el aceite no se traga.»",
+  "keywords": [
+   "eucalipto",
+   "vapor",
+   "nariz",
+   "congestion",
+   "resfrio",
+   "inhalar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "hierba de San Juan",
+  "module": "medicina_natural",
+  "args": "interacciones",
+  "does": "La hierba de San Juan (hipérico) tiene interacciones peligrosas: corta el efecto de anticonceptivos, antidepresivos y otros medicamentos. No tomarla sin consultar.",
+  "example": "«Ojo: anula varios medicamentos.»",
+  "keywords": [
+   "hiperico",
+   "san juan",
+   "depresion",
+   "anticonceptivo",
+   "interaccion"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "plantas y medicamentos",
+  "module": "medicina_natural",
+  "args": "precaución",
+  "does": "Las plantas pueden sumar o restar efecto a los medicamentos. Si se toma un tratamiento, se está embarazada o se va a operar, consultar antes de usar cualquier planta o suplemento.",
+  "example": "«Avise al médico qué plantas toma.»",
+  "keywords": [
+   "planta",
+   "suplemento",
+   "interaccion",
+   "tratamiento",
+   "cirugia",
+   "embarazo"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ }
+]

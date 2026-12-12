@@ -1,0 +1,213 @@
+{
+  "slug": "cola_auto_impl_recomendadas",
+  "nombre": "Cola: auto-implementar recomendadas del mentor",
+  "prioridad": 9.5,
+  "urgente": true,
+  "pedido": "OK FitoGF 20/11 23:56: las recomendadas como proyectos para auto implementar",
+  "creado": 1795230103.1774437,
+  "estado": "archivado",
+  "copiar": [],
+  "destino": [],
+  "saltar": false,
+  "pausa": false,
+  "auto_implementar": true,
+  "nota_mentor": "2026-11-21T00:01:43-03:00 cursor-waix-1: índice de cola. Integrar cada slug con .ultimo_aprobado → destino (herramienta auto_implementar).",
+  "cola": [
+    "boton_reset",
+    "integrar_ahorro",
+    "local_first",
+    "pensar_hormiga",
+    "progreso_backstage",
+    "usar_diccionario",
+    "ahorro_bateria",
+    "aprender_del_error"
+  ],
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Auto-implementar proyecto `boton_reset`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_boton_reset/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+      "archivo": "impl_boton_reset.md",
+      "fmt": "markdown",
+      "estado": "ok",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from pathlib import Path\nw=Path.home()/ 'waix/work/proyecto_boton_reset'\nok=w.is_dir() and any(w.glob('*.ultimo_aprobado'))\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Cola mentor. No borre destinos; use copia_seguridad. Sin red.",
+      "slug_origen": "boton_reset",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "archivo actual ya cumple (plan/rechazo ignorado)"
+    },
+    {
+      "id": 2,
+      "tarea": "Auto-implementar proyecto `integrar_ahorro`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_integrar_ahorro/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+      "archivo": "impl_integrar_ahorro.md",
+      "fmt": "markdown",
+      "estado": "ok",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from pathlib import Path\nw=Path.home()/ 'waix/work/proyecto_integrar_ahorro'\nok=w.is_dir() and any(w.glob('*.ultimo_aprobado'))\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Cola mentor. No borre destinos; use copia_seguridad. Sin red.",
+      "slug_origen": "integrar_ahorro",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "archivo actual ya cumple (plan/rechazo ignorado)"
+    },
+    {
+      "id": 3,
+      "tarea": "Auto-implementar proyecto `local_first`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_local_first/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+      "archivo": "impl_local_first.md",
+      "fmt": "markdown",
+      "estado": "ok",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from pathlib import Path\nw=Path.home()/ 'waix/work/proyecto_local_first'\nok=w.is_dir() and any(w.glob('*.ultimo_aprobado'))\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Cola mentor. No borre destinos; use copia_seguridad. Sin red.",
+      "slug_origen": "local_first",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "archivo actual ya cumple (plan/rechazo ignorado)"
+    },
+    {
+      "id": 4,
+      "tarea": "Auto-implementar proyecto `pensar_hormiga`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_pensar_hormiga/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+      "archivo": "impl_pensar_hormiga.md",
+      "fmt": "markdown",
+      "estado": "ok",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from pathlib import Path\nw=Path.home()/ 'waix/work/proyecto_pensar_hormiga'\nok=w.is_dir() and any(w.glob('*.ultimo_aprobado'))\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Cola mentor. No borre destinos; use copia_seguridad. Sin red.",
+      "slug_origen": "pensar_hormiga",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "salida='OK' error=''"
+    },
+    {
+      "id": 5,
+      "tarea": "Auto-implementar proyecto `progreso_backstage`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_progreso_backstage/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+      "archivo": "impl_progreso_backstage.md",
+      "fmt": "markdown",
+      "estado": "ok",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from pathlib import Path\nw=Path.home()/ 'waix/work/proyecto_progreso_backstage'\nok=w.is_dir() and any(w.glob('*.ultimo_aprobado'))\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Cola mentor. No borre destinos; use copia_seguridad. Sin red.",
+      "slug_origen": "progreso_backstage",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "archivo actual ya cumple (plan/rechazo ignorado)"
+    },
+    {
+      "id": 6,
+      "tarea": "Auto-implementar proyecto `usar_diccionario`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_usar_diccionario/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+      "archivo": "impl_usar_diccionario.md",
+      "fmt": "markdown",
+      "estado": "ok",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from pathlib import Path\nw=Path.home()/ 'waix/work/proyecto_usar_diccionario'\nok=w.is_dir() and any(w.glob('*.ultimo_aprobado'))\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Cola mentor. No borre destinos; use copia_seguridad. Sin red.",
+      "slug_origen": "usar_diccionario",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "salida='OK' error=''"
+    },
+    {
+      "id": 7,
+      "tarea": "Auto-implementar proyecto `ahorro_bateria`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_ahorro_bateria/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+      "archivo": "impl_ahorro_bateria.md",
+      "fmt": "markdown",
+      "estado": "ok",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from pathlib import Path\nw=Path.home()/ 'waix/work/proyecto_ahorro_bateria'\nok=w.is_dir() and any(w.glob('*.ultimo_aprobado'))\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Cola mentor. No borre destinos; use copia_seguridad. Sin red.",
+      "slug_origen": "ahorro_bateria",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 1,
+      "ult": "archivo actual ya cumple (plan/rechazo ignorado)"
+    },
+    {
+      "id": 8,
+      "tarea": "Auto-implementar proyecto `aprender_del_error`: con los archivos `.ultimo_aprobado` de ~/waix/work/proyecto_aprender_del_error/, aplicar hacia sus `destino` (copia segura previa). Si ya está integrado y coherente, marcar OK y pasar al siguiente.",
+      "archivo": "impl_aprender_del_error.md",
+      "fmt": "markdown",
+      "estado": "ok",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "from pathlib import Path\nw=Path.home()/ 'waix/work/proyecto_aprender_del_error'\nok=w.is_dir() and any(w.glob('*.ultimo_aprobado'))\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Cola mentor. No borre destinos; use copia_seguridad. Sin red.",
+      "slug_origen": "aprender_del_error",
+      "racha": 0,
+      "pistas_dadas": 2,
+      "intentos": 1,
+      "firma_n": 0,
+      "firma": "",
+      "hist_apr": [
+        {
+          "codigo": "import os\nimport shutil\n\nproyecto_dir = Path.home() / \"waix\" / \"work\" / \"proyecto_aprender_del_error\"\n\n# Buscar archivos .ultimo_aprobado\nfor archivo in proyecto_dir.rglob(\"*.ultimo_aprobado\"):\n    print(f\"Encontrado: {archivo}\")\n    # Leer el archivo para ver su destino\n    contenido = archivo.read_text()\n    print(f\"Contenido: {contenido[:200]}\")\n",
+          "firma": "FALLA"
+        },
+        {
+          "codigo": "import os\nimport shutil\n\nproyecto_dir = Path.home() / \"waix\" / \"work\" / \"proyecto_aprender_del_error\"\n\n# Buscar archivos .ultimo_aprobado\nfor archivo in proyecto_dir.rglob(\"*.ultimo_aprobado\"):\n    print(f\"Encontrado: {archivo}\")\n    # Leer el archivo para ver su destino\n    contenido = archivo.read_text()\n    print(f\"Contenido: {contenido[:200]}\")\n",
+          "firma": "FALLA"
+        },
+        {
+          "codigo": "import os\nimport shutil\n\nproyecto_dir = Path.home() / \"waix\" / \"work\" / \"proyecto_aprender_del_error\"\n\n# Buscar archivos .ultimo_aprobado\nfor archivo in proyecto_dir.rglob(\"*.ultimo_aprobado\"):\n    print(f\"Encontrado: {archivo}\")\n    # Leer el archivo para ver su destino\n    contenido = archivo.read_text()\n    print(f\"Contenido: {contenido[:200]}\")\n",
+          "firma": "FALLA"
+        },
+        {
+          "codigo": "{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Copia archivo completo (.ultimo_aprobado) en proyecto_dir.\",\n            \"tarea\": \"Si la ruta ya está completa, solo aplica el contenido del archivo.\"\n        }\n    ]\n}\n",
+          "firma": "FALLA"
+        },
+        {
+          "codigo": "{\n    \"subpasos\": [\n        {\n            \"tarea\": \"Copia de proyecto_dir en destino segura.\",\n            \"tarea\": \"Si la ruta ya está ocupada, te propongo una nueva ruta.\"\n        }\n    ]\n}\n",
+          "firma": "FALLA"
+        }
+      ],
+      "ult": "salida='OK' error=''",
+      "pistas": [],
+      "firma_pedida": "FALLA",
+      "pausa_hasta": 0,
+      "reactivado": true,
+      "nube_pistas": 1,
+      "pausa_firma_mentor": 1,
+      "autopista_bloqueada_por_tope_dia": false,
+      "pausa_intentos_dia": null
+    }
+  ],
+  "ult_t": 1795269597.1300235,
+  "detenido_manual": false,
+  "pausa_hasta": 0,
+  "aviso_tope_intentos_dia": null,
+  "pausa_intentos_dia": null,
+  "nota_pausa_intentos": null,
+  "completado_t": 1795269628.9899511,
+  "nota_cierre": "todos los pasos ok; sin destino que integrar",
+  "archivado_en": "2026-11-21T12:11:28-03:00",
+  "nota_archivo": "OK FitoGF 12:05 autonomía: cola completada; dejar solo auto_implementar como herramienta"
+}

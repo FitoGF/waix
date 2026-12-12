@@ -1,0 +1,141 @@
+{
+ "slug": "validar_local",
+ "nombre": "Validar en local antes de la nube (Swift estático, C++ con g++/clang++)",
+ "prioridad": 1.0,
+ "urgente": false,
+ "pedido": "Pedido del usuario 04/11 (OK t641s2803): validar Swift y C++ en local antes de usar la nube, y llamar a la nube solo si la validación local pasa.",
+ "creado": 1793798204.4163754,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Create valida_swift.py with ok_swift(src) -> bool: True only if src has at least one top-level line (no leading spaces) that is exactly a call print(\"...\") with a string literal (optional trailing // comment), and src has NO 'func' declaration whose parameter list starts with a string literal (like func print(\"x\")) and no 'func print'. Empty src returns False. Static check only: swiftc is not on the Pixel.",
+   "archivo": "valida_swift.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import valida_swift as v;print(v.ok_swift('print(\"hola Apple\")\\n'),v.ok_swift('// c\\nprint(\"hola\") // x\\n'),v.ok_swift('func print(\"hola Apple\") {}\\nprint(\"hola Apple\")\\n'),v.ok_swift('func f() {\\n    print(\"x\")\\n}\\n'),v.ok_swift(''))",
+    "esperado": "True True False False False"
+   },
+   "contexto": "Proyecto de práctica: valida en local antes de usar la nube. Nunca instales nada ni uses red.",
+   "pistas": [
+    "Usa re con re.M y ^ para el nivel superior.",
+    "Rechaza func\\s+\\w*\\s*\\(\\s*\"",
+    "Prueba con una cadena vacía."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "TypeError: write() argument must be str, not function",
+   "hist_apr": [
+    {
+     "codigo": "",
+     "firma": "TypeError: write() argument must be str, not function"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True True False False False' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Create valida_cpp.sh, a POSIX sh script: sh valida_cpp.sh FILE prints 'ok' if FILE exists and 'g++ -std=c++17 -fsyntax-only FILE' succeeds (use clang++ if g++ is missing), otherwise prints 'error'. Print nothing else to stdout (send compiler messages to /dev/null or stderr).",
+   "archivo": "valida_cpp.sh",
+   "fmt": "sh",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess,pathlib;pathlib.Path('b.cpp').write_text('#include <iostream>\\nint main(){std::cout<<1;}\\n');pathlib.Path('m.cpp').write_text('int main(){ return x; }\\n');r=lambda f:subprocess.run(['sh','valida_cpp.sh',f],capture_output=True,text=True).stdout.strip();print(r('b.cpp'),r('m.cpp'),r('no_existe.cpp'))",
+    "esperado": "ok error error"
+   },
+   "contexto": "Proyecto de práctica: valida en local antes de usar la nube. Nunca instales nada ni uses red.",
+   "pistas": [
+    "[ -f \"$1\" ] primero.",
+    "command -v g++ || command -v clang++",
+    "-fsyntax-only no genera binario."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='error' error=",
+   "hist_apr": [
+    {
+     "codigo": "valida_cpp.sh\n\n#!/bin/bash\n\n# 2/4: Create valida_cpp.sh, a POSIX sh script:\n#\n#   - Validate if FILE exists and print \"ok\" otherwise.\n#   - Use g++ with std=c++17 and syntax-only flag to check for errors (use clang++ if g++ is missing).\n#   - Print nothing else to stdout.\n\nFILE=$1\n\nif [ ! -f \"$FILE\" ]; then\n    echo 'error'\nelse\n    \"g++ -std=c++17 -fsyntax-only $FILE\"\nfi\n",
+     "firma": "salida='error' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='ok error error' error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "Create decidir.js for node: node decidir.js LOCAL RED prints 'nube' only if LOCAL is 'ok' and RED is '1'; prints 'corregir' if LOCAL is not 'ok'; prints 'local' if LOCAL is 'ok' but RED is not '1'. Use process.argv.",
+   "archivo": "decidir.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess;r=lambda *a:subprocess.run(['node','decidir.js',*a],capture_output=True,text=True).stdout.strip();print(r('ok','1'),r('ok','0'),r('fallo','1'),r('fallo','0'))",
+    "esperado": "nube local corregir corregir"
+   },
+   "contexto": "Proyecto de práctica: valida en local antes de usar la nube. Nunca instales nada ni uses red.",
+   "pistas": [
+    "process.argv[2] y [3].",
+    "Primero revisa LOCAL.",
+    "console.log una sola palabra."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "salida='local corregir' error=",
+   "hist_apr": [
+    {
+     "codigo": "const process = require('process');\nconst decidir = require('./decidir.js');\n\nif (process.argv[2] === 'ok') {\n    console.log(decidir());\n} else if (process.argv[3] !== '1') {\n    console.log('corregir');\n} else {\n    console.log('local');\n}\n",
+     "firma": "salida='local corregir' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='nube local corregir corregir' error=''"
+  },
+  {
+   "id": 4,
+   "tarea": "Create antes_nube.py with subir(archivo, validar, nube) -> str: call validar(archivo); if it returns True, return nube(archivo); otherwise return 'local_fallo' and do NOT call nube. If validar raises, also return 'local_fallo'.",
+   "archivo": "antes_nube.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import antes_nube as a;n=[];nube=lambda f:(n.append(f),'subido')[1];print(a.subir('x.swift',lambda f:True,nube),a.subir('y.cpp',lambda f:False,nube),n)",
+    "esperado": "subido local_fallo ['x.swift']"
+   },
+   "contexto": "Proyecto de práctica: valida en local antes de usar la nube. Nunca instales nada ni uses red.",
+   "pistas": [
+    "try/except alrededor de validar.",
+    "nube solo se llama si validar es True.",
+    "Devuelve lo que devuelve nube."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'antes_nube' has no attribute 'subir",
+   "hist_apr": [
+    {
+     "codigo": "def validar_local(archivo):\n    try:\n        # Simular una validación local (por ejemplo, un proceso que verifica si es Swift o C++)\n        return \"local_fallo\"\n    \n    except Exception as e:\n        print(f\"Error: {e}\")\n        return 'local_fallo'\n\n# Función para crear antes_nube.py\ndef create_before_nube(archivo):\n    try:\n        # Simular una validación local (por ejemplo, un proceso que verifica si es Swift o C++)\n        nube = \"nuevo\"\n        \n        if validar_local(archivo) == 'local_fallo':\n            return f\"Error: {nube}\"\n    \n    except Exception as e:\n        print(f\"Error: {e}\")\n        return 'local_fallo'\n\n# Ejemplo de uso\ncreate_before_nube('archivo.swift')\n",
+     "firma": "AttributeError: module 'antes_nube' has no attribute 'subir"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"subido local_fallo ['x.swift']\" error=''"
+  }
+ ],
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "ult_t": 1793798507.2150187,
+ "completado_t": 1794279259.2080798,
+ "nota_mentor": "09/11 23:5x: cerrado por el mentor: todos los pasos pasaron su checker y no tiene archivos que integrar (antes quedaba en «propuesto» y se mostraba como pendiente).",
+ "sin_uso": {
+  "t": 1795616223.5840216,
+  "nota": "Terminado pero su código no se usa en Waix ni tiene botón: el mentor debe integrarlo o pasarlo a práctica."
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "slug": "practica_consultar_diccionario",
+ "nombre": "Práctica: consultar el diccionario etimológico",
+ "prioridad": 1.26,
+ "urgente": false,
+ "pedido": "Aprender a buscar primero en el diccionario etimológico el significado real de una palabra.",
+ "creado": 1794917056.096703,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-17T09:05-03:00 grok-bot: práctica para usar el diccionario etimológico (pedido de FitoGF).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe consultar.py con una función explicar(pregunta) que, ante preguntas como «qué es una colmena» o «qué significa hormiga», consulte el diccionario etimológico local (módulo diccionario_etimologico en ~/waix/modulos) y devuelva el significado de la vida real. Use ruta_definicion(pregunta). No invente definiciones.",
+   "archivo": "consultar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,sys\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\nsrc=open(\"consultar.py\",encoding=\"utf-8\").read()\nimport consultar as c\nimport diccionario_etimologico as d\nok_imp=(\"diccionario_etimologico\" in src and \"ruta_definicion\" in src)\nqs=[\"qué es una ventana\",\"qué es un libro\",\"qué significa mesa\",\"qué es la etimología\"]\nok=True\nfor q in qs:\n    a=(c.explicar(q) or \"\").strip()\n    r=d.ruta_definicion(q)\n    if not r or not a:\n        ok=False; break\n    corto=r[0].split(\"---detalles---\")[0].strip()\n    # debe devolver el significado real (titular oficial o su frase clave)\n    if \"En la vida real\" not in a or \"significa:\" not in a:\n        ok=False; break\n    # la frase real del diccionario tiene que aparecer (no vale inventar)\n    clave=corto.split(\"significa:\",1)[-1].strip().rstrip(\".\")\n    if clave[:24].lower() not in a.lower():\n        ok=False; break\n    # no adelantar el sentido de Waix en esta función corta\n    if \"En mi mundo\" in a.split(\"---detalles---\")[0]:\n        ok=False; break\nprint(\"OK\" if ok and ok_imp else \"FALLA\")\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor (pedido de FitoGF, 17/11): usar el diccionario etimológico local, sin internet. Trabaje solo en el directorio de este proyecto. El módulo oficial está en ~/waix/modulos/diccionario_etimologico.py.",
+   "pistas": [
+    "Añada ~/waix/modulos al sys.path e importe diccionario_etimologico.",
+    "Use diccionario_etimologico.ruta_definicion(pregunta). Devuelve (texto, etiqueta) o None.",
+    "Devuelva la parte de texto que está antes de la línea ---detalles---."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 5,
+   "intentos": 35,
+   "firma_n": 3,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "import sys\nimport os\n\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\n\nfrom diccionario_etimologico import ruta_definicion\n\n\ndef explicar(pregunta):\n    ruta = ruta_definicion(pregunta)\n    if not ruta or not os.path.exists(ruta):\n        return \"No se encontró definición en el diccionario etimológico.\"\n    with open(ruta, \"r\", encoding=\"utf-8\") as f:\n        return f.read().strip()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import os\n\nimport sys\n\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\n\nfrom diccionario_etimologico import ruta_definicion\n\n\ndef explicar(pregunta):\n    ruta = ruta_definicion(pregunta)\n    if not ruta or not os.path.exists(ruta):\n        return \"No se encontró definición en el diccionario etimológico.\"\n    with open(ruta, \"r\", encoding=\"utf-8\") as f:\n        return f.read().strip()\n",
+     "firma": "TypeError: stat: path should be string, bytes, os.PathLike or integer, not tuple"
+    },
+    {
+     "codigo": "import sys\nimport os\n\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\n\nfrom diccionario_etimologico import ruta_definicion\n\n\ndef explicar(pregunta):\n    ruta = ruta_definicion(pregunta)\n    if not ruta or not os.path.exists(ruta):\n        return \"No se encontró definición en el diccionario etimológico.\"\n    with open(ruta, \"r\", encoding=\"utf-8\") as f:\n        return f.read().strip()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import sys\nimport os\n\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\n\nfrom diccionario_etimologico import ruta_definicion\n\n\ndef explicar(pregunta):\n    ruta = ruta_definicion(pregunta)\n    if not ruta or not os.path.exists(ruta):\n        return \"No se encontró definición en el diccionario etimológico.\"\n    with open(ruta, \"r\", encoding=\"utf-8\") as f:\n        return f.read().strip()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import sys\nimport os\n\nsys.path.insert(0, os.path.expanduser(\"~/waix/modulos\"))\n\nfrom diccionario_etimologico import ruta_definicion\n\n\ndef explicar(pregunta):\n    ruta = ruta_definicion(pregunta)\n    if not ruta or not os.path.exists(ruta):\n        return \"No se encontró definición en el diccionario etimológico.\"\n    with open(ruta, \"r\", encoding=\"utf-8\") as f:\n        return f.read().strip()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Escriba consultar.py con una función explicar(pregunta) que, ante preguntas como «qué es una colmena» o « qué significa hormiga», consulte el diccionario etimológico local (módulo diccionario_etimologico_en ~/waix/modulos/diccionario_etimologico.py). Use ruta_definicion(pregunta). No invente definic",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "py con una función explicar(pregunta) que, ante preguntas como «qué es una colmena» o « qué significa hormiga», consulte la definición de esa palabra en el diccionario etimológico local.",
+     "estado": "ok"
+    }
+   ],
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "nube_pistas": 2,
+   "nube_mentor_dia": "2026-11-17"
+  }
+ ],
+ "ult_t": 1794924754.5734127,
+ "completado_t": 1794924791.4357982,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

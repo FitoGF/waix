@@ -1,0 +1,205 @@
+{
+ "slug": "reserva_cupo_urgencias",
+ "prioridad": 1,
+ "pedido": "Guardá cupo de internet para urgencias: lo no urgente (colmena, mentoría) se frena antes de agotar cada proveedor; la reserva es solo para pedidos urgentes",
+ "creado": 1793135283.511189,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribí cupo.py con registrar(estado, proveedor, hoy): estado es un dict; suma 1 al uso del proveedor en el día 'hoy' y si cambió el día reinicia los contadores. Devuelve el uso actual.",
+   "archivo": "cupo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import cupo;e={};[cupo.registrar(e,'groq','d1') for _ in range(3)];cupo.registrar(e,'gemini','d1');a=cupo.registrar(e,'groq','d1');b=cupo.registrar(e,'groq','d2');print(a,b)",
+    "esperado": "4 1"
+   },
+   "contexto": "Proveedores gratis que usás (colmena.py): gemini, Gemini, GEMINI, groq, GROQ, Groq, mistral, OpenRouter, openrouter, OPENROUTER.",
+   "pistas": [
+    "Guardá en el estado el día y un dict de usos.",
+    "Si estado['dia'] != hoy, empezá de cero.",
+    "dict.get(prov, 0) + 1."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "resumen": "Aprendí a contar cuántas consultas a la nube uso",
+   "meta": "contar cuántas consultas a la nube usa",
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after 'with' statement on line N",
+   "ult": "[nube qwen/qwen3.8-27b] salida='4 1' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "Agregá puede_usar(estado, proveedor, urgente, limite, reserva=0.25): lo NO urgente solo pasa mientras uso < int(limite*(1-reserva)); lo urgente pasa mientras uso < limite (la reserva es solo para urgencias).",
+   "archivo": "cupo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import cupo;e={}\nn=u=0\nfor _ in range(20):\n    if cupo.puede_usar(e,'groq',False,10): cupo.registrar(e,'groq','d1'); n+=1\nfor _ in range(20):\n    if cupo.puede_usar(e,'groq',True,10): cupo.registrar(e,'groq','d1'); u+=1\nprint(n,u)",
+    "esperado": "7 3"
+   },
+   "contexto": "Simulación del checker: 20 pedidos normales y después 20 urgentes con límite 10.",
+   "pistas": [
+    "¿Qué devolvés si el proveedor nunca se usó?",
+    "Calculá el tope según urgente o no.",
+    "int(10*0.75) es 7."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 5,
+   "resumen": "Aprendí a guardar consultas para urgencias",
+   "meta": "guardar consultas para urgencias",
+   "firma_n": 1,
+   "firma": "TypeError: puede_usar() takes N positional arguments but N were given",
+   "hist_apr": [
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    elif \"dia\" != hoy:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n\n    # Si el proveedor no está registrado en la lista de uso inicial, se agrega a ella.\n    if proveedor not in estado['uso']:\n        estado['uso'][proveedor] = 0\n\n    # Se incrementa el contador del proveedor si es urgente y se decrementa si lo es normal.\n    if \"uso\" and (estado[\"dia\"] != hoy or estado[\"uso\"][proveedor] == 1):\n        estado['uso'][proveedor] += 1\n    else:\n        estado['uso'][proveedor] -= 1\n\n    # Se agrega el proveedor a la lista de uso.\n    if \"dia\" not in estado['uso']:\n        estado['uso'][proveedor] = {}\n    elif \"dia\" != hoy:\n        estado['uso'][proveedor] = {}\n\n    return estado\n",
+     "firma": "AttributeError: module 'cupo' has no attribute 'puede_usar"
+    },
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if estado[\"dia\"] != hoy:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n\n    # Agregar reserva para urgencias si es necesario\n    if proveedor == 'urgencia':\n        if \"reserva\" not in estado['uso']:\n            estado['uso']['reserva'] = 0.25\n\n    return estado['uso']\n",
+     "firma": "AttributeError: module 'cupo' has no attribute 'puede_usar"
+    },
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n       if \"dia\" not in estado:\n           estado[\"dia\"] = hoy\n           estado[\"uso\"] = {}\n       if estado[\"dia\"] != hoy:\n           estado[\"dia\"] = hoy\n           estado[\"uso\"] = {}\n       if proveedor not in estado[\"uso\"]:\n           estado[\"uso\"][proveedor] = 0\n       estado[\"uso\"][proveedor] += 1\n",
+     "firma": "AttributeError: module 'cupo' has no attribute 'puede_usar"
+    },
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if estado[\"dia\"] != hoy:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if proveedor not in estado[\"uso\"]:\n        estado[\"uso\"][proveedor] = 0\n    estado[\"uso\"][proveedor] += 1\n    return estado[\"uso\"][proveedor]\n\n\ndef puede_usar(estado, proveedor, urgente, limite):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n\n    if estado[\"uso\"].get(proveedor) == 0:\n        return False\n\n    if proveedor != \"limite\":\n        estado[\"uso\"][proveedor] -= 1\n        return True\n",
+     "firma": "NameError: name 'hoy' is not defined"
+    },
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if estado[\"dia\"] != hoy:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if proveedor not in estado[\"uso\"]:\n        estado[\"uso\"][proveedor] = 0\n    estado[\"uso\"][proveedor] += 1\n    return estado[\"uso\"][proveedor]\n\n\ndef puede_usar(estado, proveedor, urgente):\n    if \"uso\" not in estado:\n        estado[\"uso\"] = {}\n    \n    if (proveedor not in estado[\"uso\"]) or (not state[\"uso\"][proveedor]):\n        estado[\"uso\"][proveedor] = 0\n    \n    return state[\"uso\"][proveedor]\n\ndef puede_usar_urgente(estado, proveedor):\n    if \"uso\" not in estado:\n        estado[\"uso\"] = {}\n    \n    if proveedor not in estado[\"uso\"]:\n        estado[\"uso\"][proveedor] = 0\n\n    return state[\"uso\"][proveedor]\n\ndef cupo():\n    estado = {\"dia\": None}\n    proveedores_usados = {}\n\n    while True:\n        hoy = input(\"Hoy: \")\n\n        try:\n            estado_hoy = puede_usar(estado, \"hoy\", False)\n            if not estado_hoy or (not state[\"uso\"] and estado_hoy):\n                break\n\n            for proveedor in sorted(state[\"uso\"].keys()):\n                if proveedor == \"hoy\":\n                    continue\n                \n                try:\n                    uso_proveedor = puede_usar_urgente(estado, proveedor)\n                    estado_hoy[proveedor] += 1\n                except KeyError: \n                    estado_hoy[proveedor] = 0\n\n        except Exception as e:\n            print(f\"Error: {e}\")\n            return None\n\n    if not state[\"uso\"]:\n        raise ValueError(\"No se usaron proveedores\")\n\n    return estado_hoy, proveedores_usados\n",
+     "firma": "TypeError: puede_usar() takes N positional arguments but N were given"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='7 3' error=''",
+   "firma_pedida": "AttributeError: module 'cupo' has no attribute 'puede_usar",
+   "autopista_pista": "El error indica que la función `puede_usar` no existe en el módulo `cupo`, lo que sugiere que el código no se ha actualizado o no se ha importado correctamente.",
+   "autopista_ultima": "El error indica que la función `puede_usar` no existe en el módulo `cupo`, lo que sugiere que el código no se ha actualizado o no se ha importado correctamente.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (qwen/qwen3.8-27b)",
+   "pausa_hasta": 0,
+   "reactivado": true
+  },
+  {
+   "id": 3,
+   "tarea": "Agregá senal(estado, proveedor, codigo): si codigo es 429 o 402, marca ese proveedor agotado por el día, y puede_usar devuelve False para él (aun urgente).",
+   "archivo": "cupo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import cupo;e={};cupo.registrar(e,'groq','d1');cupo.senal(e,'groq',429);cupo.senal(e,'gemini',500);print(cupo.puede_usar(e,'groq',True,10),cupo.puede_usar(e,'gemini',False,10))",
+    "esperado": "False True"
+   },
+   "contexto": "Un 429 es 'demasiados pedidos' y un 402 es 'sin saldo/cupo': no insistas ese día con ese proveedor.",
+   "pistas": [
+    "Guardá un conjunto/lista de agotados en el estado.",
+    "puede_usar mira primero los agotados.",
+    "Un 500 no agota el cupo."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 5,
+   "resumen": "Aprendí a darme cuenta cuando se agota la nube",
+   "meta": "darse cuenta cuando se agota la nube",
+   "firma_n": 1,
+   "firma": "AttributeError: module 'cupo' has no attribute 'senal",
+   "hist_apr": [
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if estado[\"dia\"] != hoy:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n\n    if proveedor not in estado[\"uso\"]:\n        estado[\"uso\"][proveedor] = 0\n\n    estado[\"uso\"][proveedor] += 1\n    \n    return estado[\"uso\"][proveedor]\n\ndef puede_usar(estado, proveedor, urgente, limite):\n    uso = estado.get(\"uso\", {}).get(proveedor, 0)\n    \n    if urgente:\n        return uso < limite\n    else:\n        return uso < int(limite * (1 - float(rlimite)))\n\n# Approved solutions (signatures only, already proven): reserva_cupo_urgencias/2: registrar(estado, proveedor, hoy) — Escribí cupo.py con registrar(estado, proveedor, hoy): estado es un dict;\n",
+     "firma": "AttributeError: module 'cupo' has no attribute 'senal"
+    },
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if estado[\"dia\"] != hoy:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if proveedor not in estado[\"uso\"]:\n        estado[\"uso\"][proveedor] = 0\n    estado[\"uso\"][proveedor] += 1\n    return estado[\"uso\"][proveedor]\n\n\ndef puede_usar(estado, proveedor, urgente=False):\n    uso = estado.get(\"uso\", {}).get(proveedor, 0)\n    \n    if not usa:\n        return False\n    \n    if urgente and usage < int(limite * (1 - reserva)):\n        return True\n\n    return usage >= limite\n",
+     "firma": "AttributeError: module 'cupo' has no attribute 'senal"
+    },
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if estado[\"dia\"] != hoy:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if proveedor not in estado[\"uso\"]:\n        estado[\"uso\"][proveedor] = 0\n    estado[\"uso\"][proveedor] += 1\n    return estado[\"uso\"][proveedor]\n\n\ndef puede_usar(estado, proveedor, urgente, limite):\n    uso = estado.get(\"uso\", {}).get(proveedor, 0)\n    if urgente:\n        return uso < limite\n    else:\n        return uso < int(limite * (1 - float(usto)))\n",
+     "firma": "AttributeError: module 'cupo' has no attribute 'senal"
+    },
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if estado[\"dia\"] != hoy:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if proveedor not in estado[\"uso\"]:\n        estado[\"uso\"][proveedor] = 0\n    estado[\"uso\"][proveedor] += 1\n    return estado[\"uso\"][proveedor]\n\ndef puede_usar(estado, proveedor, urgente, limite, reserva=0.25):\n    uso = estado.get(\"uso\", {}).get(proveedor, 0)\n    if urgente:\n        return uso < limite\n    else:\n        return uso < int(limite * (1 - reserva))\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if \"dia\" not in estado:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n    if estado[\"dia\"] != hoy:\n        estado[\"dia\"] = hoy\n        estado[\"uso\"] = {}\n\n    if proveedor not in estado[\"uso\"]:\n        estado[\"uso\"][proveedor] = 0\n\n    estado[\"uso\"][proveedor] += 1\n\ndef puede_usar(estado, proveedor, urgente, limite, reserva=0.25):\n    uso = estado.get(\"uso\", {}).get(proveedor, 0)\n    \n    if urgente:\n        return uso < limite\n    else:\n        return uso < int(limite * (1 - reserva))\n",
+     "firma": "AttributeError: module 'cupo' has no attribute 'senal"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='False True' error=''",
+   "firma_pedida": "AttributeError: module 'cupo' has no attribute 'senal",
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "...",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "...",
+     "estado": "pendiente"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tarea": "Escribí guardia.py con consultar(estado, proveedor, urgente, limite, llamar, hoy): si no puede_usar → None sin llamar; si puede, registra y devuelve llamar(); si llamar lanza una excepción con atributo code 429/402, avisa con senal y devuelve None.",
+   "archivo": "guardia.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import guardia,cupo\nclass X(Exception):\n    code=429\nc=[0]\ndef ok():\n    c[0]+=1; return 'R'\ndef mal():\n    raise X()\ne={}\nr=[guardia.consultar(e,'groq',False,4,ok,'d1') for _ in range(5)]\nu=guardia.consultar(e,'groq',True,4,ok,'d1')\nm=guardia.consultar(e,'gemini',True,4,mal,'d1');m2=guardia.consultar(e,'gemini',True,4,ok,'d1')\nprint(r.count('R'),u,m,m2,c[0])",
+    "esperado": "3 R None None 4"
+   },
+   "contexto": "Esto es lo que después envolvería cada llamada de colmena y mentoría (la colmena se pausa al llegar a la reserva; lo urgente usa la reserva).",
+   "pistas": [
+    "getattr(ex, 'code', None) te da el código.",
+    "Registrá antes o después de llamar, pero una vez.",
+    "Si no podés usar, ni llames."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 3,
+   "resumen": "Armé un guardián que cuida mis consultas a la nube",
+   "meta": "armar un guardián que cuide las consultas a la nube",
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after function definition on line N)",
+   "hist_apr": [
+    {
+     "codigo": "",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "def registrar(estado, proveedor, hoy):\n    if not llamar(hoy): \n        return None\n\ndef puede_usar(estado, proveedor, urgente, limite, reserva=0.25):\n    if llamar(hoy) and (llamar(hoy) <= limite or reserva > 0.25 * llamar(hoy)):\n        return True\n",
+     "firma": "AttributeError: module 'guardia' has no attribute 'consultar"
+    },
+    {
+     "codigo": "",
+     "firma": "IndentationError: expected an indented block after function definition on line N)"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='3 R None None 4' error=''"
+  }
+ ],
+ "copiar": [
+  "/data/data/com.termux/files/home/waix/bin/colmena.py",
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py"
+ ],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/colmena.py",
+  "/data/data/com.termux/files/home/waix/bin/waix-api.py"
+ ],
+ "nombre": "Reserva para urgencias",
+ "saltar": false,
+ "ult_t": 1794620181.3359277,
+ "completado_t": 1794676097.8155358,
+ "nota_cierre": "merge live 14/11: cupo.py+guardia.py + cableado _ask/colmena (sin pisar colmena vieja)",
+ "integra": "merge_live_mentor_14nov"
+}

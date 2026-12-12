@@ -1,0 +1,41 @@
+{
+ "slug": "practica_js_unir_dobles",
+ "nombre": "Práctica (javascript): doblar números y unirlos con comas",
+ "prioridad": 1.28,
+ "urgente": false,
+ "pedido": "Refuerzo 18/11: ejercicio JS falló en reposo (map/join). Práctica segura con checker local.",
+ "creado": 1795032027.5559733,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-18T17:00-03:00 cursor-waix-1: práctica nueva porque 0 elegibles (muchos en pausa por tope 20/día hasta 19/11 00:00).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe dobles.js que, al ejecutarse con node, imprima con console.log el doble de cada número de [1,2,3] unidos por comas (salida exacta: 2,4,6).",
+   "archivo": "dobles.js",
+   "fmt": "javascript",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess\nr=subprocess.run(['node','dobles.js'],capture_output=True,text=True,timeout=10)\nok=r.stdout.strip()=='2,4,6'\nprint('OK' if ok else 'FALLA '+repr(r.stdout.strip()))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. Solo este directorio. Use map y join. No use red.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "pistas": [],
+   "firma_n": 1,
+   "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o ",
+   "ult": "salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1795035092.3013084,
+ "completado_t": 1795035114.8652334,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

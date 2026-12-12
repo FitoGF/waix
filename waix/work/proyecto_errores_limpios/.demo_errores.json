@@ -1,0 +1,10 @@
+[
+  {
+    "pattern": "NameError",
+    "pista": "¿Definiste la variable?"
+  },
+  {
+    "pattern": "IndexError",
+    "pista": "¿La lista tiene ese lugar?"
+  }
+]

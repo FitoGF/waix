@@ -1,0 +1,41 @@
+{
+ "slug": "practica_python_suma_lista",
+ "nombre": "Práctica (python): sumar una lista y devolver el total",
+ "prioridad": 1.28,
+ "urgente": false,
+ "pedido": "Refuerzo 18/11: ejercicios python fallando en reposo; práctica mínima segura mientras otros proyectos están en pausa por tope diario.",
+ "creado": 1795032027.5559733,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-18T17:00-03:00 cursor-waix-1: práctica nueva porque 0 elegibles (muchos en pausa por tope 20/día hasta 19/11 00:00).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe suma.py con una función suma(nums) que reciba una lista de números y devuelva su suma. Si la lista está vacía, devuelve 0.",
+   "archivo": "suma.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import importlib.util\nspec=importlib.util.spec_from_file_location('suma','suma.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\nok=m.suma([1,2,3])==6 and m.suma([])==0 and m.suma([-1,5])==4\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. Solo este directorio. No uses red ni borres archivos.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "pistas": [],
+   "firma_n": 1,
+   "firma": "respuesta cortada: el bloque de código no se cerró (falta ```): no se guardó; dividir el archivo en partes más chicas o ",
+   "ult": "salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1795035143.2821836,
+ "completado_t": 1795035173.5284336,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

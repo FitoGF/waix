@@ -1,0 +1,441 @@
+[
+ {
+  "name": "aviso de conectores del mentor GROK",
+  "module": "conectores_grok",
+  "args": "límite",
+  "does": "Casi todos los tiene GROK, no yo, y los pido en el Consejo con pedir_ayuda (solo agregar, Para: grok-bot). Cloudflare y WhatsApp Business ya son directos en el teléfono (wa_business / cloudflare_publicar). Ads, Phantom, Link, Finance y enviar un WhatsApp: siempre OK de FitoGF, nunca muevo dinero. Gmail no envía ni Calendar crea sin preguntar. Secretos solo a la bóveda.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Sheets\" --pedido \"Crear una planilla con el avance de los proyectos\"",
+  "keywords": [
+   "conector",
+   "conectores",
+   "grok",
+   "consejo",
+   "pedir_ayuda",
+   "pedido",
+   "mentor"
+  ],
+  "probado": "mentor grok-bot 27/11 wa-business"
+ },
+ {
+  "name": "cómo pedir un conector",
+  "module": "conectores_grok",
+  "args": "pedir_ayuda.pedir_conector(conector, pedido)",
+  "does": "Escribo en el Consejo (~/.waix/equipo/canal.md, solo agregar) un bloque de waix, Para: grok-bot, con el conector y lo que necesito, usando pedir_ayuda. Si ya hay un pedido igual hace menos de 1 h, no lo repito. Nunca pongo claves en el canal.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Calendar\" --pedido \"Listar los eventos de mañana\"",
+  "keywords": [
+   "pedir",
+   "pedido",
+   "consejo",
+   "canal",
+   "pedir_ayuda",
+   "pedir_conector",
+   "mentor",
+   "grok"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Google Calendar",
+  "module": "conectores_grok",
+  "args": "calendario, agenda, recordatorio, evento",
+  "does": "Sirve para ver la agenda o anotar un recordatorio. Se lo pido a GROK por el Consejo (pedir_ayuda). Nunca creo ni cambio eventos sin preguntar antes a FitoGF.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Calendar\" --pedido \"¿Qué hay en la agenda mañana?\"",
+  "keywords": [
+   "calendario",
+   "calendar",
+   "agenda",
+   "recordatorio",
+   "recordatorios",
+   "evento",
+   "eventos",
+   "cita",
+   "citas",
+   "reunión",
+   "reunion"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Google Sheets",
+  "module": "conectores_grok",
+  "args": "planilla, hoja de cálculo",
+  "does": "Sirve para armar o leer planillas (avance de proyectos de Waix, tasas de PLUTVS BANK). Se lo pido a GROK por el Consejo con pedir_ayuda.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Sheets\" --pedido \"Crear una planilla con el avance de los proyectos de Waix\"",
+  "keywords": [
+   "planilla",
+   "planillas",
+   "sheets",
+   "hoja",
+   "hojas",
+   "cálculo",
+   "calculo",
+   "excel",
+   "tabla",
+   "tablas"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Google Slides",
+  "module": "conectores_grok",
+  "args": "presentación, diapositivas",
+  "does": "Sirve para hacer presentaciones (de Waix o de BioGuilds). Se lo pido a GROK por el Consejo con pedir_ayuda.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Slides\" --pedido \"Armar una presentación corta de BioGuilds\"",
+  "keywords": [
+   "slides",
+   "presentación",
+   "presentacion",
+   "presentaciones",
+   "diapositiva",
+   "diapositivas",
+   "proyector"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Google Docs",
+  "module": "conectores_grok",
+  "args": "documento de texto",
+  "does": "Sirve para crear o leer documentos de texto. Se lo pido a GROK por el Consejo con pedir_ayuda. No pongo secretos en el documento ni en el canal.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Docs\" --pedido \"Crear un documento con el resumen de la mentoría\"",
+  "keywords": [
+   "docs",
+   "documento",
+   "documentos",
+   "texto",
+   "redactar",
+   "informe"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Google Drive",
+  "module": "conectores_grok",
+  "args": "archivos en Drive",
+  "does": "Sirve para listar, subir o bajar archivos de Drive (carpeta Waix/Consejo). Se lo pido a GROK por el Consejo. No es la bóveda: las claves no van a Drive ni al canal.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Drive\" --pedido \"Listar los archivos recientes de la carpeta del Consejo\"",
+  "keywords": [
+   "drive",
+   "archivos",
+   "carpeta",
+   "subir",
+   "bajar",
+   "gdrive"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Gmail",
+  "module": "conectores_grok",
+  "args": "correo",
+  "does": "Sirve para buscar o leer correos. Se lo pido a GROK por el Consejo. Nunca envío un correo: solo un borrador y tras el OK de FitoGF. Sin claves en el canal.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Gmail\" --pedido \"Buscar correos de esta semana sobre Waix\"",
+  "keywords": [
+   "gmail",
+   "correo",
+   "correos",
+   "email",
+   "e-mail",
+   "mail",
+   "bandeja",
+   "inbox"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Google Analytics",
+  "module": "conectores_grok",
+  "args": "tráfico de un sitio",
+  "does": "Sirve para ver cuánta gente entra a una página de FitoGF. Solo si ya hay un sitio publicado. Se lo pido a GROK por el Consejo.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Analytics\" --pedido \"Resumir las visitas de la página esta semana\"",
+  "keywords": [
+   "analytics",
+   "tráfico",
+   "trafico",
+   "visitas",
+   "audiencia",
+   "estadísticas",
+   "estadisticas"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Google Search Console",
+  "module": "conectores_grok",
+  "args": "aparición en Google",
+  "does": "Sirve para ver cómo aparece un sitio de FitoGF en la búsqueda de Google. Solo si el sitio ya está publicado. Pedido a GROK por el Consejo.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Search Console\" --pedido \"¿Con qué búsquedas aparece el sitio?\"",
+  "keywords": [
+   "search console",
+   "consola",
+   "búsqueda",
+   "busqueda",
+   "google",
+   "indexación",
+   "indexacion",
+   "seo"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Google Ads",
+  "module": "conectores_grok",
+  "args": "anuncios pagados (dinero)",
+  "does": "Sirve para revisar anuncios pagados. Toca dinero: siempre pido el OK de FitoGF y nunca gasto ni cambio campañas. Pedido a GROK por el Consejo, sin claves.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Google Ads\" --pedido \"Resumir el estado de las campañas, sin cambiar nada ni gastar\"",
+  "keywords": [
+   "ads",
+   "anuncios",
+   "anuncio",
+   "publicidad",
+   "campaña",
+   "campaña",
+   "campanas",
+   "adwords"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Cloudflare",
+  "module": "conectores_grok",
+  "args": "publicar <nombre> <archivo.html|carpeta> | listar | borrar <nombre>",
+  "does": "Ahora es directo en el teléfono: publico páginas web en el plan gratis con cloudflare_publicar (nombres waix-*, URL https://<nombre>.waxfitogf.workers.dev). Ejemplo: python ~/waix/bin/cloudflare_publicar.py publicar waix-bioguilds ~/waix/work/proyecto_bioguilds/jugar.html. Listar no borra nada. Borrar siempre pide confirmación y el OK de FitoGF. La llave está en un archivo privado; nunca la imprimo ni la escribo en el Consejo. Si falta la llave, se la pido a GROK o a FitoGF, sin pegarla en el chat.",
+  "example": "python ~/waix/bin/cloudflare_publicar.py publicar waix-bioguilds ~/waix/work/proyecto_bioguilds/jugar.html",
+  "keywords": [
+   "cloudflare",
+   "publicar",
+   "página",
+   "pagina",
+   "web",
+   "sitio",
+   "hosting",
+   "workers",
+   "desplegar",
+   "cloudflare_publicar",
+   "publicar pagina",
+   "publicar web"
+  ],
+  "probado": "mentor grok-bot 27/11 directo"
+ },
+ {
+  "name": "WhatsApp Business",
+  "module": "conectores_grok",
+  "args": "estado | plantillas | enviar <numero> <texto> --confirmar | enviar_plantilla <numero> <plantilla> [idioma] --confirmar | leer [--marcar]",
+  "does": "Ahora es directo en el teléfono: para leer lo que escribió FitoGF uso python ~/waix/bin/wa_business.py leer (y --marcar cuando ya lo vi). Consulto el número y las plantillas con wa_business. Enviar un mensaje (texto o plantilla) siempre necesita el OK de FitoGF y --confirmar; sin eso no envío. El texto libre solo funciona si esa persona escribió en las últimas 24 horas; si no, hay que usar una plantilla aprobada. La llave y la clave de lectura están en archivos privados; nunca las imprimo ni las escribo en el Consejo.",
+  "example": "python ~/waix/bin/wa_business.py leer",
+  "keywords": [
+   "whatsapp",
+   "whatsapp business",
+   "waba",
+   "wa_business",
+   "enviar whatsapp",
+   "plantilla",
+   "plantillas",
+   "mensaje de whatsapp",
+   "leer whatsapp",
+   "mensajes entrantes",
+   "webhook",
+   "leer",
+   "mensajes"
+  ],
+  "probado": "mentor grok-bot 27/11 wa-entrada"
+ },
+ {
+  "name": "Zapier",
+  "module": "conectores_grok",
+  "args": "automatizar apps",
+  "does": "Sirve para automatizar apps (ej.: cuando llegue un correo, avisar a Waix). Se lo pido a GROK por el Consejo. Dejar una clave de Zapier en el teléfono necesita el OK de FitoGF.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Zapier\" --pedido \"Cuando llegue un correo de avisos, escribirlo en el Consejo\"",
+  "keywords": [
+   "zapier",
+   "automatizar",
+   "automatización",
+   "automatizacion",
+   "automático",
+   "automatico",
+   "flujo",
+   "zap"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Composio",
+  "module": "conectores_grok",
+  "args": "conectar apps",
+  "does": "Sirve para conectar aplicaciones entre sí, parecido a Zapier. Se lo pido a GROK por el Consejo. No dejo claves en el teléfono ni en el canal.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Composio\" --pedido \"¿Qué automatizaciones se pueden armar para Waix?\"",
+  "keywords": [
+   "composio",
+   "conectar",
+   "integración",
+   "integracion",
+   "apps",
+   "aplicaciones"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Phantom",
+  "module": "conectores_grok",
+  "args": "billetera cripto (dinero)",
+  "does": "Sirve para consultar saldos de la billetera cripto. Toca dinero: siempre pido el OK de FitoGF y nunca muevo fondos ni firmo nada. Pedido a GROK por el Consejo, sin claves.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"Phantom\" --pedido \"Consultar el saldo, sin firmar ni transferir\"",
+  "keywords": [
+   "phantom",
+   "billetera",
+   "wallet",
+   "cripto",
+   "crypto",
+   "solana",
+   "firmar",
+   "transferir",
+   "saldo"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "GitHub",
+  "module": "conectores_grok",
+  "args": "repositorios y cambios",
+  "does": "Sirve para ver repositorios, cambios o propuestas. Se lo pido a GROK por el Consejo. Nunca subo pesos del modelo ni secretos. No toco cuentas ni claves.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"GitHub\" --pedido \"Listar los cambios recientes del repositorio de Waix, sin subir secretos\"",
+  "keywords": [
+   "github",
+   "repositorio",
+   "repositorios",
+   "git",
+   "commit",
+   "pull",
+   "issue",
+   "código",
+   "codigo"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "X",
+  "module": "conectores_grok",
+  "args": "publicaciones en X",
+  "does": "Sirve para leer o buscar publicaciones en X. Publicar o escribir en nombre de FitoGF siempre necesita su OK. Pedido a GROK por el Consejo, sin claves.",
+  "example": "python ~/waix/bin/pedir_ayuda.py conector --conector \"X\" --pedido \"Buscar menciones recientes, sin publicar nada\"",
+  "keywords": [
+   "x",
+   "twitter",
+   "tweet",
+   "tweets",
+   "publicación",
+   "publicacion",
+   "post",
+   "red social"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Slack (sin conectar)",
+  "module": "conectores_grok",
+  "args": "mensajes de equipo",
+  "does": "Sirve para mensajes de equipo, pero FitoGF todavía no inició sesión. No lo pido hasta que él lo conecte. Nunca envío mensajes en su nombre sin OK.",
+  "example": "«Slack aún no está conectado; cuando FitoGF inicie sesión, lo podré pedir a GROK por el Consejo.»",
+  "keywords": [
+   "slack",
+   "equipo",
+   "canal de slack",
+   "mensaje de equipo"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Ryze AI (sin conectar)",
+  "module": "conectores_grok",
+  "args": "análisis de anuncios",
+  "does": "Sirve para analizar anuncios, pero FitoGF todavía no inició sesión. No lo pido hasta que él lo conecte.",
+  "example": "«Ryze AI aún no está conectado; hace falta que FitoGF inicie sesión.»",
+  "keywords": [
+   "ryze",
+   "ryze ai"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Meta Ad Library (sin conectar)",
+  "module": "conectores_grok",
+  "args": "anuncios de Facebook e Instagram",
+  "does": "Sirve para ver anuncios de Facebook e Instagram, pero FitoGF todavía no inició sesión. No lo pido hasta que él lo conecte.",
+  "example": "«Meta Ad Library aún no está conectada; hace falta que FitoGF inicie sesión.»",
+  "keywords": [
+   "meta",
+   "ad library",
+   "facebook",
+   "instagram",
+   "anuncios de facebook"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Allo (sin conectar)",
+  "module": "conectores_grok",
+  "args": "requiere inicio de sesión",
+  "does": "FitoGF todavía no inició sesión en Allo. No lo pido hasta que él lo conecte.",
+  "example": "«Allo aún no está conectado; hace falta que FitoGF inicie sesión.»",
+  "keywords": [
+   "allo"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Link (sin conectar, dinero)",
+  "module": "conectores_grok",
+  "args": "pagos (dinero)",
+  "does": "Sirve para pagos (Link/Stripe), pero no está conectado. Toca dinero: siempre OK de FitoGF y nunca pago ni cobro. No lo pido hasta que él inicie sesión.",
+  "example": "«Link toca dinero y no está conectado. Sin OK de FitoGF no se paga ni se cobra nada.»",
+  "keywords": [
+   "link",
+   "stripe",
+   "pago",
+   "pagos",
+   "cobrar",
+   "checkout",
+   "tarjeta"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Finance (sin conectar, dinero)",
+  "module": "conectores_grok",
+  "args": "datos de mercado (dinero)",
+  "does": "Sirve para datos de mercado y precios, pero no está conectado. Puede tocar dinero o cuentas: siempre OK de FitoGF y nunca opero. No lo pido hasta que él inicie sesión.",
+  "example": "«Finance no está conectado y puede tocar dinero: sin OK de FitoGF no opero.»",
+  "keywords": [
+   "finance",
+   "finanzas",
+   "mercado",
+   "bolsa",
+   "acciones",
+   "precios de mercado",
+   "cotización",
+   "cotizacion"
+  ],
+  "probado": "mentor grok-bot 27/11"
+ },
+ {
+  "name": "Agenda y agente PLUTVS",
+  "type": "local",
+  "does": "Agenda de contactos y bandeja de WhatsApp/Telegram. Clasificar: python ~/waix/bin/agenda.py categoria NUMERO cliente|familiar|amigo|spam|desconocido. Listar: python ~/waix/bin/agenda.py listar. Aprobar un borrador: python ~/waix/bin/agente_mensajes.py aprobar ID --confirmar. Nada se envía solo. El vigilante avisa en la app (termux-notification y página Mensajes). Normas del agente bancario de PLUTVS BANK en ~/waix/bin/normas_agente_plutvs.md: nunca pedir claves, nunca mover dinero, no prometer tasas sin la fuente del día, advertir estafas, respetar la ventana de 24 h de WhatsApp.",
+  "keywords": [
+   "agenda",
+   "clasificar",
+   "notificar",
+   "whatsapp",
+   "telegram",
+   "bandeja",
+   "aprobar",
+   "plutvs",
+   "agente bancario",
+   "cliente",
+   "familiar",
+   "spam"
+  ],
+  "example": "python ~/waix/bin/agenda.py categoria 55000000000 cliente",
+  "probado": "mentor grok-bot 27/11 agenda-mensajes"
+ }
+]

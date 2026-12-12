@@ -1,0 +1,242 @@
+{
+ "slug": "aprender_de_errores",
+ "nombre": "Aprender de mis errores (no repetir, anotar pistas y nube)",
+ "urgente": false,
+ "creado": "2026-12-07T12:58-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 3.0,
+ "dir": "~/waix/work/proyecto_aprender_de_errores",
+ "chat_claves": [
+  "errores repetidos",
+  "aprender de errores",
+  "pistas",
+  "nube"
+ ],
+ "leccion": "Si el mismo error sale 3 veces seguidas, cambio de enfoque; anoto si cada pista me sirvió y por qué uso la nube.",
+ "pedido": "FitoGF 07/12 12:40-12:52: revisar si Waix aprende de sus errores, no repite y consulta antes de gastar internet; «Haz todo ahora».",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "grok-bot",
+ "nota_mentor": "2026-12-07T12:58-03:00 GROK: piezas chicas en una copia aparte; cuando las 5 pasen, el siguiente desafío es usarlas en su propio ciclo de práctica (con respaldo y prueba fija).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "contar_repetidos(errores:list)->dict: cuántas veces aparece cada texto de error. ['a','b','a'] -> {'a':2,'b':1}. Lista vacía -> {}.",
+   "archivo": "repeticion.py",
+   "fmt": "python",
+   "estado": "ok",
+   "intentos": 2,
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from repeticion import contar_repetidos as f\nok=(f(['a','b','a'])=={'a':2,'b':1} and f([])=={})\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "racha": 0,
+   "pistas_dadas": 0,
+   "mochila_hecha": "2026-12-07 12:59",
+   "mochila_palabras": "python,jwt,selenium",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA verificar sintaxis: Antes de decir que el código está listo, comprobarlo: python3 -m py_compile archivo.py. Si da SyntaxError, lee\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 1,
+   "firma": "SyntaxError: invalid syntax)",
+   "hist_apr": [],
+   "ult": "salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "micro_on": false,
+   "micro_sig": "contar_repetidos",
+   "micro_hechas": [
+    "contar_repetidos"
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "debe_cambiar(errores:list, n=3)->bool: True si los últimos n errores son el mismo texto. Mantén contar_repetidos.",
+   "archivo": "repeticion.py",
+   "fmt": "python",
+   "estado": "ok",
+   "intentos": 1951,
+   "check": {
+    "tipo": "py_func",
+    "prueba": "def _falla(m):\n    print('FALLA: '+m); raise SystemExit\ntry:\n    from repeticion import debe_cambiar as f, contar_repetidos as c\nexcept Exception as e:\n    _falla('no se pudo importar de repeticion.py: %s: %s' % (type(e).__name__, e))\nfor a,n,e in [(['x','a','a','a'],3,True),(['a','a','b'],3,False),(['a','a'],3,False),(['b','b'],2,True)]:\n    copia=list(a); r=f(copia,n)\n    if r!=e: _falla('debe_cambiar(%r, n=%d) esperado %s; obtuvo %r' % (a,n,e,r))\n    if copia!=a: _falla('debe_cambiar no debe modificar la lista que recibe (%r quedo %r)' % (a,copia))\nr=c(['a'])\nif r!={'a':1}: _falla(\"contar_repetidos(['a']) esperado {'a': 1}; obtuvo %r\" % (r,))\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "racha": 0,
+   "pistas_dadas": 8,
+   "mochila_hecha": "2026-12-07 13:02",
+   "mochila_palabras": "errores,tamano,n 3",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA verificar sintaxis: Antes de decir que el código está listo, comprobarlo: python3 -m py_compile archivo.py. Si da SyntaxError, lee\nhormiga.buscar(cl, dic='diccionario.json', errs='errores.json'): the first entry whose pattern re.search-es ' '.join(cl) (ignore case) returns (cause+' '+fix, 'errores'). Else dic is a e.g. buscar(cl, dic='diccionario.json', errs='errores.json')\nDICCIONARIO: aprender.repetido(historial, err): last 3 errors equal err. Keep every existing function (firma_error, es_repetido, normalizar_codigo, codigo_duplicado, l",
+   "micro_on": false,
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "tope_n": 0,
+   "pistas": [],
+   "pausa_hasta": 0,
+   "tope_ultimo": "2026-12-11 21:39",
+   "firma_n": 1,
+   "firma": "salida=\"FALLA: debe_cambiar(['x', 'a', 'a', 'a'], n=N) esperado True; obtuvo False\" error=",
+   "hist_apr": [
+    {
+     "codigo": "from collections import defaultdict\n\ndef contar_repetidos(errores:list):\n    if not errores:\n        return {}\n    \n    errors_dict = defaultdict(int)\n    for error in errores:\n        errors_dict[error] += 1\n    \n    return dict(errors_dict)\n\n\ndef debe_cambiar(errores:list, n=3):\n    if len(errros) < n:\n        return False\n    \n    for i in range(len(errros)-1):\n        if not errores[i].strip().lower() == errores[i+1].strip().lower():\n            return True\n            \n    return False\n",
+     "firma": "NameError: name 'errros' is not defined. Did you mean: 'errores'?"
+    },
+    {
+     "codigo": "from collections import defaultdict\n\ndef contar_repetidos(errores:list):\n    if not errores:\n        return {}\n    \n    errors_dict = defaultdict(int)\n    for error in errores:\n        errors_dict[error] += 1\n    \n    return dict(errors_dict)\n\n\ndef debe_cambiar(errores:list, n=3): # returns bool\n    if len(errros) < n:\n        return False\n    \n    for i in range(len(errros)):\n        if not errores[i]:\n            return True\n            \n    return False\n",
+     "firma": "NameError: name 'errros' is not defined. Did you mean: 'errores'?"
+    },
+    {
+     "codigo": "from collections import defaultdict\n\ndef contar_repetidos(errores:list):\n    if not errores:\n        return {}\n    \n    errors_dict = defaultdict(int)\n    for error in errores:\n        errors_dict[error] += 1\n    \n    return dict(errors_dict)\n\n\ndef debe_cambiar(errores:list, n=3): # returns bool\n    if len(errros) < n:\n        return False\n    \n    for i in range(len(errros)):\n        if not errores[i].strip():  # Check that all elements are valid strings.\n            return False\n            \n    return True\n",
+     "firma": "NameError: name 'errros' is not defined. Did you mean: 'errores'?"
+    },
+    {
+     "codigo": "from collections import defaultdict\n\ndef contar_repetidos(errores:list):\n    if not errores:\n        return {}\n    \n    errors_dict = defaultdict(int)\n    for error in errores:\n        errors_dict[error] += 1\n    \n    return dict(errors_dict)\n\n\ndef debe_cambiar(errores:list, n=3): # returns bool\n    if len(errores) < n:\n        return False\n\n    errores.sort()\n    \n    for i in range(len(errores)-1):\n        if errores[i] == errores[i+1]:\n            return True\n    \n    return False\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "from collections import defaultdict\n\ndef contar_repetidos(errores:list):\n    if not errores:\n        return {}\n    \n    errors_dict = defaultdict(int)\n    for error in errores:\n        errors_dict[error] += 1\n    \n    return dict(errors_dict)\n\n\ndef debe_cambiar(errores:list, n=3): # returns bool\n    if not errores:\n        return False\n    \n    last_error = errores[-1]\n    \n    for i in range(n-1):\n        if last_error != errores[i]:\n            return False\n            \n    return True\n",
+     "firma": "salida=\"FALLA: debe_cambiar(['x', 'a', 'a', 'a'], n=N) esperado True; obtuvo False\" error="
+    }
+   ],
+   "web_firma": "salida=\"FALLA: debe_cambiar(['x', 'a', 'a', 'a'], n=N) esperado True; obtuvo False\" error=",
+   "firma_pedida": "NameError: name 'errros' is not defined. Did you mean: 'errores'?",
+   "nube_pistas": 7,
+   "fallos_ciclo": 0,
+   "nota_restauracion": "11/12 grok: archivo vuelto al paso 1 aprobado; nuevo ciclo de 30 intentos",
+   "tope_clave": "checker:salida=\"FALLA: debe_cambiar(['x', 'a', '",
+   "micro_sig": "debe_cambiar",
+   "micro_hechas": [
+    "debe_cambiar"
+   ],
+   "micro_vuelta": 33,
+   "micro_div_vuelta": 33,
+   "pausa_motivo": "11/12 22:24: 30 intentos fallidos; último error: NameError: name 'errros' is not defined. Did you mean: 'errores'?",
+   "pausas_intentos_n": 1,
+   "reactivado": true
+  },
+  {
+   "id": 3,
+   "tarea": "anotar_pista(ruta, pista, sirvio:bool): agrega al final del archivo una línea JSON {'pista': pista, 'sirvio': sirvio}. No borra lo anterior.",
+   "archivo": "pista_uso.py",
+   "fmt": "python",
+   "estado": "ok",
+   "intentos": 1,
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json,os,tempfile\nfrom pista_uso import anotar_pista as f\np=os.path.join(tempfile.mkdtemp(),'u.jsonl')\nf(p,'p1',True);f(p,'p2',False)\nl=[json.loads(x) for x in open(p)]\nok=(l==[{'pista':'p1','sirvio':True},{'pista':'p2','sirvio':False}])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "mochila_hecha": "2026-12-12 00:09",
+   "mochila_palabras": "diccionario, anotar_pista, ruta",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA mentor: El mentor es el asistente (no es FitoGF) que revisa mi trabajo y me deja pistas. Le escribo en ~/.waix/entrenamiento/para_mentor.md (avisos, pausas, proyectos c",
+   "firma_n": 1,
+   "firma": "TypeError: anotar_pista() missing N required positional argument: 'pista",
+   "hist_apr": [
+    {
+     "codigo": "# REQUIRED NAMES: pista_uso.py must define, at top level and with these EXACT names (the test imports them): anotar_pista. Do not rename them and do not put them inside a class.\n\nREQUIRED_NAMES = ['pista_uso.py']\n\ndef anotar_pista(ruta, pista, sirvio=False):\n    if ruta == 'pistas.jsonl':\n        with open('pistas.jsonl', encoding='utf-8') as _f:\n            datos = json.load(_f)\n        if not sirvio and len(datos) > 0:\n            for i in range(len(datos)):\n                if pista[i] != '':\n                    print(pista[i], end='')\n    else:\n        with open(ruta, 'a', encoding='utf-8') as _f:\n            json.dump({'pista': pista}, _f, ensure_ascii=False)\n\nanotar_pista('pistas.jsonl')\n",
+     "firma": "TypeError: anotar_pista() missing N required positional argument: 'pista"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false,
+   "fallos_ciclo": 0
+  },
+  {
+   "id": 4,
+   "tarea": "tasa_sirvio(ruta)->float: de las líneas JSON del archivo, fracción con 'sirvio' True, redondeada a 2 decimales; 0.0 si el archivo no existe o está vacío. Mantén anotar_pista.",
+   "archivo": "pista_uso.py",
+   "fmt": "python",
+   "estado": "ok",
+   "intentos": 4,
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,tempfile\nfrom pista_uso import anotar_pista as a, tasa_sirvio as t\nd=tempfile.mkdtemp();p=os.path.join(d,'u.jsonl')\nok0=t(os.path.join(d,'no.jsonl'))==0.0\na(p,'x',True);a(p,'y',False);a(p,'z',False)\nok=(ok0 and t(p)==0.33)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "fallos_ciclo": 0,
+   "tope_n": 0,
+   "tope_clave": "checker:falta tasa_sirvio en pista_uso.py; tu ar",
+   "mochila_hecha": "2026-12-12 00:16",
+   "mochila_palabras": "wikipedia, diccionario, búsqueda",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA dividir pasos grandes: Si un paso me queda grande (3 fallos seguidos o el archivo supera ~40 líneas), lo divido yo en subpasos de pocas líneas, pruebo cada uno y lo guardo como respal",
+   "firma_n": 1,
+   "firma": "falta tasa_sirvio en pista_uso.py; tu archivo define: ['anotar_pista', 'existe_archivo', 'promedio', 'leer_json']; escri",
+   "hist_apr": [
+    {
+     "codigo": "import json\nimport os\n\ndef anotar_pista(ruta, pista, sirvio):\n    with open(ruta, 'a', encoding='utf-8') as f:\n        if os.path.isfile('pistas.json'):\n            try:\n                f.write(json.dumps({'pista': pista, 'sirvio': sirvio}, ensure_ascii=False) + '\\n')\n            except Exception as e:\n                print(f\"Error al escribir en la lista: {e}\")\n        else:\n            print(\"El archivo no existe. Se creó una copia con pistas.json.\")\n\n\ndef verificar(ruta):\n    with open('pistas.json', 'r') as f:\n        if os.path.isfile('pistas.json'):\n            try:\n                return json.load(f).get('pista', False), None\n            except Exception as e:\n                print(e)\n                return False, str(e)\n",
+     "firma": "falta tasa_sirvio en pista_uso.py; tu archivo define: ['anotar_pista', 'verificar']; escribe def tasa_sirvio( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "import os, sys\nimport json\nimport os\n\ndef anotar_pista(ruta, pista, sirvio: bool):\n    linea = json.dumps({'pista': pista, 'sirvio': sirvio}, ensure_ascii=False)\n    with open(ruta, 'a', encoding='utf-8') as f:\n        f.write(linea + '\\n')\n\n\ndef existe_archivo(ruta):\n    return os.path.isfile(ruta)\n\n\ndef promedio(datos):\n    if datos:\n        return sum(datos) / len(datos)\n    else:\n        return 0\n",
+     "firma": "falta tasa_sirvio en pista_uso.py; tu archivo define: ['anotar_pista', 'existe_archivo', 'promedio']; escribe def tasa_sirvio( arriba del todo, sin clase ni sel"
+    },
+    {
+     "codigo": "import os, sys\nimport json\nimport os\n\ndef anotar_pista(ruta, pista, sirvio: bool):\n    linea = json.dumps({'pista': pista, 'sirvio': sirvio}, ensure_ascii=False)\n    with open(ruta, 'a', encoding='utf-8') as f:\n        f.write(linea + '\\n')\n\n\ndef existe_archivo(ruta):\n    return os.path.isfile(ruta)\n\n\ndef promedio(datos):\n    if datos:\n        return sum(datos) / len(datos)\n    else:\n        return 0\n\n\ndef leer_json(ruta):\n    with open(ruta, encoding='utf-8') as _f:\n        return json.load(_f)\n",
+     "firma": "falta tasa_sirvio en pista_uso.py; tu archivo define: ['anotar_pista', 'existe_archivo', 'promedio', 'leer_json']; escribe def tasa_sirvio( arriba del todo, sin"
+    }
+   ],
+   "pistas": [],
+   "micro_on": false
+  },
+  {
+   "id": 5,
+   "tarea": "anotar_nube(ruta, motivo:str, proveedor:str): agrega una línea JSON con 'motivo', 'proveedor' y 't' (hora time.time()). Si motivo está vacío o solo espacios, lanza ValueError y no escribe nada.",
+   "archivo": "nube_motivo.py",
+   "fmt": "python",
+   "estado": "ok",
+   "intentos": 2,
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import json,os,tempfile\nfrom nube_motivo import anotar_nube as f\np=os.path.join(tempfile.mkdtemp(),'n.jsonl')\nf(p,'no estaba en mis diccionarios','groq')\ntry:\n    f(p,'  ','groq');e=False\nexcept ValueError: e=True\nl=[json.loads(x) for x in open(p)]\nok=(e and len(l)==1 and l[0]['motivo']=='no estaba en mis diccionarios' and l[0]['proveedor']=='groq' and isinstance(l[0]['t'],(int,float)))\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "pausa_hasta": 0,
+   "racha": 0,
+   "pistas_dadas": 0,
+   "mochila_hecha": "2026-12-12 00:24",
+   "mochila_palabras": "diccionario, anotar_nube, valoro.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod",
+   "firma_n": 1,
+   "firma": "falta anotar_nube en nube_motivo.py; tu archivo define: ['verificar', 'filtrar_vacios']; escribe def anotar_nube( arriba",
+   "hist_apr": [
+    {
+     "codigo": "# REQUIRED NAMES: nube_motivo.py must define, at top level and with these EXACT names (the test imports them): anotar_nube\n\ndef verificar(ruta):\n    try:\n        return open(ruta, 'r').read()\n    except FileNotFoundError:\n        print(f\"La ruta {ruta} no existe.\")\n        return None\n\n# Approved solutions (signatures only, already proven)\ndef filtrar_vacios(x):\n    if x.strip():\n        return True\n    else:\n        raise ValueError(\"La cadena está vacía.\")\n",
+     "firma": "falta anotar_nube en nube_motivo.py; tu archivo define: ['verificar', 'filtrar_vacios']; escribe def anotar_nube( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='OK' error=''",
+   "fallos_ciclo": 0,
+   "tope_n": 0,
+   "tope_clave": "SyntaxError",
+   "micro_on": false,
+   "micro_sig": "anotar_nube",
+   "micro_hechas": [
+    "anotar_nube"
+   ],
+   "web_firma": "NameError: name 'time' is not defined. Did you forget to import 'time'?"
+  }
+ ],
+ "ult_t": 1797045946.3923018,
+ "completado_t": 1797046013.4527235,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1797046134.784962,
+  "nota": "5 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1797046134.8301766,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ }
+}

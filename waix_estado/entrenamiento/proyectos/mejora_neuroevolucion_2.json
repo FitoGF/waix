@@ -1,0 +1,161 @@
+{
+ "slug": "mejora_neuroevolucion_2",
+ "nombre": "Mejora: Neuroevolución 2",
+ "urgente": false,
+ "creado": "2026-11-29T08:51:39-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.7,
+ "dir": "~/waix/work/proyecto_mejora_neuroevolucion_2",
+ "chat_claves": [
+  "neuroevolucion",
+  "mejora",
+  "actualizar",
+  "nuevo proyecto"
+ ],
+ "leccion": "El motor evolutivo sirve más cuando se puede reusar y medir fuera del ejemplo XOR.",
+ "pedido": "Segunda ronda de mejoras de «Neuroevolución»: programar funciones chicas (normalizar_puntajes, tam_elite, nombre_experimento), cada una con su prueba automática.",
+ "nota_mentor": "2026-11-29T08:51:39-03:00 COMPOSER: nuevo proyecto derivado de neuroevolucion para mejora autónoma. Sin UI (grok-bot).\n2026-11-29T09:26:25-03:00 COMPOSER: pausado en serie; espera turno tras mejora_voz_garganta_2.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "proyecto_base": "neuroevolucion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "normalizar_puntajes(xs)->list[float] suma 1.0; vacío->[].",
+   "archivo": "fitness.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from fitness import normalizar_puntajes as f\nxs=f([1,1,2])\nok=(len(xs)==3 and round(sum(xs),6)==1.0 and f([])==[])\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base neuroevolucion sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "mochila_hecha": "2026-11-29 09:03",
+   "mochila_palabras": "puntos normales lista sumas.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA verificar sintaxis: Antes de decir que el código está listo, comprobarlo: python3 -m py_compile archivo.py. Si da SyntaxError, lee\nmodulos.listar(ruta='modulos.json'): ruta='modulos.json') -> sorted list of names ([] if missing). e.g. listar(ruta='modulos.json')",
+   "firma_n": 1,
+   "firma": "falta normalizar_puntajes en fitness.py; tu archivo define: ['filtrar_vacios', 'repetir_for']; escribe def normalizar_pu",
+   "hist_apr": [
+    {
+     "codigo": "# NORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar y nunca toco claves.\n\ndef filtrar_vacios(x):\n    if str(x).strip(): return x\n\ndef repetir_for():\n    for i in range(3): print(i)\n\n# Lista: datos = []\n",
+     "firma": "falta normalizar_puntajes en fitness.py; tu archivo define: ['filtrar_vacios', 'repetir_for']; escribe def normalizar_puntajes( arriba del todo, sin clase ni se"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 2,
+   "tarea": "tam_elite(tam)->int mínimo 2.",
+   "archivo": "elite.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from elite import tam_elite as f\na=f(1); b=f(10)\nif a!=2: print('FALLA: tam_elite(1) devolvió %r y debe devolver 2 (el mínimo es 2)' % (a,))\nelif b<2: print('FALLA: tam_elite(10) devolvió %r y debe ser al menos 2' % (b,))\nelse: print('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base neuroevolucion sin tocar UI.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 2,
+   "intentos": 12,
+   "mochila_hecha": "2026-11-29 09:17",
+   "mochila_palabras": "tam, minimo, 3_words",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str",
+   "firma_n": 1,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "def at_top_level_and_with_exact_names(test):\n    return test\n\ndef tam_elite(tam)->int:\n    if not isinstance(tam,int): raise ValueError(\"Tamanno debe ser un entero.\")\n    return int(min(2, tam))\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "tope_clave": "NameError",
+   "micro_on": false,
+   "micro_sig": "tam_elite",
+   "micro_hechas": [
+    "tam_elite"
+   ],
+   "pistas": [
+    "tam_elite(tam): el mínimo es 2. Ej: tam_elite(1)→2; tam_elite(10)≥2. No uses normalizar_puntajes ahí; devolvé un int (p.ej. max(2, tam//5) o similar)."
+   ],
+   "micro_vuelta": 6,
+   "pausa_hasta": 0
+  },
+  {
+   "id": 3,
+   "tarea": "nombre_experimento(base, n)->str.",
+   "archivo": "reuso.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from reuso import nombre_experimento as f\ngot=f('xor',2)\nif got!='xor_2':\n    print(\"FALLA: nombre_experimento('xor',2) devolvió %r; esperado 'xor_2'\" % (got,))\nelse:\n    print('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base neuroevolucion sin tocar UI.",
+   "estado": "pendiente",
+   "pausa_hasta": 0,
+   "racha": 31,
+   "pistas_dadas": 2,
+   "intentos": 31,
+   "mochila_hecha": "2026-12-05 00:23",
+   "mochila_palabras": "diccionario, búsqueda, tarea.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA tipos al sumar: No sumar texto con número: convertir con str() o int(), o usar f-strings. TypeError: can only concatenate str",
+   "firma_n": 2,
+   "firma": "FALLA",
+   "hist_apr": [
+    {
+     "codigo": "def f():\n    pass\n\n# Módulos de Waix (normas primero; usa solo lo que aplique):\nDICIONARIO = \"Builtins.object(): The base class of the class hierarchy.\"\n",
+     "firma": "falta nombre_experimento en reuso.py; tu archivo define: ['f']; escribe def nombre_experimento( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "def nombre_experimento(base: str, n: int) -> str:\n    \"\"\"Genera un nombre de experimento combinando base y número.\"\"\"\n    return f\"{base}_{n:03d}\"\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "def nombre_experimento(base: str, n: int) -> str:\n    \"\"\"Genera un nombre de experimento combinando base y número.\"\"\"\n    return f\"{base}_{n:03d}\"\n",
+     "firma": "FALLA"
+    }
+   ],
+   "ult": "salida=\"FALLA: nombre_experimento('xor',2) devolvió 'xor 2'; esperado 'xor_2'\" error=''",
+   "tope_n": 1,
+   "tope_clave": "checker:salida=\"FALLA: nombre_experimento('xor',",
+   "est_n": 1,
+   "est_clase": "checker:salida=\"FALLA: nombre_experimento('xor',",
+   "estrategia": "solo_codigo",
+   "est_usadas": [
+    "solo_codigo"
+   ],
+   "est_desde": "2026-12-06 11:25",
+   "micro_on": true,
+   "pistas": [],
+   "micro_sig": "nombre_experimento",
+   "micro_hechas": [
+    "nombre_experimento"
+   ],
+   "micro_vuelta": 26,
+   "est_vistas": [
+    "BUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca",
+    "b3_textura.uv_esfera(n): import sys, os; sys.path.insert(0, os.path.expanduser('"
+   ],
+   "tope_ultimo": "2026-12-06 11:24",
+   "web_firma": "salida=\"FALLA: nombre_experimento('xor',N) devolvió 'xor N'; esperado 'xor_N'\" error=",
+   "fallos_ciclo": 1
+  }
+ ],
+ "ult_t": 1797069385.6954868,
+ "pausa_motivo": "serializado: una mejora_2 a la vez (debate grok 09:24; RAM/-np1)",
+ "origen_pedido": "FitoGF 29/11 08:46 (Para COMPOSER): Actualiza todos los proyectos autónomamente como nuevos proyectos para Waix"
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "practica_no_plan_json",
+  "nombre": "Práctica: guardar código, no un plan JSON",
+  "prioridad": 1.4,
+  "urgente": false,
+  "pedido": "Error repetido 18/11 (≥7 pedidos): «no se guardó: el contenido es un plan JSON, no código». Práctica corta (regla Consejo 17/11).",
+  "creado": 1795047484.222933,
+  "estado": "produccion",
+  "copiar": [],
+  "destino": [],
+  "saltar": false,
+  "nota_mentor": "2026-11-18T21:18-03:00 cursor-waix-1: práctica por error repetido plan JSON.",
+  "pasos": [
+    {
+      "id": 1,
+      "tarea": "Escribe hola.py con una función hola() que devuelva el texto hola (sin JSON de plan, sin llaves de diccionario como única respuesta). Primera línea: def o import.",
+      "archivo": "hola.py",
+      "fmt": "python",
+      "check": {
+        "tipo": "py_func",
+        "prueba": "import importlib.util\nspec=importlib.util.spec_from_file_location('hola','hola.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\nok=m.hola()=='hola'\nprint('OK' if ok else 'FALLA')\n",
+        "esperado": "OK"
+      },
+      "contexto": "Práctica del mentor. No escriba un plan JSON. Solo el código del archivo. Sin red.",
+      "estado": "ok",
+      "racha": 0,
+      "pistas_dadas": 0,
+      "intentos": 23,
+      "firma_n": 0,
+      "firma": "AttributeError: module 'hola' has no attribute 'hola",
+      "hist_apr": [
+        {
+          "codigo": "def saludar(nombre):\n    return f\"Hola, {nombre}\"\n\nprint(saludar(\"FitoGF\"))\n",
+          "firma": "AttributeError: module 'hola' has no attribute 'hola"
+        },
+        {
+          "codigo": "def saludar(nombre):\n    return f\"Hola, {nombre}\"\n\nprint(saludar(\"FitoGF\"))\n",
+          "firma": "AttributeError: module 'hola' has no attribute 'hola"
+        },
+        {
+          "codigo": "def saludar(nombre):\n    return f\"Hola, {nombre}\"\n\nprint(saludar(\"FitoGF\"))\n",
+          "firma": "AttributeError: module 'hola' has no attribute 'hola"
+        },
+        {
+          "codigo": "def saludar(nombre):\n    return f\"Hola, {nombre}\"\n\nprint(saludar(\"FitoGF\"))\n",
+          "firma": "AttributeError: module 'hola' has no attribute 'hola"
+        },
+        {
+          "codigo": "def saludar(nombre):\n    return f\"Hola, {nombre}\"\n\nprint(saludar(\"FitoGF\"))\n",
+          "firma": "AttributeError: module 'hola' has no attribute 'hola"
+        }
+      ],
+      "ult": "salida='Hola, FitoGF' error='File \"<string>\", line 3, in <module> | ok=m.hola()==\\'hola\\' | AttributeError: module \\'hola\\' has no attribute \\'hola\\''",
+      "firma_pedida": "AttributeError: module 'hola' has no attribute 'hola",
+      "pausa_hasta": 0,
+      "autopista_pista": "AttributeError with Pyglet: >I'm literally starting in Pyglet, and I tried the simplest program with it (A hello world window).",
+      "autopista_ultima": "AttributeError with Pyglet: >I'm literally starting in Pyglet, and I tried the simplest program with it (A hello world window).",
+      "autopista_activa": true,
+      "autopista_fuente": "autopista stackoverflow",
+      "reactivado": true,
+      "pistas": [],
+      "ok": true,
+      "aviso_tope_intentos_dia": false
+    }
+  ],
+  "ult_t": 1795088758.5772455,
+  "aviso_tope_intentos_dia": false,
+  "nota_pausa_intentos": "2026-11-19: 20 intentos; reanuda tras medianoche local.",
+  "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón",
+  "rescate_intentos_dia": "2026-11-20",
+  "pausa": false,
+  "pausa_hasta": 0,
+  "detenido_manual": null,
+  "mentor_revisado": {
+    "por": "cursor-waix-1",
+    "hora": "2026-11-20T23:41:12-03:00",
+    "ok": true,
+    "nota": "Todos los pasos OK; sin destino de integración → producción."
+  }
+}

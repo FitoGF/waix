@@ -1,0 +1,156 @@
+{
+ "slug": "tailscale_vivo",
+ "prioridad": -1,
+ "urgente": true,
+ "pedido": "Pedido del usuario 29/10 ('Ok' al desafío): que Waix note solo cuando Tailscale (app Android) se cierra, lo reabra, y si no vuelve en 10 min avise una vez por Telegram (de 23 a 7 lo guarda para las 7).",
+ "creado": 1793268553.2686841,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Creá tailscale_vivo.py con def tailscale_arriba(run=subprocess.run) -> bool. Hace ping -c1 -W2 100.100.100.100 (con timeout); si returncode==0 devuelve True. Si no, prueba 'ip addr' y devuelve True solo si la salida tiene una interfaz tun o una IP 100.x (inet 100.). Cualquier excepción (sin permiso, timeout) cuenta como caído: False. Nada de shell=True. Tiene que compilar.",
+   "archivo": "tailscale_vivo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import ast,os,time,json,tempfile,subprocess,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('tailscale_vivo.py',encoding='utf-8').read(); compile(src,'tailscale_vivo.py','exec')\ng={'__name__':'prueba'}; exec(compile(src,'t','exec'),g)\nclass R:\n    def __init__(s,rc,out=''): s.returncode=rc; s.stdout=out; s.stderr=''\nf=g['tailscale_arriba']\ndef mk(p,ip):\n    def run(cmd,*a,**k):\n        c=' '.join(cmd) if isinstance(cmd,list) else cmd\n        if 'ping' in c: \n            if isinstance(p,Exception): raise p\n            return R(p)\n        if isinstance(ip,Exception): raise ip\n        return R(0,ip)\n    return run\nprint([f(mk(0,'')),f(mk(1,'')),f(mk(1,'3: tun0: <UP>')),f(mk(1,'inet 100.x.x.x/32')),f(mk(1,'inet 192.168.0.5/24')),f(mk(TimeoutError(),PermissionError())),f(mk(1,PermissionError()))])",
+    "esperado": "[True, False, True, True, False, False, False]"
+   },
+   "contexto": "28→29/10: la app Tailscale de Android se cerró de noche; el mentor no pudo entrar de 22:46 a 06:55 aunque Waix seguía vivo. Probado por el mentor: en Termux 'ip addr' no muestra interfaces (Android lo restringe) y ping a 100.100.100.100 sí responde cuando Tailscale está arriba.",
+   "pistas": [
+    "¿Por qué pasó? Android cierra apps en segundo plano para ahorrar batería; si nadie mira, nadie se entera. Primero hay que poder MEDIR si está vivo.",
+    "Usá dos señales en orden: la más confiable primero (el ping a la IP mágica de Tailscale) y la otra de respaldo. Si una señal tira error, eso es información, no un crash.",
+    "Recibir 'run' como parámetro te deja probar sin red: el revisor te pasa un run falso. Envolvé cada llamada en try/except y mirá returncode y stdout.",
+    "Tu error real: FileNotFoundError con 'ping -c1 -W2 100.100.100.100'. Pasaste el comando como un solo texto; sin shell=True, run necesita una lista.",
+    "Escribe el comando así: ['ping','-c1','-W2','100.100.100.100'], y lo mismo con ['ip','addr'].",
+    "Pasa a run capture_output=True, text=True y timeout=5, y revisa r.returncode == 0 para el ping.",
+    "Cada llamada va en su propio try/except Exception: si el ping falla con excepción, igual prueba ip addr; si ip addr falla, devuelve False.",
+    "En la salida de ip addr devuelve True si contiene 'tun' o 'inet 100.'; en otro caso, False.",
+    "Casi la solución: try ping → si returncode==0 return True; except: pass. try out=run(['ip','addr'],...).stdout or '' → return 'tun' in out or 'inet 100.' in out; except: return False."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 11,
+   "intentos": 58,
+   "ult": "[nube qwen/qwen3.8-27b] salida='[True, False, True, True, False, False, False]' error=''",
+   "resumen": "Aprendí a darme cuenta si se cayó la conexión remota",
+   "meta": "darse cuenta si se cayó la conexión remota",
+   "firma_n": 4,
+   "firma": "NameError: name 'subprocess' is not defined. Did you forget to import 'subprocess'?",
+   "firma_pedida": "NameError: name 'subprocess' is not defined. Did you forget to import 'subprocess'?",
+   "nube_pistas": 2,
+   "hist_apr": [
+    {
+     "codigo": "def tailscale_arriba(run=subprocess.run) -> bool:\n    try:\n        res = run(\n            [\"ping\", \"-c1\", \"-W2\", \"100.100.100.100\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        if res.returncode == 0:\n            return True\n    except Exception as e: \n        print(f\"Error {e}\")\n    \n    try:\n        res = run(\n            [\"ip\", \"addr\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        out = res.stdout.decode(\"utf-8\", errors=\"ignore\")\n        \n        if \"tun\" in out or \"inet 100.\" in out:\n            return True\n    except Exception as e: \n        print(f\"Error {e}\")\n    \n    return False\n",
+     "firma": "NameError: name 'subprocess' is not defined. Did you forget to import 'subprocess'?"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "tarea": "En tailscale_vivo.py agregá def chequeo(estado_path, run=subprocess.run, ahora=time.time) -> str. Guarda en el JSON de estado_path cuántos chequeos seguidos dio caído ('fallos') y desde cuándo ('caido_desde'). Si está arriba: resetea fallos a 0, borra caido_desde y devuelve 'ok'. Si cae 1 vez: devuelve 'caido1'. Desde el 2º fallo seguido: corre ['am','start','-n','com.tailscale.ipn/.MainActivity'] y devuelve 'reabrir'; si am falla, anota 'am_error' en el estado. Además, con __main__ que llame chequeo('~/.waix/tailscale_estado.json' expandido), y en la COPIA de watchdog.sh agregá una línea que lo corra en cada vuelta. Tiene que compilar.",
+   "archivo": "tailscale_vivo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import ast,os,time,json,tempfile,subprocess,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('tailscale_vivo.py',encoding='utf-8').read(); compile(src,'tailscale_vivo.py','exec')\ng={'__name__':'prueba'}; exec(compile(src,'t','exec'),g)\nclass R:\n    def __init__(s,rc,out=''): s.returncode=rc; s.stdout=out; s.stderr=''\nch=g['chequeo']; d=tempfile.mkdtemp(); p=os.path.join(d,'e.json'); AM=[]\ndef mk(up):\n    def run(cmd,*a,**k):\n        c=' '.join(cmd) if isinstance(cmd,list) else cmd\n        if c.startswith('am '): AM.append(c); return R(0)\n        return R(0 if up else 1,'')\n    return run\nr=[ch(p,mk(False),lambda:1000),ch(p,mk(False),lambda:1060),ch(p,mk(True),lambda:1120),ch(p,mk(False),lambda:1180)]\nprint(r,len(AM),'MainActivity' in (AM or [''])[0],json.load(open(p)).get('fallos'))",
+    "esperado": "['caido1', 'reabrir', 'ok', 'caido1'] 1 True 1"
+   },
+   "contexto": "Probado por el mentor el 29/10 07:08: 'am start -n com.tailscale.ipn/.MainActivity' desde Termux respondió 'Starting: Intent' sin error (con la app ya abierta). Si en un caso real Android lo bloquea, anotalo como lección.",
+   "pistas": [
+    "¿Por qué 2 chequeos y no 1? Un ping puede perderse por un bache de señal; reaccionar a una sola falla da falsas alarmas. La memoria entre vueltas tiene que vivir en un archivo, porque el watchdog vuelve a empezar cada vez.",
+    "Leé el estado con try/except (si no existe, empezá de cero), actualizalo y escribilo al final siempre. La primera falla guarda la hora.",
+    "El watchdog es bash: una línea tipo 'python ~/waix/bin/tailscale_vivo.py >/dev/null 2>&1 || true' no puede trabarlo. Nada de pkill/pgrep -f."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "resumen": "Aprendí a vigilar la conexión y anotar cuándo se cae",
+   "meta": "vigilar la conexión y anotar cuándo se cae",
+   "firma_n": 1,
+   "firma": "SyntaxError: '(' was never closed",
+   "hist_apr": [
+    {
+     "codigo": "import subprocess\n\n\ndef tailscale_arriba(run=subprocess.run) -> bool:\n    try:\n        res = run(\n            [\"ping\", \"-c1\", \"-W2\", \"100.100.100.100\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        if res.returncode == 0:\n            return True\n    except Exception:\n        pass\n\n    try:\n        res = run(\n            [\"ip\", \"addr\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        out = res.stdout.decode(\"utf-8\")\n        \n        if isinstance(out, bytes):\n            out = out.decode(\"utf-8\")\n\n        # Check for Tailscale app on the network\n        try:\n            run([\"ip\", \"addr\"], stdout=subprocess.PIPE)\n            output = run([\"ip\", \"addr\"]).stdout.decode('utf-8')\n            \n            if 'tun' in output or 'inet 100.' in output:\n                return True\n\n        except Exception as e:\n            print(f\"Error checking Tailscale app on the network: {e}\")\n        \n    except Exception as e:\n        pass\n    \n    return False\n\n\ndef chequeo(estado_path, run=subprocess.run, ahora=time.time) -> str:\n    try:\n        with open(estado_path, 'r') as f:\n            estado = f.read()\n            \n        if \"caido_desde\" in estado and (now := time.time()) - int(ahora) < 10: \n            return \"ok\"\n        \n        # Check for Tailscale app on the network\n        try:\n            run([\"ip\", \"addr\"], stdout=subprocess.PIPE)\n            output = run([\"ip\", \"addr\"]).stdout.decode('utf-8')\n            \n            if 'tun' in output or 'inet 100.' in output:\n                return \"caido\"\n        \n",
+     "firma": "SyntaxError: expected 'except' or 'finally' block"
+    },
+    {
+     "codigo": "import subprocess\n\n\ndef tailscale_arriba(run=subprocess.run) -> bool:\n    try:\n        res = run(\n            [\"ping\", \"-c1\", \"-W2\", \"100.100.100.100\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        if res.returncode == 0:\n            return True\n    except Exception:\n        pass\n\n    try:\n        res = run(\n            [\"ip\", \"addr\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        out = res.stdout.decode(\"utf-8\")\n        \n        if isinstance(out, bytes):\n            out = out.decode(\"utf-8\")\n\n        if \"tun\" in out or \"inet 100.\" in out:\n            return True\n\n    except Exception:\n        pass\n\n    try:\n        run(\n            [\"am\", \"start\", \"-n\", \"/data/local/tmp/com.tailscale.ipn/.MainActivity\"],\n",
+     "firma": "SyntaxError: '(' was never closed"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['caido1', 'reabrir', 'ok', 'caido1'] 1 True 1\" error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "En tailscale_vivo.py agregá def decidir_aviso(estado, ahora_ts, hora_local) -> str y usala en chequeo. Reglas: si está caído hace 10 min o más (ahora_ts - caido_desde >= 600) y todavía no se avisó ('avisado' falso): si hora_local es >=23 o <7 devuelve 'guardar' (marcá 'aviso_pendiente'); si no, 'enviar' y marcá 'avisado'. Si hay 'aviso_pendiente' y hora_local está entre 7 y 22, devuelve 'enviar' (si sigue caído) y lo limpia. En cualquier otro caso 'nada'. Un solo aviso por caída: al volver arriba se resetea 'avisado'. Para enviar usá la función de Telegram que ya usa Waix, pero NUNCA en pruebas. Tiene que compilar.",
+   "archivo": "tailscale_vivo.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import ast,os,time,json,tempfile,subprocess,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('tailscale_vivo.py',encoding='utf-8').read(); compile(src,'tailscale_vivo.py','exec')\ng={'__name__':'prueba'}; exec(compile(src,'t','exec'),g)\nclass R:\n    def __init__(s,rc,out=''): s.returncode=rc; s.stdout=out; s.stderr=''\nf=g['decidir_aviso']\nr=[]\ne={'fallos':3,'caido_desde':0}; r.append(f(e,300,14))\ne={'fallos':3,'caido_desde':0}; r.append(f(e,600,14)); r.append(f(e,1200,15))\ne={'fallos':3,'caido_desde':0}; r.append(f(e,700,2)); r.append(f(e,800,3)); r.append(f(e,900,7)); r.append(f(e,1000,8))\ne={'fallos':3,'caido_desde':0}; r.append(f(e,700,23))\nprint(r)",
+    "esperado": "['nada', 'enviar', 'nada', 'guardar', 'nada', 'enviar', 'nada', 'guardar']"
+   },
+   "contexto": "El usuario duerme de 23 a 7; un aviso de madrugada lo despierta y no puede hacer nada hasta levantarse. Mejor un solo aviso a las 7 que diez de noche. Recordá: nada de avisos de prueba por Telegram.",
+   "pistas": [
+    "¿Por qué un solo aviso? Si repetís la alarma cada vuelta, el usuario aprende a ignorarla. El estado tiene que recordar que ya avisaste.",
+    "Separá 'decidir' de 'enviar': decidir_aviso solo devuelve una palabra y modifica el dict; así se prueba sin mandar nada.",
+    "Ordená los casos: primero el pendiente de la madrugada que llega a las 7, después la caída nueva de 10 min, y al final 'nada'."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 15,
+   "intentos": 153,
+   "resumen": "Aprendí a decidir cuándo avisarte que se cayó",
+   "meta": "decidir cuándo avisarte que se cayó",
+   "firma_n": 1,
+   "firma": "salida=\"['enviar', 'enviar', 'enviar', 'enviar', 'enviar', 'enviar', 'enviar', 'enviar']\" error=",
+   "hist_apr": [
+    {
+     "codigo": "import subprocess\nimport time\nimport json\nimport os\nimport sys\n\n\ndef tailscale_arriba(run=subprocess.run) -> bool:\n    try:\n        res = run(\n            [\"ping\", \"-c1\", \"-W2\", \"100.100.100.100\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        if res.returncode == 0:\n            return True\n    except Exception:\n        pass\n\n    try:\n        res = run(\n            [\"ip\", \"addr\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        out = res.stdout\n        if isinstance(out, bytes):\n            out = out.decode(\"utf-8\", errors=\"ignore\")\n        if \"tun\" in out or \"inet 100.\" in out:\n            return True\n    except Exception:\n        pass\n\n    return False\n\n\ndef chequeo(estado_path, run=subprocess.run, ahora=time.time) -> str:\n    estado = {}\n    if os.path.exists(estado_path):\n        try:\n            with open(estado_path, 'r') as f:\n                estado = json.load(f)\n        except Exception:\n            estado = {}\n\n    arriba = tailscale_arriba(run=run)\n\n    if arriba:\n        estado['fallos'] = 0\n        if 'caido_desde' in estado:\n            del estado['caido_desde']\n        with open(estado_path, 'w') as f:\n            json.dump(estado, f)\n        return 'ok'\n    else:\n        fallos = estado.get('fallos', 0) + 1\n        estado['fallos'] = fallos\n        if 'caido_desde' not in estado:\n            estado['caido_desde'] = ahora()\n        \n        if fallos == 1:\n            with open(estado_path, 'w') as f:\n                json.dump(estado, f)\n            return 'caido1'\n        else:\n            try:\n                run(['am', 'start', '-n', 'com.tailscale.ipn/.MainActivity'],\n                    stdout=subprocess.PIPE,\n                    stderr=subprocess.PIPE,\n                    timeout=10)\n            except Exception as e:\n                estado['am_error'] = str(e)\n            \n            with open(estado_path, 'w') as f:\n                json.dump(estado, f)\n            return 'reabrir'\n\n\nif __name__ == '__main__':\n    estado_path = os.path.expanduser('~/.waix/tailscale_estado.json')\n    resultado = chequeo(estado_path)\n    print(resultado)\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import subprocess\nimport time\nimport json\nimport os\nimport sys\n\n\ndef tailscale_arriba(run=subprocess.run) -> bool:\n    try:\n        res = run(\n            [\"ping\", \"-c1\", \"-W2\", \"100.100.100.100\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        if res.returncode == 0:\n            return True\n    except Exception:\n        pass\n\n    try:\n        res = run(\n            [\"ip\", \"addr\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        out = res.stdout\n        if isinstance(out, bytes):\n            out = out.decode(\"utf-8\", errors=\"ignore\")\n        if \"tun\" in out or \"inet 100.\" in out:\n            return True\n    except Exception:\n        pass\n\n    return False\n\n\ndef chequeo(estado_path, run=subprocess.run, ahora=time.time) -> str:\n    estado = {}\n    if os.path.exists(estado_path):\n        try:\n            with open(estado_path, 'r') as f:\n                estado = json.load(f)\n        except Exception:\n            estado = {}\n\n    arriba = tailscale_arriba(run=run)\n\n    if arriba:\n        estado['fallos'] = 0\n        if 'caido_desde' in estado:\n            del estado['caido_desde']\n        with open(estado_path, 'w') as f:\n            json.dump(estado, f)\n        return 'ok'\n    else:\n        fallos = estado.get('fallos', 0) + 1\n        estado['fallos'] = fallos\n        if 'caido_desde' not in estado:\n            estado['caido_desde'] = ahora()\n        \n        if fallos == 1:\n            with open(estado_path, 'w') as f:\n                json.dump(estado, f)\n            return 'caido1'\n        else:\n            try:\n                run(['am', 'start', '-n', 'com.tailscale.ipn/.MainActivity'],\n                    stdout=subprocess.PIPE,\n                    stderr=subprocess.PIPE,\n                    timeout=10)\n            except Exception as e:\n                estado['am_error'] = str(e)\n            \n            with open(estado_path, 'w') as f:\n                json.dump(estado, f)\n            return 'reabrir'\n\n\nif __name__ == '__main__':\n    estado_path = os.path.expanduser('~/.waix/tailscale_estado.json')\n    resultado = chequeo(estado_path)\n    print(resultado)\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import subprocess\nimport time\nimport json\nimport os\nimport sys\n\n\ndef tailscale_arriba(run=subprocess.run) -> bool:\n    try:\n        res = run(\n            [\"ping\", \"-c1\", \"-W2\", \"100.100.100.100\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        if res.returncode == 0:\n            return True\n    except Exception:\n        pass\n\n    try:\n        res = run(\n            [\"ip\", \"addr\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        out = res.stdout\n        if isinstance(out, bytes):\n            out = out.decode(\"utf-8\", errors=\"ignore\")\n        if \"tun\" in out or \"inet 100.\" in out:\n            return True\n    except Exception:\n        pass\n\n    return False\n\n\ndef chequeo(estado_path, run=subprocess.run, ahora=time.time) -> str:\n    estado = {}\n    if os.path.exists(estado_path):\n        try:\n            with open(estado_path, 'r') as f:\n                estado = json.load(f)\n        except Exception:\n            estado = {}\n\n    arriba = tailscale_arriba(run=run)\n\n    if arriba:\n        estado['fallos'] = 0\n        if 'caido_desde' in estado:\n            del estado['caido_desde']\n        with open(estado_path, 'w') as f:\n            json.dump(estado, f)\n        return 'ok'\n    else:\n        fallos = estado.get('fallos', 0) + 1\n        estado['fallos'] = fallos\n        if 'caido_desde' not in estado:\n            estado['caido_desde'] = ahora()\n        \n        if fallos == 1:\n            with open(estado_path, 'w') as f:\n                json.dump(estado, f)\n            return 'caido1'\n        else:\n            try:\n                run(['am', 'start', '-n', 'com.tailscale.ipn/.MainActivity'],\n                    stdout=subprocess.PIPE,\n                    stderr=subprocess.PIPE,\n                    timeout=10)\n            except Exception as e:\n                estado['am_error'] = str(e)\n            \n            with open(estado_path, 'w') as f:\n                json.dump(estado, f)\n            return 'reabrir'\n\n\nif __name__ == '__main__':\n    estado_path = os.path.expanduser('~/.waix/tailscale_estado.json')\n    resultado = chequeo(estado_path)\n    print(resultado)\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import subprocess\nimport time\nimport json\nimport os\nimport sys\n\n\ndef tailscale_arriba(run=subprocess.run) -> bool:\n    try:\n        res = run(\n            [\"ping\", \"-c1\", \"-W2\", \"100.100.100.100\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        if res.returncode == 0:\n            return True\n    except Exception:\n        pass\n\n    try:\n        res = run(\n            [\"ip\", \"addr\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        out = res.stdout\n        if isinstance(out, bytes):\n            out = out.decode(\"utf-8\", errors=\"ignore\")\n        if \"tun\" in out or \"inet 100.\" in out:\n            return True\n    except Exception:\n        pass\n\n    return False\n\n\ndef chequeo(estado_path, run=subprocess.run, ahora=time.time) -> str:\n    estado = {}\n    if os.path.exists(estado_path):\n        try:\n            with open(estado_path, 'r') as f:\n                estado = json.load(f)\n        except Exception:\n            estado = {}\n\n    arriba = tailscale_arriba(run=run)\n\n    if arriba:\n        estado['fallos'] = 0\n        if 'caido_desde' in estado:\n            del estado['caido_desde']\n        with open(estado_path, 'w') as f:\n            json.dump(estado, f)\n        return 'ok'\n    else:\n        fallos = estado.get('fallos', 0) + 1\n        estado['fallos'] = fallos\n        if 'caido_desde' not in estado:\n            estado['caido_desde'] = ahora()\n        \n        if fallos == 1:\n            with open(estado_path, 'w') as f:\n                json.dump(estado, f)\n            return 'caido1'\n        else:\n            try:\n                run(['am', 'start', '-n', 'com.tailscale.ipn/.MainActivity'],\n                    stdout=subprocess.PIPE,\n                    stderr=subprocess.PIPE,\n                    timeout=10)\n            except Exception as e:\n                estado['am_error'] = str(e)\n            \n            with open(estado_path, 'w') as f:\n                json.dump(estado, f)\n            return 'reabrir'\n\n\nif __name__ == '__main__':\n    estado_path = os.path.expanduser('~/.waix/tailscale_estado.json')\n    resultado = chequeo(estado_path)\n    print(resultado)\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import subprocess\nimport time\nimport json\nimport os\nimport sys\n\n\ndef tailscale_arriba(run=subprocess.run) -> bool:\n    try:\n        res = run(\n            [\"ping\", \"-c1\", \"-W2\", \"100.100.100.100\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        if res.returncode == 0:\n            return True\n    except Exception:\n        pass\n\n    try:\n        res = run(\n            [\"ip\", \"addr\"],\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            timeout=10\n        )\n        out = res.stdout\n        if isinstance(out, bytes):\n            out = out.decode(\"utf-8\", errors=\"ignore\")\n        if \"tun\" in out or \"inet 100.\" in out:\n            return True\n    except Exception:\n        pass\n\n    return False\n\n\n\ndef decidir_aviso(estado, ahora_ts, hora_local):\n    if estado['caido_desde'] >= 600:\n        return 'guardar'\n    \n    if not hora_local <= 7 or not hora_local > 23:\n        return 'enviar'\n\n    if 'aviso_pendiente' in estado and (hora_local >= 23 or hora_local < 7):\n        return 'enviar'\n    \n    return None\n\ndef chequeo(estado_path, run=subprocess.run, ahora=time.time):\n    with open(estado_path, 'w') as f:\n        json.dump(estado, f)\n        \n    try:\n        resultado = run.stdout.decode()\n        print(resultado)\n    except Exception as e:\n        estado['am_error'] = str(e)\n\n\nif __name__ == '__main__':\n    estado_path = os.path.expanduser('~/.waix/tailscale_estado.json')\n    resultado = chequeo(estado_path)\n    print(resultado)\n",
+     "firma": "salida=\"['enviar', 'enviar', 'enviar', 'enviar', 'enviar', 'enviar', 'enviar', 'enviar']\" error="
+    }
+   ],
+   "ult": "salida=\"['nada', 'enviar', 'nada', 'guardar', 'nada', 'enviar', 'nada', 'guardar']\" error=''",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "autopista_pista": "no module named error in python when running from crontab virtualenv: >I have a python script that runs fine when I am executing it from within a virtualenv but fails with the error \"ImportError no module named oauthlib.",
+   "autopista_ultima": "no module named error in python when running from crontab virtualenv: >I have a python script that runs fine when I am executing it from within a virtualenv but fails with the error \"ImportError no module named oauthlib.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista stackoverflow",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "nube_pistas": 9
+  }
+ ],
+ "copiar": [
+  "/data/data/com.termux/files/home/waix/bin/watchdog.sh"
+ ],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/tailscale_vivo.py",
+  "/data/data/com.termux/files/home/waix/bin/watchdog.sh"
+ ],
+ "leccion": "Por qué pasó: Android cierra apps en segundo plano y nadie vigilaba Tailscale; Waix seguía vivo pero inalcanzable 8 horas. Lo que no se mide no se puede arreglar: vigilá también tus caminos de acceso, no solo tus procesos.",
+ "mentor": true,
+ "saltar": false,
+ "ult_t": 1794571069.2892501,
+ "nombre": "Conexión siempre viva",
+ "completado_t": 1794571275.290459,
+ "nota_cierre": "Revisado y aprobado por mentor cursor-waix-1 13/11 09:00 (Conexion siempre viva). integra=aplicado."
+}

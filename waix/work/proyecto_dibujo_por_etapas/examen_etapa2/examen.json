@@ -1,0 +1,62 @@
+{
+ "etapa": 2,
+ "nombre": "geometria",
+ "resultado": "APROBADA",
+ "aprobadas": 10,
+ "total": 10,
+ "semilla": 1794623002,
+ "seg": 2.9,
+ "carpeta": "./examen_etapa2",
+ "pruebas": [
+  {
+   "prueba": "círculo r=46 en (103,76)",
+   "ok": true,
+   "detalle": "radio_medido=46.0 cobertura=360° fuera_de_banda=0.000"
+  },
+  {
+   "prueba": "reconoce circulo transformado",
+   "ok": true,
+   "detalle": "reconocido=circulo, sin relleno=True"
+  },
+  {
+   "prueba": "reconoce elipse transformado",
+   "ok": true,
+   "detalle": "reconocido=elipse, sin relleno=True"
+  },
+  {
+   "prueba": "reconoce triangulo transformado",
+   "ok": true,
+   "detalle": "reconocido=triangulo, sin relleno=True"
+  },
+  {
+   "prueba": "reconoce cuadrado transformado",
+   "ok": true,
+   "detalle": "reconocido=cuadrado, sin relleno=True"
+  },
+  {
+   "prueba": "reconoce rectangulo transformado",
+   "ok": true,
+   "detalle": "reconocido=rectangulo, sin relleno=True"
+  },
+  {
+   "prueba": "proporción 2:1",
+   "ok": true,
+   "detalle": "ancho/alto=1.98"
+  },
+  {
+   "prueba": "arco abierto",
+   "ok": true,
+   "detalle": "cerrado=False"
+  },
+  {
+   "prueba": "ángulo de 50°",
+   "ok": true,
+   "detalle": "abertura=50"
+  },
+  {
+   "prueba": "unión: solo el borde exterior",
+   "ok": true,
+   "detalle": "unión internas=0.000; superpuestas internas=0.275"
+  }
+ ]
+}

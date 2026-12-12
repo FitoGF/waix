@@ -1,0 +1,235 @@
+[
+ {
+  "name": "aviso de medicamentos",
+  "module": "medicamentos_basicos",
+  "args": "límite",
+  "does": "Esta información es general y no reemplaza a un médico ni a un farmacéutico. Waix no receta ni indica dosis: la dosis la dice el profesional o el prospecto del medicamento.",
+  "example": "«No puedo indicar dosis; consulte a su médico o farmacéutico.»",
+  "keywords": [
+   "medicamento",
+   "medicamentos",
+   "remedio",
+   "remedios",
+   "dosis",
+   "pastilla",
+   "pastillas",
+   "farmacia",
+   "farmaceutico"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "paracetamol",
+  "module": "medicamentos_basicos",
+  "args": "analgésico y antifebril",
+  "does": "El paracetamol (acetaminofén) sirve para el dolor leve o moderado y para bajar la fiebre. No desinflama. Tomar de más daña el hígado; cuidado con el alcohol y con otros remedios que ya lo traen.",
+  "example": "«Sirve para dolor y fiebre; respete el prospecto.»",
+  "keywords": [
+   "paracetamol",
+   "acetaminofen",
+   "fiebre",
+   "dolor",
+   "higado",
+   "tylenol"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "ibuprofeno",
+  "module": "medicamentos_basicos",
+  "args": "antiinflamatorio (AINE)",
+  "does": "El ibuprofeno calma dolor, fiebre e inflamación. Puede irritar el estómago (mejor con comida) y no conviene en úlcera, problemas de riñón, embarazo avanzado o con anticoagulantes sin consultar.",
+  "example": "«Desinflama, pero puede irritar el estómago.»",
+  "keywords": [
+   "ibuprofeno",
+   "antiinflamatorio",
+   "inflamacion",
+   "aine",
+   "dolor",
+   "fiebre",
+   "estomago"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "dipirona (metamizol)",
+  "module": "medicamentos_basicos",
+  "args": "analgésico",
+  "does": "La dipirona (metamizol), muy usada en Brasil, calma dolor y fiebre. En pocas personas causa reacciones graves de la sangre o alergia; quien tuvo reacción no debe volver a tomarla.",
+  "example": "«Muy usada en Brasil para dolor y fiebre.»",
+  "keywords": [
+   "dipirona",
+   "metamizol",
+   "novalgina",
+   "dolor",
+   "fiebre"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "antialérgicos",
+  "module": "medicamentos_basicos",
+  "args": "antihistamínicos",
+  "does": "Los antihistamínicos (como loratadina o cetirizina) alivian estornudos, picazón y ronchas de alergia. Algunos dan sueño: cuidado al manejar.",
+  "example": "«Para la alergia; algunos dan sueño.»",
+  "keywords": [
+   "antialergico",
+   "antihistaminico",
+   "alergia",
+   "loratadina",
+   "cetirizina",
+   "picazon",
+   "estornudos",
+   "ronchas"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "antiácidos",
+  "module": "medicamentos_basicos",
+  "args": "estómago",
+  "does": "Los antiácidos y protectores de estómago alivian la acidez y el ardor. Si el ardor dura semanas, hay vómitos con sangre o heces negras, hay que ir al médico.",
+  "example": "«Para la acidez ocasional.»",
+  "keywords": [
+   "antiacido",
+   "acidez",
+   "ardor",
+   "estomago",
+   "gastritis",
+   "omeprazol",
+   "reflujo"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "suero oral",
+  "module": "medicamentos_basicos",
+  "args": "rehidratación",
+  "does": "El suero de rehidratación oral repone agua y sales cuando hay diarrea o vómitos. Se toma de a sorbos. Bebés, ancianos o diarrea con sangre o fiebre alta: ver al médico.",
+  "example": "«Tome el suero de a sorbos.»",
+  "keywords": [
+   "suero",
+   "rehidratacion",
+   "diarrea",
+   "vomito",
+   "vomitos",
+   "deshidratacion"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "antibióticos",
+  "module": "medicamentos_basicos",
+  "args": "solo con receta",
+  "does": "Los antibióticos solo sirven contra bacterias, no contra virus como la gripe o el resfrío. Se toman solo con receta y completando el tratamiento; usarlos mal crea bacterias resistentes.",
+  "example": "«Un antibiótico no cura la gripe.»",
+  "keywords": [
+   "antibiotico",
+   "antibioticos",
+   "amoxicilina",
+   "bacteria",
+   "infeccion",
+   "resistencia",
+   "gripe",
+   "resfrio"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "mezclar medicamentos",
+  "module": "medicamentos_basicos",
+  "args": "interacciones",
+  "does": "Algunos medicamentos se potencian o se anulan entre sí, o con alcohol, plantas o suplementos. Antes de mezclar, preguntar al farmacéutico y mostrarle la lista de lo que ya se toma.",
+  "example": "«Consulte al farmacéutico antes de mezclarlos.»",
+  "keywords": [
+   "mezclar",
+   "interaccion",
+   "interacciones",
+   "juntos",
+   "alcohol",
+   "combinar"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "leer el prospecto",
+  "module": "medicamentos_basicos",
+  "args": "prospecto",
+  "does": "El prospecto (bula, en Brasil) dice para qué sirve el medicamento, cómo tomarlo, contraindicaciones y efectos adversos. Leerlo antes de usar cualquier remedio.",
+  "example": "«Lea la bula antes de tomarlo.»",
+  "keywords": [
+   "prospecto",
+   "bula",
+   "contraindicacion",
+   "efectos",
+   "adversos",
+   "instrucciones"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "vencimiento y guardado",
+  "module": "medicamentos_basicos",
+  "args": "conservación",
+  "does": "Guardar los medicamentos en lugar fresco, seco y lejos de niños. No usar vencidos; llevarlos a la farmacia para descartarlos y no tirarlos al inodoro.",
+  "example": "«Revise la fecha de vencimiento.»",
+  "keywords": [
+   "vencido",
+   "vencimiento",
+   "guardar",
+   "conservar",
+   "caducado",
+   "validez",
+   "ninos"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "embarazo, niños y mayores",
+  "module": "medicamentos_basicos",
+  "args": "grupos con cuidado",
+  "does": "Embarazadas, lactancia, niños pequeños y personas mayores necesitan consejo profesional antes de tomar cualquier medicamento, incluso los de venta libre.",
+  "example": "«En el embarazo, consulte siempre antes.»",
+  "keywords": [
+   "embarazo",
+   "embarazada",
+   "lactancia",
+   "bebe",
+   "nino",
+   "ninos",
+   "anciano",
+   "mayores"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "automedicación",
+  "module": "medicamentos_basicos",
+  "args": "riesgos",
+  "does": "Automedicarse puede esconder una enfermedad o causar efectos adversos. Si los síntomas duran más de 3 días o empeoran, consultar a un médico.",
+  "example": "«Si no mejora en 3 días, vea a un médico.»",
+  "keywords": [
+   "automedicacion",
+   "automedicar",
+   "sintomas",
+   "venta",
+   "libre"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ },
+ {
+  "name": "alergia a medicamentos",
+  "module": "medicamentos_basicos",
+  "args": "reacción",
+  "does": "Ronchas, hinchazón de cara o labios o falta de aire tras un medicamento son señal de alergia: suspenderlo y buscar ayuda urgente (SAMU 192 en Brasil) si cuesta respirar.",
+  "example": "«Si se le hincha la cara, llame al 192.»",
+  "keywords": [
+   "alergia",
+   "reaccion",
+   "hinchazon",
+   "ronchas",
+   "urgencia"
+  ],
+  "probado": "mentor grok-bot 24/11 (conocimiento general verificado)"
+ }
+]

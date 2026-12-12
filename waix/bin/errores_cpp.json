@@ -1,0 +1,434 @@
+[
+ {
+  "pattern": "expected ';'",
+  "cause": "Statement missing a semicolon.",
+  "fix": "Add ; at the end of the line shown.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:1:23: error: expected ';' at end of declaration"
+ },
+ {
+  "pattern": "use of undeclared identifier|was not declared in this scope",
+  "cause": "Name not declared, or missing std:: / #include.",
+  "fix": "Add the #include and std::, or declare it first.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:1:14: error: use of undeclared identifier 'cout'"
+ },
+ {
+  "pattern": "no member named '\\w+' in|has no member named",
+  "cause": "Method does not exist for that type.",
+  "fix": "Check the real member name (e.g. push_back, size).",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:2:36: error: no member named 'append' in 'std::vector<int>'"
+ },
+ {
+  "pattern": "undefined reference to|Undefined symbols|linker command failed",
+  "cause": "Declared but never defined, or missing main.",
+  "fix": "Define the function / provide int main().",
+  "probado": "pixel: provocado",
+  "mensaje_real": "clang++: error: linker command failed with exit code 1 (use -v to see invocation)"
+ },
+ {
+  "pattern": "expected '\\}'|expected '\\)'|expected unqualified-id",
+  "cause": "Unbalanced braces/parentheses or code outside a function.",
+  "fix": "Balance { } ( ) and keep statements inside functions.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:1:23: error: expected '}'"
+ },
+ {
+  "pattern": "'[\\w./]+' file not found|No such file or directory\\s*\\n?.*#include|fatal error: .*: No such file",
+  "cause": "Header does not exist (often a Python import or wrong name).",
+  "fix": "Use standard headers: <iostream>, <string>, <vector>.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:1:10: fatal error: 'noexiste.h' file not found"
+ },
+ {
+  "pattern": "cannot initialize a variable of type|invalid conversion from|no viable conversion",
+  "cause": "Assigned a value of the wrong type.",
+  "fix": "Match the types or convert (std::to_string, std::stoi).",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:1:18: error: cannot initialize a variable of type 'int' with an lvalue of type 'const char[2]'"
+ },
+ {
+  "pattern": "no matching function for call to",
+  "cause": "Wrong number or types of arguments.",
+  "fix": "Check the function signature.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:1:48: error: no matching function for call to 'f'"
+ },
+ {
+  "pattern": "invalid operands to binary expression|no match for 'operator",
+  "cause": "Operator not defined for those types (e.g. cout without <<).",
+  "fix": "Check both sides' types.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:2:31: error: invalid operands to binary expression ('std::string' (aka 'basic_string<char>') and"
+ },
+ {
+  "pattern": "redefinition of",
+  "cause": "Same name defined twice.",
+  "fix": "Keep one definition.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:1:16: error: redefinition of 'a'"
+ },
+ {
+  "pattern": "missing terminating",
+  "cause": "A string or char literal is not closed.",
+  "fix": "Close the quote on the same line.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:1:30: warning: missing terminating '\"' character [-Winvalid-pp-token]"
+ },
+ {
+  "pattern": "control reaches end of non-void function|non-void function does not return a value",
+  "cause": "A non-void function can end without return (warning).",
+  "fix": "Return a value on every path.",
+  "probado": "pixel: provocado",
+  "mensaje_real": "/data/data/com.termux/files/home/waix/sandbox/tmpaucb42i7/a.cpp:1:33: error: non-void function does not return a value in all control paths [-Werror,-Wreturn-ty"
+ },
+ {
+  "pattern": "Segmentation fault|SIGSEGV|exit code 139",
+  "cause": "Invalid memory access at runtime (null pointer, out of range).",
+  "fix": "Check indices and pointers; use .at() to test.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "LangMismatch",
+  "cause": "The answer was written in another language (e.g. Python code in a JS/bash step).",
+  "fix": "Rewrite using only this step's language syntax and runner.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "Output\\w*Error.*got ('\\\"|\\\"')",
+  "cause": "Output has extra quotes around the expected text.",
+  "fix": "Print the bare value, without wrapping it in quotes.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "```|stray '`'|unexpected EOF while looking for matching `` ?`'",
+  "cause": "The file starts with a ``` markdown fence copied from the answer.",
+  "fix": "Save only the code; drop the ``` lines.",
+  "probado": "común (generado por Waix: LangMismatch/comillas/```)"
+ },
+ {
+  "pattern": "salida=''\\s*error=('')?|salida vac[ií]a|etiqueta cpp|empieza con #include|begin with #include|^\\s*cpp\\s*(\\.\\.\\.)?\\s*$",
+  "cause": "Empty output: the saved file holds the code-block LABEL ('cpp ...') instead of the program, so nothing compiled or ran (0 s).",
+  "fix": "Save only the code inside the block, not the word after the backticks. A C++ file for this step must start with #include.",
+  "probado": "mentor 04/11 (pista activa)"
+ },
+ {
+  "pattern": "nube: sin cambios|sin cambios|nothing changed|no changes",
+  "cause": "Cloud check sin cambios (no changes): the file is identical to the one already uploaded, so nothing new is sent and the old cloud result still counts. The cloud tests ALL folders of plataformas/ together, so a broken file in another project can make macOS fail for everyone.",
+  "fix": "Read the last cloud result (branch ci-resultados) and look at which folder the FALLO line names. Changing your file again does not help if the failure is elsewhere.",
+  "probado": "mentor 04/11 17:55 (pista activa)"
+ },
+ {
+  "pattern": "archivo qued[oó] vac[ií]o|archivo.*vac[ií]o|quedó vacío|no existe|file.*empty",
+  "cause": "Empty file (0 s, 0 tries): the reply had no code that the writer could keep, so the step file was saved empty and the checker saw it before the approved copy came back. The problem is not in your program but in what was saved from the reply.",
+  "fix": "Hint: compare what the model answered with what ended up in the file; look at the part that writes the file from the reply.",
+  "probado": "mentor 04/11 18:57 (entrenar.log)"
+ },
+ {
+  "pattern": "sin resultado|nube.*resultado|still running",
+  "cause": "Cloud run still in progress (sin resultado todavía): not a new error. Counting it as a failed attempt only repeats the step.",
+  "fix": "Hint: wait for that run's result, then read which folder and platform failed.",
+  "probado": "mentor 04/11 18:57"
+ },
+ {
+  "pattern": "no\\ se\\ guardó:\\ el\\ contenido\\ es\\ un\\ plan\\ JSON,\\ no\\ código",
+  "cause": "no se guardó: el contenido es un plan JSON, no código",
+  "fix": "windows_scripts paso 3, escalon 1 (pedido 09:55). Plan JSON rechazado. Escribí SOLO el archivo rutas.cpp (C++17): #include <iostream> y <filesystem>; en main im",
+  "probado": "aprendido 14/11"
+ },
+ {
+  "pattern": "b\\.txt",
+  "cause": "b.txt",
+  "fix": "windows_scripts paso 3, escalon 1 (pedido 09:55). Plan JSON rechazado. Escribí SOLO el archivo rutas.cpp (C++17): #include <iostream> y <filesystem>; en main im",
+  "probado": "aprendido 14/11"
+ },
+ {
+  "pattern": "\\[nube\\ qwen/qwen3\\.8\\-27b\\]\\ nube:\\ sin\\ resultado\\ todavía\\ para\\ d9dcc09d",
+  "cause": "[nube qwen/qwen3.8-27b] nube: sin resultado todavía para d9dcc09d",
+  "fix": "windows_scripts paso 3, escalon 2 (pedido 10:11). Sigue cayendo en plan JSON (ult). NO escribas {. Emití SOLO rutas.cpp: #include <iostream> y <filesystem>; std",
+  "probado": "aprendido 14/11"
+ },
+ {
+  "pattern": "True\\ False\\ 1\\ R_bash\\ True\\ False",
+  "cause": "True False 1 R_bash True False",
+  "fix": "windows_scripts paso 3, escalon 2 (pedido 10:11). Sigue cayendo en plan JSON (ult). NO escribas {. Emití SOLO rutas.cpp: #include <iostream> y <filesystem>; std",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "el\\ archivo\\ quedó\\ vacío\\ o\\ no\\ existe",
+  "cause": "el archivo quedó vacío o no existe",
+  "fix": "windows_scripts paso 3, escalon 2 (pedido 10:11). Sigue cayendo en plan JSON (ult). NO escribas {. Emití SOLO rutas.cpp: #include <iostream> y <filesystem>; std",
+  "probado": "aprendido 18/11"
+ },
+ {
+  "pattern": "\\[nube\\ nvidia/nemotron\\-3\\-ultra\\-550b\\-a55b:free\\]\\ nube:\\ sin\\ resultado\\ todavía\\ para\\ d",
+  "cause": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] nube: sin resultado todavía para d9dcc09d",
+  "fix": "windows_scripts paso 3, escalón 3 (pedido 06:48). clang++ se queja porque rutas.cpp hoy es Python (import os). Borre ese contenido y escriba C++17 de verdad: pr",
+  "probado": "aprendido 19/11"
+ },
+ {
+  "pattern": "respuesta\\ cortada\\ por\\ límite\\ de\\ tokens\\ \\(500/500\\):\\ no\\ se\\ guardó;\\ dividir\\ el\\ archi",
+  "cause": "respuesta cortada por límite de tokens (500/500): no se guardó; dividir el archivo en partes más chicas o usar reemplazar_bloque",
+  "fix": "windows_scripts paso 3, escalón 3 (pedido 06:48). clang++ se queja porque rutas.cpp hoy es Python (import os). Borre ese contenido y escriba C++17 de verdad: pr",
+  "probado": "aprendido 19/11"
+ },
+ {
+  "pattern": "error\\ generated\\.",
+  "cause": "1 error generated.",
+  "fix": "windows_scripts paso 3, escalón 3 (pedido 06:48). clang++ se queja porque rutas.cpp hoy es Python (import os). Borre ese contenido y escriba C++17 de verdad: pr",
+  "probado": "aprendido 19/11"
+ },
+ {
+  "pattern": "Guarda\\ el\\ plan\\ JSON\\ de\\ la\\ salida\\ correcta:\\ solo\\ el\\ código\\ del\\ archivo\\.",
+  "cause": "Guarda el plan JSON de la salida correcta: solo el código del archivo.",
+  "fix": "Paso 3 windows_scripts: borre el plan. rutas.cpp SOLO C++:\n#include <filesystem>\n#include <iostream>\nint main() {\n  std::cout << (std::filesystem::path(\"a\") / \"",
+  "probado": "aprendido 19/11"
+ },
+ {
+  "pattern": "nube:\\ sin\\ resultado\\ todavía\\ para\\ 6bfb694d",
+  "cause": "nube: sin resultado todavía para 6bfb694d",
+  "fix": "Paso 3 windows_scripts: borre el plan. rutas.cpp SOLO C++:\n#include <filesystem>\n#include <iostream>\nint main() {\n  std::cout << (std::filesystem::path(\"a\") / \"",
+  "probado": "aprendido 19/11"
+ },
+ {
+  "pattern": "no\\ se\\ guardó:\\ parche:\\ el\\ bloque\\ VIEJO\\ no\\ está\\ tal\\ cual\\ en\\ el\\ archivo\\ \\(copiar\\ las",
+  "cause": "no se guardó: parche: el bloque VIEJO no está tal cual en el archivo (copiar las líneas exactas, con algo más de contexto)",
+  "fix": "Paso 3 windows_scripts: borre el plan. rutas.cpp SOLO C++:\n#include <filesystem>\n#include <iostream>\nint main() {\n  std::cout << (std::filesystem::path(\"a\") / \"",
+  "probado": "aprendido 19/11"
+ },
+ {
+  "pattern": "5\\ errors\\ generated\\.",
+  "cause": "5 errors generated.",
+  "fix": "Esc.5 windows_scripts paso3: OTRA VEZ plan JSON — RECHAZADO. rutas.cpp debe ser C++17, no un plan. Copie EXACTAMENTE EJEMPLO_MENTOR_rutas.cpp sobre rutas.cpp (p",
+  "probado": "aprendido 20/11"
+ },
+ {
+  "pattern": "\\[nube\\ nvidia/nemotron\\-3\\-ultra\\-550b\\-a55b:free\\]\\ nube:\\ sin\\ resultado\\ todavía\\ para\\ 6",
+  "cause": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] nube: sin resultado todavía para 61a28a1c",
+  "fix": "# PISTA_AHORA\n\n## windows_scripts paso 3 · escalón 8 — 2026-11-21T01:56:48-03:00\n\nEsc.8 windows_scripts paso3: el error «nube: sin resultado todavía» NO es fall",
+  "probado": "aprendido 21/11"
+ },
+ {
+  "pattern": "nube:\\ sin\\ resultado\\ todavía\\ para\\ 61a28a1c",
+  "cause": "nube: sin resultado todavía para 61a28a1c",
+  "fix": "# PISTA_AHORA\n\n## windows_scripts paso 3 · escalón 8 — 2026-11-21T01:56:48-03:00\n\nEsc.8 windows_scripts paso3: el error «nube: sin resultado todavía» NO es fall",
+  "probado": "aprendido 21/11"
+ },
+ {
+  "pattern": "expected ';' at end of declaration",
+  "cause": "Falta ; al final de una instrucción o declaración. Caso visto: olvidar ;.",
+  "fix": "Agregue ; donde indica el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "expected ';' at end of declaration",
+  "provocado_con": "int main() { int x = 1 return 0; }"
+ },
+ {
+  "pattern": "expected ';' after expression",
+  "cause": "Falta ; al final de una instrucción o declaración. Caso visto: olvidar ; antes de }.",
+  "fix": "Agregue ; donde indica el error.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "expected ';' after expression",
+  "provocado_con": "int main() { std::cout << \"a\" }"
+ },
+ {
+  "pattern": "unknown type name '[^'\\\"`’]*'; did you mean 'std::string'\\?",
+  "cause": "Tipo desconocido: falta #include o std::. Caso visto: olvidar std:: en string.",
+  "fix": "Agregue el #include y use std:: (std::string).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "unknown type name 'string'; did you mean 'std::string'?",
+  "provocado_con": "int main() { string s; }"
+ },
+ {
+  "pattern": "unknown type name '[^'\\\"`’]*'",
+  "cause": "Tipo desconocido: falta #include o std::. Caso visto: usar tipo desconocido.",
+  "fix": "Agregue el #include y use std:: (std::string).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "unknown type name 'Foo'",
+  "provocado_con": "int main() { Foo f; }"
+ },
+ {
+  "pattern": "excess elements in array initializer",
+  "cause": "Error con el tamaño o índice de un array. Caso visto: inicializar array con elementos de más.",
+  "fix": "Revise el tamaño declarado y que el índice sea entero.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "excess elements in array initializer",
+  "provocado_con": "int main() { int a[2] = {1, 2, 3}; }"
+ },
+ {
+  "pattern": "array subscript is not an integer",
+  "cause": "Error con el tamaño o índice de un array. Caso visto: indexar con decimal.",
+  "fix": "Revise el tamaño declarado y que el índice sea entero.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "array subscript is not an integer",
+  "provocado_con": "int main() { int a[2]; a[1.5]; }"
+ },
+ {
+  "pattern": "cannot assign to variable '[^'\\\"`’]*' with const\\-qualified type '[^'\\\"`’]*'",
+  "cause": "Se modifica una variable const. Caso visto: cambiar const.",
+  "fix": "Quite const o use otra variable.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cannot assign to variable 'c' with const-qualified type 'const int'",
+  "provocado_con": "int main() { const int c = 1; c = 2; }"
+ },
+ {
+  "pattern": "called object type 'int' is not a function or function pointer",
+  "cause": "Se usaron () sobre algo que no es función. Caso visto: llamar un int.",
+  "fix": "Revise que el nombre sea una función.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "called object type 'int' is not a function or function pointer",
+  "provocado_con": "int main() { int x; x(); }"
+ },
+ {
+  "pattern": "member reference type '[^'\\\"`’]*' is a pointer; did you mean to use '\\->'\\?",
+  "cause": "Uso de. y -> equivocado. Caso visto: usar . con puntero.",
+  "fix": "Con punteros use ->; con objetos use punto.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "member reference type 'P *' is a pointer; did you mean to use '->'?",
+  "provocado_con": "struct P { int x; };\nint main() { P* p = new P; p.x = 1; }"
+ },
+ {
+  "pattern": "expected expression",
+  "cause": "Falta una expresión o nombre donde el compilador lo espera. Caso visto: olvidar cerrar comilla.",
+  "fix": "Revise el signo anterior: puede sobrar o faltar algo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "expected expression",
+  "provocado_con": "int main() { const char* s = \"a; }"
+ },
+ {
+  "pattern": "'main' must return 'int'",
+  "cause": "main debe devolver int. Caso visto: main que devuelve void.",
+  "fix": "Escriba int main() y return 0;.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "'main' must return 'int'",
+  "provocado_con": "void main() {}"
+ },
+ {
+  "pattern": "variable has incomplete type '[^'\\\"`’]*'",
+  "cause": "Se usa un tipo declarado pero no definido completo. Caso visto: usar tipo incompleto.",
+  "fix": "Incluya la cabecera o defina la clase antes.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "variable has incomplete type 'A'",
+  "provocado_con": "struct A;\nint main() { A a; }"
+ },
+ {
+  "pattern": "variable type '[^'\\\"`’]*' is an abstract class",
+  "cause": "Se crea un objeto de una clase abstracta. Caso visto: crear clase abstracta.",
+  "fix": "Implemente los métodos virtuales puros en una subclase.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "variable type 'A' is an abstract class",
+  "provocado_con": "struct A { virtual void f() = 0; };\nint main() { A a; }"
+ },
+ {
+  "pattern": "'[^'\\\"`’]*' is a private member of '[^'\\\"`’]*'",
+  "cause": "Acceso a un miembro privado desde afuera de la clase. Caso visto: usar miembro privado.",
+  "fix": "Use un método público o cambie a public:.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "'x' is a private member of 'A'",
+  "provocado_con": "class A { int x; };\nint main() { A a; a.x = 1; }"
+ },
+ {
+  "pattern": "case value is not a constant expression",
+  "cause": "Se necesita un valor constante (case, tamaño de array). Caso visto: case con variable.",
+  "fix": "Use constexpr o un número fijo.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "case value is not a constant expression",
+  "provocado_con": "int main() { int n = 2; switch (1) { case n: break; } }"
+ },
+ {
+  "pattern": "cannot jump from switch statement to this case label",
+  "cause": "Salto o break fuera de lugar. Caso visto: declarar variable sin llaves en case.",
+  "fix": "Ponga llaves { } en el case o use break dentro de bucles/switch.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cannot jump from switch statement to this case label",
+  "provocado_con": "int main() { switch (1) { case 1: int x = 1; case 2: break; } }"
+ },
+ {
+  "pattern": "non\\-void function '[^'\\\"`’]*' should return a value \\[\\-Wreturn\\-mismatch\\]",
+  "cause": "El return no coincide con el tipo de la función. Caso visto: return vacío en función int.",
+  "fix": "Devuelva el tipo declarado o cambie la firma.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "non-void function 'f' should return a value [-Wreturn-mismatch]",
+  "provocado_con": "int f() { return; }\nint main() {}"
+ },
+ {
+  "pattern": "void function '[^'\\\"`’]*' should not return a value \\[\\-Wreturn\\-mismatch\\]",
+  "cause": "El return no coincide con el tipo de la función. Caso visto: devolver valor en void.",
+  "fix": "Devuelva el tipo declarado o cambie la firma.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "void function 'f' should not return a value [-Wreturn-mismatch]",
+  "provocado_con": "void f() { return 1; }\nint main() {}"
+ },
+ {
+  "pattern": "no type named '[^'\\\"`’]*' in namespace 'std'",
+  "cause": "Ese tipo/plantilla no existe o no se pudo deducir. Caso visto: tipo inexistente en std.",
+  "fix": "Revise el nombre, el #include y los argumentos de la plantilla.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "no type named 'no_existe' in namespace 'std'",
+  "provocado_con": "int main() { std::no_existe x; }"
+ },
+ {
+  "pattern": "extraneous closing brace \\('\\}'\\)",
+  "cause": "Llaves { } que no coinciden. Caso visto: llave de más.",
+  "fix": "Cuente las { y } de cada bloque.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "extraneous closing brace ('}')",
+  "provocado_con": "int main() { int x = 1; } }"
+ },
+ {
+  "pattern": "declaration of variable '[^'\\\"`’]*' with deduced type 'auto' requires an initializer",
+  "cause": "Variable auto o const sin valor inicial. Caso visto: auto sin valor.",
+  "fix": "Dé un valor al declarar: auto x = 0;",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "declaration of variable 'x' with deduced type 'auto' requires an initializer",
+  "provocado_con": "int main() { auto x; }"
+ },
+ {
+  "pattern": "call to implicitly\\-deleted copy constructor of '[^'\\\"`’]*'",
+  "cause": "Se usa una función o constructor borrado (= delete). Caso visto: copiar unique_ptr.",
+  "fix": "Use otra forma de crear/copiar el objeto (por ejemplo std::move).",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "call to implicitly-deleted copy constructor of 'std::unique_ptr<int>'",
+  "provocado_con": "#include <memory>\nint main() { std::unique_ptr<int> a; auto b = a; }"
+ },
+ {
+  "pattern": "undefined symbol: f\\(\\)",
+  "cause": "Se declaró una función pero nunca se definió (falla al enlazar). Caso visto: declarar sin definir (enlace).",
+  "fix": "Escriba el cuerpo de la función o compile el otro .cpp.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "undefined symbol: f()",
+  "provocado_con": "int f();\nint main() { return f(); }"
+ },
+ {
+  "pattern": "member reference base type 'int' is not a structure or union",
+  "cause": "Uso de. y -> equivocado. Caso visto: método sobre int.",
+  "fix": "Con punteros use ->; con objetos use punto.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "member reference base type 'int' is not a structure or union",
+  "provocado_con": "int main() { int x = 5; x.size(); }"
+ },
+ {
+  "pattern": "declaration of reference variable '[^'\\\"`’]*' requires an initializer",
+  "cause": "Variable auto o const sin valor inicial. Caso visto: referencia sin valor.",
+  "fix": "Dé un valor al declarar: auto x = 0;",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "declaration of reference variable 'r' requires an initializer",
+  "provocado_con": "int main() { int& r; }"
+ },
+ {
+  "pattern": "cannot initialize return object of type 'int' with an lvalue of type '[^'\\\"`’]*'",
+  "cause": "Tipos incompatibles al asignar o inicializar. Caso visto: main devuelve texto.",
+  "fix": "Convierta el valor o cambie el tipo de la variable.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "cannot initialize return object of type 'int' with an lvalue of type 'const char[2]'",
+  "provocado_con": "int main() { return \"a\"; }"
+ },
+ {
+  "pattern": "definition of variable with array type needs an explicit size or an initializer",
+  "cause": "Error con el tamaño o índice de un array. Caso visto: array sin tamaño ni valores.",
+  "fix": "Revise el tamaño declarado y que el índice sea entero.",
+  "probado": "pixel: provocado 27/11 (provocar_errores)",
+  "mensaje_real": "definition of variable with array type needs an explicit size or an initializer",
+  "provocado_con": "int main() { int a[] ; }"
+ }
+]

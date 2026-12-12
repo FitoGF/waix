@@ -1,0 +1,49 @@
+[
+ {
+  "name": "JSON válido",
+  "module": "buenas_practicas_json",
+  "args": "escribir JSON",
+  "does": "Claves y textos con comillas dobles, sin coma después del último elemento, sin comentarios. Comprobar con python3 -m json.tool archivo.json.",
+  "example": "{\"nombre\": \"Waix\", \"nivel\": 1}",
+  "keywords": [
+   "json",
+   "comillas",
+   "coma",
+   "json.tool",
+   "valido",
+   "jsondecodeerror"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "plan JSON no es la respuesta",
+  "module": "buenas_practicas_json",
+  "args": "responder una tarea",
+  "does": "Si la tarea pide código o una respuesta, entregar eso, no un plan en JSON. Usar JSON solo cuando se pide una herramienta o un archivo .json.",
+  "example": "Pedido: 'escribe la función' -> entregar la función, no {\"plan\": ...}",
+  "keywords": [
+   "plan",
+   "plan json",
+   "entregar",
+   "respuesta",
+   "codigo"
+  ],
+  "probado": "regla general de programación (grok-bot 17/11/2026)"
+ },
+ {
+  "name": "no inventar claves",
+  "module": "buenas_practicas_json",
+  "args": "esquema existente",
+  "does": "Usar solo las claves que el archivo o el enunciado ya tienen (slug, pasos, name…). No inventar campos nuevos ni mezclar plan con código.",
+  "example": "{\"slug\":\"x\",\"pasos\":[{\"id\":1,\"tarea\":\"...\"}]}",
+  "keywords": [
+   "claves",
+   "schema",
+   "slug",
+   "inventar",
+   "plan",
+   "json"
+  ],
+  "probado": "ampliado cursor-waix-1 17/11/2026"
+ }
+]

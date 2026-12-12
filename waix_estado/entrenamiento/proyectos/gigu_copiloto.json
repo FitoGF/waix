@@ -1,0 +1,271 @@
+{
+ "slug": "gigu_copiloto",
+ "nombre": "Clonar Gigu: copiloto de viajes",
+ "urgente": false,
+ "creado": "2026-11-25T09:46-03:00",
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 2.5,
+ "dir": "~/waix/work/proyecto_gigu_copiloto",
+ "chat_claves": [
+  "gigu",
+  "copiloto",
+  "viajes uber"
+ ],
+ "leccion": "Clonar una app es estudiar qué hace y rehacerlo a mi manera, local y sin enviar datos.",
+ "pedido": "FitoGF 25/11 09:44 (Consejo): proyecto nuevo de app a estudiar y clonar: Gigu.",
+ "nota_mentor": "25/11 GROK: GigU (co.gigu.app) es un copiloto para choferes: califica ofertas de viaje verde/amarillo/rojo por ganancia por km/hora, calcula ganancia neta tras gastos, guarda historial y avisa por voz. La original lee la pantalla de otras apps con permiso de accesibilidad; la versión de Waix no lo hace: el chofer escribe los datos. Análisis en ~/waix/clonar_apps/gigu/analisis.md. | 2026-11-28T19:10:43-03:00 COMPOSER pausa 30m loop historial.py | 2026-11-28T19:40:51-03:00 COMPOSER: extiendo pausa +60m (historial se pisaba; file RO)",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe tarifa.py con metricas(pago, km, minutos)->dict con 'por_km'=pago/km y 'por_hora'=pago/(minutos/60), ambos redondeados a 2 decimales. Si km o minutos es 0, ese valor es 0.",
+   "archivo": "tarifa.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from tarifa import metricas as m\nr=m(30,10,20)\nok=r['por_km']==3.0 and r['por_hora']==90.0 and m(10,0,0)=={'por_km':0,'por_hora':0}\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Gigu (clonar y estudiar): copiloto para choferes de apps (Uber, DiDi, 99). Califica cada viaje en verde/amarillo/rojo según ganancia por km y por hora, calcula ganancia neta y guarda historial. Todo local, sin enviar datos ni leer otras apps.",
+   "pistas": [
+    "Una hora tiene 60 minutos.",
+    "Usa round(valor, 2).",
+    "Revisa el caso km == 0 antes de dividir."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 100,
+   "firma_n": 1,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "hist_apr": [
+    {
+     "codigo": "def tarifa_km(km):\n    if km == 0:\n        return 0\n    \n    pago = round(km * 5, 2)\n    \n    return pago / 60\n\ndef tarifa_hora(minutos):\n    if minutos == 0:\n        return 0\n    \n    pago = round(minutos * 1.875, 2)\n    \n    return pago / 60\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "def tarifa_km(km):\n    if km == 0:\n        return 0\n    \n    pago = round(km * 5, 2)\n    \n    return pago / 60\n\ndef tarifa_hora(minutos):\n    if minutos == 0:\n        return 0\n    \n    pago = round(minutos * 1.875, 2)\n    \n    return pago / 60\n",
+     "firma": "ImportError: cannot import name 'metricas' from 'tarifa' (~/waix/work/proyecto_gigu_copiloto/tarifa.py)"
+    },
+    {
+     "codigo": "def tarifa_km(km):\n    if km == 0:\n        return 0\n    \n    pago = round(km * 5, 2)\n    \n    return pago / 60\n\ndef tarifa_hora(minutos):\n    if minutos == 0:\n        return 0\n    \n    pago = round(minutos * 1.875, 2)\n    \n    return pago / 60\n",
+     "firma": "ImportError: cannot import name 'metricas' from 'tarifa' (~/waix/work/proyecto_gigu_copiloto/tarifa.py)"
+    },
+    {
+     "codigo": "def tarifa_km(km):\n    if km == 0:\n        return 0\n    \n    pago = round(km * 5, 2)\n    \n    return pago / 60\n\ndef tarifa_hora(minutos):\n    if minutos == 0:\n        return 0\n    \n    pago = round(minutos * 1.875, 2)\n    \n    return pago / 60\n",
+     "firma": "ImportError: cannot import name 'metricas' from 'tarifa' (~/waix/work/proyecto_gigu_copiloto/tarifa.py)"
+    },
+    {
+     "codigo": "def tarifa_km(km):\n    if km == 0:\n        return 0\n    \n    pago = round(km * 5, 2)\n    \n    return pago / 60\n\ndef tarifa_hora(minutos):\n    if minutos == 0:\n        return 0\n    \n    pago = round(minutos * 1.875, 2)\n    \n    return pago / 60\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "firma_pedida": "ImportError: cannot import name 'metricas' from 'tarifa' (~/waix/work/proyecto_gigu_copiloto/tarifa.py)",
+   "pausa_hasta": 0,
+   "autopista_pista": "Revisa si la función **existe y se escribe exactamente igual** (incluyendo mayúsculas/acentos) dentro de `tarifa.",
+   "autopista_ultima": "Revisa si la función **existe y se escribe exactamente igual** (incluyendo mayúsculas/acentos) dentro de `tarifa.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (nvidia/nemotron-3-ultra-550b-a55b:free)",
+   "reactivado": true,
+   "pausa_intentos_dia": false,
+   "autopista_bloqueada_por_tope_dia": true,
+   "nube_pistas": 1
+  },
+  {
+   "id": 2,
+   "tarea": "Escribe calificar.py con color(por_km, por_hora, meta_km, meta_hora)->str: 'verde' si los dos llegan a su meta; 'rojo' si alguno queda por debajo del 70 % de su meta; si no, 'amarillo'.",
+   "archivo": "calificar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from calificar import color as c\nok=c(3,90,2,60)=='verde' and c(1,90,2,60)=='rojo' and c(1.8,90,2,60)=='amarillo' and c(2,60,2,60)=='verde'\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Gigu (clonar y estudiar): copiloto para choferes de apps (Uber, DiDi, 99). Califica cada viaje en verde/amarillo/rojo según ganancia por km y por hora, calcula ganancia neta y guarda historial. Todo local, sin enviar datos ni leer otras apps.",
+   "pistas": [
+    "Primero revisa rojo, después verde.",
+    "70 % de la meta es meta*0.7.",
+    "Llegar a la meta es >=.",
+    "La prueba importa `from calificar import color`. Debe existir UNA función `def color(por_km, por_hora, meta_km, meta_hora)->str` (no método de clase, no se llame calificar). Orden: si por_km<meta_km*0.7 o por_hora<meta_hora*0.7 → 'rojo'; elif ambos >= meta → 'verde'; else 'amarillo'.",
+    "NO entregues un plan JSON. Copia la firma exacta de EJEMPLO_MENTOR_calificar.py: def color(por_km, por_hora, meta_km, meta_hora) y las 3 reglas rojo/verde/amarillo. Si el archivo tiene 'class' o 'calificar(self', bórralo y escribe solo color(...).",
+    "Firma exacta: def color(por_km, por_hora, meta_km, meta_hora)->str. Sin clases. Ver EJEMPLO_MENTOR_calificar.py."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 6,
+   "intentos": 110,
+   "pausa_hasta": 0,
+   "firma_n": 6,
+   "firma": "SyntaxError: invalid syntax)",
+   "hist_apr": [
+    {
+     "codigo": "def calificar(self, viaje):\n    if not isinstance(viaje, dict): \n        return \"rojo\" # Viaje no es un diccionario\n\n    ganancia_por_km = self.calcular_ganancia_per_km(viaje)\n    \n    if not isinstance(ganencia_por_km, (int, float)): \n        return \"rojo\"\n\n    meta_km = self.get_meta_km_viaje(viaje)\n\n    if not isinstance(meta_km, int): \n        return \"rojo\"\n        \n    ganancia_neta = ganancia_por_km + meta_km\n\n    if not isinstance(ganencia_neta, (int, float)): \n        return \"rojo\"\n\n    return 'verde' if ganancia_neta >= 70 else ('amarillo' if ganancia_neta <= 30 else 'rojo')\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "def calificar(self, viaje):\n    if not isinstance(viaje, dict): \n        return \"rojo\" # Viaje no es un diccionario\n\n    ganancia_por_km = self.calcular_ganancia_per_km(viaje)\n    \n    if not isinstance(ganencia_por_km, (int, float)): \n        return \"rojo\"\n\n    meta_km = self.get_meta_km_viaje(viaje)\n\n    if not isinstance(meta_km, int): \n        return \"rojo\"\n        \n    ganancia_neta = ganancia_por_km + meta_km\n\n    if not isinstance(ganencia_neta, (int, float)): \n        return \"rojo\"\n\n    return 'verde' if ganancia_neta >= 70 else ('amarillo' if ganancia_neta <= 30 else 'rojo')\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "def calificar(self, viaje):\n    if not isinstance(viaje, dict): \n        return \"rojo\" # Viaje no es un diccionario\n\n    ganancia_por_km = self.calcular_ganancia_per_km(viaje)\n    \n    if not isinstance(ganencia_por_km, (int, float)): \n        return \"rojo\"\n\n    meta_km = self.get_meta_km_viaje(viaje)\n\n    if not isinstance(meta_km, int): \n        return \"rojo\"\n        \n    ganancia_neta = ganancia_por_km + meta_km\n\n    if not isinstance(ganencia_neta, (int, float)): \n        return \"rojo\"\n\n    return 'verde' if ganancia_neta >= 70 else ('amarillo' if ganancia_neta <= 30 else 'rojo')\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "def calificar(self, viaje):\n    if not isinstance(viaje, dict): \n        return \"rojo\" # Viaje no es un diccionario\n\n    ganancia_por_km = self.calcular_ganancia_per_km(viaje)\n    \n    if not isinstance(ganencia_por_km, (int, float)): \n        return \"rojo\"\n\n    meta_km = self.get_meta_km_viaje(viaje)\n\n    if not isinstance(meta_km, int): \n        return \"rojo\"\n        \n    ganancia_neta = ganancia_por_km + meta_km\n\n    if not isinstance(ganencia_neta, (int, float)): \n        return \"rojo\"\n\n    return 'verde' if ganancia_neta >= 70 else ('amarillo' if ganancia_neta <= 30 else 'rojo')\n",
+     "firma": "SyntaxError: invalid syntax)"
+    },
+    {
+     "codigo": "def calificar(self, viaje):\n    if not isinstance(viaje, dict): \n        return \"rojo\" # Viaje no es un diccionario\n\n    ganancia_por_km = self.calcular_ganancia_per_km(viaje)\n    \n    if not isinstance(ganencia_por_km, (int, float)): \n        return \"rojo\"\n\n    meta_km = self.get_meta_km_viaje(viaje)\n\n    if not isinstance(meta_km, int): \n        return \"rojo\"\n        \n    ganancia_neta = ganancia_por_km + meta_km\n\n    if not isinstance(ganencia_neta, (int, float)): \n        return \"rojo\"\n\n    return 'verde' if ganancia_neta >= 70 else ('amarillo' if ganancia_neta <= 30 else 'rojo')\n",
+     "firma": "SyntaxError: invalid syntax)"
+    }
+   ],
+   "ult": "",
+   "firma_pedida": "SyntaxError: invalid syntax)",
+   "autopista_pista": "Revisa dentro de `calificar.",
+   "autopista_ultima": "Revisa dentro de `calificar.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (nvidia/nemotron-3-ultra-550b-a55b:free)",
+   "reactivado": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "Verificación de la ruta y los pasos en calificar.py",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "Calcular ganancia por km y horas para viajes con más de 70% de meta",
+     "estado": "ok"
+    }
+   ],
+   "tope_n": 0,
+   "tope_clave": "checker:FALLA",
+   "tope_ultimo": "2026-11-27 22:43",
+   "micro_on": false,
+   "micro_sig": "color",
+   "mochila_hecha": "2026-11-27 12:02",
+   "mochila_palabras": "puntos_calificados,porcentaje_final,calificación",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod\nvineta.vineta(texto, salida, ancho=512, alto=384): escribe un archivo SVG (texto puro, sin internet) estilo viñeta de historieta: <rect> de borde negro grueso, un persona e.g. vineta(texto, salida, ancho=512, alto=384)",
+   "micro_hechas": [
+    "color"
+   ],
+   "micro_vuelta": 28,
+   "nota_destrabe": "composer 2026-11-27T23:45:34-03:00: restauró calificar.py; bak calificar.py.bak-composer3-1127"
+  },
+  {
+   "id": 3,
+   "tarea": "Escribe ganancia.py con neta(pago, km, costo_km)->float: pago menos km*costo_km (gasolina y desgaste), redondeado a 2 decimales.",
+   "archivo": "ganancia.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from ganancia import neta as n\nok=n(30,10,0.8)==22.0 and n(15,5,1.25)==8.75 and n(5,10,1)==-5.0\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Gigu (clonar y estudiar): copiloto para choferes de apps (Uber, DiDi, 99). Califica cada viaje en verde/amarillo/rojo según ganancia por km y por hora, calcula ganancia neta y guarda historial. Todo local, sin enviar datos ni leer otras apps.",
+   "pistas": [
+    "Costo total = km * costo_km.",
+    "Puede dar negativo: viaje con pérdida.",
+    "Usa round(x, 2)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "mochila_hecha": "2026-11-28 00:33",
+   "mochila_palabras": "ganancia.py, tareas, calcular.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA general: Soy Waix, de FitoGF; pido OK antes de borrar, instalar, enviar o gastar, y nunca toco claves.\nBUENA no inventar nombres: Usar solo funciones que existen: las de la biblioteca estándar o las que están en el diccionario. No existe un\nganancia.neta(pago, km, costo_km): pago menos km*costo_km (gasolina y desgaste), redondeado a 2 decimales. e.g. neta(pago, km, costo_km)",
+   "firma_n": 1,
+   "firma": "EOFError: EOF when reading a line",
+   "hist_apr": [
+    {
+     "codigo": "def neta(pago, km, costo_km):\n    return round(pago - km * costo_km, 2)\n\n\n# ganancia.py con neta(pago, km, costo_km)->float: pago menos km*costo_km (gasolina y desgaste), redondeado a 2 decimales.\n\ndef calcular_ganancia(neta):\n    return round(neta - neta * costo_km, 2)\n\n# Ejemplo de uso:\nneta = float(input(\"Ingrese el dinero neto: \"))\nkm = int(input(\"Kilometros recorridos: \"))\n\nprint(calcular_ganancia(neta))\n",
+     "firma": "EOFError: EOF when reading a line"
+    }
+   ],
+   "ult": "[nube nvidia/nemotron-3-ultra-550b-a55b:free] salida='OK' error=''",
+   "tope_n": 0,
+   "micro_on": false
+  },
+  {
+   "id": 4,
+   "tarea": "Escribe historial.py con mejor_hora(viajes)->int: viajes es una lista de dict con 'hora' (0-23) y 'por_hora'; devuelve la hora con el promedio de por_hora más alto. Lista vacía -> -1.",
+   "archivo": "historial.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from historial import mejor_hora as b\nv=[{'hora':8,'por_hora':50},{'hora':8,'por_hora':70},{'hora':18,'por_hora':65},{'hora':22,'por_hora':40}]\nok=b(v)==18 and b([])==-1 and b([{'hora':3,'por_hora':10}])==3\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Proyecto Gigu (clonar y estudiar): copiloto para choferes de apps (Uber, DiDi, 99). Califica cada viaje en verde/amarillo/rojo según ganancia por km y por hora, calcula ganancia neta y guarda historial. Todo local, sin enviar datos ni leer otras apps.",
+   "pistas": [
+    "Agrupa por hora en un dict de listas.",
+    "Promedio = sum/len.",
+    "max(d, key=...)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 94,
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "mochila_hecha": "2026-11-28 00:49",
+   "mochila_palabras": "Python, Listas, Dicts",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA cambios seguros: Antes de cambiar código: copia .bak, py_compile, prueba aparte y revertir si falla. Reinicio la API solo con restart-api.sh. No bajo ram_min_mb ni cambio el mod\nbloques.traducir(lista): Turn a list of block dicts into Python code, one line per block. e.g. traducir([{'b':'leer','ruta':'a.txt'}])\nlenguajes.cargar(ruta): 'python'. Keep earlier functions. e.g. cargar(ruta)",
+   "firma_n": 2,
+   "firma": "falta mejor_hora en historial.py; tu archivo define: ['metricas']; escribe def mejor_hora( arriba del todo, sin clase ni",
+   "hist_apr": [
+    {
+     "codigo": "# historial.py con mejor_hora(viajes)->int: viajos es una lista de dict con 'hora' (0-23) y 'por_hora'; devuelve la hora con el promedio de por_hora más alto. Lista vacía -> -1.\n\ndef mejor_hora(viajos):\n    if not vijos:\n        return -1\n    \n    # Guardo los maximos por hora encontrados\n    max_por_hour = (max(x[0] for x in vijos), None)\n    \n    for x in vijos:\n        if x[0] > max_por_hour[0]:\n            max_por_hour = (x[0], x[1])\n            \n    return max_por_hour[1]\n",
+     "firma": "NameError: name 'vijos' is not defined. Did you mean: 'viajos'?"
+    },
+    {
+     "codigo": "import random\n\ndef metricas(pago, km, minutos):\n    por_km = pago / km\n    por_hora = pago / minutos\n    \n    return {'por_km': por_km, 'por_hora': por_hora}\n\n# Ejemplo de uso:\npago = 10.50\nkm = 270\nminutos = 360\n\nprint(metricas(pago, km, minutos))\n",
+     "firma": "falta mejor_hora en historial.py; tu archivo define: ['metricas']; escribe def mejor_hora( arriba del todo, sin clase ni self"
+    },
+    {
+     "codigo": "import random\n\ndef metricas(pago, km, minutos):\n    por_km = pago / km\n    por_hora = pago / minutos\n    \n    return {'por_km': por_km, 'por_hora': por_hora}\n\n# Ejemplo de uso:\npago = 10.99\nkm = 540\nminutos = 360\n\nprint(metricas(pago, km, minutos))\n",
+     "firma": "falta mejor_hora en historial.py; tu archivo define: ['metricas']; escribe def mejor_hora( arriba del todo, sin clase ni self"
+    }
+   ],
+   "ult": "",
+   "tope_n": 0,
+   "tope_clave": "ImportError",
+   "micro_on": false,
+   "micro_sig": "mejor_hora",
+   "micro_hechas": [
+    "mejor_hora"
+   ],
+   "micro_vuelta": 86,
+   "tope_ultimo": "2026-11-28 18:06"
+  }
+ ],
+ "ult_t": 1795904809.2444959,
+ "aviso_tope_intentos_dia": false,
+ "pausa": false,
+ "pausa_hasta": 0,
+ "rescate_intentos_dia": "2026-11-26",
+ "nota_rescate_intentos": "2026-11-26T11:30-03:00 cursor-waix-1: FitoGF 20:19: proyectos > prácticas; RAM≈1223MB; cupo +10 hoy",
+ "nota_pausa_intentos": "",
+ "tipo": "tarea",
+ "detenido_manual": false,
+ "completado_t": 1795904810.776396,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "revision_pendiente": false,
+ "mentor_revisado": {
+  "ok": true,
+  "por": "revision_auto",
+  "t": 1795904931.2173789,
+  "nota": "4 pasos vueltos a probar: todos OK"
+ },
+ "sin_uso": {
+  "t": 1795904931.2278774,
+  "nota": "Aprobado sin forma de usarlo desde la app: el mentor debe buscarle un uso (botón, pantalla o integración) o pasarlo a práctica."
+ },
+ "pausa_motivo": "historial.py protegido: trainer pisaba código bueno"
+}

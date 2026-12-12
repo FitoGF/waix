@@ -1,0 +1,348 @@
+{
+ "slug": "programar_bloques",
+ "nombre": "Programar con bloques",
+ "prioridad": -6,
+ "urgente": false,
+ "pedido": "Pedido del usuario 1/11: programar con bloques al estilo MIT App Inventor para adaptarse al límite de ~600 bytes por respuesta (sin agrandar el entorno). Los bloques son rueditas: se guardan los pares bloques→código para LoRA v2, se sueltan por racha y se mide cuánto código se escribe directo. Arranca después de editar_parcial.",
+ "creado": 1793542343.9179916,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "meta": "crear un traductor que convierta una lista de bloques en código Python correcto",
+   "tarea": "Crear bloques.py con traducir(lista): recibe una lista de dicts y devuelve un string con código Python, una línea por bloque, que trabaja sobre la variable t. Bloques: {'b':'leer','ruta':R} -> t = open(R).read(); {'b':'buscar','texto':X} -> print(X in t); {'b':'reemplazar','viejo':V,'nuevo':N} -> reemplaza la primera aparición; {'b':'insertar_despues','ancla':A,'texto':X} -> pone X justo después de la primera A; {'b':'guardar','ruta':R} -> escribe t en R. Usa repr() para meter los textos en el código.",
+   "archivo": "bloques.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import shutil;shutil.copy('practica.txt.original','practica.txt')\nimport bloques\nL=[{'b':'leer','ruta':'practica.txt'},{'b':'buscar','texto':'gato'},{'b':'reemplazar','viejo':'gato','nuevo':\"perro's\"},{'b':'insertar_despues','ancla':'linea 2\\n','texto':'NUEVA\\n'},{'b':'buscar','texto':'gato'},{'b':'guardar','ruta':'practica.txt'}]\nc=bloques.traducir(L)\nexec(compile(c,'b','exec'),{})\ns=open('practica.txt').read()\nprint(len(c.strip().splitlines()),s.count(\"perro's\"),'linea 2\\nNUEVA\\n' in s,s.count('gato'))",
+    "esperado": "True\nTrue\n6 1 True 1"
+   },
+   "contexto": "Trabajas en ~/waix/work/proyecto_programar_bloques/. Tu modelo solo alcanza a escribir unos 600 bytes por respuesta: escribe archivos cortos, con funciones pequeñas y sin comentarios largos. Hay practica.txt y practica.txt.original (no los toques; la prueba los restaura). Lee LEEME.md para ver los bloques. Devuelve tu archivo entero, conservando lo ya aprobado.",
+   "pistas": [
+    "Usa un dict que asocie cada nombre de bloque con una plantilla de texto y únelas con '\\n'.join(...).",
+    "repr('hola') ya devuelve el texto con comillas y escapes correctos, así no te fallan las comillas.",
+    "Para insertar después puedes usar t.replace(A, A + X, 1); para reemplazar, t.replace(V, N, 1)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 8,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'bloques' has no attribute 'traducir",
+   "ult": "[nube qwen/qwen3.8-27b] salida='True\\nTrue\\n6 1 True 1' error=''",
+   "firma_pedida": "FileNotFoundError: [Errno N] No such file or directory: 'ruta.txt"
+  },
+  {
+   "id": 2,
+   "meta": "validar una lista de bloques y rechazar los bloques desconocidos o los datos que falten",
+   "tarea": "Crear validar.py con validar(lista): devuelve '' si la lista es válida, o un mensaje corto de error que empiece con el número de bloque (desde 0) si falla. Debe fallar si lista no es una lista o está vacía ('vacia'), si un bloque no es dict, si su 'b' no es uno de leer/buscar/reemplazar/insertar_despues/guardar, o si le falta un dato (leer y guardar: ruta; buscar: texto; reemplazar: viejo y nuevo; insertar_despues: ancla y texto) o ese dato no es str.",
+   "archivo": "validar.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import validar as v\nok=[{'b':'leer','ruta':'a'},{'b':'reemplazar','viejo':'x','nuevo':'y'},{'b':'guardar','ruta':'a'}]\nr=[v.validar(ok),v.validar([]),v.validar('x'),v.validar([{'b':'leer','ruta':'a'},{'b':'volar'}]),v.validar([{'b':'reemplazar','viejo':'x'}]),v.validar([{'b':'buscar','texto':5}]),v.validar([3])]\nprint(r[0]=='',[bool(x) for x in r[1:]],r[3][:1],r[4][:1])",
+    "esperado": "True [True, True, True, True, True, True] 1 0"
+   },
+   "contexto": "Trabajas en ~/waix/work/proyecto_programar_bloques/. Tu modelo solo alcanza a escribir unos 600 bytes por respuesta: escribe archivos cortos, con funciones pequeñas y sin comentarios largos. Hay practica.txt y practica.txt.original (no los toques; la prueba los restaura). Lee LEEME.md para ver los bloques. Devuelve tu archivo entero, conservando lo ya aprobado.",
+   "pistas": [
+    "Define un dict CAMPOS = {'leer': ['ruta'], ...} con los datos que pide cada bloque.",
+    "Recorre con enumerate(lista) para saber el número de bloque y arma el mensaje con f'{i}: ...'.",
+    "Usa isinstance(x, list), isinstance(bloque, dict) e isinstance(dato, str) antes de mirar los campos."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "SyntaxError: ':' expected after dictionary key",
+   "ult": "[nube qwen/qwen3.8-27b] salida='True [True, True, True, True, True, True] 1 0' error=''"
+  },
+  {
+   "id": 3,
+   "meta": "registrar cada par de bloques y código con su resultado como material de estudio",
+   "tarea": "Crear registro.py con registrar(bloques, codigo, ok, ruta='pares.jsonl'): agrega UNA línea JSON {\"t\": time.time(), \"bloques\": bloques, \"codigo\": codigo, \"ok\": bool(ok)} al archivo (sin borrar las anteriores). Agregar leer_pares(ruta='pares.jsonl', solo_ok=True) que devuelva la lista de dicts (solo los ok si solo_ok) y [] si el archivo no existe. Estos pares serán ejemplos para LoRA v2.",
+   "archivo": "registro.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,json,registro as r\nf='p_prueba.jsonl'\nos.path.exists(f) and os.remove(f)\nv=r.leer_pares(f)\nr.registrar([{'b':'leer','ruta':'a'}],\"t = open('a').read()\",True,f);r.registrar([{'b':'volar'}],'',0,f)\nL=[json.loads(l) for l in open(f)]\nprint(v,len(L),L[1]['ok'],len(r.leer_pares(f)),len(r.leer_pares(f,False)),r.leer_pares(f)[0]['bloques'][0]['b'],'t' in L[0])",
+    "esperado": "[] 2 False 1 2 leer True"
+   },
+   "contexto": "Trabajas en ~/waix/work/proyecto_programar_bloques/. Tu modelo solo alcanza a escribir unos 600 bytes por respuesta: escribe archivos cortos, con funciones pequeñas y sin comentarios largos. Hay practica.txt y practica.txt.original (no los toques; la prueba los restaura). Lee LEEME.md para ver los bloques. Devuelve tu archivo entero, conservando lo ya aprobado.",
+   "pistas": [
+    "Abre el archivo en modo 'a' y escribe json.dumps(d, ensure_ascii=False) + '\\n'.",
+    "En leer_pares, si not os.path.exists(ruta): return [].",
+    "Filtra con una lista por comprensión: [d for d in pares if d['ok'] or not solo_ok]."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 7,
+   "firma_n": 1,
+   "firma": "AttributeError: module 'registro' has no attribute 'leer_pares",
+   "ult": "[nube qwen/qwen3.8-27b] salida='[] 2 False 1 2 leer True' error=''"
+  },
+  {
+   "id": 4,
+   "meta": "llevar la racha de aciertos por bloque y marcar cuáles están listos para escribir directo",
+   "tarea": "Crear racha.py con actualizar(rachas, nombres, ok, n=3): rachas es un dict nombre->aciertos seguidos; por cada nombre de la lista nombres suma 1 si ok, o lo deja en 0 si falló. Devuelve la lista ordenada de los bloques con racha >= n. Agregar modo(rachas, nombre, n=3) que devuelva 'directo' si ese bloque tiene racha >= n, si no 'bloque'. Así, si al escribir directo falla, su racha vuelve a 0 y regresa al bloque.",
+   "archivo": "racha.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import racha as r\nd={}\nfor _ in range(3): x=r.actualizar(d,['leer','guardar'],True)\nr.actualizar(d,['guardar'],False)\ny=r.actualizar(d,['buscar'],True)\nprint(x,y,d,r.modo(d,'leer'),r.modo(d,'guardar'),r.modo(d,'nuevo'))",
+    "esperado": "['guardar', 'leer'] ['leer'] {'leer': 3, 'guardar': 0, 'buscar': 1} directo bloque bloque"
+   },
+   "contexto": "Trabajas en ~/waix/work/proyecto_programar_bloques/. Tu modelo solo alcanza a escribir unos 600 bytes por respuesta: escribe archivos cortos, con funciones pequeñas y sin comentarios largos. Hay practica.txt y practica.txt.original (no los toques; la prueba los restaura). Lee LEEME.md para ver los bloques. Devuelve tu archivo entero, conservando lo ya aprobado.",
+   "pistas": [
+    "rachas.get(nombre, 0) te da 0 si el bloque todavía no aparece.",
+    "Si ok es falso, asigna 0; si es verdadero, suma 1.",
+    "Devuelve sorted(k for k, v in rachas.items() if v >= n)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 7,
+   "firma_n": 2,
+   "firma": "KeyError: 'nombreN",
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['guardar', 'leer'] ['leer'] {'leer': 3, 'guardar': 0, 'buscar': 1} directo bloque bloque\" error=''"
+  },
+  {
+   "id": 5,
+   "meta": "contar qué parte del código se escribe directo y qué parte con bloques",
+   "tarea": "Crear contador.py con sumar(cuenta, modo, codigo): modo es 'directo' o 'bloques' (otro valor: ValueError); suma a cuenta[modo] la cantidad de líneas no vacías de codigo y devuelve cuenta. Agregar porcentaje_directo(cuenta) que devuelva el porcentaje entero (redondeado) de líneas escritas directo sobre el total, o 0 si no hay líneas.",
+   "archivo": "contador.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import contador as c\nk={}\nz=c.porcentaje_directo(k)\nc.sumar(k,'bloques','a\\n\\nb\\nc\\n');c.sumar(k,'directo','x = 1\\n')\ntry: c.sumar(k,'otro','q');e=False\nexcept ValueError: e=True\nprint(z,k,c.porcentaje_directo(k),e)",
+    "esperado": "0 {'bloques': 3, 'directo': 1} 25 True"
+   },
+   "contexto": "Trabajas en ~/waix/work/proyecto_programar_bloques/. Tu modelo solo alcanza a escribir unos 600 bytes por respuesta: escribe archivos cortos, con funciones pequeñas y sin comentarios largos. Hay practica.txt y practica.txt.original (no los toques; la prueba los restaura). Lee LEEME.md para ver los bloques. Devuelve tu archivo entero, conservando lo ya aprobado.",
+   "pistas": [
+    "Cuenta las líneas con sum(1 for l in codigo.splitlines() if l.strip()).",
+    "cuenta.get(modo, 0) evita errores la primera vez.",
+    "round(100 * directo / total) y cuida el caso total == 0."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 7,
+   "firma_n": 1,
+   "firma": "KeyError: 'bloques",
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"0 {'bloques': 3, 'directo': 1} 25 True\" error=''",
+   "firma_pedida": "KeyError: 'bloques"
+  },
+  {
+   "id": 6,
+   "meta": "sacar los textos que van entre comillas simples",
+   "tarea": "Crear oracion.py con comillas(texto): devolver la lista de textos entre comillas simples, en orden, usando re.findall. Ejemplo: comillas(\"buscar 'x' y 'y'\") -> ['x', 'y']; sin comillas -> [].",
+   "archivo": "oracion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import oracion as o\nprint(o.comillas(\"buscar 'x' y 'y'\")==['x','y'],o.comillas('nada')==[])",
+    "esperado": "True True"
+   },
+   "contexto": "Trabajas en ~/waix/work/proyecto_programar_bloques/. Tu modelo solo alcanza a escribir unos 600 bytes por respuesta: escribe archivos cortos, con funciones pequeñas y sin comentarios largos. Hay practica.txt y practica.txt.original (no los toques; la prueba los restaura). Lee LEEME.md para ver los bloques. Devuelve tu archivo entero, conservando lo ya aprobado.",
+   "pistas": [
+    "Empieza el archivo con import re.",
+    "El patrón \"'(.*?)'\" captura lo que está entre comillas simples.",
+    "La función entera cabe en 2 líneas: def comillas(texto): return re.findall(...)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 1,
+   "intentos": 1,
+   "firma_n": 1,
+   "firma": "NameError: name 'leer_texto' is not defined",
+   "hist_apr": [
+    {
+     "codigo": "def programar_bloques(texto):\n    # Leer el texto original\n    text = leer_texto(original)\n    \n    # Crear un bloque de código en la rama v2\n    bloque_v2 = crear_block(\"insertar\", \"reemplazar\", \"insertar_despues\")\n    \n    # Insertar los pares bloques -> código para LoRA v2\n    insertado = insertar(text, bloque_v2)\n    \n    # Mover el código directo hacia la rama v2\n    muevo_directo = mover(text, bloque_v2)\n    \n    return {\n        \"b\": [insertado],\n        \"faltan\": [\"verbo\"]\n    }\n\n# Leer el texto original\noriginal = leer_texto(original)\n\n# Programar con bloques\nresultado = programar_bloques(original)\n\nprint(resultado)\n",
+     "firma": "NameError: name 'leer_texto' is not defined"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida='True True' error=''"
+  },
+  {
+   "id": 7,
+   "meta": "sacar el verbo del pedido (paso chico 1 de 4)",
+   "tarea": "Keep comillas() as it is. ADD below it a NEW function def a_bloque(texto): that returns only {'b': verb}. verb = first word, lowercased. Map: 'insertar' -> 'insertar_despues'. Known verbs: leer, buscar, reemplazar, insertar_despues, guardar. Any other word -> None.\nShape example (other names):\ndef color(t):\n    w = t.split()[0].lower()\n    return {'c': w}",
+   "archivo": "oracion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import oracion as o\nprint(o.comillas(\"a 'x'\"),o.a_bloque('Guardar'),o.a_bloque(\"insertar 'x'\"),o.a_bloque('volar'))",
+    "esperado": "['x'] {'b': 'guardar'} {'b': 'insertar_despues'} {'b': None}"
+   },
+   "contexto": "Work in ~/waix/work/proyecto_programar_bloques/. Your model can write only about 600 bytes per answer: write short files, small functions, no long comments. practica.txt and practica.txt.original exist (do not touch them; the test restores them). Read LEEME.md to see the blocks. Return your whole file, keeping what was already approved.",
+   "pistas": [
+    "Your file must have TWO functions: comillas and a_bloque. Do not rewrite comillas, add after it.",
+    "A dict can translate words: {'insertar': 'insertar_despues'}.get(v, v)",
+    "If v not in a list of known verbs, set it to None."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "['x'] {'Guardar': 'guardar'} {'insertar': 'insertar', \"'x'\": \"'x'\"} {'volar': 'volar'}' error=",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(r\"'(.*?)'\", texto).lower()\n\n# Function to extract words and convert them into a dictionary with 'b' as the key.\ndef a_bloque(texto):\n    # Split text by spaces, remove duplicates (if any), then lowercase each word\n    palabras = [palabra.lower() for palabra in re.split(r'\\s+', texto) if len(palabras) > 1]\n    \n    # Map 'insertar' to 'insertar_despues'\n    insertar_map = {'insertar': 'insertar_despues'}\n    \n    # Return the dictionary with words as keys and their lowercase versions as values\n    return {palabra: palabra for palabra in palabras if palabrar in insertar_map}\n\n# Example usage:\nprint(a_bloque(\"Hello, World!\"))  # Output: {'b': 'insertar_despues', 'c': 'hello'}\n",
+     "firma": "UnboundLocalError: cannot access local variable 'palabras' where it is not associated with a value"
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\n\nfrom typing import List\n\ndef a_bloque(texto: str) -> dict[str, str]:\n    \"\"\"\n    Returns {'b': verb}. \n    Verb is the first word of the text, lowercased.\n    \n    Map 'insertar' to 'insertar_despues'. Known verbs:\n        leer\n        buscar\n        reemplazar\n        insertar_despues\n        guardar\n    \n    Any other word -> None.\n    \"\"\"\n    # Split the input into words and lowercase them\n    palabras = texto.split()\n    \n    # Return a dictionary with {'b': verb} for each first word of the text, lowercased\n    return {palabra: palabra.lower() for palabra in palabras if len(palabra) > 0}\n\n# Example usage:\nprint(a_bloque(\"Hello, World!\"))  # Output: {'c': 'hello', 'd': 'world'}\n",
+     "firma": "['x'] {'Guardar': 'guardar'} {'insertar': 'insertar', \"'x'\": \"'x'\"} {'volar': 'volar'}' error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['x'] {'b': 'guardar'} {'b': 'insertar_despues'} {'b': None}\" error=''"
+  },
+  {
+   "id": 8,
+   "meta": "sacar la ruta del pedido (paso chico 2 de 4)",
+   "tarea": "In a_bloque, if the text contains ' en ', add 'ruta' = the text after the LAST ' en ', stripped. If there is no ' en ', do not add 'ruta'. Keep 'b' as before.",
+   "archivo": "oracion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import oracion as o\nprint(sorted(o.a_bloque('leer en a.txt').items()),sorted(o.a_bloque(\"buscar 'gato'\").items()))",
+    "esperado": "[('b', 'leer'), ('ruta', 'a.txt')] [('b', 'buscar')]"
+   },
+   "contexto": "Work in ~/waix/work/proyecto_programar_bloques/. Your model can write only about 600 bytes per answer: write short files, small functions, no long comments. practica.txt and practica.txt.original exist (do not touch them; the test restores them). Read LEEME.md to see the blocks. Return your whole file, keeping what was already approved.",
+   "pistas": [
+    "str.rsplit(' en ', 1) splits at the last ' en '.",
+    "Only add the key when ' en ' is in texto.",
+    "d['ruta'] = partes[1].strip()"
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "firma_n": 1,
+   "firma": "salida=\"[('b', 'leer')] [('b', 'buscar')]\" error=",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    elif v in ('leer','buscar','reemplazar','insertar_despues','guardar'):\n        return {'b': v}\n    \n    else:\n        return None\n\n# Example usage\ntexto = \"Inserte un bloque de código en la racha. Si no inserta nada, simplemente guarda el texto original.\"\nbloque_insertado = a_bloque(texto)\nprint(bloque_insertado)  # {'b': 'insertar_despues'}\n",
+     "firma": "[('b', 'leer')] [('b', 'buscar')]\" error="
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    if v in ('leer', 'buscar', 'reemplazar', 'insertar_despues', 'guardar'):\n        return {'b': v}\n    \n    return {'b': None}\n\ndef leer_bloque(texto):\n    bloques = comillas(texto)\n    for bloque, tipo in bloques.items():\n        if tipo == 'leer':\n            print(f\"Leer: {bloque}\")\n        \n        elif tipo == 'guardar':\n            # Implementa el código para guardar los bloques\n            pass\n\ndef buscar_bloque(texto):\n    return comillas(texto)\n\ndef reemplazar_bloque(texto):\n    return comillas(texto)\n",
+     "firma": "salida=\"[('b', 'leer')] [('b', 'buscar')]\" error="
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"[('b', 'leer'), ('ruta', 'a.txt')] [('b', 'buscar')]\" error=''"
+  },
+  {
+   "id": 9,
+   "meta": "poner los textos entre comillas en sus huecos (paso chico 3 de 4)",
+   "tarea": "In a_bloque, use comillas(texto) to fill the slots in order: buscar -> 'texto'; reemplazar -> 'viejo','nuevo'; insertar_despues -> 'texto','ancla'. If there are fewer quoted texts than slots, skip the missing ones (do not invent).",
+   "archivo": "oracion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import oracion as o\nprint(sorted(o.a_bloque(\"reemplazar 'gato' por 'perro'\").items()),sorted(o.a_bloque(\"insertar 'N' después de 'L2'\").items()),sorted(o.a_bloque(\"reemplazar 'g'\").items()))",
+    "esperado": "[('b', 'reemplazar'), ('nuevo', 'perro'), ('viejo', 'gato')] [('ancla', 'L2'), ('b', 'insertar_despues'), ('texto', 'N')] [('b', 'reemplazar'), ('viejo', 'g')]"
+   },
+   "contexto": "Work in ~/waix/work/proyecto_programar_bloques/. Your model can write only about 600 bytes per answer: write short files, small functions, no long comments. practica.txt and practica.txt.original exist (do not touch them; the test restores them). Read LEEME.md to see the blocks. Return your whole file, keeping what was already approved.",
+   "pistas": [
+    "A dict verb -> list of slot names: {'buscar': ['texto'], ...}",
+    "for nombre, valor in zip(huecos, comillas(texto)): d[nombre] = valor",
+    "zip stops at the shorter list, so missing ones are skipped by itself."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 6,
+   "firma_n": 1,
+   "firma": "IndentationError: expected an indented block after 'if' statement on line N",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n\n    if v == 'insertar':\n        v = 'insertar_despues'\n\n    if v in ('leer', 'buscar', 'reemplazar', 'insertar_despues', 'guardar'):\n        r = {'b': v}\n        \n        if ' en' in texto:\n            ruta = texto.rsplit(' en ', 1)[1].strip()\n            \n            # If there are fewer quoted texts than slots, skip the missing ones\n            if len(texto.split()) < 2:\n                return None\n            \n            r['ruta'] = ruta\n\n        return r\n\n    return {'b': None}\n",
+     "firma": "salida=\"[('b', 'reemplazar')] [('b', 'insertar_despues')] [('b', 'reemplazar')]\" error="
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()  # Split the first word and convert it to lowercase\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n    \n    if v in ('leer', 'buscar', 'reemplazar', 'insertar_despues', 'guardar'):\n        \n        r = {'b': v}\n        \n        # Check for \"en\" before the word\n        if ' en' in texto:\n            ruta = texto.rsplit(' en ', 1)[1].strip()\n            \n            # If there's a trailing space after \"en\", remove it and trim whitespace from the end of the string\n            if len(texto) > 2 and (texto[-3:] == ' ') or (len(ruta) > 0):\n                texto = texto[:-4] + ruta.strip()\n\n        return r\n\n    # If no match is found, return None\n    return {'b': None}\n",
+     "firma": "salida=\"[('b', 'reemplazar')] [('b', 'insertar_despues')] [('b', 'reemplazar')]\" error="
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()  # Lowercase the first word to ensure correct matching\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n    \n    if v in ('leer', 'buscar', 'reemplazar', 'insertar_despues', 'guardar'):\n        \n        r = {'b': v}\n        \n        # If there are fewer quoted texts than slots, skip the missing ones\n        if len(comillas(texto)) < 2:\n            return None\n        \n        if v == 'en':\n            ruta = texto.rsplit(' en ',1)[1].strip()\n            \n            # Split into two parts: first word and second part of the string\n            palabras = texto.split()[1]\n            \n            # Insert the new text after the separator (if any)\n            r['ruta'] += f' {palabras}'\n\n        return r\n\n    return {'b': None}\n",
+     "firma": "AttributeError: 'NoneType' object has no attribute 'items"
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    if v in ('leer', 'buscar', 'reemplazar', 'insertar_despues', 'guardar'):\n        r = {'b': v}\n        \n        # Check for trailing spaces\n        if texto.endswith('  ') or texto.endswith('\\t') or texto.endswith('\\r\\n'):\n            return None\n        \n        # Split the text into blocks and insert code at the beginning of each block\n        blocs = v.split('_')\n        for i, bloque in enumerate(blocs):\n            r[bloque] = comillas(texto[:i+1])\n        \n        if ' en ' in texto:\n            ruta = texto.rsplit(' en ', 1)[1].strip()\n            \n            # Insert code at the end of each block\n            blocs.append(ruta)\n    \n    return {'b': None}\n",
+     "firma": "salida=\"[('b', None)] [('b', None)] [('b', None)]\" error="
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()  # Convert text to lowercase for case-insensitive matching\n    if v == 'insertar':\n        v = 'insertar_despues'\n    if v in ('leer', 'buscar', 'reemplazar', 'insertar_despues', 'guardar'):\n        r = {'b': v}\n        if ' en' in texto:\n            ruta = re.split(' en ', 1)[1].strip()\n            r['ruta'] = ruta\n        return r\n\ndef leer_bloque(texto):\n    v = comillas(texto)\n    if v is None or len(v) == 0: \n        return 'No se pudo leer el bloque'\n    \n    bloques = re.findall(r'(?<=\\binsertar\\b)(.*?)(?=,\\s*b)', texto, flags=re.IGNORECASE)\n\n    for i in range(len(bloques)):\n        if bloques[i] is None or len(bloques[i]) == 0:\n            return 'No se pudo leer el bloque'\n    \n    # Insert the code into a new block\n    r = {'b': v}\n    ruta = re.split(' en ', 1)[1].strip()\n    r['ruta'] = ruta\n\n    for i in range(len(bloques)):\n        if bloques[i] is None or len(bloques[i]) == 0:\n",
+     "firma": "IndentationError: expected an indented block after 'if' statement on line N"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"[('b', 'reemplazar'), ('nuevo', 'perro'), ('viejo', 'gato')] [('ancla', 'L2'), ('b', 'insertar_despues'), ('texto', 'N')] [('b', 'reemplazar'), ('viej\" error=''",
+   "firma_pedida": "salida=\"[('b', 'reemplazar')] [('b', 'insertar_despues')] [('b', 'reemplazar')]\" error="
+  },
+  {
+   "id": 10,
+   "meta": "lista de lo que falta: 'faltan' (paso chico 4 de 4, prueba completa)",
+   "tarea": "In a_bloque, add 'faltan': the list of slot names (in order, 'ruta' last) that got no value. Every known verb needs 'ruta'. Unknown verb returns exactly {'b': None, 'faltan': ['verbo']}.\nAdd a_bloque(texto) to oracion.py using your comillas(). First word = verb (insertar->insertar_despues). Quoted texts in order: buscar->texto; reemplazar->viejo,nuevo; insertar->texto,ancla. Final ' en RUTA' ->ruta. Write a FUNCTION def a_bloque(texto): that RETURNS a dict with 'b', the slots and 'faltan'. Unknown verb: {'b': None, 'faltan': ['verbo']}.\nShape example:\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n    return {'b': v, 'faltan': []}",
+   "archivo": "oracion.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import oracion as o\nfor t in [\"reemplazar 'gato' por 'perro' en practica.txt\",\"insertar 'NUEVA' después de 'linea 2' en a.txt\",\"buscar 'gato'\",\"leer en a.txt\",\"Guardar\",\"volar 'x' en a.txt\",\"reemplazar 'gato' en a.txt\"]: print(sorted(o.a_bloque(t).items()))",
+    "esperado": "[('b', 'reemplazar'), ('faltan', []), ('nuevo', 'perro'), ('ruta', 'practica.txt'), ('viejo', 'gato')]\n[('ancla', 'linea 2'), ('b', 'insertar_despues'), ('faltan', []), ('ruta', 'a.txt'), ('texto', 'NUEVA')]\n[('b', 'buscar'), ('faltan', ['ruta']), ('texto', 'gato')]\n[('b', 'leer'), ('faltan', []), ('ruta', 'a.txt')]\n[('b', 'guardar'), ('faltan', ['ruta'])]\n[('b', None), ('faltan', ['verbo'])]\n[('b', 'reemplazar'), ('faltan', ['nuevo']), ('ruta', 'a.txt'), ('viejo', 'gato')]"
+   },
+   "contexto": "Work in ~/waix/work/proyecto_programar_bloques/. Your model can write only about 600 bytes per answer: write short files, small functions, no long comments. practica.txt and practica.txt.original exist (do not touch them; the test restores them). Read LEEME.md to see the blocks. Return your whole file, keeping what was already approved.",
+   "pistas": [
+    "Slots for each verb = its quoted slots + ['ruta'].",
+    "faltan = [h for h in huecos if h not in d]",
+    "Check the unknown verb first and return early."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 4,
+   "intentos": 34,
+   "firma_n": 1,
+   "firma": "AttributeError: 'NoneType' object has no attribute 'items",
+   "hist_apr": [
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    if v in ('leer','buscar','reemplazar','insertar_despues'):\n        r = {'b': None}\n        \n        # Check for known verbs\n        if 'en' not in texto:\n            return {'b': None}\n\n        # Split the text into parts and check each part\n        c_parts = comillas(texto)\n        \n        if len(c_parts) > 0: \n            r['texto'] = c_parts[0]\n            \n            # Check for known verbs again after splitting\n            if 'en' not in texto:\n                return {'b': None}\n\n    if v == 'leer':\n        r['faltan'] = ['verbo']\n\ndef final_return(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    if v in ('leer','buscar','reemplazar','insertar_despues'):\n        r['b'] = None\n        return {'faltan': ['verbo']}\n",
+     "firma": "AttributeError: 'NoneType' object has no attribute 'items"
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    if v in ('leer','buscar','reemplazar','insertar_despues','guardar'):\n        r = {'b': v}\n        \n        # Check for known verbs\n        if 'en' not in texto:\n            return {'b': None}\n\n        # Split the text into parts and check each part\n        c_parts = comillas(texto)\n        \n        if len(c_parts) > 0: \n            r['texto'] = c_parts[0]\n            \n            # Check for known verbs again after splitting\n            if 'en' not in texto:\n                return {'b': None}\n\n    if v == 'faltan':\n        v = 'verbo'\n        \n        # Add the missing verb to the dictionary\n        r['faltan'] = ['verbo']\n    \n    # Check for unknown verbs and add them as needed\n",
+     "firma": "AttributeError: 'NoneType' object has no attribute 'items"
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    if v in ('leer','buscar','reemplazar','insertar_despues'):\n        r = {'b': v}\n        \n        # Check for known verbs\n        if 'en' not in texto:\n            return {'b': None}\n\n        # Split the text into parts and check each part\n        c_parts = comillas(texto)\n        \n        if len(c_parts) > 0: \n            r['texto'] = c_parts[0]\n            \n            # Check for known verbs again after splitting\n            if 'en' not in texto:\n                return {'b': None}\n\n    else:\n",
+     "firma": "IndentationError: expected an indented block after 'else' statement on line N"
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    if v in ('leer','buscar','reemplazar','insertar_despues','guardar'):\n        r = {'b': v}\n        \n        # Check for known verbs\n        if 'en' not in texto:\n            return {'b': None}\n\n        # Split the text into parts and check each part\n        c_parts = comillas(texto)\n        \n        if len(c_parts) > 0: \n            r['texto'] = c_parts[0]\n            \n            # Check for known verbs again after splitting\n            if 'en' not in texto:\n                return {'b': None}\n\n    return {'faltan': []} \n\n# Example usage:\ntexto = \"insertar despues en texto\"\nprint(a_bloque(texto))\n",
+     "firma": "[('faltan', [])]\" error="
+    },
+    {
+     "codigo": "import re\n\ndef comillas(texto):\n    return re.findall(\"'(.*?)'\", texto)\n\ndef a_bloque(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    if v in ('leer','buscar','reemplazar','insertar_despues','guardar'):\n        r = {'b': v}\n        \n        # Check for known verbs\n        if 'en' not in texto:\n            return {'b': None}\n\n        # Split the text into parts and check each part\n        c_parts = comillas(texto)\n        \n        if len(c_parts) > 0: \n            r['texto'] = c_parts[0]\n            \n            # Check for known verbs again after splitting\n            if 'en' not in texto:\n                return {'b': None}\n\n    elif v == 'leer':\n        r['faltan'] = ['verbo']\n\ndef final_return(texto):\n    v = texto.split()[0].lower()\n    \n    if v == 'insertar':\n        v = 'insertar_despues'\n        \n    if v in ('leer','buscar','reemplazar','insertar_despues','guardar'):\n        r = {'b': v}\n        \n        # Check for known verbs\n",
+     "firma": "AttributeError: 'NoneType' object has no attribute 'items"
+    }
+   ],
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"[('b', 'reemplazar'), ('faltan', []), ('nuevo', 'perro'), ('ruta', 'practica.txt'), ('viejo', 'gato')]\\n[('ancla', 'linea 2'), ('b', 'insertar_despues'\" error=''",
+   "firma_pedida": "AttributeError: 'NoneType' object has no attribute 'items",
+   "nube_pistas": 1
+  }
+ ],
+ "copiar": [],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/bloques.py",
+  "/data/data/com.termux/files/home/waix/bin/contador.py",
+  "/data/data/com.termux/files/home/waix/bin/oracion.py",
+  "/data/data/com.termux/files/home/waix/bin/racha.py",
+  "/data/data/com.termux/files/home/waix/bin/registro.py",
+  "/data/data/com.termux/files/home/waix/bin/validar.py"
+ ],
+ "saltar": false,
+ "ult_t": 1793640072.3203146,
+ "instalado": "02/11 14:3x bin/bloques.py vía implementar.py"
+}

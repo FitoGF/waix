@@ -1,0 +1,39 @@
+{
+ "slug": "practica_bash_saludo_archivo",
+ "nombre": "Práctica (bash): crear saludo.txt y mostrar su contenido",
+ "prioridad": 1.28,
+ "urgente": false,
+ "pedido": "Cola vacía 18/11 16:57 (0 elegibles). Práctica bash corta y segura hasta que se liberen las pausas de medianoche.",
+ "creado": 1795032027.5559733,
+ "estado": "produccion",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "nota_mentor": "2026-11-18T17:00-03:00 cursor-waix-1: práctica nueva porque 0 elegibles (muchos en pausa por tope 20/día hasta 19/11 00:00).",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Escribe saludo.sh que cree el archivo saludo.txt con exactamente la línea Hola Waix y luego muestre ese archivo con cat.",
+   "archivo": "saludo.sh",
+   "fmt": "bash",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import subprocess,os\nr=subprocess.run(['bash','saludo.sh'],capture_output=True,text=True,timeout=10)\nok=os.path.exists('saludo.txt') and open('saludo.txt').read().strip()=='Hola Waix' and 'Hola Waix' in r.stdout\nprint('OK' if ok else 'FALLA '+repr(r.stdout.strip()))\n",
+    "esperado": "OK"
+   },
+   "contexto": "Práctica del mentor. Solo este directorio. No borre nada fuera de aquí.",
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 1,
+   "pistas": [],
+   "ult": "salida='OK' error=''"
+  }
+ ],
+ "ult_t": 1795035121.6931584,
+ "completado_t": 1795035135.658454,
+ "nota_cierre": "todos los pasos ok; sin destino que integrar",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0
+}

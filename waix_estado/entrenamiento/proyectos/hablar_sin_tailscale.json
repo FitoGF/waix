@@ -1,0 +1,176 @@
+{
+ "slug": "hablar_sin_tailscale",
+ "prioridad": -3,
+ "urgente": true,
+ "pedido": "Pedido del usuario 30/10: que Waix aprenda a hablar con el mentor SIN Tailscale: pedidos por webhook (internet) y respuestas por Google Drive (gdrive:Waix/mentor).",
+ "creado": 1793371040.6409743,
+ "estado": "produccion",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "Crea enlace_mentor.py con def avisar_mentor(pedido, ruta_enlace, post=None) -> bool. Lee ruta_enlace: línea 1 = URL, línea 2 = 'Nombre: valor'. Si no existe o falla algo, devuelve False. Llama post(url, datos_bytes_json, headers) con headers = {Nombre: valor, 'Content-Type': 'application/json'}. Si post es None usa urllib (timeout 15). True si no hubo error.",
+   "archivo": "enlace_mentor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,json,tempfile,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('enlace_mentor.py',encoding='utf-8').read()\ng={'__name__':'prueba'}; exec(compile(src,'enlace_mentor.py','exec'),g)\nd=tempfile.mkdtemp()\ne=os.path.join(d,'e.txt'); open(e,'w').write('https://x.test/h\\nAuthorization: Bearer abc\\n')\nC=[]\ndef ok(u,data,h): C.append((u,json.loads(data),h)); return 200\ndef mal(u,data,h): raise OSError('sin red')\nA=g['avisar_mentor']\nr=[A({'tipo':'duda','id':'1'},os.path.join(d,'no.txt'),ok),A({'tipo':'duda','id':'1'},e,ok),A({'id':'2'},e,mal)]\nprint(r,len(C),C[0][0],C[0][1]['id'],C[0][2].get('Authorization'),C[0][2].get('Content-Type'))",
+    "esperado": "[False, True, False] 1 https://x.test/h 1 Bearer abc application/json"
+   },
+   "contexto": "El archivo ~/.waix/ayuda_enlace.txt es SECRETO: nunca lo imprimas ni lo copies. Puede no existir todavía.",
+   "pistas": [
+    "Todo dentro de try/except: si algo falla, devuelve False.",
+    "Separa la línea 2 con split(':',1) y strip().",
+    "json.dumps(pedido).encode() da los bytes.",
+    "Tu error real: 'avisar_mentor() takes 1 positional argument but 3 were given'. La función tiene que recibir exactamente (pedido, ruta_enlace, post=None).",
+    "Lee el enlace con open(ruta_enlace).read().splitlines(): línea 0 es la URL y línea 1 es el encabezado. Nunca imprimas ese contenido.",
+    "Arma headers como un dict con dos claves: el nombre y el valor que separaste, más 'Content-Type': 'application/json'.",
+    "Si post viene como None, crea una función interna que use urllib.request.Request(url, data=datos, headers=headers, method='POST') y urlopen con timeout=15.",
+    "Llama post(url, datos, headers) una sola vez y devuelve True; cualquier excepción (archivo que no existe, error de red) devuelve False.",
+    "Casi la solución: def avisar_mentor(pedido, ruta_enlace, post=None): try: leer líneas, separar con split(':',1), datos=json.dumps(pedido).encode(), elegir post, llamarlo, return True; except Exception: return False."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 5,
+   "intentos": 33,
+   "resumen": "Aprendí a mandarle mi pedido al mentor por internet, sin Tailscale",
+   "meta": "enviar el pedido al mentor por internet, sin Tailscale",
+   "ult": "[nube qwen/qwen3.8-27b] salida='[False, True, False] 1 https://x.test/h 1 Bearer abc application/json' error=''"
+  },
+  {
+   "id": 2,
+   "tarea": "En enlace_mentor.py agrega def leer_del_mentor(remoto, carpeta_local, visto_json, run=None) -> list. Llama run(['rclone','copy',remoto,carpeta_local]) (si run es None usa subprocess.call). Devuelve las rutas de archivos .md o .json de carpeta_local que no están en visto_json, y guarda en visto_json la lista de nombres ya vistos.",
+   "archivo": "enlace_mentor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,json,tempfile,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('enlace_mentor.py',encoding='utf-8').read()\ng={'__name__':'prueba'}; exec(compile(src,'enlace_mentor.py','exec'),g)\nd=tempfile.mkdtemp()\nl=os.path.join(d,'l'); v=os.path.join(d,'v.json')\ndef run(cmd):\n    os.makedirs(cmd[-1],exist_ok=True)\n    for n in ('a.md','b.json','c.txt'): open(os.path.join(cmd[-1],n),'w').write('x')\n    return 0\nF=g['leer_del_mentor']\na=F('gdrive:Waix/mentor',l,v,run); b=F('gdrive:Waix/mentor',l,v,run)\nprint(sorted(os.path.basename(x) for x in a),b,sorted(json.load(open(v))))",
+    "esperado": "['a.md', 'b.json'] [] ['a.md', 'b.json']"
+   },
+   "contexto": "El mentor deja respuestas en gdrive:Waix/mentor. Se bajan a ~/.waix/entrenamiento/del_mentor/.",
+   "pistas": [
+    "Si visto_json no existe, empieza con una lista vacía.",
+    "os.listdir y endswith(('.md','.json')).",
+    "Guarda con json.dump(sorted(vistos), open(visto_json,'w'))."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 0,
+   "intentos": 2,
+   "resumen": "Aprendí a leer las respuestas del mentor desde Google Drive",
+   "meta": "leer las respuestas del mentor desde Google Drive",
+   "ult": "[nube qwen/qwen3.8-27b] salida=\"['a.md', 'b.json'] [] ['a.md', 'b.json']\" error=''"
+  },
+  {
+   "id": 3,
+   "tarea": "En enlace_mentor.py agrega def guardar_pistas(archivos, ruta_pm) -> int. Por cada archivo: si es .json usa d['slug'] y d['pista']; si es .md, línea 1 'slug: X' y el resto es la pista (unido en una línea). Agrega a ruta_pm una línea '- [fecha] Pista del mentor para SLUG: TEXTO'. Ignora archivos malos. Devuelve cuántas agregó.",
+   "archivo": "enlace_mentor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,json,tempfile,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('enlace_mentor.py',encoding='utf-8').read()\ng={'__name__':'prueba'}; exec(compile(src,'enlace_mentor.py','exec'),g)\nd=tempfile.mkdtemp()\nos.makedirs(os.path.join(d,'l'))\na=os.path.join(d,'l','r1.json'); open(a,'w').write(json.dumps({'slug':'pedir_ayuda','pista':'usa try'}))\nb=os.path.join(d,'l','r2.md'); open(b,'w').write('slug: motor_rapido\\nprueba con -t 4\\nsin apuro')\nc=os.path.join(d,'l','r3.json'); open(c,'w').write('no es json')\npm=os.path.join(d,'pm.md'); G=g['guardar_pistas']\nn=G([a,b,c],pm); L=[x for x in open(pm,encoding='utf-8').read().splitlines() if x.strip()]\nprint(n,len(L),all(x.startswith('- ') and 'pista' in x.lower() for x in L),'pedir_ayuda' in L[0],'usa try' in L[0],'motor_rapido' in L[1],'sin apuro' in L[1])",
+    "esperado": "2 2 True True True True True"
+   },
+   "contexto": "proyectos.py lee de para_mentor.md las líneas que tienen el slug y la palabra 'pista'. Así llegan las pistas.",
+   "pistas": [
+    "Usa try/except por archivo para saltar los malos.",
+    "' '.join(lineas[1:]) une el resto en una línea.",
+    "Abre ruta_pm con 'a' y encoding='utf-8'."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 3,
+   "intentos": 14,
+   "resumen": "Aprendí a guardar las respuestas del mentor como pistas",
+   "meta": "guardar las respuestas del mentor como pistas",
+   "ult": "[nube qwen/qwen3.8-27b] salida='2 2 True True True True True' error=''"
+  },
+  {
+   "id": 4,
+   "tarea": "In enlace_mentor.py add def revisar_mentor(estado_json, leer, cada=600, ahora=None): if less than 'cada' seconds passed since the last saved time, return None; otherwise save the time and return leer(). Then, in the COPY of proyectos.py, at the start of intento(), add a try/except that calls revisar_mentor and passes the result to guardar_pistas(..., PM).",
+   "archivo": "enlace_mentor.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "import os,json,tempfile,socket,urllib.request\ndef _no(*a,**k): raise RuntimeError('RED PROHIBIDA')\nsocket.socket=_no; socket.create_connection=_no; urllib.request.urlopen=_no\nsrc=open('enlace_mentor.py',encoding='utf-8').read()\ng={'__name__':'prueba'}; exec(compile(src,'enlace_mentor.py','exec'),g)\nd=tempfile.mkdtemp()\nR=g['revisar_mentor']; s=os.path.join(d,'s.json'); C=[]\ndef lee(): C.append(1); return ['x']\nr=[R(s,lee,600,ahora=1000),R(s,lee,600,ahora=1300),R(s,lee,600,ahora=1700)]\nq=open('proyectos.py',encoding='utf-8').read(); compile(q,'proyectos.py','exec')\ni=q.find('def intento('); body=q[i:q.find('\\ndef ',i+5)]\nprint(r,len(C),'revisar_mentor(' in body,'guardar_pistas(' in q,'try' in body[:body.find('revisar_mentor(')+1])",
+    "esperado": "[['x'], None, ['x']] 2 True True True"
+   },
+   "contexto": "The copy of proyectos.py is in your folder. PM is already the path of para_mentor.md. Real paths: gdrive:Waix/mentor and ~/.waix/entrenamiento/del_mentor/.",
+   "pistas": [
+    "This way you check Drive every 10 minutes without wasting battery.",
+    "Import inside the try: from enlace_mentor import revisar_mentor, leer_del_mentor, guardar_pistas.",
+    "leer can be lambda: leer_del_mentor('gdrive:Waix/mentor', carpeta, visto)."
+   ],
+   "estado": "ok",
+   "racha": 0,
+   "pistas_dadas": 36,
+   "intentos": 513,
+   "resumen": "Aprendí a revisar cada 10 minutos si el mentor me respondió",
+   "meta": "revisar cada 10 minutos si el mentor respondió",
+   "firma_n": 5,
+   "firma": "no se guardó: el contenido es un plan JSON, no código",
+   "ult": "mentor 16/11 OK FitoGF: checker oficial pasó; revisar_mentor + enganche en intento()",
+   "firma_pedida": "no se guardó: el contenido es un plan JSON, no código",
+   "nube_pistas": 28,
+   "hist_apr": [
+    {
+     "codigo": "import json\nimport time\n\ndef revisar_mentor(estado_json, leer, cada=600, ahora=None):\n    if ahora is None:\n        ahora = time.time()\n    \n    try:\n        with open(estado_json, 'r') as f:\n            data = json.load(f)\n    except (FileNotFoundError, json.JSONDecodeError):\n        data = {}\n        \n    ultima = data.get('ultima_revision', 0)\n\n    if ahora - ultima < cada:\n        return None\n    \n    data['ultima_revision'] = ahora\n    with open(estado_json, 'w') as f:\n        json.dump(data, f)\n    \n    return leer()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import json\nimport time\n\ndef revisar_mentor(estado_json, leer, cada=600, ahora=None):\n    if ahora is None:\n        ahora = time.time()\n    \n    try:\n        with open(estado_json, 'r') as f:\n            data = json.load(f)\n    except (FileNotFoundError, json.JSONDecodeError):\n        data = {}\n        \n    ultima = data.get('ultima_revision', 0)\n\n    if ahora - ultima < cada:\n        return None\n    \n    data['ultima_revision'] = ahora\n    with open(estado_json, 'w') as f:\n        json.dump(data, f)\n    \n    return leer()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import json\nimport time\n\ndef revisar_mentor(estado_json, leer, cada=600, ahora=None):\n    if ahora is None:\n        ahora = time.time()\n    \n    try:\n        with open(estado_json, 'r') as f:\n            data = json.load(f)\n    except (FileNotFoundError, json.JSONDecodeError):\n        data = {}\n        \n    ultima = data.get('ultima_revision', 0)\n\n    if ahora - ultima < cada:\n        return None\n    \n    data['ultima_revision'] = ahora\n    with open(estado_json, 'w') as f:\n        json.dump(data, f)\n    \n    return leer()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import json\nimport time\n\ndef revisar_mentor(estado_json, leer, cada=600, ahora=None):\n    if ahora is None:\n        ahora = time.time()\n    \n    try:\n        with open(estado_json, 'r') as f:\n            data = json.load(f)\n    except (FileNotFoundError, json.JSONDecodeError):\n        data = {}\n        \n    ultima = data.get('ultima_revision', 0)\n\n    if ahora - ultima < cada:\n        return None\n    \n    data['ultima_revision'] = ahora\n    with open(estado_json, 'w') as f:\n        json.dump(data, f)\n    \n    return leer()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    },
+    {
+     "codigo": "import json\nimport time\n\ndef revisar_mentor(estado_json, leer, cada=600, ahora=None):\n    if ahora is None:\n        ahora = time.time()\n    \n    try:\n        with open(estado_json, 'r') as f:\n            data = json.load(f)\n    except (FileNotFoundError, json.JSONDecodeError):\n        data = {}\n        \n    ultima = data.get('ultima_revision', 0)\n\n    if ahora - ultima < cada:\n        return None\n    \n    data['ultima_revision'] = ahora\n    with open(estado_json, 'w') as f:\n        json.dump(data, f)\n    \n    return leer()\n",
+     "firma": "no se guardó: el contenido es un plan JSON, no código"
+    }
+   ],
+   "autopista_pista": "El archivo **enlace_mentor.",
+   "autopista_ultima": "El archivo **enlace_mentor.",
+   "autopista_activa": true,
+   "autopista_fuente": "autopista nube (nvidia/nemotron-3-ultra-550b-a55b:free)",
+   "pausa_hasta": 0,
+   "reactivado": true,
+   "subpasos": [
+    {
+     "id": 1,
+     "tarea": "enlace_mentor.py",
+     "estado": "ok"
+    },
+    {
+     "id": 2,
+     "tarea": "guardar_pistas",
+     "estado": "ok"
+    }
+   ],
+   "nube_mentor_dia": "2026-11-16",
+   "nota_mentor": "2026-11-16T21:20-03:00 mentor completó el paso 4 (dos archivos). Work/proyectos.py es copia vieja: NO instalar sobre bin/proyectos.py."
+  }
+ ],
+ "copiar": [
+  "/data/data/com.termux/files/home/waix/bin/proyectos.py"
+ ],
+ "destino": [
+  "/data/data/com.termux/files/home/waix/bin/enlace_mentor.py"
+ ],
+ "leccion": "Si Tailscale se cae, igual puedo pedir ayuda: mando el pedido por internet y leo la respuesta en Google Drive.",
+ "mentor": true,
+ "saltar": false,
+ "ult_t": 1794874236.5582786,
+ "nombre": "Hablar sin Tailscale",
+ "estado_antes_pausa_mentor": "activo",
+ "nota_pausa_mentor": "2026-11-16T21:16-03:00 OK FitoGF «Ok, todo»: mentor hace el paso 4 (editar 2 archivos a la vez). Waix no sigue este paso.",
+ "completado_t": 1794874872.7531106,
+ "nota_cierre": "16/11 OK FitoGF «Ok, todo»: mentor hizo el paso 4. enlace_mentor.py quedó en ~/waix/bin/. El enganche se aplicó sobre bin/proyectos.py en su lugar (la copia de trabajo es del 30/10 y no debe sobrescribir la de producción). Sin ok_implementar: no se instaló la copia vieja.",
+ "implementado_t": 1794877165.6307304,
+ "nota_implementar": "2026-11-16T21:59-03:00 cursor-waix-1: OK FitoGF; checkers 4/4; instalado enlace_mentor.py (ya en bin; .ultimo_aprobado actualizado). NO se tocó proyectos.py de work (copia vieja).",
+ "nota_rescate_intentos": "2026-11-19T14:05-03:00 cursor-waix-1: FitoGF 14:00 quitar pausas + empujón"
+}

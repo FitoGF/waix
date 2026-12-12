@@ -1,0 +1,7 @@
+[
+  {
+    "pattern": "KeyError",
+    "cause": "c",
+    "fix": "x"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "manifest_sin_package_agp8",
+    "module": "android",
+    "args": "AndroidManifest.xml",
+    "does": "En AGP 8+ no use package= en el manifest; namespace/applicationId van en app/build.gradle. Activity con nombre completo e intent MAIN/LAUNCHER.",
+    "example": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"><application><activity android:name=\"com.waix.piano.PianoActivity\" android:exported=\"true\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity></application></manifest>",
+    "keywords": [
+      "AndroidManifest",
+      "package",
+      "AGP",
+      "namespace",
+      "LAUNCHER",
+      "exported"
+    ]
+  }
+]

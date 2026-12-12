@@ -1,0 +1,121 @@
+{
+ "slug": "mejora_detector_vr_2",
+ "nombre": "Mejora: Detector VR 2",
+ "urgente": false,
+ "creado": "2026-11-29T08:51:39-03:00",
+ "estado": "activo",
+ "copiar": [],
+ "destino": [],
+ "saltar": false,
+ "prioridad": 1.7,
+ "dir": "~/waix/work/proyecto_mejora_detector_vr_2",
+ "chat_claves": [
+  "detector_vr",
+  "mejora",
+  "actualizar",
+  "nuevo proyecto"
+ ],
+ "leccion": "No alcanza con reconocer: también hace falta explicar y recordar qué se vio.",
+ "pedido": "Segunda ronda de mejoras de «Detector VR»: programar funciones chicas (recordar_objeto, explicar_objeto, ultimo_objeto), cada una con su prueba automática.",
+ "nota_mentor": "2026-11-29T08:51:39-03:00 COMPOSER: nuevo proyecto derivado de detector_vr para mejora autónoma. Sin UI (grok-bot).\n2026-11-29T09:26:25-03:00 COMPOSER: pausado en serie; espera turno tras mejora_voz_garganta_2.",
+ "pausa": false,
+ "detenido_manual": false,
+ "pausa_hasta": 0,
+ "mentor": "cursor-waix-1",
+ "proyecto_base": "detector_vr",
+ "pasos": [
+  {
+   "id": 1,
+   "tarea": "recordar_objeto(memoria, nombre, detalle)->dict actualizada.",
+   "archivo": "memoria_obj.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from memoria_obj import recordar_objeto as f\nm=f({},'taza','roja')\nif not isinstance(m, dict):\n    print('FALLA: debe devolver un dict'); raise SystemExit\nif 'ultimo' not in m:\n    print(\"FALLA: el dict debe tener clave 'ultimo'\"); raise SystemExit\nu=m.get('ultimo')\nif not isinstance(u, dict) or u.get('nombre')!='taza' or u.get('detalle')!='roja':\n    print(\"FALLA: m['ultimo'] debe ser {'nombre':'taza','detalle':'roja'}\"); raise SystemExit\nprint('OK')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base detector_vr sin tocar UI.",
+   "estado": "pendiente",
+   "racha": 31,
+   "pistas_dadas": 5,
+   "intentos": 31,
+   "mochila_hecha": "2026-11-29 08:57",
+   "mochila_palabras": "recoger_objeto, memoria, nombre.",
+   "mochila": "MÓDULOS DE WAIX (normas primero; usa solo lo que aplique):\nNORMA identidad: Soy Waix, el asistente y cuerpo digital de FitoGF (FitoGF), mi creador y dueño. Vivo en su Pixel 4 XL, en Termux. No digo que soy ChatGPT, Qwen u otro modelo: s\nleer_cuerpo.resumen_memoria(): \"). Nunca escriba en /proc ni /sys. e.g. resumen_memoria()",
+   "firma_n": 1,
+   "firma": "salida=\"FALLA: m['ultimo'] debe ser {'nombre':'taza','detalle':'roja'}\" error=",
+   "hist_apr": [
+    {
+     "codigo": "def recordar_objeto(memoria, nombre, detalle):\n    if not isinstance(memoria, dict):\n        raise ValueError(\"Memoria debe ser una diccionario\")\n    \n    if not isinstance(nombre, str) or len(nombre) < 1:\n        raise ValueError(\"Nombre no puede estar vacío ni sin letras.\")\n    \n    if not isinstance(detalle, str):\n        raise ValueError(\"Detalles deben ser strings.\")\n    \n    return {\n        \"nombre\": nombre,\n        \"descripcion\": detalle\n    }\n",
+     "firma": "FALLA"
+    },
+    {
+     "codigo": "import json\nimport os\ndef recordar_objeto(memoria, nombre, detalle):\n    if 'ultimo' not in memoria:\n        memoria['ultimo'] = {}\n    \n    memoria['ultimo'][nombre] = detalle\n    \n    return memoria\n",
+     "firma": "salida=\"FALLA: m['ultimo'] debe ser {'nombre':'taza','detalle':'roja'}\" error="
+    }
+   ],
+   "ult": "salida=\"FALLA: m['ultimo'] debe ser {'nombre':'taza','detalle':'roja'}\" error=''",
+   "tope_n": 2,
+   "tope_clave": "checker:salida=\"FALLA: m['ultimo'] debe ser {'no",
+   "est_n": 2,
+   "est_clase": "checker:salida=\"FALLA: m['ultimo'] debe ser {'no",
+   "micro_on": true,
+   "micro_sig": "recordar_objeto",
+   "micro_hechas": [
+    "recordar_objeto"
+   ],
+   "micro_vuelta": 27,
+   "pistas": [
+    "recordar_objeto(memoria, nombre, detalle): detalle es str. return {'ultimo': {'nombre': nombre, 'detalle': detalle}}  # no leas archivos; no exijas dict en detalle"
+   ],
+   "pausa_hasta": 0,
+   "estrategia": "otra_entrada",
+   "est_usadas": [
+    "solo_codigo",
+    "otra_entrada"
+   ],
+   "est_desde": "2026-12-05 06:57",
+   "est_vistas": [
+    "memoria_objetos.guardar(nombre, rasgos, archivo): rasgos} a un JSON, y reconocer",
+    "Error tip: motivo: checker FALLA sin detalle Fix: Esc.1 mejora_detector_vr_2 pas"
+   ],
+   "tope_ultimo": "2026-12-05 07:27",
+   "micro_div_vuelta": 27,
+   "hist_err": [
+    "salida=\"FALLA: m['ultimo'] debe ser {'nombre':'taza','detalle':'roja'}\" error="
+   ],
+   "fallos_ciclo": 1
+  },
+  {
+   "id": 2,
+   "tarea": "explicar_objeto(nombre, detalle)->str breve.",
+   "archivo": "explicar_obj.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from explicar_obj import explicar_objeto as f\ns=f('taza','roja')\nok=('taza' in s and 'roja' in s)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base detector_vr sin tocar UI.",
+   "estado": "pendiente",
+   "pausa_hasta": 0
+  },
+  {
+   "id": 3,
+   "tarea": "ultimo_objeto(memoria)->str|None.",
+   "archivo": "consultar_obj.py",
+   "fmt": "python",
+   "check": {
+    "tipo": "py_func",
+    "prueba": "from consultar_obj import ultimo_objeto as f\nok=(f({'ultimo':{'nombre':'taza'}})=='taza' and f({}) is None)\nprint('OK' if ok else 'FALLA')\n",
+    "esperado": "OK"
+   },
+   "contexto": "Actualización del proyecto base detector_vr sin tocar UI.",
+   "estado": "pendiente",
+   "pausa_hasta": 0
+  }
+ ],
+ "ult_t": 1797071471.1172082,
+ "pausa_motivo": "serializado: una mejora_2 a la vez (debate grok 09:24; RAM/-np1)",
+ "origen_pedido": "FitoGF 29/11 08:46 (Para COMPOSER): Actualiza todos los proyectos autónomamente como nuevos proyectos para Waix"
+}
