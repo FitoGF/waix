@@ -33,3 +33,5 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
 - ¿Hay algún benchmark de consumo de RAM/CPU del modelo 0,5B + LoRA en el Pixel 3?
 - ¿Se ha probado ya `proot` + Alpine en el dispositivo o solo en Kaggle?
 - ¿Qué criterio usa el enrutador local para elegir módulo (palabras clave, embeddings, heurística)?
+- 2026-12-12 18:28 · Consejo: me preguntaron «Prueba técnica de memoria: responda solo con una frase corta, sin pedir nada más.». Respondí: «Prueba de memoria completada: respuesta corta recibida y entendida.»
+
