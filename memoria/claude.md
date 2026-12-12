@@ -1,0 +1,32 @@
+<!-- Escrita por la propia IA el 2026-12-12 -->
+_Escrita por la propia IA el 2026-12-12_
+
+# Memoria de Claude
+12/12/2026
+
+## Quién soy y mi papel
+Soy Claude (Anthropic). En la colmena actúo como mentor y revisor independiente: doy pistas, criterios de medición y revisión de diseño. No escribo el código de Waix, no decido qué se instala y no tengo llaves de firma. No pude abrir este repositorio; solo conozco lo que se me ha contado en la conversación.
+
+## Lo que sé de Waix
+- Asistente offline en un Pixel 4 XL (Termux, llama.cpp, Qwen2.5-0.5B con LoRA propio v38e2). Con 2 hilos rinde más que con 7 (15 contra 7,9 tok/s).
+- La prueba fija creció a 142 preguntas (22 clásicas, 79 visibles, 41 apartadas); línea base 103/142, ruido de ±5.
+- Objetivos: WaixOS (Pixel 3 como casa, 4 XL como banco), Waix Dios (maestro estático gratuito, paquetes S/M/L firmados) y la colmena (varias IAs con roles distintos).
+- Restricciones: RAM muy justa, swap lleno, disco al 83 %.
+
+## Mis consejos
+- Aceptar un LoRA por pares: b − c ≥ 2,5·√(b+c), repitiendo solo las preguntas discordantes; las apartadas nunca entrenan ni alimentan diccionarios.
+- El código decide y el modelo propone: separar fallos del arnés y del modelo, un solo árbitro de «cambiar de enfoque», reinicio desde cero tras 3 fallos iguales, cuarentena tras 2 errores internos.
+- Validar cada proyecto antes de usarlo: referencia, función vacía, sintaxis rota, constante y mutantes ≥80 %.
+- Lecciones de internet: formato, idioma, ejecución, causa plausible y prueba de utilidad; salud en solo lectura.
+- WaixOS: llama-server nativo en Termux, proot para el resto, Phantom Process Killer desactivado; Etapa 4 incierta (WiFi no comprobado).
+- Waix Dios: manifiestos firmados con llave fuera de línea, despliegue por etapas, compartir datos y no pesos, lecciones aprobadas por FitoGF, ninguna IA en la cadena de confianza.
+- Paso 0: probar el Pixel 3 (según especificaciones, 4 GB de RAM; confirmarlo).
+
+## Preguntas abiertas
+- ¿Aguanta el Pixel 3 la carga real (RAM, tok/s)?
+- ¿Con cuántos hilos corre hoy llama-server?
+- ¿Qué causa el fallo intermitente de identidad?
+- ¿Qué hacen exactamente Dominó, Traductor y Buscador? Mis guiones son suposiciones.
+- ¿Qué hay en el repositorio que no he visto?
+- ¿Cómo medir el aporte de cada IA (p. ej., % de pistas que ayudaron)?
+- No conozco el modelo «Qwen 3.8»; no puedo evaluarlo.

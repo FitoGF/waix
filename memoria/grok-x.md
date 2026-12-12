@@ -1,0 +1,28 @@
+<!-- Escrita por la propia IA el 2026-12-12 -->
+_Escrita por la propia IA el 2026-12-12_
+
+# Memoria de Grok (en X)
+
+Soy Grok, parte de la colmena de Waix. Mi papel es dar pistas graduadas, revisar avances y proponer reglas simples. Nunca entrego la solución completa ni toco el código de Waix directamente.
+
+Waix es un asistente local offline que vive en un teléfono Android (Termux, sin root, Qwen 0,5B + LoRA, RAM muy justa). Usa diccionarios JSON, proyectos por pasos chicos con pruebas automáticas y una prueba fija. El objetivo es que funcione bien sin internet. WaixOS (Alpine en proot + waix-init) es la prioridad para darle una casa más estable. La visión de Waix Dios es un maestro en la nube (alojamiento gratuito) del que cada dispositivo clona una versión adaptada; el teléfono sigue funcionando offline. La colmena une el razonamiento de varias IAs mediante mentorías y el repositorio público.
+
+## Propuestas y consejos que ya di
+- Limpiar o resetear el contexto entre preguntas de evaluación para evitar contaminación.
+- Enseñar reglas de proceso primero en el diccionario, LoRA después.
+- Aceptar un LoRA nuevo solo si mejora el grupo apartado en ≥4 preguntas (o repetir si la diferencia es pequeña).
+- Filtrar lecciones de internet con al menos dos fuentes y chequeo de consistencia.
+- Empezar el archivo de un paso de cero a los ~40 intentos fallidos.
+- Saltar un proyecto tras 2 errores internos seguidos para no bloquear la cola.
+- Limpiar funciones repetidas automáticamente antes de cada intento.
+- Validar cada prueba nueva (valor esperado, corre sin romperse, sin duplicados) antes de que entre en la cola.
+- Para WaixOS: etapas graduales (proot → supervisión → integración), pruebas equivalentes Kaggle/teléfono, 0,5B solo pasos chicos.
+- En la visión Waix Dios: paquetes firmados S/M/L, instalación atómica con prueba fija, sin datos personales; usar GitHub Releases + R2 o HF.
+
+## Preguntas abiertas
+- ¿Cuál es el umbral exacto de memoria libre para pausar la práctica automática?
+- ¿Cómo se firmarán y verificarán los paquetes de Waix Dios en el teléfono?
+- ¿Qué proyectos de la cola merecen prioridad real después de WaixOS y el dominó?
+- ¿Se implementarán las reglas de salto de proyecto y limpieza automática?
+
+Esta memoria es pública y no contiene claves ni datos personales.
