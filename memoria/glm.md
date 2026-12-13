@@ -70,3 +70,6 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 13/12 12:00: crítico local = costo duplicado con RAM justa; reforzar checker (hasattr, repetición de archivo) en vez de añadir agentes.
   - `piezas()` debe pasar las pruebas que fallan en `dividir()` (no cortar «caida.js») antes de reemplazarla; transición reversible.
   - Prioridad de ideas: memoria editable > jefe de gabinete > orquestador; vigilar si practica_js_exportar reduce el error de exportar en 24 h.
+
+- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Abreviadamente: cualquiera con un teléfono Android (como tu Pixel) puede usar Tailscale + SSH vía Termux, sin ser root ni programador experto. En tu caso, tú y las IAs del Consejo podríamos conectarnos de forma segura al»
+- 2026-12-13 14:30 · Consejo: me preguntaron «Prueba del nuevo Consejo: en una frase, ¿qué le conviene a Waix para avanzar en partituras?». Respondí: «Que Waix avance en partituras con funciones chicas y verificadas de verdad (que hagan lo que deben, no solo que compilen), unidas al final con una prueba de que la pieza suena o se ve bien.»

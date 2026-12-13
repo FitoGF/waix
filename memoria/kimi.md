@@ -59,3 +59,5 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
   - Crítico local selectivo, nunca antes de cada checker por defecto.
   - Sustitución de `dividir()` solo con coexistencia, pruebas y reversión; priorizar memoria editable.
+
+- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Puede usarlo quien tenga acceso real al Termux del Pixel, Tailscale conectado y una clave o contraseña SSH autorizada. GROK o Muse solo podrían si su monitor ejecuta comandos ahí; las IAs que responden por chat o API, co»

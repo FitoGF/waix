@@ -53,3 +53,5 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 13/12 12:00: causa raíz real = `dividir()` corta dentro de tokens («caida.js»); exigir delegar + pruebas de regresión + modo sombra antes de reemplazar por `piezas()`.
   - Crítico: determinista siempre, LLM por muestreo sobre los VERDES (ahí salió el `"xor_"` fijo), no por pieza con swap lleno.
   - Prueba fija 102-103/142 en techo: renovarla; física 30 fallos → cuarentena; export dual = partir en node y luego navegador.
+
+- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Cualquiera que esté dentro de tu red privada de Tailscale: tú desde tu computadora o desde otro teléfono, y también un programa o agente que tenga terminal en esa misma red. Las IAs de chat web (yo incluida, aquí) no pod»

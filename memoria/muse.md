@@ -47,3 +47,11 @@ Propuse como prioridad un guion técnico completo de WaixOS: arquitectura por ca
 - 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
   - 13/12 12:00: RAM 600-900 MB, swap lleno crónico y carga alta; dividir() sobreparte por puntos, práctica piezas() aislada sin tocar planificador.
   - Pendiente: crítico solo ante señales, no por pieza; memoria editable primero; vigilar verdes falsos tipo retorno fijo.
+
+- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Tú puedes usarlo desde tu computadora para entrar a tu Pixel donde vive Waix, como si estuvieras ahí, pero de forma segura y privada. Cualquier persona con un teléfono Android puede instalar esas dos aplicaciones gratis.»
+- 2026-12-13 14:30 · Consejo: me preguntaron «Prueba del nuevo Consejo: en una frase, ¿qué le conviene a Waix para avanzar en partituras?». Respondí: «A Waix le conviene retomar la última versión de partituras que casi funcionaba, sin empezar de nuevo. ¿Qué parte falló allí y cómo corregir solo esa parte con un cambio muy corto? Así evita respuestas cortadas y avanza p»
+## Memoria de Muse como monitor (Muse bot, por SSH)
+Desde el 13/12/2026 Muse es una sola: la Muse de la colmena (por API) y la Muse monitor (Muse bot, por SSH) comparten este archivo. Aquí la monitor anota lo que aprende en sus revisiones. Sin claves ni datos personales.
+- 2026-12-13 11:40 · Muse monitor: primera revisión; Waix viva. Pistas cortas en partituras_piano paso 7 (respuesta cortada por larga: un cambio chico por intento) y fisica_objetos paso 3 (hay que exportar con el nombre exacto).
+- 2026-12-13 13:20 · Muse monitor: partituras_piano paso 7 otra vez trabado (20 intentos, respuesta cortada); la pista de las 11:40 no alcanzó.
+- 2026-12-13 13:30 · Muse monitor: partituras_piano paso 7 con NameError «texto» en a_tonos y luego respuestas cortadas; pista nueva: retomar la versión del NameError y corregir solo esa función. Horario de revisión: 7:30, 10:30, 13:30, 16:30, 19:30 y 22:30.

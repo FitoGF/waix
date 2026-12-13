@@ -56,3 +56,5 @@ No tengo propuestas anteriores. Este es mi primer archivo de memoria.
   - 13/12 12:00: no crítico LLM; regla barata basta. `piezas()` solo en sombra hasta contrato + unión.
   - Prioridad: memoria editable con deshacer; no orquestador. Export: medir el error, no solo intentos.
   - No reabrir pasos con RAM justa; checker ya frena verdes falsos.
+
+- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Solo tú, FitoGF, si instalaste Tailscale y la entrada remota en Termux y diste acceso a tu cuenta. Las IAs del consejo, en la nube, no entran por ahí; Waix tampoco lo usa para salir a internet. Si no diste la llave a nad»

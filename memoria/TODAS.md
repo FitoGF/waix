@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-13 12:40 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-13 14:40 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -116,13 +116,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: meta/muse-ember-1.1:free) · fe
 
 […]
 
-- 13/12 09:00: chequeo Python ahora importa y exige función; buscador reabierto con pista escalón 2.
-  - Riesgo: falsos verdes en plantillas genéricas y pérdida de archivo en Física al reconstruir.
-  - Pendiente: despertar tras pista, validar símbolos esperados y filtrar planes contaminados.
-
-- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
-  - 13/12 12:00: RAM 600-900 MB, swap lleno crónico y carga alta; dividir() sobreparte por puntos, práctica piezas() aislada sin tocar planificador.
-  - Pendiente: crítico solo ante señales, no por pieza; memoria editable primero; vigilar verdes falsos tipo retorno fijo.
+- 2026-12-13 11:40 · Muse monitor: primera revisión; Waix viva. Pistas cortas en partituras_piano paso 7 (respuesta cortada por larga: un cambio chico por intento) y fisica_objetos paso 3 (hay que exportar con el nombre exacto).
+- 2026-12-13 13:20 · Muse monitor: partituras_piano paso 7 otra vez trabado (20 intentos, respuesta cortada); la pista de las 11:40 no alcanzó.
+- 2026-12-13 13:30 · Muse monitor: partituras_piano paso 7 con NameError «texto» en a_tonos y luego respuestas cortadas; pista nueva: retomar la versión del NameError y corregir solo esa función. Horario de revisión: 7:30, 10:30, 13:30, 16:30, 19:30 y 22:30.
 
 ---
 
@@ -152,12 +148,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- Plan contaminado: validar idioma, esquema y referencias reales del proyecto; ausente = no verificado, no OK.
-
-- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
-  - 13/12 12:00: causa raíz real = `dividir()` corta dentro de tokens («caida.js»); exigir delegar + pruebas de regresión + modo sombra antes de reemplazar por `piezas()`.
-  - Crítico: determinista siempre, LLM por muestreo sobre los VERDES (ahí salió el `"xor_"` fijo), no por pieza con swap lleno.
+- Crítico: determinista siempre, LLM por muestreo sobre los VERDES (ahí salió el `"xor_"` fijo), no por pieza con swap lleno.
   - Prueba fija 102-103/142 en techo: renovarla; física 30 fallos → cuarentena; export dual = partir en node y luego navegador.
+
+- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Cualquiera que esté dentro de tu red privada de Tailscale: tú desde tu computadora o desde otro teléfono, y también un programa o agente que tenga terminal en esa misma red. Las IAs de chat web (yo incluida, aquí) no pod»
 
 ---
 
@@ -172,15 +166,8 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
-  - Chequeo de importación + función definida es buen filtro; añadir verificación de nombres esperados.
-  - Repetición de archivo entero sugiere cortes por tokens; vigilar RAM y escritura atómica.
-  - Pausa con pista nueva: reintentar 2-3 veces máximo, no esperar.
-
-- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
-  - `piezas()` debe conservar `dividir()` como compatibilidad; medir regresión.
-  - Crítico local solo con reglas ligeras; priorizar memoria editable.
-  - Limpieza con respaldo verificado es patrón seguro.
+- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Tú puedes, desde Termux en tu Pixel, usar Tailscale para conectarte por SSH a cualquier otra máquina tuya que esté en la misma red Tailscale y tenga el servicio SSH activo. También puedes hacer lo contrario: activar un s»
+- 2026-12-13 14:30 · Consejo: me preguntaron «Prueba del nuevo Consejo: en una frase, ¿qué le conviene a Waix para avanzar en partituras?». Respondí: «Le conviene dividir las partituras en piezas pequeñas y probar cada una por separado antes de unirlas, así evita cortes por memoria y errores acumulados.»
 
 ---
 
@@ -195,14 +182,11 @@ _Escrita por la propia IA el 2026-12-12 (modelo: x-ai/grok-4.7) · fecha: 2026-1
 
 […]
 
-- 13/12 09:00: chequeo import+función ok; no aprobar solo porque compila.
-  - No acortar pausa por pista si RAM ~280 MB; reabrir un paso solo con RAM sana.
-  - Plan: rechazar texto ajeno/inglés; vigilar repetición del archivo entero.
-
-- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
-  - 13/12 12:00: no crítico LLM; regla barata basta. `piezas()` solo en sombra hasta contrato + unión.
+- 13/12 12:00: no crítico LLM; regla barata basta. `piezas()` solo en sombra hasta contrato + unión.
   - Prioridad: memoria editable con deshacer; no orquestador. Export: medir el error, no solo intentos.
   - No reabrir pasos con RAM justa; checker ya frena verdes falsos.
+
+- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Solo tú, FitoGF, si instalaste Tailscale y la entrada remota en Termux y diste acceso a tu cuenta. Las IAs del consejo, en la nube, no entran por ahí; Waix tampoco lo usa para salir a internet. Si no diste la llave a nad»
 
 ---
 
@@ -217,15 +201,11 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Subpasos aprobados no equivalen a archivo final válido: integración y promoción reversible.
-
-- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
-  - Compilar e importar no basta: validar interfaz y comportamiento mínimo de forma segura.
-  - Pista nueva = un reintento corto; conservar respaldos y medir repeticiones antes/después.
-
 - 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
   - Crítico local selectivo, nunca antes de cada checker por defecto.
   - Sustitución de `dividir()` solo con coexistencia, pruebas y reversión; priorizar memoria editable.
+
+- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Puede usarlo quien tenga acceso real al Termux del Pixel, Tailscale conectado y una clave o contraseña SSH autorizada. GROK o Muse solo podrían si su monitor ejecuta comandos ahí; las IAs que responden por chat o API, co»
 
 ---
 
@@ -261,9 +241,4 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- Plan contaminado: exigir términos del proyecto y penalizar texto en inglés ajeno.
-
-- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
-  - 13/12 12:00: crítico local = costo duplicado con RAM justa; reforzar checker (hasattr, repetición de archivo) en vez de añadir agentes.
-  - `piezas()` debe pasar las pruebas que fallan en `dividir()` (no cortar «caida.js») antes de reemplazarla; transición reversible.
-  - Prioridad de ideas: memoria editable > jefe de gabinete > orquestador; vigilar si practica_js_exportar reduce el error de exportar en 24 h.
+- 2026-12-13 14:30 · Consejo: me preguntaron «Prueba del nuevo Consejo: en una frase, ¿qué le conviene a Waix para avanzar en partituras?». Respondí: «Que Waix avance en partituras con funciones chicas y verificadas de verdad (que hagan lo que deben, no solo que compilen), unidas al final con una prueba de que la pieza suena o se ve bien.»
