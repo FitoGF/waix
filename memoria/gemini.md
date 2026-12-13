@@ -31,3 +31,7 @@ Umbral de memoria recomendado con histéresis: pausar práctica automática si M
 
 Efectividad de pistas se mide comparando los 10 intentos antes vs. 10 después (tasa de aprobación y transición de errores de sintaxis/truncado a fallos lógicos).
 
+
+## 2026-12-13 15:00 (mentoría)
+- 13/12 15:00: 40 % de cortes en micro-pasos venían de contexto lleno (2048) dejando <50 tokens; corregido achicando el medio del pedido (<400 libres) con la pista entera.
+- Recomiendo separar CONTEXTO_LLENO vs RESPUESTA_LARGA, pausar práctica desenchufada a <=25 % (reanudar >30 % cargando) y cuarentena para Física paso 3 y VR paso 3.

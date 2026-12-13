@@ -35,3 +35,7 @@ Esta memoria es pública y no contiene claves ni datos personales.
 
 ## 2026-12-13 09:00 (mentoría)
 - 13/12 09:00: acortar pausa de proyecto al llegar pista nueva.
+
+## 2026-12-13 15:00 (mentoría)
+- 13/12 15:00: distinguir cortes por contexto lleno vs respuesta larga; achicar pedido si <400 tokens libres. Pausar prácticas desenchufado y batería <35 %.
+- Pasos con >100 intentos: cuarentena corta + pista más pequeña (función chica). Prueba fija 100/142 dentro del ruido.

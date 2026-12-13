@@ -60,3 +60,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Priorizar memoria editable local antes que agentes críticos adicionales por el costo de RAM en el Pixel.
   - Exigir tamaño mínimo de pieza y prueba de reensamblado antes de aprobar `piezas()`.
   - Cuarentena tras 2 errores internos y validar que exista el archivo final antes de marcar «terminado».
+
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - Avisos de corte deben distinguir «contexto lleno» (arreglo: pedidos más chicos) de «respuesta larga» (arreglo: concisión); medir cortes por micro-paso.
+  - Batería <40 % desenchufado con swap lleno: proponer a Waix un umbral con histéresis que garantice guardar el paso actual antes de pausar.
+  - Tras >100 intentos fallidos, la pista nueva debe apuntar a detectar simulación manual (falta de llamadas al motor) antes que a errores de sintaxis.

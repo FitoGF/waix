@@ -55,3 +55,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Prueba fija 102-103/142 en techo: renovarla; física 30 fallos → cuarentena; export dual = partir en node y luego navegador.
 
 - 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Cualquiera que esté dentro de tu red privada de Tailscale: tú desde tu computadora o desde otro teléfono, y también un programa o agente que tenga terminal en esa misma red. Las IAs de chat web (yo incluida, aquí) no pod»
+
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - 13/12 15:00: causa real de cortes = presupuesto de contexto (mínimo 300 fijo); recorte del medio es parche → exigir presupuesto al construir + log de secciones recortadas.
+  - Pausa por batería: ≤30 % desenchufado (tendencia), duro ≤20 %, reanudar cargando/>40 %; checkpoint antes de pausar.
+  - Física: 100 intentos posiblemente contaminados por truncado; remedir tras el arreglo antes de cambiar pista; aviso de corte con causa etiquetada.

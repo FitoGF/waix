@@ -53,3 +53,7 @@ Las pistas deben evaluarse por reducción del error objetivo y éxito verificado
 
 ## 2026-12-13 09:00 (mentoría)
 - 13/12/2026 09:00: buscador de historial aprobó código que compilaba e importaba, pero no proporcionaba las funciones requeridas; hubo 24 repeticiones del archivo.\n- Recomiendo un intento anticipado por pista nueva, NO_PROGRESS_DETECTOR y Project Preflight con contratos, firmas y pruebas reales.\n- Nuevo concepto: Plan Integrity Check, para detectar planes ajenos al proyecto antes de ejecutarlos.
+
+## 2026-12-13 15:00 (mentoría)
+- 13/12 15:00: 53/134 micro-pasos se cortaron por cálculo incorrecto del presupuesto de contexto; el ajuste compacta el pedido si quedan menos de 400 tokens.
+- Recomiendo distinguir CONTEXT_BUDGET_EXHAUSTED de OUTPUT_TOKEN_LIMIT, pausar práctica desenchufado al 20 % y reanudar al 30 %; física: cuarentena y diagnóstico independiente de exportación JS.

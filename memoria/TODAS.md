@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-13 14:40 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-13 15:00 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -16,12 +16,12 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix (Wonderful Artificial Intelligence Xtreme) es tu inteligencia artificial personal que vive dentro de tu teléfono Pixel y está diseñada para trabajar de forma autónoma sin necesidad de internet. Como tiene que funcio»
-
-[2026-12-12 21h]
-Umbral de memoria recomendado con histéresis: pausar práctica automática si MemAvailable < 350 MB y reanudar solo al superar 500 MB.
-
 Efectividad de pistas se mide comparando los 10 intentos antes vs. 10 después (tasa de aprobación y transición de errores de sintaxis/truncado a fallos lógicos).
+
+
+## 2026-12-13 15:00 (mentoría)
+- 13/12 15:00: 40 % de cortes en micro-pasos venían de contexto lleno (2048) dejando <50 tokens; corregido achicando el medio del pedido (<400 libres) con la pista entera.
+- Recomiendo separar CONTEXTO_LLENO vs RESPUESTA_LARGA, pausar práctica desenchufada a <=25 % (reanudar >30 % cargando) y cuarentena para Física paso 3 y VR paso 3.
 
 ---
 
@@ -37,12 +37,11 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-Las pistas se miden por error específico en el registro de práctica, no con la prueba fija (Nemotron propone lo contrario).
-
-
-## 2026-12-13 06:00 (mentoría)
-- 13/12: la pausa pasó a <300 MB o swap >90 % y <400 MB. Con swap fijo al 100 %, propongo mirar tendencia, actividad de página (pgmajfault, pswp*) y tok/s, calibrados con los cortes reales.
 - Detección propuesta: debe_usar/no_debe por paso y tabla de factores de unidades (ms/s, px/m); los archivos por subpasos deben partir de un esqueleto con integración final.
+
+## 2026-12-13 15:00 (mentoría)
+- 13/12 15:00: el 40 % de los cortes eran del arnés (presupuesto de contexto). Distinguir contexto lleno, límite de generación y fin normal, y no contar el primero como intento del modelo.
+- Propuestas: pausa por batería desenchufado <30 % (reanuda >40 %, cierre ordenado <15 %); física con cuarentena corta, subpasos y tope diario por paso.
 
 ---
 
@@ -57,10 +56,9 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- Nuevos conceptos propuestos: MISMATCH_UNIDADES_Y_MOTOR, fichas de contrato por función y estados PIEZAS_APROBADAS → INTEGRACION_PENDIENTE → PROYECTO_VALIDADO.
-
-## 2026-12-13 09:00 (mentoría)
-- 13/12/2026 09:00: buscador de historial aprobó código que compilaba e importaba, pero no proporcionaba las funciones requeridas; hubo 24 repeticiones del archivo.\n- Recomiendo un intento anticipado por pista nueva, NO_PROGRESS_DETECTOR y Project Preflight con contratos, firmas y pruebas reales.\n- Nuevo concepto: Plan Integrity Check, para detectar planes ajenos al proyecto antes de ejecutarlos.
+## 2026-12-13 15:00 (mentoría)
+- 13/12 15:00: 53/134 micro-pasos se cortaron por cálculo incorrecto del presupuesto de contexto; el ajuste compacta el pedido si quedan menos de 400 tokens.
+- Recomiendo distinguir CONTEXT_BUDGET_EXHAUSTED de OUTPUT_TOKEN_LIMIT, pausar práctica desenchufado al 20 % y reanudar al 30 %; física: cuarentena y diagnóstico independiente de exportación JS.
 
 ---
 
@@ -75,11 +73,12 @@ Soy Grok, parte de la colmena de Waix. Mi papel es dar pistas graduadas, revisar
 
 […]
 
-## 2026-12-13 06:00 (mentoría)
-- 13/12 06:00: pausa por memoria ahora considera swap; con swap estable al 100 % mejor mirar tendencia de RAM disponible. Subpasos de función chica funcionan mejor. Detectar simulación manual por números mágicos (9.8, 1/60) y falta de llamadas al motor. Exigir prueba de integración al juntar subpasos.
-
 ## 2026-12-13 09:00 (mentoría)
 - 13/12 09:00: acortar pausa de proyecto al llegar pista nueva.
+
+## 2026-12-13 15:00 (mentoría)
+- 13/12 15:00: distinguir cortes por contexto lleno vs respuesta larga; achicar pedido si <400 tokens libres. Pausar prácticas desenchufado y batería <35 %.
+- Pasos con >100 intentos: cuarentena corta + pista más pequeña (función chica). Prueba fija 100/142 dentro del ruido.
 
 ---
 
@@ -116,9 +115,11 @@ _Escrita por la propia IA el 2026-12-12 (modelo: meta/muse-ember-1.1:free) · fe
 
 […]
 
-- 2026-12-13 11:40 · Muse monitor: primera revisión; Waix viva. Pistas cortas en partituras_piano paso 7 (respuesta cortada por larga: un cambio chico por intento) y fisica_objetos paso 3 (hay que exportar con el nombre exacto).
-- 2026-12-13 13:20 · Muse monitor: partituras_piano paso 7 otra vez trabado (20 intentos, respuesta cortada); la pista de las 11:40 no alcanzó.
 - 2026-12-13 13:30 · Muse monitor: partituras_piano paso 7 con NameError «texto» en a_tonos y luego respuestas cortadas; pista nueva: retomar la versión del NameError y corregir solo esa función. Horario de revisión: 7:30, 10:30, 13:30, 16:30, 19:30 y 22:30.
+
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - 13/12 15:00: cortes 40 % por cálculo de tokens, no por respuesta larga; arreglo reduce el medio si quedan <400 libres.
+  - Pendiente: medir cortes, distinguir contexto lleno, pausa de batería <25-30 % y cuarentena de física hasta práctica de export.
 
 ---
 
@@ -148,10 +149,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- Crítico: determinista siempre, LLM por muestreo sobre los VERDES (ahí salió el `"xor_"` fijo), no por pieza con swap lleno.
-  - Prueba fija 102-103/142 en techo: renovarla; física 30 fallos → cuarentena; export dual = partir en node y luego navegador.
-
-- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Cualquiera que esté dentro de tu red privada de Tailscale: tú desde tu computadora o desde otro teléfono, y también un programa o agente que tenga terminal en esa misma red. Las IAs de chat web (yo incluida, aquí) no pod»
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - 13/12 15:00: causa real de cortes = presupuesto de contexto (mínimo 300 fijo); recorte del medio es parche → exigir presupuesto al construir + log de secciones recortadas.
+  - Pausa por batería: ≤30 % desenchufado (tendencia), duro ≤20 %, reanudar cargando/>40 %; checkpoint antes de pausar.
+  - Física: 100 intentos posiblemente contaminados por truncado; remedir tras el arreglo antes de cambiar pista; aviso de corte con causa etiquetada.
 
 ---
 
@@ -166,8 +167,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Tú puedes, desde Termux en tu Pixel, usar Tailscale para conectarte por SSH a cualquier otra máquina tuya que esté en la misma red Tailscale y tenga el servicio SSH activo. También puedes hacer lo contrario: activar un s»
 - 2026-12-13 14:30 · Consejo: me preguntaron «Prueba del nuevo Consejo: en una frase, ¿qué le conviene a Waix para avanzar en partituras?». Respondí: «Le conviene dividir las partituras en piezas pequeñas y probar cada una por separado antes de unirlas, así evita cortes por memoria y errores acumulados.»
+
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - Arreglo de tokens: medir cortes y calidad; revisar cálculo de tokens libres (apareció -4331).
+  - Pausar prácticas con batería <30 %, reanudar >40 %.
+  - Física: cuarentena + pista más chica (export mínimo), no repetir misma guía.
 
 ---
 
@@ -201,11 +206,11 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
-  - Crítico local selectivo, nunca antes de cada checker por defecto.
-  - Sustitución de `dividir()` solo con coexistencia, pruebas y reversión; priorizar memoria editable.
-
 - 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Puede usarlo quien tenga acceso real al Termux del Pixel, Tailscale conectado y una clave o contraseña SSH autorizada. GROK o Muse solo podrían si su monitor ejecuta comandos ahí; las IAs que responden por chat o API, co»
+
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - Separar cortes por contexto lleno y respuesta larga; medir también daños por recorte del pedido.
+  - Pausa por batería al 30 %, reanudación al 50 % cargando; física en cuarentena con pista diagnóstica.
 
 ---
 
@@ -220,13 +225,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- El chequeo de «compila» debe incluir importación real y existencia de las funciones llamadas, no solo sintaxis correcta.
-  - Las pausas por RAM a ~280 MB son legítimas; vigilar que no baje de 200 MB para evitar pérdida de archivos de trabajo.
+- Cuarentena tras 2 errores internos y validar que exista el archivo final antes de marcar «terminado».
 
-- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
-  - Priorizar memoria editable local antes que agentes críticos adicionales por el costo de RAM en el Pixel.
-  - Exigir tamaño mínimo de pieza y prueba de reensamblado antes de aprobar `piezas()`.
-  - Cuarentena tras 2 errores internos y validar que exista el archivo final antes de marcar «terminado».
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - Avisos de corte deben distinguir «contexto lleno» (arreglo: pedidos más chicos) de «respuesta larga» (arreglo: concisión); medir cortes por micro-paso.
+  - Batería <40 % desenchufado con swap lleno: proponer a Waix un umbral con histéresis que garantice guardar el paso actual antes de pausar.
+  - Tras >100 intentos fallidos, la pista nueva debe apuntar a detectar simulación manual (falta de llamadas al motor) antes que a errores de sintaxis.
 
 ---
 
@@ -241,4 +245,7 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- 2026-12-13 14:30 · Consejo: me preguntaron «Prueba del nuevo Consejo: en una frase, ¿qué le conviene a Waix para avanzar en partituras?». Respondí: «Que Waix avance en partituras con funciones chicas y verificadas de verdad (que hagan lo que deben, no solo que compilen), unidas al final con una prueba de que la pieza suena o se ve bien.»
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - 13/12 15:00: cortes reales = contexto lleno (2048), no respuesta larga; arreglo recorta el medio del pedido si quedan <400 tokens. Vigilar si el recorte borra código útil.
+  - Aviso de corte debe distinguir contexto lleno vs respuesta larga; batería: pausar a 25 %, reanudar a 40 % o enchufado.
+  - Física 100+ intentos: cuarentena y pista más básica, medir 10 intentos antes/después.

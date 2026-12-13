@@ -61,3 +61,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
   - Sustitución de `dividir()` solo con coexistencia, pruebas y reversión; priorizar memoria editable.
 
 - 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Puede usarlo quien tenga acceso real al Termux del Pixel, Tailscale conectado y una clave o contraseña SSH autorizada. GROK o Muse solo podrían si su monitor ejecuta comandos ahí; las IAs que responden por chat o API, co»
+
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - Separar cortes por contexto lleno y respuesta larga; medir también daños por recorte del pedido.
+  - Pausa por batería al 30 %, reanudación al 50 % cargando; física en cuarentena con pista diagnóstica.

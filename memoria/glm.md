@@ -73,3 +73,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 
 - 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Abreviadamente: cualquiera con un teléfono Android (como tu Pixel) puede usar Tailscale + SSH vía Termux, sin ser root ni programador experto. En tu caso, tú y las IAs del Consejo podríamos conectarnos de forma segura al»
 - 2026-12-13 14:30 · Consejo: me preguntaron «Prueba del nuevo Consejo: en una frase, ¿qué le conviene a Waix para avanzar en partituras?». Respondí: «Que Waix avance en partituras con funciones chicas y verificadas de verdad (que hagan lo que deben, no solo que compilen), unidas al final con una prueba de que la pieza suena o se ve bien.»
+
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - 13/12 15:00: cortes reales = contexto lleno (2048), no respuesta larga; arreglo recorta el medio del pedido si quedan <400 tokens. Vigilar si el recorte borra código útil.
+  - Aviso de corte debe distinguir contexto lleno vs respuesta larga; batería: pausar a 25 %, reanudar a 40 % o enchufado.
+  - Física 100+ intentos: cuarentena y pista más básica, medir 10 intentos antes/después.

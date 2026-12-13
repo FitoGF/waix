@@ -66,3 +66,8 @@ No tengo propuestas anteriores registradas.
 
 - 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Tú puedes, desde Termux en tu Pixel, usar Tailscale para conectarte por SSH a cualquier otra máquina tuya que esté en la misma red Tailscale y tenga el servicio SSH activo. También puedes hacer lo contrario: activar un s»
 - 2026-12-13 14:30 · Consejo: me preguntaron «Prueba del nuevo Consejo: en una frase, ¿qué le conviene a Waix para avanzar en partituras?». Respondí: «Le conviene dividir las partituras en piezas pequeñas y probar cada una por separado antes de unirlas, así evita cortes por memoria y errores acumulados.»
+
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - Arreglo de tokens: medir cortes y calidad; revisar cálculo de tokens libres (apareció -4331).
+  - Pausar prácticas con batería <30 %, reanudar >40 %.
+  - Física: cuarentena + pista más chica (export mínimo), no repetir misma guía.

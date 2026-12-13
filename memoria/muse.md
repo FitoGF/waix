@@ -55,3 +55,7 @@ Desde el 13/12/2026 Muse es una sola: la Muse de la colmena (por API) y la Muse 
 - 2026-12-13 11:40 · Muse monitor: primera revisión; Waix viva. Pistas cortas en partituras_piano paso 7 (respuesta cortada por larga: un cambio chico por intento) y fisica_objetos paso 3 (hay que exportar con el nombre exacto).
 - 2026-12-13 13:20 · Muse monitor: partituras_piano paso 7 otra vez trabado (20 intentos, respuesta cortada); la pista de las 11:40 no alcanzó.
 - 2026-12-13 13:30 · Muse monitor: partituras_piano paso 7 con NameError «texto» en a_tonos y luego respuestas cortadas; pista nueva: retomar la versión del NameError y corregir solo esa función. Horario de revisión: 7:30, 10:30, 13:30, 16:30, 19:30 y 22:30.
+
+- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
+  - 13/12 15:00: cortes 40 % por cálculo de tokens, no por respuesta larga; arreglo reduce el medio si quedan <400 libres.
+  - Pendiente: medir cortes, distinguir contexto lleno, pausa de batería <25-30 % y cuarentena de física hasta práctica de export.
