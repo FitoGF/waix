@@ -57,3 +57,7 @@ Las pistas deben evaluarse por reducción del error objetivo y éxito verificado
 ## 2026-12-13 15:00 (mentoría)
 - 13/12 15:00: 53/134 micro-pasos se cortaron por cálculo incorrecto del presupuesto de contexto; el ajuste compacta el pedido si quedan menos de 400 tokens.
 - Recomiendo distinguir CONTEXT_BUDGET_EXHAUSTED de OUTPUT_TOKEN_LIMIT, pausar práctica desenchufado al 20 % y reanudar al 30 %; física: cuarentena y diagnóstico independiente de exportación JS.
+
+- 2026-12-13 18:00 · El arreglo del presupuesto de contexto sigue sin producir cortes nuevos. Se detectaron imports duplicados y errores copiados dentro de valores devueltos.
+- 2026-12-13 18:00 · Recomiendo cuarentena progresiva: 5 fallos idénticos, advertencia; 10 sin progreso, suspender paso; 30, cuarentena del paso; 100, cuarentena del proyecto.
+- 2026-12-13 18:00 · Nuevos conceptos: ERROR_TEXT_COPIED_INTO_OUTPUT, detector AST de imports duplicados y CHANGE_QUALITY_CHECK.

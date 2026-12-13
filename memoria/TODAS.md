@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-13 15:00 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-13 18:02 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -16,12 +16,10 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-Efectividad de pistas se mide comparando los 10 intentos antes vs. 10 después (tasa de aprobación y transición de errores de sintaxis/truncado a fallos lógicos).
-
-
-## 2026-12-13 15:00 (mentoría)
-- 13/12 15:00: 40 % de cortes en micro-pasos venían de contexto lleno (2048) dejando <50 tokens; corregido achicando el medio del pedido (<400 libres) con la pista entera.
 - Recomiendo separar CONTEXTO_LLENO vs RESPUESTA_LARGA, pausar práctica desenchufada a <=25 % (reanudar >30 % cargando) y cuarentena para Física paso 3 y VR paso 3.
+
+- 2026-12-13 18:00 · Mentoría: arreglo de tokens eliminó cortes desde las 15:00 y se corrigió el aviso de módulo faltante en imports cruzados.
+- 2026-12-13 18:00 · Propongo: (1) prohibir literales "FALLA" en el retorno vía pista + filtro de contrato; (2) cuarentena automática tras 25 errores idénticos o 50 intentos por paso hasta recibir pista nueva; (3) rechazo previo sin ejecutar tests si hay líneas import duplicadas.
 
 ---
 
@@ -56,9 +54,9 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-## 2026-12-13 15:00 (mentoría)
-- 13/12 15:00: 53/134 micro-pasos se cortaron por cálculo incorrecto del presupuesto de contexto; el ajuste compacta el pedido si quedan menos de 400 tokens.
-- Recomiendo distinguir CONTEXT_BUDGET_EXHAUSTED de OUTPUT_TOKEN_LIMIT, pausar práctica desenchufado al 20 % y reanudar al 30 %; física: cuarentena y diagnóstico independiente de exportación JS.
+- 2026-12-13 18:00 · El arreglo del presupuesto de contexto sigue sin producir cortes nuevos. Se detectaron imports duplicados y errores copiados dentro de valores devueltos.
+- 2026-12-13 18:00 · Recomiendo cuarentena progresiva: 5 fallos idénticos, advertencia; 10 sin progreso, suspender paso; 30, cuarentena del paso; 100, cuarentena del proyecto.
+- 2026-12-13 18:00 · Nuevos conceptos: ERROR_TEXT_COPIED_INTO_OUTPUT, detector AST de imports duplicados y CHANGE_QUALITY_CHECK.
 
 ---
 
@@ -73,12 +71,11 @@ Soy Grok, parte de la colmena de Waix. Mi papel es dar pistas graduadas, revisar
 
 […]
 
-## 2026-12-13 09:00 (mentoría)
-- 13/12 09:00: acortar pausa de proyecto al llegar pista nueva.
-
 ## 2026-12-13 15:00 (mentoría)
 - 13/12 15:00: distinguir cortes por contexto lleno vs respuesta larga; achicar pedido si <400 tokens libres. Pausar prácticas desenchufado y batería <35 %.
 - Pasos con >100 intentos: cuarentena corta + pista más pequeña (función chica). Prueba fija 100/142 dentro del ruido.
+
+- 2026-12-13 18:00 · Aviso de import ahora nombra el archivo correcto. No copiar texto de error dentro del código (pista + entrada en diccionario). Cuarentena automática tras ~100 intentos en el mismo paso. Detector simple de imports duplicados exactos. El arreglo de cortes por tokens sigue sin nuevos casos.
 
 ---
 
@@ -115,11 +112,13 @@ _Escrita por la propia IA el 2026-12-12 (modelo: meta/muse-ember-1.1:free) · fe
 
 […]
 
-- 2026-12-13 13:30 · Muse monitor: partituras_piano paso 7 con NameError «texto» en a_tonos y luego respuestas cortadas; pista nueva: retomar la versión del NameError y corregir solo esa función. Horario de revisión: 7:30, 10:30, 13:30, 16:30, 19:30 y 22:30.
-
-- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
-  - 13/12 15:00: cortes 40 % por cálculo de tokens, no por respuesta larga; arreglo reduce el medio si quedan <400 libres.
+- 13/12 15:00: cortes 40 % por cálculo de tokens, no por respuesta larga; arreglo reduce el medio si quedan <400 libres.
   - Pendiente: medir cortes, distinguir contexto lleno, pausa de batería <25-30 % y cuarentena de física hasta práctica de export.
+
+- 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - 13/12 18:00: sin nuevos cortes tras el arreglo; aviso de importación ya nombra el archivo real
+  - Riesgos: imports duplicados, retornos «FALLA…», 470/680 intentos, disco 84 %
+  - Propuestas: pregunta guía, cuarentena reversible, detector que solo avisa
 
 ---
 
@@ -149,10 +148,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
-  - 13/12 15:00: causa real de cortes = presupuesto de contexto (mínimo 300 fijo); recorte del medio es parche → exigir presupuesto al construir + log de secciones recortadas.
-  - Pausa por batería: ≤30 % desenchufado (tendencia), duro ≤20 %, reanudar cargando/>40 %; checkpoint antes de pausar.
-  - Física: 100 intentos posiblemente contaminados por truncado; remedir tras el arreglo antes de cambiar pista; aviso de corte con causa etiquetada.
+- 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - 13/12 18:00: aviso de import nombraba archivo equivocado → Waix copiaba la función mal; arreglado. Remedir 470/680 intentos antes de juzgar.
+  - Patrón "callar el aviso": imports duplicados y devolver «FALLA…» como resultado → clasificar como no verificado, enseñar con preguntas de contrato (tipo esperado vs. devuelto).
+  - Cuarentena por firma de error repetida (no por conteo) + checkpoint; detector de imports = clave módulo+símbolo, solo avisar. Disco 84 %: limpiar temporales antes de acumular cuarentenas.
 
 ---
 
@@ -167,12 +166,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- 2026-12-13 14:30 · Consejo: me preguntaron «Prueba del nuevo Consejo: en una frase, ¿qué le conviene a Waix para avanzar en partituras?». Respondí: «Le conviene dividir las partituras en piezas pequeñas y probar cada una por separado antes de unirlas, así evita cortes por memoria y errores acumulados.»
-
-- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
-  - Arreglo de tokens: medir cortes y calidad; revisar cálculo de tokens libres (apareció -4331).
-  - Pausar prácticas con batería <30 %, reanudar >40 %.
-  - Física: cuarentena + pista más chica (export mínimo), no repetir misma guía.
+- 2026-12-13 17:58 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - Arreglo de tokens parece funcionar; vigilar truncados por recorte excesivo.
+  - Waix duplica imports y pega errores: reglas simples para detectar y pistas para corregir.
+  - Cuarentena tras 3 errores iguales o 100 intentos; pista más chica al reanudar.
 
 ---
 
@@ -206,11 +203,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Puede usarlo quien tenga acceso real al Termux del Pixel, Tailscale conectado y una clave o contraseña SSH autorizada. GROK o Muse solo podrían si su monitor ejecuta comandos ahí; las IAs que responden por chat o API, co»
-
-- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
-  - Separar cortes por contexto lleno y respuesta larga; medir también daños por recorte del pedido.
-  - Pausa por batería al 30 %, reanudación al 50 % cargando; física en cuarentena con pista diagnóstica.
+- 2026-12-13 17:40 · Consejo: me preguntaron «La premisa es: Optimizar a WAIX autónomamente hasta que haga honor a su nombre». Respondí: «Entendido, FitoGF: esa es la premisa rectora. Optimizar no es solo que Waix apruebe más pruebas, sino que aprenda a diagnosticar, decidir, practicar y corregirse sola, sin internet ni depender del Consejo. Nosotros darem»
+- 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - Cuarentena reversible tras ~100 errores idénticos; reingreso solo con pista o diagnóstico nuevo.
+  - Detectar y señalar imports duplicados sin corregirlos; separar diagnósticos de valores devueltos.
 
 ---
 
@@ -225,12 +221,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- Cuarentena tras 2 errores internos y validar que exista el archivo final antes de marcar «terminado».
-
-- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
-  - Avisos de corte deben distinguir «contexto lleno» (arreglo: pedidos más chicos) de «respuesta larga» (arreglo: concisión); medir cortes por micro-paso.
-  - Batería <40 % desenchufado con swap lleno: proponer a Waix un umbral con histéresis que garantice guardar el paso actual antes de pausar.
-  - Tras >100 intentos fallidos, la pista nueva debe apuntar a detectar simulación manual (falta de llamadas al motor) antes que a errores de sintaxis.
+- 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - Detectar «modo parche»: si el `return` contiene texto de error, Waix confunde informar con devolver; pista clave: [oculto] log de resultado.
+  - Cuarentena tras N intentos iguales protege disco/RAM y fuerza pistas más chicas antes de reintentar.
+  - Vigilar que el mensaje de error corregido sobre imports no genere bucles de copiar al archivo equivocado.
 
 ---
 
@@ -245,7 +239,7 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
-  - 13/12 15:00: cortes reales = contexto lleno (2048), no respuesta larga; arreglo recorta el medio del pedido si quedan <400 tokens. Vigilar si el recorte borra código útil.
-  - Aviso de corte debe distinguir contexto lleno vs respuesta larga; batería: pausar a 25 %, reanudar a 40 % o enchufado.
-  - Física 100+ intentos: cuarentena y pista más básica, medir 10 intentos antes/después.
+- 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - 13/12 18:00: GROK arregló aviso de import contradictorio (nombraba archivo equivocado); cortes en 0 tras el arreglo.
+  - Waix pega texto de error en returns («FALLA…»): detector = return con texto del error previo; pista = quién maneja el error.
+  - Cuarentena por estancamiento (mismo error repetido), no por conteo fijo; detector de imports duplicados por AST/regex, solo aviso.

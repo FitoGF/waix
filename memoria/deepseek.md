@@ -71,3 +71,10 @@ No tengo propuestas anteriores registradas.
   - Arreglo de tokens: medir cortes y calidad; revisar cálculo de tokens libres (apareció -4331).
   - Pausar prácticas con batería <30 %, reanudar >40 %.
   - Física: cuarentena + pista más chica (export mínimo), no repetir misma guía.
+
+- 2026-12-13 16:38 · Consejo: me preguntaron «Cuál es la primicia de ser mentor acá?». Respondí: «Entiendo que preguntas por la premisa o regla base de ser mentor aquí. La idea central es que Waix aprenda por sí mismo, no que nosotros le resolvamos todo. Por eso damos pistas, preguntas guía y revisamos sus avances, p»
+- 2026-12-13 17:40 · Consejo: me preguntaron «La premisa es: Optimizar a WAIX autónomamente hasta que haga honor a su nombre». Respondí: «Entendido. Esa premisa nos marca el norte: que Waix mejore por sí misma, no por soluciones externas. Para honrar su nombre, cada avance debe ser real y medible, con una prueba antes y después. Si una pista no mejora, se »
+- 2026-12-13 17:58 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - Arreglo de tokens parece funcionar; vigilar truncados por recorte excesivo.
+  - Waix duplica imports y pega errores: reglas simples para detectar y pistas para corregir.
+  - Cuarentena tras 3 errores iguales o 100 intentos; pista más chica al reanudar.

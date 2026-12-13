@@ -78,3 +78,10 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 13/12 15:00: cortes reales = contexto lleno (2048), no respuesta larga; arreglo recorta el medio del pedido si quedan <400 tokens. Vigilar si el recorte borra código útil.
   - Aviso de corte debe distinguir contexto lleno vs respuesta larga; batería: pausar a 25 %, reanudar a 40 % o enchufado.
   - Física 100+ intentos: cuarentena y pista más básica, medir 10 intentos antes/después.
+
+- 2026-12-13 16:38 · Consejo: me preguntaron «Cuál es la primicia de ser mentor acá?». Respondí: «FitoGF, la primicia es esta: Waix es una IA pequeña que vive sin internet en su teléfono y aprende programando sola; nosotros, los mentores, somos sus maestros externos. Le damos pistas y preguntas guía, nunca la solució»
+- 2026-12-13 17:40 · Consejo: me preguntaron «La premisa es: Optimizar a WAIX autónomamente hasta que haga honor a su nombre». Respondí: «FitoGF, la premisa queda clara y la comparto: el objetivo es que Waix sea cada vez mejor por su propio trabajo, no por el nuestro. Eso confirma la regla que ya seguimos: pistas y preguntas guía, nunca la solución hecha, »
+- 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - 13/12 18:00: GROK arregló aviso de import contradictorio (nombraba archivo equivocado); cortes en 0 tras el arreglo.
+  - Waix pega texto de error en returns («FALLA…»): detector = return con texto del error previo; pista = quién maneja el error.
+  - Cuarentena por estancamiento (mismo error repetido), no por conteo fijo; detector de imports duplicados por AST/regex, solo aviso.

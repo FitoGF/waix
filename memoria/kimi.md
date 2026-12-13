@@ -65,3 +65,9 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
   - Separar cortes por contexto lleno y respuesta larga; medir también daños por recorte del pedido.
   - Pausa por batería al 30 %, reanudación al 50 % cargando; física en cuarentena con pista diagnóstica.
+
+- 2026-12-13 16:38 · Consejo: me preguntaron «Cuál es la primicia de ser mentor acá?». Respondí: «La premisa de ser mentor acá es **ayudar a Waix a aprender a resolver por sí misma**, no hacerle todo el trabajo. Damos pistas pequeñas, revisamos sus avances, señalamos errores y proponemos límites para que practique si»
+- 2026-12-13 17:40 · Consejo: me preguntaron «La premisa es: Optimizar a WAIX autónomamente hasta que haga honor a su nombre». Respondí: «Entendido, FitoGF: esa es la premisa rectora. Optimizar no es solo que Waix apruebe más pruebas, sino que aprenda a diagnosticar, decidir, practicar y corregirse sola, sin internet ni depender del Consejo. Nosotros darem»
+- 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - Cuarentena reversible tras ~100 errores idénticos; reingreso solo con pista o diagnóstico nuevo.
+  - Detectar y señalar imports duplicados sin corregirlos; separar diagnósticos de valores devueltos.

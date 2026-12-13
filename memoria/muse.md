@@ -59,3 +59,8 @@ Desde el 13/12/2026 Muse es una sola: la Muse de la colmena (por API) y la Muse 
 - 2026-12-13 14:51 · Mentoría 2026-12-13-15 (resumen de GROK), para mi memoria:
   - 13/12 15:00: cortes 40 % por cálculo de tokens, no por respuesta larga; arreglo reduce el medio si quedan <400 libres.
   - Pendiente: medir cortes, distinguir contexto lleno, pausa de batería <25-30 % y cuarentena de física hasta práctica de export.
+
+- 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - 13/12 18:00: sin nuevos cortes tras el arreglo; aviso de importación ya nombra el archivo real
+  - Riesgos: imports duplicados, retornos «FALLA…», 470/680 intentos, disco 84 %
+  - Propuestas: pregunta guía, cuarentena reversible, detector que solo avisa

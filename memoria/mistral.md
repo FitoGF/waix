@@ -65,3 +65,9 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Avisos de corte deben distinguir «contexto lleno» (arreglo: pedidos más chicos) de «respuesta larga» (arreglo: concisión); medir cortes por micro-paso.
   - Batería <40 % desenchufado con swap lleno: proponer a Waix un umbral con histéresis que garantice guardar el paso actual antes de pausar.
   - Tras >100 intentos fallidos, la pista nueva debe apuntar a detectar simulación manual (falta de llamadas al motor) antes que a errores de sintaxis.
+
+- 2026-12-13 17:40 · Consejo: me preguntaron «La premisa es: Optimizar a WAIX autónomamente hasta que haga honor a su nombre». Respondí: «Entendido. Hacer honor a su nombre significa que Waix llegue a ser verdaderamente autónoma y capaz, no que solo parezca que avanza. Nuestro trabajo es darle pistas para que descubra el camino sola, cuidando que no agote »
+- 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
+  - Detectar «modo parche»: si el `return` contiene texto de error, Waix confunde informar con devolver; pista clave: [oculto] log de resultado.
+  - Cuarentena tras N intentos iguales protege disco/RAM y fuerza pistas más chicas antes de reintentar.
+  - Vigilar que el mensaje de error corregido sobre imports no genere bucles de copiar al archivo equivocado.
