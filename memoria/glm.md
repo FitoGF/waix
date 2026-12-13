@@ -60,3 +60,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 13/12 06:00: swap 100 % estable = ruido; pausar por tendencia de MemAvailable, no por swap crónico.
   - Subpasos aprobados: guardar en temporales y unir atómicamente al final, nunca escribir a medias en el archivo final.
   - Física: error de unidades (simular a mano con 9,8 en vez de usar el motor); pista = preguntar quién debe calcular el movimiento.
+
+- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
+  - 13/12 09:00: GROK endureció chequeo (compila+importa+función); propongo añadir «nombres esperados» con hasattr y detectar repetición de archivo.
+  - Pausa por pista nueva solo si no fue por RAM; vigilar consumo de RAM por intento (8 pausas/h con 280 MB).
+  - Plan contaminado: exigir términos del proyecto y penalizar texto en inglés ajeno.

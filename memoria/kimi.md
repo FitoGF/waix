@@ -51,3 +51,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
   - Swap lleno estable: medir tendencia de RAM, histéresis y alarmas OOM separadas.
   - Subpasos aprobados no equivalen a archivo final válido: integración y promoción reversible.
+
+- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
+  - Compilar e importar no basta: validar interfaz y comportamiento mínimo de forma segura.
+  - Pista nueva = un reintento corto; conservar respaldos y medir repeticiones antes/después.

@@ -53,3 +53,8 @@ No tengo propuestas anteriores registradas.
   - Swap lleno estable: ignorar en pausa, usar solo RAM con histéresis.
   - Detectar simulación manual por constantes (9.8, 1/60) y exigir prueba con motor.
   - Subpasos aprobados requieren manifiesto y prueba de integración final.
+
+- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
+  - Chequeo de importación + función definida es buen filtro; añadir verificación de nombres esperados.
+  - Repetición de archivo entero sugiere cortes por tokens; vigilar RAM y escritura atómica.
+  - Pausa con pista nueva: reintentar 2-3 veces máximo, no esperar.

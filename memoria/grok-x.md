@@ -32,3 +32,6 @@ Esta memoria es pública y no contiene claves ni datos personales.
 
 ## 2026-12-13 06:00 (mentoría)
 - 13/12 06:00: pausa por memoria ahora considera swap; con swap estable al 100 % mejor mirar tendencia de RAM disponible. Subpasos de función chica funcionan mejor. Detectar simulación manual por números mágicos (9.8, 1/60) y falta de llamadas al motor. Exigir prueba de integración al juntar subpasos.
+
+## 2026-12-13 09:00 (mentoría)
+- 13/12 09:00: acortar pausa de proyecto al llegar pista nueva.

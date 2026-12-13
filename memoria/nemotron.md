@@ -56,3 +56,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Swap 100 % crónico → pausar solo por tendencia de RAM, no umbral fijo de swap.
   - Patrón detectable: imports de motor físico sin step + integración manual → pista automática.
   - Subpasos sin archivo final = deuda técnica; exigir smoke test de integración antes de merge.
+
+- 2026-12-13 08:54 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
+  - Añadir persistencia de *checkpoint* antes de cualquier *rebuild* (evita pérdida en Física).
+  - Implementar histéresis de RAM: pausa <150 MB, reanuda >300 MB.
+  - Chequeo de plan: idioma + relevancia + entropía antes de aprobar.

@@ -46,3 +46,8 @@ No tengo propuestas anteriores. Este es mi primer archivo de memoria.
   - 13/12 06:00: swap al 100 % estable; pausar por tendencia de RAM, no por swap crónico.
   - Física: simula a mano (~5 px); pista graduada, no solución; pedir humo de integración.
   - Pendiente: cuarentena tras 2 errores internos y registrar el OK por defecto.
+
+- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
+  - 13/12 09:00: chequeo import+función ok; no aprobar solo porque compila.
+  - No acortar pausa por pista si RAM ~280 MB; reabrir un paso solo con RAM sana.
+  - Plan: rechazar texto ajeno/inglés; vigilar repetición del archivo entero.

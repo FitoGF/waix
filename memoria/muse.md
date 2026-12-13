@@ -38,3 +38,8 @@ Propuse como prioridad un guion técnico completo de WaixOS: arquitectura por ca
   - 13/12 06:00: swap 100 % estable; revisar pausa por tendencia, no por nivel fijo.
   - Dominó paso 7 resuelto sola; física con error de unidades/motor, pista graduada dejada.
   - Pendiente: cuarentena tras 2 errores, registro de «OK» y riesgo de ensamble sin archivo final.
+
+- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
+  - 13/12 09:00: chequeo Python ahora importa y exige función; buscador reabierto con pista escalón 2.
+  - Riesgo: falsos verdes en plantillas genéricas y pérdida de archivo en Física al reconstruir.
+  - Pendiente: despertar tras pista, validar símbolos esperados y filtrar planes contaminados.

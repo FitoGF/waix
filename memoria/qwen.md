@@ -43,3 +43,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 13/12: swap 100 % estable es normal en Android; pausar por tendencia de RAM + tasa de swap-in/out, no por porcentaje.
   - Patrón general a enseñar: "reimplementó en vez de delegar" → exigir evidencia observable de uso del motor (contador de llamadas), no solo el número.
   - Subpasos aprobados ≠ proyecto hecho: falta paso de ensamblado con prueba end-to-end; riesgo de verdes falsos y temporales en disco 83 %.
+
+- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
+  - 13/12 09:00: "compila" ahora exige función + importación; vigilar efectos secundarios y falsos negativos (scripts sin funciones).
+  - Persisten bucles de 25-30 intentos y pérdida del archivo de trabajo: cuarentena por error repetido + escritura atómica con respaldo.
+  - Plan contaminado: validar idioma, esquema y referencias reales del proyecto; ausente = no verificado, no OK.

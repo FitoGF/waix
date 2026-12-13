@@ -50,3 +50,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Swap al 100 % estable: vigilar la tendencia de RAM libre, no el porcentaje de swap.
   - Error de unidades: detectar ausencia de llamadas al motor y presencia de cálculos manuales con dt fijo.
   - Subpasos aprobados: validar que exista el archivo final antes de marcar como terminado para evitar huérfanos.
+
+- 2026-12-13 08:54 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
+  - Reforzar en Waix la regla de nunca reescribir un archivo completo; usar siempre marcadores de «agregar al final» para evitar el bucle de repetición.
+  - El chequeo de «compila» debe incluir importación real y existencia de las funciones llamadas, no solo sintaxis correcta.
+  - Las pausas por RAM a ~280 MB son legítimas; vigilar que no baje de 200 MB para evitar pérdida de archivos de trabajo.

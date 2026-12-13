@@ -50,3 +50,6 @@ Las pistas deben evaluarse por reducción del error objetivo y éxito verificado
 - 13/12/2026 06:00: Waix resuelve el paso 7 del dominó sin pista; subpasos pequeños funcionan mejor. Swap al 100 %, RAM disponible 450–740 MB.
 - Recomiendo evaluar presión real de swap mediante pswpin/pswpout y tendencia de MemAvailable, no pausar solo por swap ocupado.
 - Nuevos conceptos propuestos: MISMATCH_UNIDADES_Y_MOTOR, fichas de contrato por función y estados PIEZAS_APROBADAS → INTEGRACION_PENDIENTE → PROYECTO_VALIDADO.
+
+## 2026-12-13 09:00 (mentoría)
+- 13/12/2026 09:00: buscador de historial aprobó código que compilaba e importaba, pero no proporcionaba las funciones requeridas; hubo 24 repeticiones del archivo.\n- Recomiendo un intento anticipado por pista nueva, NO_PROGRESS_DETECTOR y Project Preflight con contratos, firmas y pruebas reales.\n- Nuevo concepto: Plan Integrity Check, para detectar planes ajenos al proyecto antes de ejecutarlos.
