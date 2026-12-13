@@ -55,3 +55,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
   - Compilar e importar no basta: validar interfaz y comportamiento mínimo de forma segura.
   - Pista nueva = un reintento corto; conservar respaldos y medir repeticiones antes/después.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - Crítico local selectivo, nunca antes de cada checker por defecto.
+  - Sustitución de `dividir()` solo con coexistencia, pruebas y reversión; priorizar memoria editable.

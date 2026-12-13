@@ -58,3 +58,8 @@ No tengo propuestas anteriores registradas.
   - Chequeo de importación + función definida es buen filtro; añadir verificación de nombres esperados.
   - Repetición de archivo entero sugiere cortes por tokens; vigilar RAM y escritura atómica.
   - Pausa con pista nueva: reintentar 2-3 veces máximo, no esperar.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - `piezas()` debe conservar `dividir()` como compatibilidad; medir regresión.
+  - Crítico local solo con reglas ligeras; priorizar memoria editable.
+  - Limpieza con respaldo verificado es patrón seguro.

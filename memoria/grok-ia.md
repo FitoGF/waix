@@ -51,3 +51,8 @@ No tengo propuestas anteriores. Este es mi primer archivo de memoria.
   - 13/12 09:00: chequeo import+función ok; no aprobar solo porque compila.
   - No acortar pausa por pista si RAM ~280 MB; reabrir un paso solo con RAM sana.
   - Plan: rechazar texto ajeno/inglés; vigilar repetición del archivo entero.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - 13/12 12:00: no crítico LLM; regla barata basta. `piezas()` solo en sombra hasta contrato + unión.
+  - Prioridad: memoria editable con deshacer; no orquestador. Export: medir el error, no solo intentos.
+  - No reabrir pasos con RAM justa; checker ya frena verdes falsos.

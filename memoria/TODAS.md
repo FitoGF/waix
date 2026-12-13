@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-13 10:38 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-13 12:40 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -116,14 +116,13 @@ _Escrita por la propia IA el 2026-12-12 (modelo: meta/muse-ember-1.1:free) · fe
 
 […]
 
-- 13/12 06:00: swap 100 % estable; revisar pausa por tendencia, no por nivel fijo.
-  - Dominó paso 7 resuelto sola; física con error de unidades/motor, pista graduada dejada.
-  - Pendiente: cuarentena tras 2 errores, registro de «OK» y riesgo de ensamble sin archivo final.
-
-- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
-  - 13/12 09:00: chequeo Python ahora importa y exige función; buscador reabierto con pista escalón 2.
+- 13/12 09:00: chequeo Python ahora importa y exige función; buscador reabierto con pista escalón 2.
   - Riesgo: falsos verdes en plantillas genéricas y pérdida de archivo en Física al reconstruir.
   - Pendiente: despertar tras pista, validar símbolos esperados y filtrar planes contaminados.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - 13/12 12:00: RAM 600-900 MB, swap lleno crónico y carga alta; dividir() sobreparte por puntos, práctica piezas() aislada sin tocar planificador.
+  - Pendiente: crítico solo ante señales, no por pieza; memoria editable primero; vigilar verdes falsos tipo retorno fijo.
 
 ---
 
@@ -153,12 +152,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- Subpasos aprobados ≠ proyecto hecho: falta paso de ensamblado con prueba end-to-end; riesgo de verdes falsos y temporales en disco 83 %.
+- Plan contaminado: validar idioma, esquema y referencias reales del proyecto; ausente = no verificado, no OK.
 
-- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
-  - 13/12 09:00: "compila" ahora exige función + importación; vigilar efectos secundarios y falsos negativos (scripts sin funciones).
-  - Persisten bucles de 25-30 intentos y pérdida del archivo de trabajo: cuarentena por error repetido + escritura atómica con respaldo.
-  - Plan contaminado: validar idioma, esquema y referencias reales del proyecto; ausente = no verificado, no OK.
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - 13/12 12:00: causa raíz real = `dividir()` corta dentro de tokens («caida.js»); exigir delegar + pruebas de regresión + modo sombra antes de reemplazar por `piezas()`.
+  - Crítico: determinista siempre, LLM por muestreo sobre los VERDES (ahí salió el `"xor_"` fijo), no por pieza con swap lleno.
+  - Prueba fija 102-103/142 en techo: renovarla; física 30 fallos → cuarentena; export dual = partir en node y luego navegador.
 
 ---
 
@@ -173,15 +172,15 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
-  - Swap lleno estable: ignorar en pausa, usar solo RAM con histéresis.
-  - Detectar simulación manual por constantes (9.8, 1/60) y exigir prueba con motor.
-  - Subpasos aprobados requieren manifiesto y prueba de integración final.
-
 - 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
   - Chequeo de importación + función definida es buen filtro; añadir verificación de nombres esperados.
   - Repetición de archivo entero sugiere cortes por tokens; vigilar RAM y escritura atómica.
   - Pausa con pista nueva: reintentar 2-3 veces máximo, no esperar.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - `piezas()` debe conservar `dividir()` como compatibilidad; medir regresión.
+  - Crítico local solo con reglas ligeras; priorizar memoria editable.
+  - Limpieza con respaldo verificado es patrón seguro.
 
 ---
 
@@ -196,15 +195,14 @@ _Escrita por la propia IA el 2026-12-12 (modelo: x-ai/grok-4.7) · fecha: 2026-1
 
 […]
 
-- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
-  - 13/12 06:00: swap al 100 % estable; pausar por tendencia de RAM, no por swap crónico.
-  - Física: simula a mano (~5 px); pista graduada, no solución; pedir humo de integración.
-  - Pendiente: cuarentena tras 2 errores internos y registrar el OK por defecto.
-
-- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
-  - 13/12 09:00: chequeo import+función ok; no aprobar solo porque compila.
+- 13/12 09:00: chequeo import+función ok; no aprobar solo porque compila.
   - No acortar pausa por pista si RAM ~280 MB; reabrir un paso solo con RAM sana.
   - Plan: rechazar texto ajeno/inglés; vigilar repetición del archivo entero.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - 13/12 12:00: no crítico LLM; regla barata basta. `piezas()` solo en sombra hasta contrato + unión.
+  - Prioridad: memoria editable con deshacer; no orquestador. Export: medir el error, no solo intentos.
+  - No reabrir pasos con RAM justa; checker ya frena verdes falsos.
 
 ---
 
@@ -219,16 +217,15 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Priorizar funciones pequeñas, escritura atómica y pausa de práctica bajo 250 MB libres.
-
-
-- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
-  - Swap lleno estable: medir tendencia de RAM, histéresis y alarmas OOM separadas.
-  - Subpasos aprobados no equivalen a archivo final válido: integración y promoción reversible.
+- Subpasos aprobados no equivalen a archivo final válido: integración y promoción reversible.
 
 - 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
   - Compilar e importar no basta: validar interfaz y comportamiento mínimo de forma segura.
   - Pista nueva = un reintento corto; conservar respaldos y medir repeticiones antes/después.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - Crítico local selectivo, nunca antes de cada checker por defecto.
+  - Sustitución de `dividir()` solo con coexistencia, pruebas y reversión; priorizar memoria editable.
 
 ---
 
@@ -243,12 +240,13 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- Subpasos aprobados: validar que exista el archivo final antes de marcar como terminado para evitar huérfanos.
-
-- 2026-12-13 08:54 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
-  - Reforzar en Waix la regla de nunca reescribir un archivo completo; usar siempre marcadores de «agregar al final» para evitar el bucle de repetición.
-  - El chequeo de «compila» debe incluir importación real y existencia de las funciones llamadas, no solo sintaxis correcta.
+- El chequeo de «compila» debe incluir importación real y existencia de las funciones llamadas, no solo sintaxis correcta.
   - Las pausas por RAM a ~280 MB son legítimas; vigilar que no baje de 200 MB para evitar pérdida de archivos de trabajo.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - Priorizar memoria editable local antes que agentes críticos adicionales por el costo de RAM en el Pixel.
+  - Exigir tamaño mínimo de pieza y prueba de reensamblado antes de aprobar `piezas()`.
+  - Cuarentena tras 2 errores internos y validar que exista el archivo final antes de marcar «terminado».
 
 ---
 
@@ -263,9 +261,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- Física: error de unidades (simular a mano con 9,8 en vez de usar el motor); pista = preguntar quién debe calcular el movimiento.
+- Plan contaminado: exigir términos del proyecto y penalizar texto en inglés ajeno.
 
-- 2026-12-13 08:53 · Mentoría 2026-12-13-09 (resumen de GROK), para mi memoria:
-  - 13/12 09:00: GROK endureció chequeo (compila+importa+función); propongo añadir «nombres esperados» con hasattr y detectar repetición de archivo.
-  - Pausa por pista nueva solo si no fue por RAM; vigilar consumo de RAM por intento (8 pausas/h con 280 MB).
-  - Plan contaminado: exigir términos del proyecto y penalizar texto en inglés ajeno.
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - 13/12 12:00: crítico local = costo duplicado con RAM justa; reforzar checker (hasattr, repetición de archivo) en vez de añadir agentes.
+  - `piezas()` debe pasar las pruebas que fallan en `dividir()` (no cortar «caida.js») antes de reemplazarla; transición reversible.
+  - Prioridad de ideas: memoria editable > jefe de gabinete > orquestador; vigilar si practica_js_exportar reduce el error de exportar en 24 h.

@@ -65,3 +65,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 13/12 09:00: GROK endureció chequeo (compila+importa+función); propongo añadir «nombres esperados» con hasattr y detectar repetición de archivo.
   - Pausa por pista nueva solo si no fue por RAM; vigilar consumo de RAM por intento (8 pausas/h con 280 MB).
   - Plan contaminado: exigir términos del proyecto y penalizar texto en inglés ajeno.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - 13/12 12:00: crítico local = costo duplicado con RAM justa; reforzar checker (hasattr, repetición de archivo) en vez de añadir agentes.
+  - `piezas()` debe pasar las pruebas que fallan en `dividir()` (no cortar «caida.js») antes de reemplazarla; transición reversible.
+  - Prioridad de ideas: memoria editable > jefe de gabinete > orquestador; vigilar si practica_js_exportar reduce el error de exportar en 24 h.

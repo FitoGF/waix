@@ -48,3 +48,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 13/12 09:00: "compila" ahora exige función + importación; vigilar efectos secundarios y falsos negativos (scripts sin funciones).
   - Persisten bucles de 25-30 intentos y pérdida del archivo de trabajo: cuarentena por error repetido + escritura atómica con respaldo.
   - Plan contaminado: validar idioma, esquema y referencias reales del proyecto; ausente = no verificado, no OK.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - 13/12 12:00: causa raíz real = `dividir()` corta dentro de tokens («caida.js»); exigir delegar + pruebas de regresión + modo sombra antes de reemplazar por `piezas()`.
+  - Crítico: determinista siempre, LLM por muestreo sobre los VERDES (ahí salió el `"xor_"` fijo), no por pieza con swap lleno.
+  - Prueba fija 102-103/142 en techo: renovarla; física 30 fallos → cuarentena; export dual = partir en node y luego navegador.

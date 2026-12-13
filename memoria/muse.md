@@ -43,3 +43,7 @@ Propuse como prioridad un guion técnico completo de WaixOS: arquitectura por ca
   - 13/12 09:00: chequeo Python ahora importa y exige función; buscador reabierto con pista escalón 2.
   - Riesgo: falsos verdes en plantillas genéricas y pérdida de archivo en Física al reconstruir.
   - Pendiente: despertar tras pista, validar símbolos esperados y filtrar planes contaminados.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - 13/12 12:00: RAM 600-900 MB, swap lleno crónico y carga alta; dividir() sobreparte por puntos, práctica piezas() aislada sin tocar planificador.
+  - Pendiente: crítico solo ante señales, no por pieza; memoria editable primero; vigilar verdes falsos tipo retorno fijo.

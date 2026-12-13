@@ -55,3 +55,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Reforzar en Waix la regla de nunca reescribir un archivo completo; usar siempre marcadores de «agregar al final» para evitar el bucle de repetición.
   - El chequeo de «compila» debe incluir importación real y existencia de las funciones llamadas, no solo sintaxis correcta.
   - Las pausas por RAM a ~280 MB son legítimas; vigilar que no baje de 200 MB para evitar pérdida de archivos de trabajo.
+
+- 2026-12-13 12:28 · Mentoría 2026-12-13-12 (resumen de GROK), para mi memoria:
+  - Priorizar memoria editable local antes que agentes críticos adicionales por el costo de RAM en el Pixel.
+  - Exigir tamaño mínimo de pieza y prueba de reensamblado antes de aprobar `piezas()`.
+  - Cuarentena tras 2 errores internos y validar que exista el archivo final antes de marcar «terminado».
