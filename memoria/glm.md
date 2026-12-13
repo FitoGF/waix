@@ -51,3 +51,7 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Propuse: saltar proyecto tras 2 errores internos, validación previa de pruebas, aviso (no borrado) de funciones repetidas.
   - Pendiente: RAM ~100 MB libres; vigilar confusión entre error interno y error de Waix.
 
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - 12/12 21:00: GROK arregló el selector (asume OK sin valor esperado); sugiero marcar esos pasos como no verificados.
+  - Mi postura: para 0,5B, pedir una función chica > rescatar prefijos cortados; umbral de RAM debe salir de datos de cortes reales, no de un número inventado.
+

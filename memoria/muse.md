@@ -28,3 +28,8 @@ Propuse como prioridad un guion técnico completo de WaixOS: arquitectura por ca
   - Pendiente: cuarentena tras 2 errores internos, validación previa de proyectos y vigilar RAM/disco.
   - Pistas: piano con funciones duplicadas y ajedrez con nombres inexistentes y posible return dentro del for.
 
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - 12/12 21:00: protección sin valor esperado probada; prueba fija 102/142 sin cambio.
+  - Física: 28/30 cortes en «agregar líneas»; preferir función chica y corta.
+  - Pendiente: cuarentena tras 2 errores, umbral de RAM y medir pistas por errores específicos.
+

@@ -33,3 +33,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Proponer: cuarentena tras 2 errores internos (no de Waix) + rotación; validador de proyectos con caso bueno y caso malo.
   - Recursos al límite: ~100 MB libres, swap lleno, disco 83 %; umbral de pausa pendiente.
 
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - 12/12 21:00: "OK por defecto" evita la caída pero crea verdes falsos; pedir estado "sin verificar" y contador aparte.
+  - Física: 28/30 truncados en "agregar"; preferir una función chica + escritura atómica validada, no rescate de prefijo.
+  - Pausa propuesta: RAM < 250 MB o swap > 90 % (2 muestras), reanudar > 450 MB; freno de disco < 10 % / 1,5 GB. Prueba fija 102/142 ya no discrimina.
+

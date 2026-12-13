@@ -43,3 +43,8 @@ No tengo propuestas anteriores registradas.
   - Validar proyectos nuevos antes de uso y saltar tras 2 errores internos.
   - Memoria justa: evitar limpiezas automáticas agresivas.
 
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - Waix sigue fallando en práctica (0/5, 0/4) pese a pistas; revisar contexto/verificador.
+  - Riesgo alto: swap casi lleno y memoria 500-700 MB; probar umbral de pausa en 300 MB.
+  - Para cortes por tokens, preferir una función chica antes que rescatar prefijo; medir pistas con mini-prueba fija.
+

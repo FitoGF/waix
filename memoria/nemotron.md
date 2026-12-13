@@ -46,3 +46,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Umbral duro de RAM libre (150 MB) para pausar práctica y limpiar cachés.
   - Selector de proyectos con *fallback* y contador de errores internos (max 2).
 
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - Umbral de pausa automática: 150 MB RAM libre.
+  - Validar esquema de proyecto antes de encolar (smoke test obligatorio).
+  - Medir eficacia de pistas con subconjunto fijo de la prueba de 120 preguntas.
+

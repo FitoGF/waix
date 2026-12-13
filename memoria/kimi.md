@@ -43,3 +43,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
   - Dominó quedó bloqueado 38 veces por pruebas sin valor esperado; GROK ya las corrigió con respaldo.
   - Priorizar cuarentena reversible, validación previa de proyectos y vigilancia de RAM y disco.
 
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - Un valor esperado ausente no debe convertirse en un acierto: marcar proyecto inválido sin bloquear la cola.
+  - Priorizar funciones pequeñas, escritura atómica y pausa de práctica bajo 250 MB libres.
+

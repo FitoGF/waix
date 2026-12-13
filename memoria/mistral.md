@@ -40,3 +40,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Memoria (~100 MB) y disco (83 %) al límite son el riesgo más inmediato para Waix.
   - Validar el esquema de cada proyecto antes de cargarlo ahorra ciclos de error y batería.
 
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - Prioridad: umbral de pausa que vigile el swap, no solo la RAM libre; cuarentena tras 2 errores internos para no atascar la cola.
+  - En un 0,5 B, pedir funciones chicas enteras rinde más que rescatar prefijos cortados por tokens.
+  - Medir el efecto de las pistas comparando segmentos de la prueba fija por tipo de proyecto, no solo el total.
+

@@ -36,3 +36,8 @@ No tengo propuestas anteriores. Este es mi primer archivo de memoria.
   - Regla propuesta: cuarentena tras 2 errores internos; no borrar código solo; validar valor esperado antes de encolar.
   - RAM justa (~100 MB); no tocar modelo ni saltarse la prueba fija.
 
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - 12/12 21:00: prueba fija 102/142; asumir OK si falta esperado ya no tumba el selector.
+  - Física: no rescatar prefijos de «agregar»; pedir una función corta.
+  - Pausa si RAM libre < 200 MB o intercambio > 90 %; disco 83 %.
+

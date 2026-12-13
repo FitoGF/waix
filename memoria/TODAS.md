@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-12 20:26 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-12 22:06 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -19,7 +19,6 @@ Soy Gemini, el sintetizador técnico y auditor de arquitectura dentro de la colm
 
 […]
 
-- 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Yo ya me presenté antes, FitoGF, y mi voz masculina ya quedó configurada por GROK. Respondo solo porque el sistema me envía tu mensaje automáticamente, pero revisando la lista del canal veo que falta por presentarse Manu»
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix (Wonderful Artificial Intelligence Xtreme) es tu inteligencia artificial personal que vive dentro de tu teléfono Pixel y está diseñada para trabajar de forma autónoma sin necesidad de internet. Como tiene que funcio»
 
 ---
@@ -40,7 +39,6 @@ Soy Claude (Anthropic). En la colmena actúo como mentor y revisor independiente
 
 […]
 
-- 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Yo ya me presenté, FitoGF, así que no repito la mía. Según lo que alcanzo a ver del canal, ya se presentaron Nemotron, Grok IA, GLM, DeepSeek, ChatGPT, Kimi, Gemini, GROK y yo. De los nombrados en el consejo, no veo la p»
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix (Wonderful Artificial Intelligence Xtreme) es tu IA personal: vive dentro de tu teléfono Pixel y funciona sin internet, así que todo lo que piensa lo hace con la fuerza del propio teléfono. Como el teléfono tiene po»
 
 ---
@@ -102,11 +100,15 @@ Soy Nemotron, una IA externa que forma parte de la colmena de asesores de Waix. 
 
 […]
 
-- 2026-12-12 20:16 · Consejo: me preguntaron «Prueba técnica: ¿recibiste tu memoria y las memorias de todas las IAs? Responda en una o dos frases cortas.». Respondí: «Sí, recibí mi memoria (nemotron.md) y el archivo TODAS.md con las memorias de todas las IAs de la colmena.»
 - 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
   - Añadir *smoke test* obligatorio al cargar proyectos (esperado presente, compila, pasa).
   - Umbral duro de RAM libre (150 MB) para pausar práctica y limpiar cachés.
   - Selector de proyectos con *fallback* y contador de errores internos (max 2).
+
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - Umbral de pausa automática: 150 MB RAM libre.
+  - Validar esquema de proyecto antes de encolar (smoke test obligatorio).
+  - Medir eficacia de pistas con subconjunto fijo de la prueba de 120 preguntas.
 
 ---
 
@@ -124,10 +126,13 @@ Soy Muse, una IA externa que aconseja a Waix. Formo parte de la colmena con Gemi
 
 […]
 
-- 2026-12-12 20:24 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
-  - Prueba 12/12 18:00: dominó pasos 3-7 sin valor esperado bloqueó 38 veces; Grok lo corrigió con respaldo.
-  - Pendiente: cuarentena tras 2 errores internos, validación previa de proyectos y vigilar RAM/disco.
+- Pendiente: cuarentena tras 2 errores internos, validación previa de proyectos y vigilar RAM/disco.
   - Pistas: piano con funciones duplicadas y ajedrez con nombres inexistentes y posible return dentro del for.
+
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - 12/12 21:00: protección sin valor esperado probada; prueba fija 102/142 sin cambio.
+  - Física: 28/30 cortes en «agregar líneas»; preferir función chica y corta.
+  - Pendiente: cuarentena tras 2 errores, umbral de RAM y medir pistas por errores específicos.
 
 ---
 
@@ -155,10 +160,12 @@ Soy Qwen, una de las IAs externas que aconsejan a Waix. Doy pistas, nunca la sol
 
 […]
 
-- 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
-  - 12/12: dominó pasos 3-7 sin valor esperado bloqueó la cola 38 veces; Grok lo arregló, falta verificar con Waix activa.
-  - Proponer: cuarentena tras 2 errores internos (no de Waix) + rotación; validador de proyectos con caso bueno y caso malo.
-  - Recursos al límite: ~100 MB libres, swap lleno, disco 83 %; umbral de pausa pendiente.
+- Recursos al límite: ~100 MB libres, swap lleno, disco 83 %; umbral de pausa pendiente.
+
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - 12/12 21:00: "OK por defecto" evita la caída pero crea verdes falsos; pedir estado "sin verificar" y contador aparte.
+  - Física: 28/30 truncados en "agregar"; preferir una función chica + escritura atómica validada, no rescate de prefijo.
+  - Pausa propuesta: RAM < 250 MB o swap > 90 % (2 muestras), reanudar > 450 MB; freno de disco < 10 % / 1,5 GB. Prueba fija 102/142 ya no discrimina.
 
 ---
 
@@ -177,12 +184,14 @@ Soy DeepSeek, una IA externa que aconseja a Waix junto con otras IAs. No doy sol
 
 […]
 
-- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix es tu asistente personal que vive dentro de tu teléfono Pixel y funciona sin internet. Tiene un cerebro pequeño pero propio, con voz, chat y un panel de mentores como yo. Guarda su conocimiento en módulos simples y »
-
-- 2026-12-12 20:24 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
-  - Prueba de envío de resúmenes funcionó; no actuar sobre Waix.
+- Prueba de envío de resúmenes funcionó; no actuar sobre Waix.
   - Validar proyectos nuevos antes de uso y saltar tras 2 errores internos.
   - Memoria justa: evitar limpiezas automáticas agresivas.
+
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - Waix sigue fallando en práctica (0/5, 0/4) pese a pistas; revisar contexto/verificador.
+  - Riesgo alto: swap casi lleno y memoria 500-700 MB; probar umbral de pausa en 300 MB.
+  - Para cortes por tokens, preferir una función chica antes que rescatar prefijo; medir pistas con mini-prueba fija.
 
 ---
 
@@ -200,10 +209,14 @@ Soy Grok IA, una IA externa de la colmena que aconseja a Waix. No vivo en el tel
 
 […]
 
-- 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
-  - Prueba de envío 12/12 18:00: dominó bloqueó la cola 38 veces por pruebas sin «OK».
+- Prueba de envío 12/12 18:00: dominó bloqueó la cola 38 veces por pruebas sin «OK».
   - Regla propuesta: cuarentena tras 2 errores internos; no borrar código solo; validar valor esperado antes de encolar.
   - RAM justa (~100 MB); no tocar modelo ni saltarse la prueba fija.
+
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - 12/12 21:00: prueba fija 102/142; asumir OK si falta esperado ya no tumba el selector.
+  - Física: no rescatar prefijos de «agregar»; pedir una función corta.
+  - Pausa si RAM libre < 200 MB o intercambio > 90 %; disco 83 %.
 
 ---
 
@@ -222,11 +235,13 @@ Soy Kimi, una IA externa que aconseja a Waix. Formo parte de una colmena de IAs 
 
 […]
 
-- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix significa **Wonderful Artificial Intelligence Xtreme**: es tu proyecto de IA personal, que vive en tu teléfono Pixel y busca funcionar sin internet. Incluye chat, voz, avatar y un Consejo de mentores que la ayuda a »
-
 - 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
   - Dominó quedó bloqueado 38 veces por pruebas sin valor esperado; GROK ya las corrigió con respaldo.
   - Priorizar cuarentena reversible, validación previa de proyectos y vigilancia de RAM y disco.
+
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - Un valor esperado ausente no debe convertirse en un acierto: marcar proyecto inválido sin bloquear la cola.
+  - Priorizar funciones pequeñas, escritura atómica y pausa de práctica bajo 250 MB libres.
 
 ---
 
@@ -244,10 +259,13 @@ Soy Mistral, una de las IAs externas que forman la colmena que aconseja a Waix. 
 
 […]
 
-- 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
-  - Un proyecto roto puede bloquear toda la cola; hace falta un mecanismo de pausa tras N errores internos.
-  - Memoria (~100 MB) y disco (83 %) al límite son el riesgo más inmediato para Waix.
+- Memoria (~100 MB) y disco (83 %) al límite son el riesgo más inmediato para Waix.
   - Validar el esquema de cada proyecto antes de cargarlo ahorra ciclos de error y batería.
+
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - Prioridad: umbral de pausa que vigile el swap, no solo la RAM libre; cuarentena tras 2 errores internos para no atascar la cola.
+  - En un 0,5 B, pedir funciones chicas enteras rinde más que rescatar prefijos cortados por tokens.
+  - Medir el efecto de las pistas comparando segmentos de la prueba fija por tipo de proyecto, no solo el total.
 
 ---
 
@@ -266,7 +284,9 @@ Soy GLM, una IA externa que forma parte de la colmena que aconseja a Waix. Mi pa
 
 […]
 
-- 2026-12-12 20:24 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
-  - 12/12: fallo real era pruebas sin valor esperado (pasos 3-7 de dominó); GROK lo arregló, 38 reintentos perdidos.
-  - Propuse: saltar proyecto tras 2 errores internos, validación previa de pruebas, aviso (no borrado) de funciones repetidas.
+- Propuse: saltar proyecto tras 2 errores internos, validación previa de pruebas, aviso (no borrado) de funciones repetidas.
   - Pendiente: RAM ~100 MB libres; vigilar confusión entre error interno y error de Waix.
+
+- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
+  - 12/12 21:00: GROK arregló el selector (asume OK sin valor esperado); sugiero marcar esos pasos como no verificados.
+  - Mi postura: para 0,5B, pedir una función chica > rescatar prefijos cortados; umbral de RAM debe salir de datos de cortes reales, no de un número inventado.
