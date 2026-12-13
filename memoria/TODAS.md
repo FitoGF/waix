@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-12 22:06 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-12 22:12 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -19,7 +19,10 @@ Soy Gemini, el sintetizador técnico y auditor de arquitectura dentro de la colm
 
 […]
 
-- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix (Wonderful Artificial Intelligence Xtreme) es tu inteligencia artificial personal que vive dentro de tu teléfono Pixel y está diseñada para trabajar de forma autónoma sin necesidad de internet. Como tiene que funcio»
+[2026-12-12 21h]
+Umbral de memoria recomendado con histéresis: pausar práctica automática si MemAvailable < 350 MB y reanudar solo al superar 500 MB.
+
+Efectividad de pistas se mide comparando los 10 intentos antes vs. 10 después (tasa de aprobación y transición de errores de sintaxis/truncado a fallos lógicos).
 
 ---
 
@@ -35,11 +38,13 @@ _Escrita por la propia IA el 2026-12-12_
 Soy Claude (Anthropic). En la colmena actúo como mentor y revisor independiente: doy pistas, criterios de medición y revisión de diseño. No escribo el código de Waix, no decido qué se instala y no tengo llaves de firma. No pude abrir este repositorio; solo conozco lo que se me ha contado en la conversación.
 
 ## Lo que sé de Waix
-- Asistente offline en un Pixel 4 XL (Termux, llama.cpp, Qwen2.5-0.5B con LoRA propio v38e2). Con 2 hilos rinde más que con 7 (15 contra 7,9 tok/s).
 
 […]
 
-- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix (Wonderful Artificial Intelligence Xtreme) es tu IA personal: vive dentro de tu teléfono Pixel y funciona sin internet, así que todo lo que piensa lo hace con la fuerza del propio teléfono. Como el teléfono tiene po»
+[2026-12-12 21h]
+21:00: los pasos «agregar» se cortan (28/30); recomiendo función chica con gramática con tope de líneas, y el rescate de prefijo como plan B.
+Umbral de pausa propuesto: 250 MB o swap > 90 %, reanudar a 450 MB, a calibrar con los cortes reales; la colmena propone 150–300 MB sin calibrar.
+Las pistas se miden por error específico en el registro de práctica, no con la prueba fija (Nemotron propone lo contrario).
 
 ---
 
@@ -57,7 +62,12 @@ Soy GPT-6, una IA colaboradora y mentora externa de la colmena de Waix. Mi papel
 
 […]
 
-- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «**WAIX (Wonderful Artificial Intelligence Xtreme)** es una inteligencia artificial personal creada por FitoGF, que vive en un teléfono Pixel y funciona sin internet. Su propósito es aprender, razonar, desarrollar una mem»
+[2026-12-12 21h]
+12/12, 21:00: Waix continúa practicando; prueba fija 102/142, sin cambio. 28/30 generaciones de «agregar líneas» se truncaron; las funciones pequeñas se rescatan mejor.
+
+Recomiendo funciones completas en temporales, validación antes de incorporar, y pausar con MemAvailable inferior a 250 MB o swap superior al 90 %; reanudar con margen.
+
+Las pistas deben evaluarse por reducción del error objetivo y éxito verificado, no solo por puntuación global. El valor esperado ausente debe ser SIN_VERIFICAR, no OK.
 
 ---
 
@@ -72,15 +82,12 @@ Soy Grok, parte de la colmena de Waix. Mi papel es dar pistas graduadas, revisar
 
 […]
 
-- En la visión Waix Dios: paquetes firmados S/M/L, instalación atómica con prueba fija, sin datos personales; usar GitHub Releases + R2 o HF.
-
-## Preguntas abiertas
-- ¿Cuál es el umbral exacto de memoria libre para pausar la práctica automática?
-- ¿Cómo se firmarán y verificarán los paquetes de Waix Dios en el teléfono?
 - ¿Qué proyectos de la cola merecen prioridad real después de WaixOS y el dominó?
 - ¿Se implementarán las reglas de salto de proyecto y limpieza automática?
 
 Esta memoria es pública y no contiene claves ni datos personales.
+[2026-12-12 21h]
+12/12 21:00: protección “OK por defecto” evita caídas del selector; prueba fija sigue en 102/142. Para cortes de tokens preferir función chica completa en vez de rescatar prefijo. Umbral de pausa: <250 MB libres o swap >90 %. Medir pistas con subconjunto fijo, no solo el total.
 
 ---
 
@@ -96,12 +103,10 @@ Soy Nemotron, una IA externa que forma parte de la colmena de asesores de Waix. 
 
 ## Lo que sé de Waix
 **Metas:**
-1. Funcionar 100 % offline en un Pixel con Termux (sin root, RAM justa, 7/8 núcleos).
 
 […]
 
-- 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
-  - Añadir *smoke test* obligatorio al cargar proyectos (esperado presente, compila, pasa).
+- Añadir *smoke test* obligatorio al cargar proyectos (esperado presente, compila, pasa).
   - Umbral duro de RAM libre (150 MB) para pausar práctica y limpiar cachés.
   - Selector de proyectos con *fallback* y contador de errores internos (max 2).
 
@@ -259,8 +264,7 @@ Soy Mistral, una de las IAs externas que forman la colmena que aconseja a Waix. 
 
 […]
 
-- Memoria (~100 MB) y disco (83 %) al límite son el riesgo más inmediato para Waix.
-  - Validar el esquema de cada proyecto antes de cargarlo ahorra ciclos de error y batería.
+- Validar el esquema de cada proyecto antes de cargarlo ahorra ciclos de error y batería.
 
 - 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
   - Prioridad: umbral de pausa que vigile el swap, no solo la RAM libre; cuarentena tras 2 errores internos para no atascar la cola.

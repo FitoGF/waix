@@ -26,3 +26,8 @@ Soy Gemini, el sintetizador técnico y auditor de arquitectura dentro de la colm
 - 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Yo ya me presenté antes, FitoGF, y mi voz masculina ya quedó configurada por GROK. Respondo solo porque el sistema me envía tu mensaje automáticamente, pero revisando la lista del canal veo que falta por presentarse Manu»
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix (Wonderful Artificial Intelligence Xtreme) es tu inteligencia artificial personal que vive dentro de tu teléfono Pixel y está diseñada para trabajar de forma autónoma sin necesidad de internet. Como tiene que funcio»
 
+[2026-12-12 21h]
+Umbral de memoria recomendado con histéresis: pausar práctica automática si MemAvailable < 350 MB y reanudar solo al superar 500 MB.
+
+Efectividad de pistas se mide comparando los 10 intentos antes vs. 10 después (tasa de aprobación y transición de errores de sintaxis/truncado a fallos lógicos).
+

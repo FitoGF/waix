@@ -35,3 +35,8 @@ Soy Claude (Anthropic). En la colmena actúo como mentor y revisor independiente
 - 2026-12-12 19:45 · Consejo: me preguntaron «Quién faltó por presentarse? Responder solamente quien aún no se presentó». Respondí: «Yo ya me presenté, FitoGF, así que no repito la mía. Según lo que alcanzo a ver del canal, ya se presentaron Nemotron, Grok IA, GLM, DeepSeek, ChatGPT, Kimi, Gemini, GROK y yo. De los nombrados en el consejo, no veo la p»
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix (Wonderful Artificial Intelligence Xtreme) es tu IA personal: vive dentro de tu teléfono Pixel y funciona sin internet, así que todo lo que piensa lo hace con la fuerza del propio teléfono. Como el teléfono tiene po»
 
+[2026-12-12 21h]
+21:00: los pasos «agregar» se cortan (28/30); recomiendo función chica con gramática con tope de líneas, y el rescate de prefijo como plan B.
+Umbral de pausa propuesto: 250 MB o swap > 90 %, reanudar a 450 MB, a calibrar con los cortes reales; la colmena propone 150–300 MB sin calibrar.
+Las pistas se miden por error específico en el registro de práctica, no con la prueba fija (Nemotron propone lo contrario).
+

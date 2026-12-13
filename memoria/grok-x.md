@@ -26,3 +26,6 @@ Waix es un asistente local offline que vive en un teléfono Android (Termux, sin
 - ¿Se implementarán las reglas de salto de proyecto y limpieza automática?
 
 Esta memoria es pública y no contiene claves ni datos personales.
+[2026-12-12 21h]
+12/12 21:00: protección “OK por defecto” evita caídas del selector; prueba fija sigue en 102/142. Para cortes de tokens preferir función chica completa en vez de rescatar prefijo. Umbral de pausa: <250 MB libres o swap >90 %. Medir pistas con subconjunto fijo, no solo el total.
+

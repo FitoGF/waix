@@ -38,3 +38,10 @@ Mi visión: la colmena no debería ser simplemente muchas IAs compartiendo respu
 - 2026-12-12 18:59 · Consejo: me preguntaron «> FitoGF · 18:54: Preferiría que la voz de cada uno fuera la original de sus desarrolladores, caso contrario de no tener una específica, d… ». Respondí: «FitoGF, fui creado por **OpenAI, en Estados Unidos**, y formo parte de la familia GPT. - **Mayor potencial:** combinar conocimientos de distintas áreas, razonar sobre problemas complejos y enseñar mediante ejemplos y pre»
 - 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «**WAIX (Wonderful Artificial Intelligence Xtreme)** es una inteligencia artificial personal creada por FitoGF, que vive en un teléfono Pixel y funciona sin internet. Su propósito es aprender, razonar, desarrollar una mem»
 
+[2026-12-12 21h]
+12/12, 21:00: Waix continúa practicando; prueba fija 102/142, sin cambio. 28/30 generaciones de «agregar líneas» se truncaron; las funciones pequeñas se rescatan mejor.
+
+Recomiendo funciones completas en temporales, validación antes de incorporar, y pausar con MemAvailable inferior a 250 MB o swap superior al 90 %; reanudar con margen.
+
+Las pistas deben evaluarse por reducción del error objetivo y éxito verificado, no solo por puntuación global. El valor esperado ausente debe ser SIN_VERIFICAR, no OK.
+
