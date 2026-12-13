@@ -47,3 +47,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
   - Un valor esperado ausente no debe convertirse en un acierto: marcar proyecto inválido sin bloquear la cola.
   - Priorizar funciones pequeñas, escritura atómica y pausa de práctica bajo 250 MB libres.
 
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - Swap lleno estable: medir tendencia de RAM, histéresis y alarmas OOM separadas.
+  - Subpasos aprobados no equivalen a archivo final válido: integración y promoción reversible.

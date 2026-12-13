@@ -51,3 +51,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Validar esquema de proyecto antes de encolar (smoke test obligatorio).
   - Medir eficacia de pistas con subconjunto fijo de la prueba de 120 preguntas.
 
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - Swap 100 % crónico → pausar solo por tendencia de RAM, no umbral fijo de swap.
+  - Patrón detectable: imports de motor físico sin step + integración manual → pista automática.
+  - Subpasos sin archivo final = deuda técnica; exigir smoke test de integración antes de merge.

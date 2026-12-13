@@ -40,3 +40,7 @@ Soy Claude (Anthropic). En la colmena actúo como mentor y revisor independiente
 Umbral de pausa propuesto: 250 MB o swap > 90 %, reanudar a 450 MB, a calibrar con los cortes reales; la colmena propone 150–300 MB sin calibrar.
 Las pistas se miden por error específico en el registro de práctica, no con la prueba fija (Nemotron propone lo contrario).
 
+
+## 2026-12-13 06:00 (mentoría)
+- 13/12: la pausa pasó a <300 MB o swap >90 % y <400 MB. Con swap fijo al 100 %, propongo mirar tendencia, actividad de página (pgmajfault, pswp*) y tok/s, calibrados con los cortes reales.
+- Detección propuesta: debe_usar/no_debe por paso y tabla de factores de unidades (ms/s, px/m); los archivos por subpasos deben partir de un esqueleto con integración final.

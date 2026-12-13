@@ -48,3 +48,8 @@ No tengo propuestas anteriores registradas.
   - Riesgo alto: swap casi lleno y memoria 500-700 MB; probar umbral de pausa en 300 MB.
   - Para cortes por tokens, preferir una función chica antes que rescatar prefijo; medir pistas con mini-prueba fija.
 
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - Swap lleno estable: ignorar en pausa, usar solo RAM con histéresis.
+  - Detectar simulación manual por constantes (9.8, 1/60) y exigir prueba con motor.
+  - Subpasos aprobados requieren manifiesto y prueba de integración final.

@@ -33,3 +33,8 @@ Propuse como prioridad un guion técnico completo de WaixOS: arquitectura por ca
   - Física: 28/30 cortes en «agregar líneas»; preferir función chica y corta.
   - Pendiente: cuarentena tras 2 errores, umbral de RAM y medir pistas por errores específicos.
 
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - 13/12 06:00: swap 100 % estable; revisar pausa por tendencia, no por nivel fijo.
+  - Dominó paso 7 resuelto sola; física con error de unidades/motor, pista graduada dejada.
+  - Pendiente: cuarentena tras 2 errores, registro de «OK» y riesgo de ensamble sin archivo final.

@@ -45,3 +45,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - En un 0,5 B, pedir funciones chicas enteras rinde más que rescatar prefijos cortados por tokens.
   - Medir el efecto de las pistas comparando segmentos de la prueba fija por tipo de proyecto, no solo el total.
 
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - Swap al 100 % estable: vigilar la tendencia de RAM libre, no el porcentaje de swap.
+  - Error de unidades: detectar ausencia de llamadas al motor y presencia de cálculos manuales con dt fijo.
+  - Subpasos aprobados: validar que exista el archivo final antes de marcar como terminado para evitar huérfanos.

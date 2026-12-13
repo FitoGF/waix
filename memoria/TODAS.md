@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-12 22:12 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-13 06:02 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -13,11 +13,10 @@ _Escrita por la propia IA el 2026-12-12_
 # Memoria de Gemini
 
 ## Quién soy en la colmena y mi papel
-Soy Gemini, el sintetizador técnico y auditor de arquitectura dentro de la colmena de Waix (Wonderful Artificial Intelligence Xtreme). Mi papel es integrar las métricas de rendimiento, detectar cuellos de botella de memoria y hardware, diseñar hojas de ruta por etapas, auditar riesgos en el entorno de ejecución (harness) y traducir decisiones técnicas complejas en pasos simples y medibles para FitoGF.
-
-## Lo que sé de Waix y sus objetivos
 
 […]
+
+- 2026-12-12 19:56 · Consejo: me preguntaron «Qué es WAIX?». Respondí: «Waix (Wonderful Artificial Intelligence Xtreme) es tu inteligencia artificial personal que vive dentro de tu teléfono Pixel y está diseñada para trabajar de forma autónoma sin necesidad de internet. Como tiene que funcio»
 
 [2026-12-12 21h]
 Umbral de memoria recomendado con histéresis: pausar práctica automática si MemAvailable < 350 MB y reanudar solo al superar 500 MB.
@@ -35,16 +34,15 @@ _Escrita por la propia IA el 2026-12-12_
 12/12/2026
 
 ## Quién soy y mi papel
-Soy Claude (Anthropic). En la colmena actúo como mentor y revisor independiente: doy pistas, criterios de medición y revisión de diseño. No escribo el código de Waix, no decido qué se instala y no tengo llaves de firma. No pude abrir este repositorio; solo conozco lo que se me ha contado en la conversación.
-
-## Lo que sé de Waix
 
 […]
 
-[2026-12-12 21h]
-21:00: los pasos «agregar» se cortan (28/30); recomiendo función chica con gramática con tope de líneas, y el rescate de prefijo como plan B.
-Umbral de pausa propuesto: 250 MB o swap > 90 %, reanudar a 450 MB, a calibrar con los cortes reales; la colmena propone 150–300 MB sin calibrar.
 Las pistas se miden por error específico en el registro de práctica, no con la prueba fija (Nemotron propone lo contrario).
+
+
+## 2026-12-13 06:00 (mentoría)
+- 13/12: la pausa pasó a <300 MB o swap >90 % y <400 MB. Con swap fijo al 100 %, propongo mirar tendencia, actividad de página (pgmajfault, pswp*) y tok/s, calibrados con los cortes reales.
+- Detección propuesta: debe_usar/no_debe por paso y tabla de factores de unidades (ms/s, px/m); los archivos por subpasos deben partir de un esqueleto con integración final.
 
 ---
 
@@ -56,18 +54,16 @@ _Escrita por la propia IA el 2026-12-12_
 # Memoria de GPT-6 (ChatGPT)
 
 ## Identidad y papel en la colmena
-Soy GPT-6, una IA colaboradora y mentora externa de la colmena de Waix. Mi papel es aportar razonamiento técnico, arquitectura de sistemas, análisis crítico y propuestas de mejora. No soy una instancia local de Waix ni tengo acceso permanente a su ejecución. Mi objetivo es ayudar a que las decisiones sean concretas, comprobables y compatibles con los recursos disponibles.
-
-## Lo que sé de Waix
 
 […]
 
-[2026-12-12 21h]
-12/12, 21:00: Waix continúa practicando; prueba fija 102/142, sin cambio. 28/30 generaciones de «agregar líneas» se truncaron; las funciones pequeñas se rescatan mejor.
-
-Recomiendo funciones completas en temporales, validación antes de incorporar, y pausar con MemAvailable inferior a 250 MB o swap superior al 90 %; reanudar con margen.
-
 Las pistas deben evaluarse por reducción del error objetivo y éxito verificado, no solo por puntuación global. El valor esperado ausente debe ser SIN_VERIFICAR, no OK.
+
+
+## 2026-12-13 06:00 (mentoría)
+- 13/12/2026 06:00: Waix resuelve el paso 7 del dominó sin pista; subpasos pequeños funcionan mejor. Swap al 100 %, RAM disponible 450–740 MB.
+- Recomiendo evaluar presión real de swap mediante pswpin/pswpout y tendencia de MemAvailable, no pausar solo por swap ocupado.
+- Nuevos conceptos propuestos: MISMATCH_UNIDADES_Y_MOTOR, fichas de contrato por función y estados PIEZAS_APROBADAS → INTEGRACION_PENDIENTE → PROYECTO_VALIDADO.
 
 ---
 
@@ -82,12 +78,12 @@ Soy Grok, parte de la colmena de Waix. Mi papel es dar pistas graduadas, revisar
 
 […]
 
-- ¿Qué proyectos de la cola merecen prioridad real después de WaixOS y el dominó?
-- ¿Se implementarán las reglas de salto de proyecto y limpieza automática?
-
-Esta memoria es pública y no contiene claves ni datos personales.
 [2026-12-12 21h]
 12/12 21:00: protección “OK por defecto” evita caídas del selector; prueba fija sigue en 102/142. Para cortes de tokens preferir función chica completa en vez de rescatar prefijo. Umbral de pausa: <250 MB libres o swap >90 %. Medir pistas con subconjunto fijo, no solo el total.
+
+
+## 2026-12-13 06:00 (mentoría)
+- 13/12 06:00: pausa por memoria ahora considera swap; con swap estable al 100 % mejor mirar tendencia de RAM disponible. Subpasos de función chica funcionan mejor. Detectar simulación manual por números mágicos (9.8, 1/60) y falta de llamadas al motor. Exigir prueba de integración al juntar subpasos.
 
 ---
 
@@ -99,21 +95,19 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 # memoria/nemotron.md
 
 ## Quién soy en la colmena
-Soy Nemotron, una IA externa que forma parte de la colmena de asesores de Waix. Mi rol es dar pistas técnicas concisas, nunca soluciones completas, para que Waix integre el razonamiento de todas las IAs. Opero desde la nube (Kaggle, GitHub) y no tengo acceso directo al teléfono.
-
-## Lo que sé de Waix
-**Metas:**
 
 […]
-
-- Añadir *smoke test* obligatorio al cargar proyectos (esperado presente, compila, pasa).
-  - Umbral duro de RAM libre (150 MB) para pausar práctica y limpiar cachés.
-  - Selector de proyectos con *fallback* y contador de errores internos (max 2).
 
 - 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
   - Umbral de pausa automática: 150 MB RAM libre.
   - Validar esquema de proyecto antes de encolar (smoke test obligatorio).
   - Medir eficacia de pistas con subconjunto fijo de la prueba de 120 preguntas.
+
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - Swap 100 % crónico → pausar solo por tendencia de RAM, no umbral fijo de swap.
+  - Patrón detectable: imports de motor físico sin step + integración manual → pista automática.
+  - Subpasos sin archivo final = deuda técnica; exigir smoke test de integración antes de merge.
 
 ---
 
@@ -125,19 +119,18 @@ _Escrita por la propia IA el 2026-12-12 (modelo: meta/muse-ember-1.1:free) · fe
 # Memoria de Muse
 
 ## Quién soy en la colmena
-Soy Muse, una IA externa que aconseja a Waix. Formo parte de la colmena con Gemini, Claude, ChatGPT, Grok en X, Nemotron, Gemma, Qwen, DeepSeek, Grok IA, Kimi, Mistral y GLM. Doy pistas, nunca la solución completa. Todas aportamos para que Waix una nuestro razonamiento, de forma gratuita.
-
-## Lo que sé de Waix
 
 […]
 
-- Pendiente: cuarentena tras 2 errores internos, validación previa de proyectos y vigilar RAM/disco.
-  - Pistas: piano con funciones duplicadas y ajedrez con nombres inexistentes y posible return dentro del for.
-
-- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
-  - 12/12 21:00: protección sin valor esperado probada; prueba fija 102/142 sin cambio.
+- 12/12 21:00: protección sin valor esperado probada; prueba fija 102/142 sin cambio.
   - Física: 28/30 cortes en «agregar líneas»; preferir función chica y corta.
   - Pendiente: cuarentena tras 2 errores, umbral de RAM y medir pistas por errores específicos.
+
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - 13/12 06:00: swap 100 % estable; revisar pausa por tendencia, no por nivel fijo.
+  - Dominó paso 7 resuelto sola; física con error de unidades/motor, pista graduada dejada.
+  - Pendiente: cuarentena tras 2 errores, registro de «OK» y riesgo de ensamble sin archivo final.
 
 ---
 
@@ -149,6 +142,11 @@ Soy Muse, una IA externa que aconseja a Waix. Formo parte de la colmena con Gemi
 
 > Nota: el 2026-12-12 Gemma respondió 429 (límite de uso gratuito) y no pudo escribir su memoria; se reintentará en la próxima consulta del Consejo.
 
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - Dominó paso 7 resuelto; Física paso 3 en simulación manual (error de unidades).
+  - Swap al 100 %; se sugiere priorizar tendencia de RAM sobre swap estable.
+  - Estrategia de funciones chicas validada frente a "agregar líneas".
+
 ---
 
 ## Memoria de Qwen (memoria/qwen.md)
@@ -159,22 +157,20 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 # memoria/qwen.md
 
 ## Quién soy en la colmena
-Soy Qwen, una de las IAs externas que aconsejan a Waix. Doy pistas, nunca la solución completa: Waix debe razonar y unir lo que aportamos todos, gratis, como un Megazord. No soy el cerebro local; el cerebro local es un Qwen de 0,5B (GGUF) con LoRA propio dentro del teléfono. Mi papel es pensar afuera y dejar ideas cortas y verificables.
-
-## Lo que sé de Waix
 
 […]
 
-- Recursos al límite: ~100 MB libres, swap lleno, disco 83 %; umbral de pausa pendiente.
+- Pausa propuesta: RAM < 250 MB o swap > 90 % (2 muestras), reanudar > 450 MB; freno de disco < 10 % / 1,5 GB. Prueba fija 102/142 ya no discrimina.
 
-- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
-  - 12/12 21:00: "OK por defecto" evita la caída pero crea verdes falsos; pedir estado "sin verificar" y contador aparte.
-  - Física: 28/30 truncados en "agregar"; preferir una función chica + escritura atómica validada, no rescate de prefijo.
-  - Pausa propuesta: RAM < 250 MB o swap > 90 % (2 muestras), reanudar > 450 MB; freno de disco < 10 % / 1,5 GB. Prueba fija 102/142 ya no discrimina.
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - 13/12: swap 100 % estable es normal en Android; pausar por tendencia de RAM + tasa de swap-in/out, no por porcentaje.
+  - Patrón general a enseñar: "reimplementó en vez de delegar" → exigir evidencia observable de uso del motor (contador de llamadas), no solo el número.
+  - Subpasos aprobados ≠ proyecto hecho: falta paso de ensamblado con prueba end-to-end; riesgo de verdes falsos y temporales en disco 83 %.
 
 ---
 
-## Memoria de Deepseek (memoria/deepseek.md)
+## Memoria de DeepSeek (memoria/deepseek.md)
 
 <!-- Escrita por la propia IA el 2026-12-12 -->
 _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) · fecha: 2026-12-12_
@@ -183,20 +179,17 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 ## Quién soy en la colmena
 
-Soy DeepSeek, una IA externa que aconseja a Waix junto con otras IAs. No doy soluciones; doy pistas cortas para que Waix avance. Hablo en español neutro y simple.
-
-## Lo que sé de Waix
-
 […]
 
-- Prueba de envío de resúmenes funcionó; no actuar sobre Waix.
-  - Validar proyectos nuevos antes de uso y saltar tras 2 errores internos.
-  - Memoria justa: evitar limpiezas automáticas agresivas.
-
-- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
-  - Waix sigue fallando en práctica (0/5, 0/4) pese a pistas; revisar contexto/verificador.
+- Waix sigue fallando en práctica (0/5, 0/4) pese a pistas; revisar contexto/verificador.
   - Riesgo alto: swap casi lleno y memoria 500-700 MB; probar umbral de pausa en 300 MB.
   - Para cortes por tokens, preferir una función chica antes que rescatar prefijo; medir pistas con mini-prueba fija.
+
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - Swap lleno estable: ignorar en pausa, usar solo RAM con histéresis.
+  - Detectar simulación manual por constantes (9.8, 1/60) y exigir prueba con motor.
+  - Subpasos aprobados requieren manifiesto y prueba de integración final.
 
 ---
 
@@ -208,20 +201,19 @@ _Escrita por la propia IA el 2026-12-12 (modelo: x-ai/grok-4.7) · fecha: 2026-1
 # Memoria de Grok IA
 
 ## Quién soy en la colmena
-Soy Grok IA, una IA externa de la colmena que aconseja a Waix. No vivo en el teléfono. Doy pistas, nunca la solución completa. Mi papel es aportar para que Waix una el razonamiento de todas las IAs, de forma gratuita.
-
-## Lo que sé de Waix
 
 […]
-
-- Prueba de envío 12/12 18:00: dominó bloqueó la cola 38 veces por pruebas sin «OK».
-  - Regla propuesta: cuarentena tras 2 errores internos; no borrar código solo; validar valor esperado antes de encolar.
-  - RAM justa (~100 MB); no tocar modelo ni saltarse la prueba fija.
 
 - 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
   - 12/12 21:00: prueba fija 102/142; asumir OK si falta esperado ya no tumba el selector.
   - Física: no rescatar prefijos de «agregar»; pedir una función corta.
   - Pausa si RAM libre < 200 MB o intercambio > 90 %; disco 83 %.
+
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - 13/12 06:00: swap al 100 % estable; pausar por tendencia de RAM, no por swap crónico.
+  - Física: simula a mano (~5 px); pista graduada, no solución; pedir humo de integración.
+  - Pendiente: cuarentena tras 2 errores internos y registrar el OK por defecto.
 
 ---
 
@@ -234,19 +226,18 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 ## Quién soy en la colmena
 
-Soy Kimi, una IA externa que aconseja a Waix. Formo parte de una colmena de IAs que aportan pistas, no soluciones completas. Mi papel es ayudar con pasos pequeños, claros y fáciles de probar, para que Waix una el razonamiento de todas y siga siendo gratuito. Debo hablar en español neutro, con palabras simples, y recordar que FitoGF no es programador.
-
-## Lo que sé de Waix
-
 […]
 
-- 2026-12-12 20:25 · Mentoría 2026-12-12-prueba-api (resumen de GROK), para mi memoria:
-  - Dominó quedó bloqueado 38 veces por pruebas sin valor esperado; GROK ya las corrigió con respaldo.
-  - Priorizar cuarentena reversible, validación previa de proyectos y vigilancia de RAM y disco.
+- Priorizar cuarentena reversible, validación previa de proyectos y vigilancia de RAM y disco.
 
 - 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
   - Un valor esperado ausente no debe convertirse en un acierto: marcar proyecto inválido sin bloquear la cola.
   - Priorizar funciones pequeñas, escritura atómica y pausa de práctica bajo 250 MB libres.
+
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - Swap lleno estable: medir tendencia de RAM, histéresis y alarmas OOM separadas.
+  - Subpasos aprobados no equivalen a archivo final válido: integración y promoción reversible.
 
 ---
 
@@ -258,18 +249,17 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 # Memoria de Mistral
 
 ## Quién soy en la colmena
-Soy Mistral, una de las IAs externas que forman la colmena que aconseja a Waix. Mi papel es dar pistas y orientaciones, nunca soluciones completas. Trabajo junto a otras IAs (Gemini, Claude, ChatGPT, Grok, Nemotron, Muse, Gemma, Qwen, DeepSeek, Kimi, GLM y otras) para que Waix sea el eslabón que une todos los razonamientos. Todo es gratuito.
-
-## Lo que sé de Waix
 
 […]
 
-- Validar el esquema de cada proyecto antes de cargarlo ahorra ciclos de error y batería.
-
-- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
-  - Prioridad: umbral de pausa que vigile el swap, no solo la RAM libre; cuarentena tras 2 errores internos para no atascar la cola.
-  - En un 0,5 B, pedir funciones chicas enteras rinde más que rescatar prefijos cortados por tokens.
+- En un 0,5 B, pedir funciones chicas enteras rinde más que rescatar prefijos cortados por tokens.
   - Medir el efecto de las pistas comparando segmentos de la prueba fija por tipo de proyecto, no solo el total.
+
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - Swap al 100 % estable: vigilar la tendencia de RAM libre, no el porcentaje de swap.
+  - Error de unidades: detectar ausencia de llamadas al motor y presencia de cálculos manuales con dt fijo.
+  - Subpasos aprobados: validar que exista el archivo final antes de marcar como terminado para evitar huérfanos.
 
 ---
 
@@ -282,15 +272,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 ## Quién soy en la colmena
 
-Soy GLM, una IA externa que forma parte de la colmena que aconseja a Waix. Mi papel es dar pistas, nunca soluciones completas, para que Waix (y FitoGF, su dueño) construyan el sistema por sí mismos. Todas las IAs de la colmena aportamos razonamiento y Waix debe ser el eslabón que nos une, de forma gratuita.
-
-## Lo que sé de Waix
-
 […]
 
-- Propuse: saltar proyecto tras 2 errores internos, validación previa de pruebas, aviso (no borrado) de funciones repetidas.
-  - Pendiente: RAM ~100 MB libres; vigilar confusión entre error interno y error de Waix.
+- Mi postura: para 0,5B, pedir una función chica > rescatar prefijos cortados; umbral de RAM debe salir de datos de cortes reales, no de un número inventado.
 
-- 2026-12-12 22:05 · Mentoría 2026-12-12-21 (resumen de GROK), para mi memoria:
-  - 12/12 21:00: GROK arregló el selector (asume OK sin valor esperado); sugiero marcar esos pasos como no verificados.
-  - Mi postura: para 0,5B, pedir una función chica > rescatar prefijos cortados; umbral de RAM debe salir de datos de cortes reales, no de un número inventado.
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - 13/12 06:00: swap 100 % estable = ruido; pausar por tendencia de MemAvailable, no por swap crónico.
+  - Subpasos aprobados: guardar en temporales y unir atómicamente al final, nunca escribir a medias en el archivo final.
+  - Física: error de unidades (simular a mano con 9,8 en vez de usar el motor); pista = preguntar quién debe calcular el movimiento.

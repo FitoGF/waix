@@ -38,3 +38,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Física: 28/30 truncados en "agregar"; preferir una función chica + escritura atómica validada, no rescate de prefijo.
   - Pausa propuesta: RAM < 250 MB o swap > 90 % (2 muestras), reanudar > 450 MB; freno de disco < 10 % / 1,5 GB. Prueba fija 102/142 ya no discrimina.
 
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - 13/12: swap 100 % estable es normal en Android; pausar por tendencia de RAM + tasa de swap-in/out, no por porcentaje.
+  - Patrón general a enseñar: "reimplementó en vez de delegar" → exigir evidencia observable de uso del motor (contador de llamadas), no solo el número.
+  - Subpasos aprobados ≠ proyecto hecho: falta paso de ensamblado con prueba end-to-end; riesgo de verdes falsos y temporales en disco 83 %.

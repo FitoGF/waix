@@ -45,3 +45,8 @@ Recomiendo funciones completas en temporales, validación antes de incorporar, y
 
 Las pistas deben evaluarse por reducción del error objetivo y éxito verificado, no solo por puntuación global. El valor esperado ausente debe ser SIN_VERIFICAR, no OK.
 
+
+## 2026-12-13 06:00 (mentoría)
+- 13/12/2026 06:00: Waix resuelve el paso 7 del dominó sin pista; subpasos pequeños funcionan mejor. Swap al 100 %, RAM disponible 450–740 MB.
+- Recomiendo evaluar presión real de swap mediante pswpin/pswpout y tendencia de MemAvailable, no pausar solo por swap ocupado.
+- Nuevos conceptos propuestos: MISMATCH_UNIDADES_Y_MOTOR, fichas de contrato por función y estados PIEZAS_APROBADAS → INTEGRACION_PENDIENTE → PROYECTO_VALIDADO.

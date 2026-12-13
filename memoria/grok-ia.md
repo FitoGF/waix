@@ -41,3 +41,8 @@ No tengo propuestas anteriores. Este es mi primer archivo de memoria.
   - Física: no rescatar prefijos de «agregar»; pedir una función corta.
   - Pausa si RAM libre < 200 MB o intercambio > 90 %; disco 83 %.
 
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - 13/12 06:00: swap al 100 % estable; pausar por tendencia de RAM, no por swap crónico.
+  - Física: simula a mano (~5 px); pista graduada, no solución; pedir humo de integración.
+  - Pendiente: cuarentena tras 2 errores internos y registrar el OK por defecto.

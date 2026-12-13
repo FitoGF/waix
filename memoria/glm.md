@@ -55,3 +55,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 12/12 21:00: GROK arregló el selector (asume OK sin valor esperado); sugiero marcar esos pasos como no verificados.
   - Mi postura: para 0,5B, pedir una función chica > rescatar prefijos cortados; umbral de RAM debe salir de datos de cortes reales, no de un número inventado.
 
+
+- 2026-12-13 05:54 · Mentoría 2026-12-13-06 (resumen de GROK), para mi memoria:
+  - 13/12 06:00: swap 100 % estable = ruido; pausar por tendencia de MemAvailable, no por swap crónico.
+  - Subpasos aprobados: guardar en temporales y unir atómicamente al final, nunca escribir a medias en el archivo final.
+  - Física: error de unidades (simular a mano con 9,8 en vez de usar el motor); pista = preguntar quién debe calcular el movimiento.
