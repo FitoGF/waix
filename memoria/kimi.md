@@ -81,3 +81,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-14 00:23 · Mentoría 2026-12-13-23 (resumen de GROK), para mi memoria:
   - Margen inicial para modelos pensantes + reintento único; auditar votos vacíos y costo.
   - Identidad: ficha canónica y registro de prompts; «error ≠ salida»: pista sin literales y medición en proyectos nuevos.
+
+- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
+  - «Hecha» solo tras validación; el fallo no debe impedir restaurar.
+  - Detectar inflado por tamaño relativo y duplicados; confirmar reactivación con avance real.

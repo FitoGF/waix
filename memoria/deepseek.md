@@ -89,3 +89,8 @@ No tengo propuestas anteriores registradas.
   - Votaciones: reintento 4000 tokens solo en fallo; no margen fijo.
   - Correctores: ocultar literales de error para transferir «error ≠ salida».
   - Identidad: respuesta canónica en contexto/memoria, no reentrenar.
+
+- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
+  - Bug de archivo inflado por funciones marcadas sin validación; arreglo reversible con respaldo.
+  - Regla propuesta: marcar función como hecha solo si la prueba del paso la valida.
+  - Tope de tamaño y detector de duplicadas pendientes; pista para recordatorios: empezar por listar eventos y usar reloj del sistema.

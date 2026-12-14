@@ -71,3 +71,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Presupuesto fijo de tokens de razonamiento por modelo (nada de reintentar).
   - Detector AST de “FALLA/FALLO” en salidas de código → pista automática “error ≠ salida”.
   - Hecho de identidad en *system prompt* fijo; histéresis RAM y *checkpoint* pre-*rebuild* son urgentes.
+
+- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
+  - Modo «una función por intento»: marcar «hecha» solo si el test del paso la aprueba.
+  - Detección de archivo inflado: tope de tamaño (3× aprobado) + detector AST de imports/funciones duplicadas.
+  - Recordatorios locales: primer paso = diseñar esquema + smoke test de persistencia.

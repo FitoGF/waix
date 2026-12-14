@@ -97,3 +97,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 13/12 23:59: bug de Mistral (razonamiento sin respuesta) arreglado con reintento de 4000 tokens; prefiero margen fijo desde el inicio para modelos pensantes.
   - Pista para «error ≠ salida»: corrector devuelve pregunta guía, nunca el texto FALLA.
   - Identidad inestable: autoconsulta de rol antes de responder, sin reentrenar.
+
+- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
+  - 14/12 09:00: bug paso 7 era archivo inflado (8 KB vs 1.5 KB) que desbordaba contexto de 2048 tokens; función marcada «hecha» sin pasar prueba bloqueó restauración.
+  - Regla propuesta: marcar «hecha» solo con prueba válida; alarma por tamaño relativo (>2x aprobado) + detector de duplicados.
+  - Recordatorios locales: partir de hora+texto en archivo; el disparador es el paso difícil.

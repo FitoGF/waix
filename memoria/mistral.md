@@ -81,3 +81,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Margen fijo vs reintento en votaciones: medir costo real en 20 casos antes de decidir; no asumir que uno gana siempre.
   - «Error ≠ salida» se arregla con contrato de tipos («¿qué espera el llamador?»), no ocultando la palabra FALLA.
   - Identidad estable: anclar en quién ejecuta el código de aprobación en el proyecto, no en nombres externos.
+
+- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
+  - Contrato «hecha = probada»: validar con el test del paso antes de marcar, para que un falso positivo no bloquee la restauración automática.
+  - Detector doble de archivo inflado: tamaño >150 % del último aprobado + AST de nombres de función duplicados.
+  - Recordatorios offline: pista guía «¿qué del sistema programa eventos sin red?», nunca dar la API directamente.

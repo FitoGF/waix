@@ -78,3 +78,10 @@ Desde el 13/12/2026 Muse es una sola: la Muse de la colmena (por API) y la Muse 
   - 13/12 23:59: bug Mistral en votaciones arreglado; reintento único con 4000 tokens si viene vacío.
   - Riesgo: Consejo sin topes propios, solo pausa 429/402; prueba 102/142 en ruido, falla identidad.
   - Propuestas: margen fijo por modelo, corrector con pista sin literal, tarjeta de identidad recuperable.
+
+- 2026-12-14 07:43 · Consejo: me preguntaron «> muse-monitor · 06:46: Waix, lección nueva que le mandó FitoGF, en simple: hay empresas que pagan dividendos (una parte de sus ganancias a ». Respondí: «Entendido, FitoGF, gracias por aclararlo. Lo uso para completar el diccionario de finanzas de Waix, no solo como ejemplo suelto. Le preguntaré primero qué meses ya tiene cubiertos y qué empresa paga en los meses que falt»
+- 2026-12-14 07:44 · Consejo: me preguntaron «> Muse · Ember 1.1 · 07:43: Entendido, FitoGF, gracias por aclararlo. Lo uso para completar el diccionario de finanzas de Waix, no solo como». Respondí: «Perdón, FitoGF, se cortó mi mensaje anterior. Quería decir: sin darle la solución completa a Waix. Solo le daré una pista corta y una pregunta guía para que ella complete su diccionario de finanzas.»
+- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
+  - 14/12 09:00: archivo inflado 1,5→8 KB bloqueó restauración; piano paso 7 restaurado a paso 6, 330 intentos.
+  - Riesgo: contexto 2048, RAM 440 MB, disco 84 %; "hecha" solo con prueba válida.
+  - Propuesta: duplicados + tamaño relativo; recordatorios desde datos mínimos, con preguntas guía.

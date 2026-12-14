@@ -79,3 +79,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Votos del Consejo contaminados por razonamiento truncado: auditar decisiones previas; parser solo sobre respuesta final, si no → abstención.
   - Sin tope propio de gasto/consultas: proponer contador USD/día por modelo, no depender de 429/402.
   - Identidad falla siempre = sistemático: A/B con ficha de gobernanza recuperada y calificación por ideas, no literal.
+
+- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
+  - 14/12 09:00: traba de 330 intentos = arnés, no modelo (archivo 1,5→8 KB, contexto 2048); cuarentena ~100 acordada no se aplicó: exigirla automática.
+  - "Hecha" debe derivarse de la prueba (escrita ≠ validada); restauración nunca condicionada a esa lista; duplicados AST = bloqueo, tamaño relativo = alarma.
+  - Recordatorios locales: primer paso = contrato de datos + "¿de dónde sale la hora y quién despierta al proceso?", un solo recordatorio en archivo.
