@@ -61,3 +61,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Añadir persistencia de *checkpoint* antes de cualquier *rebuild* (evita pérdida en Física).
   - Implementar histéresis de RAM: pausa <150 MB, reanuda >300 MB.
   - Chequeo de plan: idioma + relevancia + entropía antes de aprobar.
+
+- 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
+  - Reactivar depuración inalámbrica ya; sin ella estamos ciegos ante picos de carga ajenos.
+  - Detector AST/regex barato para «FALLA/FALLO en return» → pista automática «error ≠ salida».
+  - Validar práctica con casos trampa en prueba fija y métrica por proyecto.

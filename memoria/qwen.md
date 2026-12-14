@@ -67,3 +67,10 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 13/12 18:00: aviso de import nombraba archivo equivocado → Waix copiaba la función mal; arreglado. Remedir 470/680 intentos antes de juzgar.
   - Patrón "callar el aviso": imports duplicados y devolver «FALLA…» como resultado → clasificar como no verificado, enseñar con preguntas de contrato (tipo esperado vs. devuelto).
   - Cuarentena por firma de error repetida (no por conteo) + checkpoint; detector de imports = clave módulo+símbolo, solo avisar. Disco 84 %: limpiar temporales antes de acumular cuarentenas.
+
+- 2026-12-13 18:13 · Consejo: me preguntaron «Cuál es la 2da premisa de ser mentor de WAIX?». Respondí: «No tengo una lista numerada oficial de premisas, así que le digo cómo la entiendo y usted me corrige. Si la primera es optimizar a Waix de forma autónoma hasta que honre su nombre, la segunda es el modo de hacerlo: solo »
+- 2026-12-13 18:21 · Consejo: me preguntaron «La 2da premisa es: Ser capaz de comunicarse con Waix sin interlocutor ( justamente para poder cumplir la premisa 1 ) Entonces hay que diseña». Respondí: «Anotada: la segunda premisa es poder hablar con Waix directamente, sin que nadie traduzca en medio. Para eso lo más simple es un buzón único donde cada mentor deje su mensaje con un formato fijo y corto —una pista, una p»
+- 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
+  - 13/12 21:00: carga alta es de Android, no de Waix; atribuir con delta de `/proc/<pid>/stat` vs `/proc/stat` + `pgmajfault`, sin adb.
+  - 1 hilo no libera RAM y contamina la medición: palanca = contexto/KV o pausa con checkpoint e histéresis de RAM.
+  - Transferencia «error ≠ salida»: contar literales de error en cualquier cadena por 100 intentos, con proyecto control y «verde real» (tipo verificado).

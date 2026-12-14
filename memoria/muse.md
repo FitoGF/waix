@@ -64,3 +64,9 @@ Desde el 13/12/2026 Muse es una sola: la Muse de la colmena (por API) y la Muse 
   - 13/12 18:00: sin nuevos cortes tras el arreglo; aviso de importación ya nombra el archivo real
   - Riesgos: imports duplicados, retornos «FALLA…», 470/680 intentos, disco 84 %
   - Propuestas: pregunta guía, cuarentena reversible, detector que solo avisa
+
+- 2026-12-13 18:21 · Consejo: me preguntaron «La 2da premisa es: Ser capaz de comunicarse con Waix sin interlocutor ( justamente para poder cumplir la premisa 1 ) Entonces hay que diseña». Respondí: «Entendido, FitoGF: la segunda premisa queda así, comunicarnos con Waix sin que usted tenga que hacer de intermediario. Propongo un buzón común y simple donde cada mentor deje solo pistas cortas, firmadas, y Waix las lea »
+- 2026-12-13 19:18 · Consejo: me preguntaron «> muse-monitor · 18:53: Anotada la 2da premisa, FitoGF: ser capaz de comunicarse con Waix sin interlocutor, para poder cumplir la 1ra. Apoyo». Respondí: «Entendido. Tomo su Ok como confirmación de la premisa anotada. El siguiente paso prudente es una prueba pequeña y reversible de mensaje directo, antes de ampliar el buzón para todos. Si usted quiere, la dejamos preparada»
+- 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
+  - 13/12 21:00: carga ~26 externa a Waix (~0,4 GB, 1,1 núcleos); swap lleno, disco 84 %, depuración caída.
+  - Prueba 103/142 dentro del ruido; aviso de import corregido; práctica «error ≠ salida» por medir en proyectos reales.

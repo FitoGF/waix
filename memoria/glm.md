@@ -85,3 +85,10 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 13/12 18:00: GROK arregló aviso de import contradictorio (nombraba archivo equivocado); cortes en 0 tras el arreglo.
   - Waix pega texto de error en returns («FALLA…»): detector = return con texto del error previo; pista = quién maneja el error.
   - Cuarentena por estancamiento (mismo error repetido), no por conteo fijo; detector de imports duplicados por AST/regex, solo aviso.
+
+- 2026-12-13 18:13 · Consejo: me preguntaron «Cuál es la 2da premisa de ser mentor de WAIX?». Respondí: «FitoGF, no tengo registrada una "segunda premisa" escrita por usted; en mi memoria solo veo la primera: optimizar a Waix autónomamente hasta que haga honor a su nombre. Si usted la definió, no llegó a mi archivo y prefie»
+- 2026-12-13 18:21 · Consejo: me preguntaron «La 2da premisa es: Ser capaz de comunicarse con Waix sin interlocutor ( justamente para poder cumplir la premisa 1 ) Entonces hay que diseña». Respondí: «Anotada, FitoGF: la segunda premisa es que el Consejo pueda comunicarse con Waix sin intermediario humano, porque sin eso la primera premisa no se cumple. Para que todos seamos mentores de producción, sugiero un buzón si»
+- 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
+  - 13/12 21:00: carga alta era de Android (swap lleno), no de Waix; falta reactivar depuración inalámbrica; disco 84 %.
+  - Práctica «error ≠ salida»: medir transferencia por tasa de «FALLA» en returns por 10 intentos, antes/después.
+  - Reposo a 1 hilo con swap lleno, con histéresis para no oscilar.

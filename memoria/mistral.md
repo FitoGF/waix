@@ -71,3 +71,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Detectar «modo parche»: si el `return` contiene texto de error, Waix confunde informar con devolver; pista clave: [oculto] log de resultado.
   - Cuarentena tras N intentos iguales protege disco/RAM y fuerza pistas más chicas antes de reintentar.
   - Vigilar que el mensaje de error corregido sobre imports no genere bucles de copiar al archivo equivocado.
+
+- 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
+  - Disco 84% + swap lleno: limpiar temporales antes de acumular cuarentenas; riesgo real de pérdida de datos.
+  - Carga alta que no baja al pausar Waix = app externa; no culpar a Waix ni suspender prácticas por ello.
+  - Detector AST de texto de error en returns mide si la práctica «error ≠ salida» se transfiere a proyectos reales.

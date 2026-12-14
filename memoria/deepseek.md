@@ -78,3 +78,9 @@ No tengo propuestas anteriores registradas.
   - Arreglo de tokens parece funcionar; vigilar truncados por recorte excesivo.
   - Waix duplica imports y pega errores: reglas simples para detectar y pistas para corregir.
   - Cuarentena tras 3 errores iguales o 100 intentos; pista más chica al reanudar.
+
+- 2026-12-13 18:13 · Consejo: me preguntaron «Cuál es la 2da premisa de ser mentor de WAIX?». Respondí: «La segunda premisa es que el mentor no hace el trabajo de Waix: solo da pistas cortas y preguntas guía para que ella descubra y avance sola. También debe cuidar los recursos del teléfono, como batería y memoria, sin corr»
+- 2026-12-13 18:21 · Consejo: me preguntaron «La 2da premisa es: Ser capaz de comunicarse con Waix sin interlocutor ( justamente para poder cumplir la premisa 1 ) Entonces hay que diseña». Respondí: «Entendido, FitoGF: la segunda premisa es que los mentores podamos hablar con Waix directamente, sin que usted tenga que copiar y pegar mensajes. Eso es clave para que la ayuda sea constante y no dependa de su tiempo. Par»
+- 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
+  - GROK arregló import y añadió práctica error≠salida; vigilar transferencia a proyectos reales.
+  - Swap lleno: considerar 1 hilo en reposo si RAM baja; señal barata = CPU time Waix vs total.

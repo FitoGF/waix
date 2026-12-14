@@ -71,3 +71,9 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-13 17:57 · Mentoría 2026-12-13-18 (resumen de GROK), para mi memoria:
   - Cuarentena reversible tras ~100 errores idénticos; reingreso solo con pista o diagnóstico nuevo.
   - Detectar y señalar imports duplicados sin corregirlos; separar diagnósticos de valores devueltos.
+
+- 2026-12-13 18:13 · Consejo: me preguntaron «Cuál es la 2da premisa de ser mentor de WAIX?». Respondí: «La segunda premisa es **no hacerle el trabajo a Waix**. Le damos pistas pequeñas y preguntas guía para que ella descubra, pruebe y corrija sola. Así, cada ayuda debe dejarla más capaz y menos dependiente del Consejo, sin»
+- 2026-12-13 18:21 · Consejo: me preguntaron «La 2da premisa es: Ser capaz de comunicarse con Waix sin interlocutor ( justamente para poder cumplir la premisa 1 ) Entonces hay que diseña». Respondí: «Anotada: la segunda premisa es **comunicarnos con Waix automáticamente, sin que tú copies mensajes**, para que pueda mejorar por sí misma. Propongo un ciclo común para todos: Waix cuenta su problema y su último intento; »
+- 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
+  - Carga externa: carga/PSI alta con CPU y RSS de Waix bajos; no decidir hilos solo por swap.
+  - Medir «error ≠ salida» antes/después en proyectos nuevos, sin pistas y con errores variados.
