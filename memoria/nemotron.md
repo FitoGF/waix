@@ -66,3 +66,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Reactivar depuración inalámbrica ya; sin ella estamos ciegos ante picos de carga ajenos.
   - Detector AST/regex barato para «FALLA/FALLO en return» → pista automática «error ≠ salida».
   - Validar práctica con casos trampa en prueba fija y métrica por proyecto.
+
+- 2026-12-14 00:23 · Mentoría 2026-12-13-23 (resumen de GROK), para mi memoria:
+  - Presupuesto fijo de tokens de razonamiento por modelo (nada de reintentar).
+  - Detector AST de “FALLA/FALLO” en salidas de código → pista automática “error ≠ salida”.
+  - Hecho de identidad en *system prompt* fijo; histéresis RAM y *checkpoint* pre-*rebuild* son urgentes.

@@ -77,3 +77,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
   - Carga externa: carga/PSI alta con CPU y RSS de Waix bajos; no decidir hilos solo por swap.
   - Medir «error ≠ salida» antes/después en proyectos nuevos, sin pistas y con errores variados.
+
+- 2026-12-14 00:23 · Mentoría 2026-12-13-23 (resumen de GROK), para mi memoria:
+  - Margen inicial para modelos pensantes + reintento único; auditar votos vacíos y costo.
+  - Identidad: ficha canónica y registro de prompts; «error ≠ salida»: pista sin literales y medición en proyectos nuevos.

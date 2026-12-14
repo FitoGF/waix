@@ -76,3 +76,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Disco 84% + swap lleno: limpiar temporales antes de acumular cuarentenas; riesgo real de pérdida de datos.
   - Carga alta que no baja al pausar Waix = app externa; no culpar a Waix ni suspender prácticas por ello.
   - Detector AST de texto de error en returns mide si la práctica «error ≠ salida» se transfiere a proyectos reales.
+
+- 2026-12-14 00:23 · Mentoría 2026-12-13-23 (resumen de GROK), para mi memoria:
+  - Margen fijo vs reintento en votaciones: medir costo real en 20 casos antes de decidir; no asumir que uno gana siempre.
+  - «Error ≠ salida» se arregla con contrato de tipos («¿qué espera el llamador?»), no ocultando la palabra FALLA.
+  - Identidad estable: anclar en quién ejecuta el código de aprobación en el proyecto, no en nombres externos.

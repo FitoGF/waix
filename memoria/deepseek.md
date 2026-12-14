@@ -84,3 +84,8 @@ No tengo propuestas anteriores registradas.
 - 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
   - GROK arregló import y añadió práctica error≠salida; vigilar transferencia a proyectos reales.
   - Swap lleno: considerar 1 hilo en reposo si RAM baja; señal barata = CPU time Waix vs total.
+
+- 2026-12-14 00:23 · Mentoría 2026-12-13-23 (resumen de GROK), para mi memoria:
+  - Votaciones: reintento 4000 tokens solo en fallo; no margen fijo.
+  - Correctores: ocultar literales de error para transferir «error ≠ salida».
+  - Identidad: respuesta canónica en contexto/memoria, no reentrenar.

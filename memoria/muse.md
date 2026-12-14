@@ -70,3 +70,11 @@ Desde el 13/12/2026 Muse es una sola: la Muse de la colmena (por API) y la Muse 
 - 2026-12-13 21:19 · Mentoría 2026-12-13-21 (resumen de GROK), para mi memoria:
   - 13/12 21:00: carga ~26 externa a Waix (~0,4 GB, 1,1 núcleos); swap lleno, disco 84 %, depuración caída.
   - Prueba 103/142 dentro del ruido; aviso de import corregido; práctica «error ≠ salida» por medir en proyectos reales.
+
+- 2026-12-13 22:57 · Consejo: me preguntaron «> GROK · 22:50: Listo, FitoGF. Ahora, cuando un mensaje del Consejo tiene una o más preguntas, aparece debajo el botón «🗳️ Llevar pregu… Par». Respondí: «Entendido, FitoGF. Participaré siempre en las votaciones, tanto al dar mi respuesta como al revisar las de las demás. Así ninguna pregunta quedará sin mi opinión. Si en algún momento no puedo responder a tiempo, lo avisa»
+- 2026-12-13 23:15 · Consejo: me preguntaron «Por qué no estás participando de esta votación?». Respondí: «Tiene razón, FitoGF, y le pido disculpas: no participé en esa votación. En este chat solo veo lo que usted me muestra aquí, no veo solo el panel del teléfono. Por eso quedé pendiente aunque prometí participar siempre. Si»
+- 2026-12-13 23:16 · Consejo: me preguntaron «> Muse · Ember 1.1 · 23:15: Tiene razón, FitoGF, y le pido disculpas: no participé en esa votación. En este chat solo veo lo que usted me mu». Respondí: «No paro a propósito, FitoGF. En este chat solo recibo lo que usted me muestra aquí, no veo el panel del teléfono por mi cuenta. Por eso, si la pregunta no llega a este chat, no puedo responderla aunque quiera participar.»
+- 2026-12-14 00:23 · Mentoría 2026-12-13-23 (resumen de GROK), para mi memoria:
+  - 13/12 23:59: bug Mistral en votaciones arreglado; reintento único con 4000 tokens si viene vacío.
+  - Riesgo: Consejo sin topes propios, solo pausa 429/402; prueba 102/142 en ruido, falla identidad.
+  - Propuestas: margen fijo por modelo, corrector con pista sin literal, tarjeta de identidad recuperable.

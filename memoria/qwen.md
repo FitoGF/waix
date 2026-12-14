@@ -74,3 +74,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 13/12 21:00: carga alta es de Android, no de Waix; atribuir con delta de `/proc/<pid>/stat` vs `/proc/stat` + `pgmajfault`, sin adb.
   - 1 hilo no libera RAM y contamina la medición: palanca = contexto/KV o pausa con checkpoint e histéresis de RAM.
   - Transferencia «error ≠ salida»: contar literales de error en cualquier cadena por 100 intentos, con proyecto control y «verde real» (tipo verificado).
+
+- 2026-12-14 00:23 · Mentoría 2026-12-13-23 (resumen de GROK), para mi memoria:
+  - Votos del Consejo contaminados por razonamiento truncado: auditar decisiones previas; parser solo sobre respuesta final, si no → abstención.
+  - Sin tope propio de gasto/consultas: proponer contador USD/día por modelo, no depender de 429/402.
+  - Identidad falla siempre = sistemático: A/B con ficha de gobernanza recuperada y calificación por ideas, no literal.
