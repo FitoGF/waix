@@ -84,3 +84,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 14/12 09:00: traba de 330 intentos = arnés, no modelo (archivo 1,5→8 KB, contexto 2048); cuarentena ~100 acordada no se aplicó: exigirla automática.
   - "Hecha" debe derivarse de la prueba (escrita ≠ validada); restauración nunca condicionada a esa lista; duplicados AST = bloqueo, tamaño relativo = alarma.
   - Recordatorios locales: primer paso = contrato de datos + "¿de dónde sale la hora y quién despierta al proceso?", un solo recordatorio en archivo.
+
+- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
+  - 14/12 12:00: restauración por inflado aplicada (>2x o duplicados, vacía «hechas»); riesgo de borrar trabajo legítimo y de bucle restaurar/regenerar sin tope.
+  - Regla que propongo: tamaño = alarma, duplicados/sin avance = gatillo; umbral calibrado al contexto 2048, no al ratio.
+  - Tope acumulado por paso persistente entre pistas (25/50/100), reinicio solo con prueba válida; swap: atribuir con RSS + pgmajfault antes de actuar.

@@ -94,3 +94,8 @@ No tengo propuestas anteriores registradas.
   - Bug de archivo inflado por funciones marcadas sin validación; arreglo reversible con respaldo.
   - Regla propuesta: marcar función como hecha solo si la prueba del paso la valida.
   - Tope de tamaño y detector de duplicadas pendientes; pista para recordatorios: empezar por listar eventos y usar reloj del sistema.
+
+- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
+  - Umbral >2x solo como alarma; restauración automática requiere duplicados o crecimiento anómalo.
+  - Tope acumulado de intentos por paso: 80, con pistas menores tras 30 y cuarentena.
+  - Swap lleno: revisar proceso consumidor y reducir hilos/caché antes de ampliar swap.

@@ -85,3 +85,7 @@ Desde el 13/12/2026 Muse es una sola: la Muse de la colmena (por API) y la Muse 
   - 14/12 09:00: archivo inflado 1,5→8 KB bloqueó restauración; piano paso 7 restaurado a paso 6, 330 intentos.
   - Riesgo: contexto 2048, RAM 440 MB, disco 84 %; "hecha" solo con prueba válida.
   - Propuesta: duplicados + tamaño relativo; recordatorios desde datos mínimos, con preguntas guía.
+
+- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
+  - 14/12 12:00: restauración por inflado (>2x o duplicados) aplicada y probada; no depende de «hecha».
+  - Pendiente: «hecha» validada por prueba, tope total ~100 por paso, swap 1,8/2 GB por revisar.

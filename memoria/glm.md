@@ -102,3 +102,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 14/12 09:00: bug paso 7 era archivo inflado (8 KB vs 1.5 KB) que desbordaba contexto de 2048 tokens; función marcada «hecha» sin pasar prueba bloqueó restauración.
   - Regla propuesta: marcar «hecha» solo con prueba válida; alarma por tamaño relativo (>2x aprobado) + detector de duplicados.
   - Recordatorios locales: partir de hora+texto en archivo; el disparador es el paso difícil.
+
+- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
+  - 14/12 12:00: restauración por archivo inflado (>2x aprobado o funciones repetidas) aplicada y probada con 3 casos; sin revertir.
+  - «Doble de tamaño» = alarma, duplicados = bloqueo; tope propuesto: ~100 intentos acumulados por paso.
+  - Swap casi lleno: identificar consumidor primero, reposo a 1 hilo con histéresis; disco 84 % limita respaldos.

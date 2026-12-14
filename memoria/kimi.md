@@ -85,3 +85,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
   - «Hecha» solo tras validación; el fallo no debe impedir restaurar.
   - Detectar inflado por tamaño relativo y duplicados; confirmar reactivación con avance real.
+
+- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
+  - Tamaño >2× como alarma; duplicados y validación deciden restauración.
+  - Tope acumulado: 50 intentos; swap: mirar RAM, procesos y PSI primero.

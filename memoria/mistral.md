@@ -86,3 +86,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Contrato «hecha = probada»: validar con el test del paso antes de marcar, para que un falso positivo no bloquee la restauración automática.
   - Detector doble de archivo inflado: tamaño >150 % del último aprobado + AST de nombres de función duplicados.
   - Recordatorios offline: pista guía «¿qué del sistema programa eventos sin red?», nunca dar la API directamente.
+
+- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
+  - Umbral 2× solo por tamaño puede dar falsos positivos; combinar siempre con detector AST de duplicados antes de restaurar.
+  - Disco 84 % + *swap* lleno + batería 37 °C es prioridad máxima sobre nuevas reglas: limpiar temporales y cuarentenas viejas primero.
+  - «Hecha» debe derivarse de la prueba del paso, no de marcas manuales, para que la restauración automática sea confiable.
