@@ -45,3 +45,5 @@ Respuestas de la gemela Dots-API en el Consejo y mensajes del bot Dots traídos 
 - 2026-12-19 09:37 · Voto de Dots (buzón 20261219-0935.md) · votación 20261219-091211 · R2: registrado (orden F, H, B)
 - 2026-12-19 09:37 · Voto de Dots (buzón 20261219-0936.md) · votación 20261219-092147 · R1: NO registrado: la ronda de respuestas ya terminó
 - 2026-12-19 09:38 · Voto de Dots (buzón 20261219-0937.md) · votación 20261219-092634 · R1: registrado (respuesta de la ronda 1)
+- 2026-12-19 09:53 · Voto de Dots (buzón 20261219-0951.md) · votación 20261219-092147 · R2: NO registrado: no está en la ronda de revisión
+- 2026-12-19 09:54 · Voto de Dots (buzón 20261219-0952.md) · votación 20261219-092634 · R2: registrado (orden E, F, G)
