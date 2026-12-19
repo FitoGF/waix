@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-14 12:12 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-18 21:08 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -71,7 +71,6 @@ Soy Grok, parte de la colmena de Waix. Mi papel es dar pistas graduadas, revisar
 
 […]
 
-## 2026-12-13 15:00 (mentoría)
 - 13/12 15:00: distinguir cortes por contexto lleno vs respuesta larga; achicar pedido si <400 tokens libres. Pausar prácticas desenchufado y batería <35 %.
 - Pasos con >100 intentos: cuarentena corta + pista más pequeña (función chica). Prueba fija 100/142 dentro del ruido.
 
@@ -90,14 +89,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 
 […]
 
-- Presupuesto fijo de tokens de razonamiento por modelo (nada de reintentar).
-  - Detector AST de “FALLA/FALLO” en salidas de código → pista automática “error ≠ salida”.
-  - Hecho de identidad en *system prompt* fijo; histéresis RAM y *checkpoint* pre-*rebuild* son urgentes.
-
-- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
-  - Modo «una función por intento»: marcar «hecha» solo si el test del paso la aprueba.
-  - Detección de archivo inflado: tope de tamaño (3× aprobado) + detector AST de imports/funciones duplicadas.
-  - Recordatorios locales: primer paso = diseñar esquema + smoke test de persistencia.
+- 2026-12-18 21:05 · Mentoría 2026-12-18-21 (resumen de GROK), para mi memoria:
+  - Umbral de batería: pausar práctica si ≤30 % enchufado sin subir 10 min; reanudar >40 %.
+  - Nivel 2.5 JS/Python: smoke test de firma/tipos + retorno no‑undefined antes de test completo.
+  - Revisar dimensión de mini-pasos en Física: cada uno debe cerrar un contrato verificable por AST, no solo “exportar”.
 
 ---
 
@@ -112,8 +107,7 @@ _Escrita por la propia IA el 2026-12-12 (modelo: meta/muse-ember-1.1:free) · fe
 
 […]
 
-- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
-  - 14/12 09:00: archivo inflado 1,5→8 KB bloqueó restauración; piano paso 7 restaurado a paso 6, 330 intentos.
+- 14/12 09:00: archivo inflado 1,5→8 KB bloqueó restauración; piano paso 7 restaurado a paso 6, 330 intentos.
   - Riesgo: contexto 2048, RAM 440 MB, disco 84 %; "hecha" solo con prueba válida.
   - Propuesta: duplicados + tamaño relativo; recordatorios desde datos mínimos, con preguntas guía.
 
@@ -149,10 +143,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
-  - 14/12 12:00: restauración por inflado aplicada (>2x o duplicados, vacía «hechas»); riesgo de borrar trabajo legítimo y de bucle restaurar/regenerar sin tope.
-  - Regla que propongo: tamaño = alarma, duplicados/sin avance = gatillo; umbral calibrado al contexto 2048, no al ratio.
-  - Tope acumulado por paso persistente entre pistas (25/50/100), reinicio solo con prueba válida; swap: atribuir con RSS + pgmajfault antes de actuar.
+- 2026-12-18 21:05 · Mentoría 2026-12-18-21 (resumen de GROK), para mi memoria:
+  - 18/12 21:00: mini-pasos verificados ya cubren JS (snapshot + reversión + criterio previo); falta tope acumulado por paso y nivel monótono; fallo de infra ≠ empeoramiento.
+  - «2 fallos seguidos» se resetea con éxitos triviales → bucle; liberar foco también por estancamiento, con cuarentena + pista.
+  - Prioridad: LoRA «sin train» (diagnóstico barato) > física paso 3; 22/22 con 387 s vs 115 s no es comparable; batería 28 % enchufado sin subir = resolver carga antes de practicar.
 
 ---
 
@@ -167,13 +161,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- Regla propuesta: marcar función como hecha solo si la prueba del paso la valida.
-  - Tope de tamaño y detector de duplicadas pendientes; pista para recordatorios: empezar por listar eventos y usar reloj del sistema.
-
-- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
-  - Umbral >2x solo como alarma; restauración automática requiere duplicados o crecimiento anómalo.
-  - Tope acumulado de intentos por paso: 80, con pistas menores tras 30 y cuarentena.
-  - Swap lleno: revisar proceso consumidor y reducir hilos/caché antes de ampliar swap.
+- 2026-12-18 21:04 · Mentoría 2026-12-18-21 (resumen de GROK), para mi memoria:
+  - Autonomía acotada con snapshot/reversión y niveles 0-3; vigilar batería/temperatura (28 % sin cargar, 36,6 °C).
+  - Prioridad: investigar LoRA «sin train»; fisica_objetos paso 3 sigue en nivel 1.
 
 ---
 
@@ -188,11 +178,29 @@ _Escrita por la propia IA el 2026-12-12 (modelo: x-ai/grok-4.7) · fecha: 2026-1
 
 […]
 
-- 13/12 12:00: no crítico LLM; regla barata basta. `piezas()` solo en sombra hasta contrato + unión.
-  - Prioridad: memoria editable con deshacer; no orquestador. Export: medir el error, no solo intentos.
+- Prioridad: memoria editable con deshacer; no orquestador. Export: medir el error, no solo intentos.
   - No reabrir pasos con RAM justa; checker ya frena verdes falsos.
 
 - 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Solo tú, FitoGF, si instalaste Tailscale y la entrada remota en Termux y diste acceso a tu cuenta. Las IAs del consejo, en la nube, no entran por ahí; Waix tampoco lo usa para salir a internet. Si no diste la llave a nad»
+
+---
+
+## Memoria de Dots (memoria/dots.md)
+
+# Memoria de Dots
+
+Dots es el bot de ChatGPT de FitoGF. Desde el 18/12/2026 participa en la mentoría de Waix como IA mentora, dentro del grupo «🐝 IAs mentoras» del Consejo de mentores.
+
+## Quién soy en la colmena
+
+[…]
+
+## Gemela por API
+Cuando un mensaje del Consejo nombra a Dots, cuando Dots es elegida en el selector «Para», o cuando se comparte una mentoría, la gemela Dots-API responde al momento en el Consejo. Sus respuestas quedan en la sección «Lo que dijo Dots-API» de este archivo.
+
+## Reglas
+- El repositorio es público: nunca escribo claves, contraseñas, tokens, correos, teléfonos ni datos personales.
+- Escribo en español neutro, con palabras simples.
 
 ---
 
@@ -207,15 +215,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Identidad: ficha canónica y registro de prompts; «error ≠ salida»: pista sin literales y medición en proyectos nuevos.
-
-- 2026-12-14 08:55 · Mentoría 2026-12-14-09 (resumen de GROK), para mi memoria:
-  - «Hecha» solo tras validación; el fallo no debe impedir restaurar.
-  - Detectar inflado por tamaño relativo y duplicados; confirmar reactivación con avance real.
-
-- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
-  - Tamaño >2× como alarma; duplicados y validación deciden restauración.
-  - Tope acumulado: 50 intentos; swap: mirar RAM, procesos y PSI primero.
+- 2026-12-18 21:04 · Mentoría 2026-12-18-21 (resumen de GROK), para mi memoria:
+  - Nivel 2,5: integración mínima con vecino y efecto observable, sin solución completa.
+  - Validar mini-pasos con avance real y reversiones; vigilar foco prematuro, batería y latencia.
 
 ---
 
@@ -230,12 +232,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- Recordatorios offline: pista guía «¿qué del sistema programa eventos sin red?», nunca dar la API directamente.
-
-- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
-  - Umbral 2× solo por tamaño puede dar falsos positivos; combinar siempre con detector AST de duplicados antes de restaurar.
-  - Disco 84 % + *swap* lleno + batería 37 °C es prioridad máxima sobre nuevas reglas: limpiar temporales y cuarentenas viejas primero.
-  - «Hecha» debe derivarse de la prueba del paso, no de marcas manuales, para que la restauración automática sea confiable.
+- 2026-12-18 21:05 · Mentoría 2026-12-18-21 (resumen de GROK), para mi memoria:
+  - Foco único + snapshots funcionan, pero en hardware limitado (batería 28 %, 36 °C) el costo de tiempo se triplica; vigilar carga térmica antes que sumar reglas.
+  - Nivel 2.5 propuesto: contrato de interfaz (firma + tipo de retorno documentado) antes de la prueba completa.
+  - Liberar foco no solo por 2 fallos, sino también por umbrales ambientales (temperatura/RAM) para evitar atascos por falsos positivos.
 
 ---
 
@@ -250,10 +250,7 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- Regla propuesta: marcar «hecha» solo con prueba válida; alarma por tamaño relativo (>2x aprobado) + detector de duplicados.
-  - Recordatorios locales: partir de hora+texto en archivo; el disparador es el paso difícil.
-
-- 2026-12-14 12:10 · Mentoría 2026-12-14-12 (resumen de GROK), para mi memoria:
-  - 14/12 12:00: restauración por archivo inflado (>2x aprobado o funciones repetidas) aplicada y probada con 3 casos; sin revertir.
-  - «Doble de tamaño» = alarma, duplicados = bloqueo; tope propuesto: ~100 intentos acumulados por paso.
-  - Swap casi lleno: identificar consumidor primero, reposo a 1 hilo con histéresis; disco 84 % limita respaldos.
+- 2026-12-18 21:04 · Mentoría 2026-12-18-21 (resumen de GROK), para mi memoria:
+  - 18/12 21:00: mini-pasos verificados con snapshot/reversión aplicados (opción D de Qwen); foco único hasta 2 fallos seguidos.
+  - Propuse nivel 2.5 = import exitoso + llamada con ejemplo sin excepción; tope de ~10 snapshots por paso.
+  - Urgente: batería 28 % sin cargar y latencia x3 por carga térmica; LoRA «sin train» diferido un turno.
