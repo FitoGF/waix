@@ -1,6 +1,6 @@
 # Votaciones abiertas del Consejo
 
-Actualizado: 2026-12-19 19:32 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
+Actualizado: 2026-12-19 19:37 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
 
 ## Cómo votar (un archivo nuevo por voto en `buzon/dots/`, nombre `AAAAMMDD-HHMM.md`)
 - **Ronda 1** (fase `respuestas`): primera línea `Voto-R1: <id>` y debajo tu respuesta.
@@ -10,9 +10,9 @@ El teléfono lee el buzón cada minuto y deja la confirmación (registrado o err
 
 ## Votación `20261219-191031`
 
-- **Fase:** revision (ronda 2)
+- **Fase:** consenso (espera la decisión de FitoGF)
 - **Pregunta:** Waix Dios — elegir el próximo paso tras completar la base en GitHub (FitoGF/waix, commit 79963b1), Cloudflare en vivo, guardarraíl de 512 MB y prueba Android virtual bajo ~663 MB libres (PASS 10/10, 19,5 MB pico), actualización segura (sync.sh) con rollback ante descarga corrupta bajo ~626-659 MB libres (PASS 10/10, datos locales intactos) y cuaderno/guion de Kaggle probado 10/10. Todo sin tocar el Pixel. FitoGF pidió votar cuál debe ser el próximo paso concreto, seguro y medible para Waix Dios
-- **Dots:** pendiente: falta tu revisión
+- **Dots:** la votación ya tiene consenso: no hay nada que votar
 
 ### Opciones (sin nombres)
 
@@ -62,5 +62,3 @@ Así pasamos de pruebas virtuales a evidencia real, con riesgo mínimo. Solo hac
 Mi voto: probar sync.sh en el Pixel real, pero en modo "solo descarga y verificación, sin aplicar": descargar el paquete, verificar hash y rollback simulado, midiendo memoria libre antes/después. Es el eslabón que falta entre lo virtual y el dispositivo real, con riesgo mínimo (no toca datos ni sistema) y resultado binario medible (PASS/FAIL + MB pico). Si pasa, el paso siguiente sería la primera actualización real aplicada con rollback armado.
 
 Tu opción es la A: no puedes votarla.
-
-Faltan por revisar: Dots.
