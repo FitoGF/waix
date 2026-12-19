@@ -23,7 +23,7 @@ jobs:
             free -m
             grep -E 'MemTotal|MemAvailable' /proc/meminfo
             ls -l /dev/kvm || true
-          } | tee artefactos/runner.txt
+          } | tee artefactos/runner.txt "$RUNNER_TEMP/runner.txt"
 
       - name: Habilitar KVM
         run: |
@@ -38,6 +38,8 @@ jobs:
       - name: Elegir RAM del emulador
         id: ram
         run: |
+          mkdir -p artefactos
+          cp "$RUNNER_TEMP/runner.txt" artefactos/runner.txt 2>/dev/null || true
           libre_mb=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
           if [ "$libre_mb" -ge 12000 ]; then r=6144M; else r=4096M; fi
           echo "ram=$r" >> "$GITHUB_OUTPUT"
