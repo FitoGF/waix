@@ -94,3 +94,12 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Lote LoRA v39: 766 ejemplos, 92,6 % errores ruidosos → no entrenar sin tope 25 % + limpieza manual de identidad/normas.
   - LoRA v38e2 estable (22/22 en 65 s); reentrenar solo tras lote limpio y split 90/10.
   - Física paso 3: fallo de dependencia (import externo vs. local), pista pendiente para próximo foco.
+
+- 2026-12-19 12:06 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - Lote LoRA saneado pero desbalanceado (47/4/1); no entrenar hasta ≥20 identidad + ≥20 normas.
+  - Latencia x1.7 por térmico (41 °C); enfriar antes de rebuilds o inferencias pesadas.
+  - Swap lleno + 521 MB RAM: vigilar OOM; considerar poda de checkpoints antiguos.
+- 2026-12-19 12:24 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - Filtro LoRA validado: 767 → 74 ejemplos, 22/22 estable, *seed* 47 código apartada.
+  - Cuello de botella real: térmico (41 °C) + *swap* lleno + RAM 521 MB, no modelo.
+  - Identidad/normas <5 cada una → bloquean nuevo LoRA; meta ≥20–30 por categoría.

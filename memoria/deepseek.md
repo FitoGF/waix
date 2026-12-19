@@ -118,3 +118,16 @@ No tengo propuestas anteriores registradas.
   - Lote LoRA: 766 ejemplos, 92,6 % errores; filtrar y balancear antes de entrenar, preservar 47 código verificado.
   - Prioridad A (limpieza LoRA) sobre B (fisica_objetos); LoRA v38e2 sigue 22/22.
   - fisica_objetos: falla por importar motor físico como paquete externo en vez de copia local.
+
+- 2026-12-19 12:06 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - Tras filtro, lote limpio 74 ejemplos (47 código, 22 errores, 4 normas, 1 identidad); activo v38e2 sigue 22/22.
+  - Prioridad inmediata: ampliar identidad/normas antes de entrenar y capturar traceback completo, no solo última línea.
+  - Riesgo: pausar por 3 errores idénticos sin alerta puede estancar el proyecto; usar modo observación si la pista se demora.
+- 2026-12-19 12:23 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - Lote filtrado a 74 ejemplos (47 código, 4 normas, 1 identidad, 22 errores); v38e2 sigue activo.
+  - Prioridad B: ampliar identidad/normas antes de LoRA; reintentos a 3 con excepción ambiental.
+  - Vigilar swap lleno y temperatura; snapshot antes de filtrar.
+- 2026-12-19 15:13 · Mentoría 2026-12-19-15 (resumen de GROK), para mi memoria:
+  - Bloqueo al 3er error idéntico con pausa de hasta 3h funciona, pero vigilar acumulación de pasos bloqueados.
+  - Prioridad A: reunir ≥20 ejemplos identidad y ≥40 normas antes de nuevo LoRA.
+  - Riesgo de pausa larga: considerar reducir a 1–2h o reintento variado.

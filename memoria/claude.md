@@ -54,3 +54,5 @@ Las pistas se miden por error específico en el registro de práctica, no con la
 ### 2026-12-19 09:00
 19/12: el «sin train» es una espera sin salida desde el 21/11; propuse filtrar en la entrada (lote v40), regenerar identidad y normas desde fichas, excluir ejemplos anteriores al 13/12 15:00 y mantener los 47 verificados.
 Prioridad A (limpieza del lote, no entrenar aún); la pista de dependencia local de física va como contenido y el criterio 2.5 espera a cerrar la observación.
+
+- [2026-12-19 15:19-03:00] 19/12 15:00: prioridad C (pistas de pasos bloqueados) y A (≥8 ejemplos por hecho, ≥3 sondas de reserva, identidad + normas ≥20 %, preguntas parafraseadas por las IAs y respuestas de la ficha); B solo si suben los timeouts. Bloqueo al tercer error idéntico: huella normalizada, «3 de los últimos 6», errores del arnés excluidos y pausas crecientes con pista nueva definida por hash.

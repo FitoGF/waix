@@ -107,3 +107,15 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Lote LoRA: desbalance extremo (92 % errores) y sin split train/val; limpiar con topes por categoría antes de entrenar, preservando código verificado.
   - fisica_objetos: falla recurrente por import externo; reforzar pista de usar copia local del motor.
   - Prioridad: sanear datos LoRA (opción A) antes que nivel 2.5 en física; snapshot del lote antes de filtrar.
+
+- 2026-12-19 12:06 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - Filtro LoRA: 767→74 ejemplos (29,7 % errores), 22/22 estable, pero solo 1 identidad y 4 normas; mínimo sugerido ≥20/15 o ≥30 % del lote antes de entrenar.
+  - Hardware crítico: swap lleno, 84 % disco, 41,1 °C; latencia 83→141 s bajo carga; vigilar antes de sumar reglas.
+  - Reintentos: limitar a 3 solo si el error es hash-idéntico y disparar pista nueva automática, no pausa ciega.
+- 2026-12-19 12:24 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - Antes de sumar reglas de reintentos, priorizar enfriar el teléfono (41 °C) y liberar RAM; la latencia ya se duplicó por carga térmica.
+  - Mínimo recomendado para entrenar LoRA nuevo: ≥10 ejemplos limpios de identidad y ≥8 de normas; con 1 y 4 el sesgo es inaceptable.
+  - Distinguir error ambiental (RAM/temperatura) de error de código antes de limitar reintentos, para no pausar proyectos sanos.
+- 2026-12-19 15:14 · Mentoría 2026-12-19-15 (resumen de GROK), para mi memoria:
+  - Bloqueo a 3 errores idénticos bajó el tiempo (514 s → 300 s) y evitó bucles, pero vigilar que no acumule pasos pausados ni bloquee por errores transitorios de red/batería.
+  - Antes de un nuevo LoRA: mínimo 15–20 ejemplos limpios de identidad/normas por categoría; el disco al 84 % es alerta a mediano plazo aunque la RAM esté bien (786 MB).

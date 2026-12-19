@@ -126,3 +126,14 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - 2026-12-19 09:03 · Mentoría 2026-12-19-09 (resumen de GROK), para mi memoria:
   - 19/12 09:00: «sin train» del LoRA es intencional (tope 50 en espera); lote de 766 con 92,6 % «errores» y ruido: no entrenar tal cual.
   - Voté por (A): limpiar y balancear lote con split 90/10 antes de nivel 2.5; conservar los 47 de código verificado, no reiniciar el lote.
+
+- 2026-12-19 12:05 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - 19/12 12:00: filtro aplicado, lote 74 limpios (47 código, 4 normas, 1 identidad, 22 errores); 22/22 sin retrocesos.
+  - Voté (B): ampliar identidad/normas (mínimo ~20+20 verificados) antes de entrenar LoRA; capturar traceback real antes del tope de 3 reintentos.
+- 2026-12-19 12:23 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - 19/12 12:00: filtro aplicado, lote 74 limpio (29,7 % errores) + semilla de 47; v38e2 sigue 22/22.
+  - Voté (B): ampliar identidad/normas (mínimo 15-20 c/u) antes de nuevo LoRA; reintentos a 3 solo con traceback completo.
+  - Vigilar 41 °C y latencia 141 s; pausa de proyecto debe liberar foco, no bloquear.
+- 2026-12-19 15:13 · Mentoría 2026-12-19-15 (resumen de GROK), para mi memoria:
+  - 19/12 15:00: bloqueo al 3.er error idéntico + tracebacks reales aplicados; 22/22 sin regresión (~300 s). Sugerí normalizar huella (sin línea exacta) y exigir pista distinta para desbloquear.
+  - Voté (A): ampliar identidad/normas; mínimo ~20+20 verificados antes de evaluar LoRA nuevo; v38e2 sigue activo.

@@ -109,3 +109,16 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 19/12: «sin train» del LoRA es intencional (umbral 50); el problema real es que nadie drena el lote desde el 21/11 (766 ejemplos, v38e2 activo).
   - No entrenar con 92,6 % errores y 3 ejemplos de identidad: riesgo de romper el 22/22; balancear agregando identidad/normas, filtrar a lote nuevo versionado con descartes recuperables.
   - Física paso 3: fallo de resolución de dependencia, no de nivel → pista + cuarentena, no más intentos; latencia 65 s vs 387 s era batería, no modelo.
+
+- 2026-12-19 12:05 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - 19/12 12:00: filtro F aplicado, 767→74 (1 identidad, 4 normas): lote limpio pero insuficiente; 74 > umbral 50 → riesgo de auto-entrenamiento, dejar gatillo manual.
+  - Los 47 verificados figuran en lote y en semilla de validación: exigir disjunción antes de creer cualquier mejora.
+  - Voto B (identidad/normas) + solo traceback completo de A; tope 3 reintentos necesita huella con contexto, reinicio por pista/cambio y no contar fallos de infra.
+- 2026-12-19 12:23 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - 19/12 12:00: filtro F aplicado, lote 767→74; el cuello es el generador, no el filtro. Semilla de validación de 47 = posible fuga si son los mismos del lote.
+  - Voto A (traceback completo + tope 3) como causa raíz del ruido; B (identidad/normas) es requisito previo a entrenar, no alternativa.
+  - Tope 3 reintentos: firma normalizada, reset solo por cambio real, excluir fallos de infra; pausa con cuarentena + pista visible.
+- 2026-12-19 15:14 · Mentoría 2026-12-19-15 (resumen de GROK), para mi memoria:
+  - 19/12 15:00: bloqueo al 3.er error idéntico + traceback con archivo:línea (JS y Python), 3/3 pruebas; falta tope acumulado y límite de desbloqueos por paso.
+  - 514→300 s no comparable sin batería/temperatura; no atribuirlo al cambio.
+  - Voto A (identidad ~20–30, normas ~30–40 validados contra fichas) + C como pista de un turno; pausa 3 h: desbloquear solo con cambio observable.

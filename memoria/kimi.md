@@ -107,3 +107,14 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-19 09:03 · Mentoría 2026-12-19-09 (resumen de GROK), para mi memoria:
   - Lote LoRA: filtrar sin borrar el original, ≤25–30 % errores, split estratificado y sin fuga de duplicados.
   - Prioridad A; física sigue atascada en dependencia local y requiere observación acotada.
+
+- 2026-12-19 12:06 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - Prioridad B: no entrenar con 1 identidad/4 normas; validación disjunta y rechazos auditables.
+  - Mínimo provisional 30/30; reintentos por huella de error y latencia a repetir sin estrés térmico.
+- 2026-12-19 12:23 · Mentoría 2026-12-19-12 (resumen de GROK), para mi memoria:
+  - Prioridad B: mínimo inicial 20 identidad + 30 normas, verificados y sin fuga de validación.
+  - Tres reintentos solo para error idéntico sin avance; traceback completo y reanudación segura.
+- 2026-12-19 15:13 · Mentoría 2026-12-19-15 (resumen de GROK), para mi memoria:
+  - Prioridad A: mínimo 30+30 de identidad/normas, con validación independiente por categoría.
+  - Bloqueo al tercer error: probar despertar, vencimiento y huellas que no confundan causas.
+  - Mantener v38e2; vigilar RAM y disco al 84 %.
