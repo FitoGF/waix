@@ -1,6 +1,7 @@
 const RAW_BASE = "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios";
 const MANIFEST_URL = `${RAW_BASE}/manifest.json`;
 const CLONAR_URL = `${RAW_BASE}/clonar.sh`;
+const VERSION = "1.0.0";
 const VALID_PROFILES = ["telefono-6gb", "pc-cpu", "pc-gpu", "nube"];
 
 function jsonResponse(data, status = 200) {
@@ -50,7 +51,7 @@ async function fetchManifest() {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const origin = url.origin;
 
@@ -67,6 +68,40 @@ export default {
 
     if (request.method !== "GET") {
       return jsonResponse({ ok: false, error: "Solo se admite GET" }, 405);
+    }
+
+    // /health: estado y versión del commit desplegado (Opción A, votación 20261219-104332).
+    // No depende de GitHub, así responde aunque raw.githubusercontent.com falle.
+    if (url.pathname === "/health") {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return new Response(JSON.stringify({ ok: false, error: "Solo se admite GET" }, null, 2) + "\n", {
+          status: 405,
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "access-control-allow-origin": "*",
+            "cache-control": "no-store"
+          }
+        });
+      }
+      const commit = typeof env?.GITHUB_COMMIT === "string" ? env.GITHUB_COMMIT.trim() : "";
+      const cuerpo = {
+        ok: true,
+        servicio: "waix-dios",
+        version: VERSION,
+        commit: commit || null,
+        commit_corto: commit ? commit.slice(0, 7) : null,
+        rama: "master",
+        repositorio: "FitoGF/waix",
+        timestamp_utc: new Date().toISOString()
+      };
+      return new Response(JSON.stringify(cuerpo, null, 2) + "\n", {
+        status: 200,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "access-control-allow-origin": "*",
+          "cache-control": "no-store"
+        }
+      });
     }
 
     try {
