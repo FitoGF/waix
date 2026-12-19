@@ -73,20 +73,35 @@ DESTINO="$(cd "$DESTINO" && pwd)"
 STAGING="${DESTINO}/.staging.$$"
 BACKUP_DIR=""
 SWAP_HECHO=0
+SYNC_REEMPLAZADO=0
 
 limpiar_y_revertir() {
   local codigo=$?
   if [[ $codigo -ne 0 ]]; then
     echo "[Waix Dios] Fallo detectado (código $codigo). Ejecutando rollback automático..." >&2
     if [[ $SWAP_HECHO -eq 1 && -n "$BACKUP_DIR" && -d "$BACKUP_DIR" ]]; then
-      rm -rf "${DESTINO}/core" "${DESTINO}/profiles" "${DESTINO}/perfil_activo.json" "${DESTINO}/manifest_instalado.json"
-      for item in core profiles perfil_activo.json manifest_instalado.json; do
-        if [[ -e "${BACKUP_DIR}/${item}" ]]; then
-          mv "${BACKUP_DIR}/${item}" "${DESTINO}/${item}"
+      local rollback_rc=0
+      local -a elementos=(core profiles perfil_activo.json manifest_instalado.json)
+      if [[ $SYNC_REEMPLAZADO -eq 1 ]]; then
+        elementos+=(sync.sh)
+      fi
+      for item in "${elementos[@]}"; do
+        rm -rf "${DESTINO}/${item}" || rollback_rc=1
+        if [[ -e "${BACKUP_DIR}/${item}" || -L "${BACKUP_DIR}/${item}" ]]; then
+          cp -a "${BACKUP_DIR}/${item}" "${DESTINO}/${item}" || rollback_rc=1
         fi
       done
-      echo "[Waix Dios] Rollback completado desde ${BACKUP_DIR}. La instalación previa y datos_locales quedaron intactos." >&2
+      if [[ $rollback_rc -eq 0 ]]; then
+        echo "[Waix Dios] Rollback completado desde ${BACKUP_DIR}. La instalación previa y datos_locales quedaron intactos." >&2
+      else
+        echo "[Waix Dios] ERROR: el rollback no pudo restaurar todos los archivos desde ${BACKUP_DIR}." >&2
+      fi
+    elif [[ $SWAP_HECHO -eq 0 ]]; then
+      echo "[Waix Dios] La instalación previa quedó intacta; el intercambio no había comenzado." >&2
     fi
+  fi
+  if [[ $codigo -ne 0 && $SWAP_HECHO -eq 0 && -n "$BACKUP_DIR" ]]; then
+    rm -rf "$BACKUP_DIR"
   fi
   rm -rf "$STAGING"
   exit $codigo
@@ -174,13 +189,25 @@ else:
         sys.stderr.write(f"Perfil inválido: {perfil}\n")
         sys.exit(2)
     archivos.append(perfiles[perfil])
+    archivos.extend(m.get("scripts", []))
 
 base_url = m.get("base_raw_url") or raw_base
 with open(out_tsv, "w", encoding="utf-8") as out:
     for item in archivos:
-        ruta = item["ruta"]
-        sha = item["sha256"]
+        if not isinstance(item, dict):
+            raise SystemExit("Entrada de archivo inválida en el manifiesto")
+        ruta = item.get("ruta")
+        sha = item.get("sha256")
+        if (not isinstance(ruta, str) or not ruta or "\t" in ruta or "\n" in ruta
+                or ruta.startswith("/") or "\\" in ruta
+                or any(part in ("", ".", "..") for part in ruta.split("/"))):
+            raise SystemExit(f"Ruta de archivo inválida en el manifiesto: {ruta!r}")
+        if (not isinstance(sha, str) or len(sha) != 64
+                or any(c not in "0123456789abcdef" for c in sha)):
+            raise SystemExit(f"SHA-256 inválido en el manifiesto para {ruta}")
         url = item.get("url") or f"{base_url.rstrip('/')}/{ruta}"
+        if not isinstance(url, str) or "\t" in url or "\n" in url:
+            raise SystemExit(f"URL inválida en el manifiesto para {ruta}")
         out.write(f"{ruta}\t{sha}\t{url}\n")
 
 print(perfil)
@@ -226,8 +253,16 @@ PY
 cp "${STAGING}/profiles/${PERFIL_FINAL}.json" "${STAGING}/perfil_activo.json"
 cp "$MANIFEST_TMP" "${STAGING}/manifest_instalado.json"
 
-# Descargar sync.sh de cortesía (opcional, no bloqueante si falta)
-curl -fsSL --connect-timeout 8 --max-time 15 "${RAW_BASE}/sync.sh" -o "${STAGING}/sync.sh" 2>/dev/null && chmod +x "${STAGING}/sync.sh" || true
+if [[ ! -f "${STAGING}/sync.sh" && -z "$MANIFEST_LOCAL" ]]; then
+  curl -fsSL --connect-timeout 8 --max-time 15 \
+    "${RAW_BASE}/sync.sh" -o "${STAGING}/sync.sh" 2>/dev/null &&
+    chmod +x "${STAGING}/sync.sh" || true
+fi
+
+if [[ -f "${STAGING}/sync.sh" ]]; then
+  chmod +x "${STAGING}/sync.sh"
+  SYNC_REEMPLAZADO=1
+fi
 
 echo "[Waix Dios] Ejecutando prueba fija offline en staging..."
 if [[ "$PERFIL_FINAL" == "telefono-6gb" ]]; then
@@ -241,24 +276,29 @@ fi
 WAIX_OFFLINE=1 python3 "${STAGING}/core/prueba_fija.py"
 
 # Respaldar instalación previa si existe (NUNCA tocar datos_locales/)
-if [[ -d "${DESTINO}/core" || -f "${DESTINO}/perfil_activo.json" ]]; then
-  TS_BAK="$(date +%Y%m%d-%H%M%S)"
-  BACKUP_DIR="${DESTINO}/.bak.${TS_BAK}"
-  mkdir -p "$BACKUP_DIR"
-  for item in core profiles perfil_activo.json manifest_instalado.json; do
-    if [[ -e "${DESTINO}/${item}" ]]; then
-      mv "${DESTINO}/${item}" "${BACKUP_DIR}/${item}"
-    fi
-  done
-  echo "[Waix Dios] Respaldo previo guardado en ${BACKUP_DIR} (datos_locales intacto)."
+TS_BAK="$(date +%Y%m%d-%H%M%S)"
+BACKUP_DIR="${DESTINO}/.bak.${TS_BAK}.$$"
+mkdir -p "$BACKUP_DIR"
+elementos=(core profiles perfil_activo.json manifest_instalado.json)
+if [[ $SYNC_REEMPLAZADO -eq 1 ]]; then
+  elementos+=(sync.sh)
 fi
+for item in "${elementos[@]}"; do
+  if [[ -e "${DESTINO}/${item}" || -L "${DESTINO}/${item}" ]]; then
+    cp -a "${DESTINO}/${item}" "${BACKUP_DIR}/${item}"
+  fi
+done
+echo "[Waix Dios] Respaldo previo guardado en ${BACKUP_DIR} (datos_locales intacto)."
 
 SWAP_HECHO=1
+for item in "${elementos[@]}"; do
+  rm -rf "${DESTINO}/${item}"
+done
 mv "${STAGING}/core" "${DESTINO}/core"
 mv "${STAGING}/profiles" "${DESTINO}/profiles"
 mv "${STAGING}/perfil_activo.json" "${DESTINO}/perfil_activo.json"
 mv "${STAGING}/manifest_instalado.json" "${DESTINO}/manifest_instalado.json"
-if [[ -f "${STAGING}/sync.sh" ]]; then
+if [[ $SYNC_REEMPLAZADO -eq 1 ]]; then
   mv "${STAGING}/sync.sh" "${DESTINO}/sync.sh"
 fi
 

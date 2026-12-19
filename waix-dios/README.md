@@ -17,7 +17,7 @@ Repositorio maestro público y gratuito de **Waix Dios**. Desde aquí cada dispo
   - `pc-gpu.json`: PC con GPU >= 8 GB VRAM y >= 12 GB RAM, modelos 7B–27B (incluye candidatos ternarios como Loyal 6GB marcados solo para evaluación con prueba fija).
   - `nube.json`: nodo/hub opcional en la nube (solo datos públicos).
 - `manifest.json` y `build_manifest.py`: manifiesto versionado con SHA-256, tamaños y reglas de hardware.
-- `clonar.sh` y `sync.sh`: clonación y actualización atómica con verificación SHA-256, prueba fija obligatoria y rollback automático a `.bak`.
+- `clonar.sh` y `sync.sh`: la actualización del perfil de teléfono comprueba primero el guardarraíl de memoria; los archivos del manifiesto se verifican por SHA-256 y una prueba fija offline valida el staging y la instalación. El respaldo `.bak` permite rollback automático si falla el intercambio o la validación final.
 - `worker/`: puerta gratuita en Cloudflare Workers (`GET /`, `GET /api/manifiesto`, `GET /clonar`).
 
 ## Clonar en un comando
@@ -42,7 +42,7 @@ La memoria privada vive en `datos_locales/` y nunca se sube ni se sobrescribe.
 
 ## Validación Android con presión de memoria
 
-El workflow manual `.github/workflows/prueba-android-waix-dios.yml` reserva memoria dentro del emulador hasta acercarse a 663 MB disponibles, conserva un suelo de seguridad de 576 MB y libera su proceso al terminar. Ejecuta el guardarraíl y `prueba_fija.py` offline del checkout del fork bajo presión, y adjunta `dumpsys meminfo`, el estado de reserva, el RSS pico, los logs y el resumen PASS/FAIL como `prueba-android-waix-dios`.
+El workflow manual `.github/workflows/prueba-android-waix-dios.yml` reserva memoria dentro del emulador hasta acercarse a 663 MB disponibles, conserva un suelo de seguridad de 576 MB y libera su proceso al terminar. Sin red y con la presión activa, comprueba `sync.sh` al día, una actualización y el rollback ante un SHA-256 corrupto; cada instalación debe pasar `prueba_fija.py` offline (10/10). También ejecuta el guardarraíl y la prueba fija del checkout bajo presión, y adjunta hashes antes/después, `MemAvailable`, `dumpsys meminfo`, el estado de reserva, el RSS pico, los logs y el resumen PASS/FAIL como `prueba-android-waix`.
 
 Para ejecutarlo: GitHub → **Actions** → **Prueba Android Waix Dios** → **Run workflow**. El resultado `pixel_techo_resultado` compara la memoria disponible medida (objetivo 663 MB, con el umbral del perfil de 512 MB) y el RSS pico de la prueba con los ~663 MB libres del Pixel de 5,3 GB.
 El resumen incluye `checkout_sha256` y `liberacion_presion`; los artefactos conservan los hashes comparados, el estado final del asignador y `/proc/meminfo` tras su salida. La liberación solo pasa si el asignador indica `released`, ya no está en ejecución y se pudo leer `MemAvailable`.

@@ -280,6 +280,64 @@ termux_network=$(tx \
   tr -d '\r')
 TX_TIMEOUT=60
 echo "curl_desde_termux: $termux_network" | tee -a "$RES"
+RED_OFFLINE_RC=0
+if [ "$ping_result" != "SIN_RED" ] || [ "$termux_network" != "SIN_RED" ]; then
+  RED_OFFLINE_RC=1
+fi
+echo "red_desactivada_para_sync: $([ "$RED_OFFLINE_RC" -eq 0 ] && echo PASS || echo FAIL)" |
+  tee -a "$RES"
+
+echo "== Preparar manifiestos locales file:// para probar sync sin red ==" | tee -a "$RES"
+record_timeout 30 "recuperar manifiesto instalado inicial" adb pull \
+  "$D/manifest_instalado.json" "$A/manifest_instalado_inicial.json"
+python3 - "$GITHUB_WORKSPACE/waix-dios/manifest.json" \
+  "$A/manifest_instalado_inicial.json" "$A" "${GITHUB_RUN_ID:-local}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+source_path, installed_path, output_dir, run_id = sys.argv[1:]
+source = json.loads(Path(source_path).read_text(encoding="utf-8"))
+installed = json.loads(Path(installed_path).read_text(encoding="utf-8"))
+manifest = json.loads(json.dumps(source))
+for entry in manifest.get("core", []):
+    entry["url"] = f"file:///data/local/tmp/waix-dios/{entry['ruta']}"
+for entry in manifest.get("perfiles", {}).values():
+    entry["url"] = f"file:///data/local/tmp/waix-dios/{entry['ruta']}"
+
+current = json.loads(json.dumps(manifest))
+current["version"] = installed.get("version") or manifest["version"]
+(Path(output_dir) / "sync_sin_cambios_manifest.json").write_text(
+    json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+update = json.loads(json.dumps(manifest))
+update["version"] = f"sync-ci-{run_id}"
+(Path(output_dir) / "sync_actualizacion_manifest.json").write_text(
+    json.dumps(update, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+corrupt = json.loads(json.dumps(update))
+corrupt["version"] = f"sync-ci-corrupto-{run_id}"
+corrupt["core"][0]["sha256"] = "0" * 64
+(Path(output_dir) / "sync_rollback_corrupto_manifest.json").write_text(
+    json.dumps(corrupt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print("version_sin_cambios:", current["version"])
+print("version_actualizacion:", update["version"])
+print("version_rollback_corrupto:", corrupt["version"])
+PY
+FIXTURE_RC=$?
+if [ "$FIXTURE_RC" -eq 0 ] && [ "$RED_OFFLINE_RC" -eq 0 ]; then
+  if ! record_timeout 30 "crear carpeta de manifiestos locales" adb shell \
+      mkdir -p /data/local/tmp/waix-dios/.sync-ci ||
+     ! record_timeout 60 "subir manifiestos locales" adb push \
+      "$A/sync_sin_cambios_manifest.json" \
+      "$A/sync_actualizacion_manifest.json" \
+      "$A/sync_rollback_corrupto_manifest.json" \
+      /data/local/tmp/waix-dios/.sync-ci/ 2>&1 | tee -a "$RES"; then
+    FIXTURE_RC=1
+  fi
+else
+  echo "FALLO: no se pudieron preparar los manifiestos locales de sync" | tee -a "$RES"
+fi
 
 PRESS_STATE="$D/presion_estado.json"
 PRESS_RELEASE="$D/presion_liberar"
@@ -366,7 +424,83 @@ echo "$PRESION_ESTADO" | python3 -c \
 PRESION_RC=1
 GUARD_RC=1
 PF_RC=1
+SYNC_SIN_CAMBIOS_RC=1
+SYNC_ACTUALIZACION_RC=1
+SYNC_ROLLBACK_CORRUPTO_RC=1
+INSTALACION_INTACTA_RC=1
 RSS_PICO_MB=""
+
+fingerprint_instalacion() {
+  TX_TIMEOUT=60
+  tx "python3 - '$D' <<'PY'
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+paths = []
+for name in ('core', 'profiles'):
+    base = root / name
+    if base.exists():
+        paths.extend(path for path in base.rglob('*') if path.is_file())
+for name in ('perfil_activo.json', 'manifest_instalado.json', 'sync.sh'):
+    path = root / name
+    if path.is_file():
+        paths.append(path)
+result = {}
+for path in sorted(set(paths)):
+    result[path.relative_to(root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+print(json.dumps(result, sort_keys=True, separators=(',', ':')))
+PY"
+  local rc=$?
+  TX_TIMEOUT=60
+  return "$rc"
+}
+
+prueba_fija_10de10() {
+  local report=$1 values
+  values=$(python3 - "$report" <<'PY'
+import json
+import sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as source:
+        report = json.load(source)
+    aprobadas = report.get("aprobadas", 0)
+    total = report.get("total", 0)
+    print(f"{aprobadas}/{total}")
+    sys.exit(0 if aprobadas == 10 and total == 10 else 1)
+except (OSError, ValueError, AttributeError):
+    print("0/0")
+    sys.exit(1)
+PY
+)
+  local rc=$?
+  echo "prueba_fija_${report##*/}: $values" | tee -a "$RES"
+  return "$rc"
+}
+
+ejecutar_sync_local() {
+  local label=$1 manifest=$2
+  TX_TIMEOUT=600
+  tx "bash /data/local/tmp/waix-dios/sync.sh --perfil telefono-6gb --destino '$D' --manifest-local '/data/local/tmp/waix-dios/.sync-ci/$manifest'" \
+    > "$A/${label}.log" 2>&1
+  local rc=$?
+  TX_TIMEOUT=60
+  tr -d '\r' < "$A/${label}.log" | tee -a "$RES"
+  return "$rc"
+}
+
+capturar_memavailable() {
+  local label=$1 available
+  record_timeout 30 "MemAvailable durante ${label}" adb shell cat /proc/meminfo |
+    tr -d '\r' > "$A/memavailable_${label}.txt" || return 1
+  available=$(awk '/^MemAvailable:/ {print int($2/1024); exit}' \
+    "$A/memavailable_${label}.txt")
+  echo "memavailable_${label}_mb: ${available:-no_disponible}" | tee -a "$RES"
+  [[ "${available:-0}" -ge 512 && "${available:-999999}" -le 663 ]]
+}
+
 if [ "$PRESION_STATUS" = ready ]; then
   DUMPSYS_RC=0
   record_timeout 90 "dumpsys meminfo bajo presión" adb shell dumpsys meminfo \
@@ -400,6 +534,96 @@ if [ "$PRESION_STATUS" = ready ]; then
   tr -d '\r' < "$A/prueba_fija_presion.json" | tee -a "$RES"
   echo "prueba_fija_bajo_presion_exit: $PF_RC (duracion_total_incl_adb $(( T_PF2 - T_PF )) ms)" |
     tee -a "$RES"
+
+  if [ "$FIXTURE_RC" -eq 0 ]; then
+    echo "== sync sin cambios bajo presión, sin red ==" | tee -a "$RES"
+    FP_SIN_CAMBIOS_ANTES=$(fingerprint_instalacion)
+    FP_SIN_CAMBIOS_RC=$?
+    ejecutar_sync_local sync_sin_cambios sync_sin_cambios_manifest.json
+    SYNC_SIN_CAMBIOS_EXIT=$?
+    FP_SIN_CAMBIOS_DESPUES=$(fingerprint_instalacion)
+    FP_SIN_CAMBIOS_DESPUES_RC=$?
+    printf '%s\n' "$FP_SIN_CAMBIOS_ANTES" > "$A/sync_sin_cambios_hashes_antes.json"
+    printf '%s\n' "$FP_SIN_CAMBIOS_DESPUES" > "$A/sync_sin_cambios_hashes_despues.json"
+    TX_TIMEOUT=300
+    tx "cd '$D' && WAIX_OFFLINE=1 python3 core/prueba_fija.py --json" \
+      > "$A/prueba_fija_sync_sin_cambios.json" 2>&1
+    PF_SIN_CAMBIOS_EXIT=$?
+    TX_TIMEOUT=60
+    prueba_fija_10de10 "$A/prueba_fija_sync_sin_cambios.json"
+    PF_SIN_CAMBIOS_OK=$?
+    capturar_memavailable sync_sin_cambios
+    MEM_SIN_CAMBIOS_OK=$?
+    if [ "$SYNC_SIN_CAMBIOS_EXIT" -eq 0 ] &&
+       [ "$FP_SIN_CAMBIOS_RC" -eq 0 ] &&
+       [ "$FP_SIN_CAMBIOS_DESPUES_RC" -eq 0 ] &&
+       [ "$FP_SIN_CAMBIOS_ANTES" = "$FP_SIN_CAMBIOS_DESPUES" ] &&
+       [ "$PF_SIN_CAMBIOS_EXIT" -eq 0 ] && [ "$PF_SIN_CAMBIOS_OK" -eq 0 ] &&
+       [ "$MEM_SIN_CAMBIOS_OK" -eq 0 ] &&
+       [ "$RED_OFFLINE_RC" -eq 0 ]; then
+      SYNC_SIN_CAMBIOS_RC=0
+    fi
+
+    echo "== sync actualización local válida bajo presión, sin red ==" |
+      tee -a "$RES"
+    ejecutar_sync_local sync_actualizacion sync_actualizacion_manifest.json
+    SYNC_ACTUALIZACION_EXIT=$?
+    TX_TIMEOUT=60
+    EXPECTED_SYNC_VERSION="sync-ci-${GITHUB_RUN_ID:-local}"
+    INSTALLED_SYNC_VERSION=$(tx "python3 -c 'import json; print(json.load(open(\"$D/manifest_instalado.json\", encoding=\"utf-8\")).get(\"version\", \"\"))'" 2>/dev/null |
+      tr -d '\r')
+    TX_TIMEOUT=60
+    TX_TIMEOUT=300
+    tx "cd '$D' && WAIX_OFFLINE=1 python3 core/prueba_fija.py --json" \
+      > "$A/prueba_fija_sync_actualizacion.json" 2>&1
+    PF_ACTUALIZACION_EXIT=$?
+    TX_TIMEOUT=60
+    prueba_fija_10de10 "$A/prueba_fija_sync_actualizacion.json"
+    PF_ACTUALIZACION_OK=$?
+    capturar_memavailable sync_actualizacion
+    MEM_ACTUALIZACION_OK=$?
+    if [ "$SYNC_ACTUALIZACION_EXIT" -eq 0 ] &&
+       [ "$INSTALLED_SYNC_VERSION" = "$EXPECTED_SYNC_VERSION" ] &&
+       [ "$PF_ACTUALIZACION_EXIT" -eq 0 ] &&
+       [ "$PF_ACTUALIZACION_OK" -eq 0 ] &&
+       [ "$MEM_ACTUALIZACION_OK" -eq 0 ] &&
+       [ "$RED_OFFLINE_RC" -eq 0 ]; then
+      SYNC_ACTUALIZACION_RC=0
+    fi
+
+    echo "== sync rollback de SHA corrupto bajo presión, sin red ==" |
+      tee -a "$RES"
+    FP_ROLLBACK_ANTES=$(fingerprint_instalacion)
+    FP_ROLLBACK_ANTES_RC=$?
+    ejecutar_sync_local sync_rollback_corrupto sync_rollback_corrupto_manifest.json
+    SYNC_ROLLBACK_EXIT=$?
+    FP_ROLLBACK_DESPUES=$(fingerprint_instalacion)
+    FP_ROLLBACK_DESPUES_RC=$?
+    printf '%s\n' "$FP_ROLLBACK_ANTES" > "$A/sync_rollback_hashes_antes.json"
+    printf '%s\n' "$FP_ROLLBACK_DESPUES" > "$A/sync_rollback_hashes_despues.json"
+    TX_TIMEOUT=300
+    tx "cd '$D' && WAIX_OFFLINE=1 python3 core/prueba_fija.py --json" \
+      > "$A/prueba_fija_tras_sync_rollback.json" 2>&1
+    PF_ROLLBACK_EXIT=$?
+    TX_TIMEOUT=60
+    prueba_fija_10de10 "$A/prueba_fija_tras_sync_rollback.json"
+    PF_ROLLBACK_OK=$?
+    capturar_memavailable sync_rollback_corrupto
+    MEM_ROLLBACK_OK=$?
+    if [ "$SYNC_ROLLBACK_EXIT" -ne 0 ] &&
+       grep -q 'rollback automático' "$A/sync_rollback_corrupto.log" &&
+       grep -q 'instalación previa quedó intacta' "$A/sync_rollback_corrupto.log" &&
+       [ "$MEM_ROLLBACK_OK" -eq 0 ] &&
+       [ "$RED_OFFLINE_RC" -eq 0 ]; then
+      SYNC_ROLLBACK_CORRUPTO_RC=0
+    fi
+    if [ "$FP_ROLLBACK_ANTES_RC" -eq 0 ] &&
+       [ "$FP_ROLLBACK_DESPUES_RC" -eq 0 ] &&
+       [ "$FP_ROLLBACK_ANTES" = "$FP_ROLLBACK_DESPUES" ] &&
+       [ "$PF_ROLLBACK_EXIT" -eq 0 ] && [ "$PF_ROLLBACK_OK" -eq 0 ]; then
+      INSTALACION_INTACTA_RC=0
+    fi
+  fi
 
   PRESSURE_AVAILABLE=$(grep '^MemAvailable:' "$A/proc_meminfo_bajo_presion.txt" |
     awk '{print int($2/1024)}' | tail -1)
@@ -442,6 +666,15 @@ else
   echo "pixel_techo_resultado: FAIL (no se pudo alcanzar de forma segura ~663 MB libres)" |
     tee -a "$RES"
 fi
+
+echo "sync_sin_cambios: $([ "$SYNC_SIN_CAMBIOS_RC" -eq 0 ] && echo PASS || echo FAIL)" |
+  tee -a "$RES"
+echo "sync_actualizacion: $([ "$SYNC_ACTUALIZACION_RC" -eq 0 ] && echo PASS || echo FAIL)" |
+  tee -a "$RES"
+echo "sync_rollback_corrupto: $([ "$SYNC_ROLLBACK_CORRUPTO_RC" -eq 0 ] && echo PASS || echo FAIL)" |
+  tee -a "$RES"
+echo "instalacion_intacta_tras_rollback: $([ "$INSTALACION_INTACTA_RC" -eq 0 ] && echo PASS || echo FAIL)" |
+  tee -a "$RES"
 
 liberar_presion
 TX_TIMEOUT=30
@@ -527,6 +760,11 @@ echo "tiempo_total_job_hasta_fin_s: $(( $(date +%s) - $(cat "$RUNNER_TEMP/t_inic
 if [ "$CLON_RC" -ne 0 ] || [ "$PULL_RC" -ne 0 ] || [ "$SHA_RC" -ne 0 ] ||
    [ "$PF_RC" -ne 0 ] || [ "$PRESION_RC" -ne 0 ] || [ "$LIBERACION_RC" -ne 0 ] ||
    [ "$GUARD_RC" -ne 0 ] || [ "$APT_UPDATE_RC" -ne 0 ] ||
-   [ "$APT_INSTALL_RC" -ne 0 ]; then
+   [ "$APT_INSTALL_RC" -ne 0 ] || [ "$FIXTURE_RC" -ne 0 ] ||
+   [ "$RED_OFFLINE_RC" -ne 0 ] ||
+   [ "$SYNC_SIN_CAMBIOS_RC" -ne 0 ] ||
+   [ "$SYNC_ACTUALIZACION_RC" -ne 0 ] ||
+   [ "$SYNC_ROLLBACK_CORRUPTO_RC" -ne 0 ] ||
+   [ "$INSTALACION_INTACTA_RC" -ne 0 ]; then
   exit 1
 fi
