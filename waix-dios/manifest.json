@@ -1,0 +1,89 @@
+{
+  "nombre": "waix-dios",
+  "version": "1.0.0",
+  "repo": "FitoGF/waix",
+  "rama": "master",
+  "base_raw_url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios",
+  "reglas_hardware": [
+    {
+      "perfil": "telefono-6gb",
+      "cuando": "os en [android, termux] o ram_gb <= 6"
+    },
+    {
+      "perfil": "nube",
+      "cuando": "os en [nube, cloud, server]"
+    },
+    {
+      "perfil": "pc-gpu",
+      "cuando": "gpu_gb >= 8 y ram_gb >= 12"
+    },
+    {
+      "perfil": "pc-cpu",
+      "cuando": "por defecto para PC sin GPU >= 8 GB"
+    }
+  ],
+  "rollback": {
+    "estrategia": "respaldo_bak_automatico",
+    "preserva_memoria_local": true,
+    "directorio_memoria_local": "datos_locales",
+    "prueba_obligatoria": "core/prueba_fija.py"
+  },
+  "core": [
+    {
+      "ruta": "core/herramientas.py",
+      "sha256": "155a9b4244756a040c4c995594191ad0c26988879e25b4b8114da03f5ff889d0",
+      "bytes": 6001,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/core/herramientas.py"
+    },
+    {
+      "ruta": "core/identidad.txt",
+      "sha256": "563f01296f96beab3323f9d5093401e0b744105f42e88cabcdfc138029402480",
+      "bytes": 634,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/core/identidad.txt"
+    },
+    {
+      "ruta": "core/memoria.py",
+      "sha256": "90a7f394be882780e20244d223545d427ac8e0bf4622f0850117a50e108cec7e",
+      "bytes": 3067,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/core/memoria.py"
+    },
+    {
+      "ruta": "core/prueba_fija.py",
+      "sha256": "aeee444f6d7511334bbfa217d1986cadd92c7138b8353a199aa20e7f9c2dcd50",
+      "bytes": 9078,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/core/prueba_fija.py"
+    },
+    {
+      "ruta": "core/waix_core.py",
+      "sha256": "5c044e76293394f6d7dc1047f5ea7d4be28a17614c5c678c19f9a570b0e43842",
+      "bytes": 8600,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/core/waix_core.py"
+    }
+  ],
+  "perfiles": {
+    "nube": {
+      "ruta": "profiles/nube.json",
+      "sha256": "1ff93510547cf929cc7284d0f1609e431ce50b817b2cf97e6ce64b01ee7e1d31",
+      "bytes": 855,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/profiles/nube.json"
+    },
+    "pc-cpu": {
+      "ruta": "profiles/pc-cpu.json",
+      "sha256": "e1e9f225b9d80135b7e1f2da170ef7dc410bcb1d7edb2173ea4764dbaf9aa3b6",
+      "bytes": 841,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/profiles/pc-cpu.json"
+    },
+    "pc-gpu": {
+      "ruta": "profiles/pc-gpu.json",
+      "sha256": "c37cd4b76c0500d166ba5f39496829d34d468544ff3082e63269bc35759c9df7",
+      "bytes": 1154,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/profiles/pc-gpu.json"
+    },
+    "telefono-6gb": {
+      "ruta": "profiles/telefono-6gb.json",
+      "sha256": "79bd0163be50f132bf81c68444df380a5b9d6d5eca91fc848ce9171420972c7d",
+      "bytes": 1031,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/profiles/telefono-6gb.json"
+    }
+  }
+}

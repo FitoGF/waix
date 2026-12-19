@@ -1,0 +1,39 @@
+{
+  "id": "pc-cpu",
+  "nombre": "PC solo CPU (8-16 GB RAM)",
+  "descripcion": "Perfil offline-primero para computadoras sin GPU dedicada con 8 a 16 GB de RAM.",
+  "hardware": {
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "ram_gb_min": 8,
+    "ram_gb_max": 16,
+    "gpu_vram_gb_min": 0,
+    "nucleos_max": 8
+  },
+  "modelos": {
+    "rango_parametros": "3B-8B",
+    "cuantizacion_recomendada": [
+      "Q4_K_M",
+      "Q5_K_M"
+    ],
+    "candidatos": [
+      "qwen2.5-7b-instruct-q4_k_m",
+      "llama-3.1-8b-instruct-q4_k_m",
+      "qwen2.5-3b-instruct-q5_k_m"
+    ],
+    "evaluacion_requerida": true
+  },
+  "limites": {
+    "ram_objetivo_mb": 6144,
+    "contexto_max_tokens": 4096,
+    "hilos_cpu": 6
+  },
+  "modo": {
+    "offline_primero": true,
+    "sync_opcional": true,
+    "preserva_memoria_local": true
+  }
+}

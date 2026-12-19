@@ -1,0 +1,35 @@
+{
+  "id": "nube",
+  "nombre": "Nodo en la nube / servidor (hub opcional)",
+  "descripcion": "Perfil para servidor o nodo gratuito en la nube dedicado a distribución pública, pruebas y sincronización opcional sin datos privados.",
+  "hardware": {
+    "os": [
+      "linux"
+    ],
+    "ram_gb_min": 2,
+    "gpu_vram_gb_min": 0
+  },
+  "modelos": {
+    "rango_parametros": "modular",
+    "cuantizacion_recomendada": [
+      "api-gratuita",
+      "gguf-cpu"
+    ],
+    "candidatos": [
+      "hub-sincronizacion-publica",
+      "modelos-gratuitos-consejo"
+    ],
+    "evaluacion_requerida": true
+  },
+  "limites": {
+    "ram_objetivo_mb": 1536,
+    "contexto_max_tokens": 4096,
+    "solo_datos_publicos": true
+  },
+  "modo": {
+    "offline_primero": false,
+    "sync_opcional": true,
+    "preserva_memoria_local": true,
+    "rol": "hub-sincronizacion"
+  }
+}

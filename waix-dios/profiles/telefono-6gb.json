@@ -1,0 +1,43 @@
+{
+  "id": "telefono-6gb",
+  "nombre": "Teléfono Android/Termux (<= 6 GB RAM)",
+  "descripcion": "Perfil liviano, offline-primero, pensado para teléfonos con 6 GB de RAM y 8 núcleos (usa hasta 7 núcleos para no frenar la app).",
+  "hardware": {
+    "os": [
+      "android",
+      "termux"
+    ],
+    "ram_gb_min": 3,
+    "ram_gb_max": 6,
+    "gpu_vram_gb_min": 0,
+    "nucleos_max": 7,
+    "nucleo_reservado_app": 7
+  },
+  "modelos": {
+    "rango_parametros": "1B-4B",
+    "cuantizacion_recomendada": [
+      "Q4_K_M",
+      "Q4_0",
+      "Q3_K_M"
+    ],
+    "candidatos": [
+      "qwen2.5-1.5b-instruct-q4_k_m",
+      "qwen2.5-3b-instruct-q4_k_m",
+      "llama-3.2-3b-instruct-q4_k_m"
+    ],
+    "evaluacion_requerida": true
+  },
+  "limites": {
+    "ram_objetivo_mb": 2800,
+    "contexto_max_tokens": 2048,
+    "hilos_cpu": 6,
+    "temperatura_max_c": 42,
+    "bateria_min_pct": 20,
+    "pausa_si_caliente": true
+  },
+  "modo": {
+    "offline_primero": true,
+    "sync_opcional": true,
+    "preserva_memoria_local": true
+  }
+}

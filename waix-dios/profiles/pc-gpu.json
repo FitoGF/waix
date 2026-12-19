@@ -1,0 +1,44 @@
+{
+  "id": "pc-gpu",
+  "nombre": "PC con GPU (>= 8 GB VRAM y >= 12 GB RAM)",
+  "descripcion": "Perfil de alto rendimiento local para PC con tarjeta gráfica dedicada; incluye candidatos ternarios marcados solo para evaluación previa con prueba fija.",
+  "hardware": {
+    "os": [
+      "linux",
+      "windows"
+    ],
+    "ram_gb_min": 12,
+    "gpu_vram_gb_min": 8
+  },
+  "modelos": {
+    "rango_parametros": "7B-27B",
+    "cuantizacion_recomendada": [
+      "Q4_K_M",
+      "Q6_K",
+      "ternary-1.58bit"
+    ],
+    "candidatos": [
+      "qwen2.5-14b-instruct-q4_k_m",
+      "qwen2.5-7b-instruct-q6_k"
+    ],
+    "candidatos_evaluacion": [
+      {
+        "nombre": "Loyal 6GB (Qwen 3.8 27B ternario)",
+        "solo_evaluacion": true,
+        "requiere_prueba_fija": true,
+        "nota": "Validar desempeño en español y estabilidad mediante prueba_fija antes de adoptarlo."
+      }
+    ],
+    "evaluacion_requerida": true
+  },
+  "limites": {
+    "ram_objetivo_mb": 10240,
+    "vram_objetivo_mb": 7680,
+    "contexto_max_tokens": 8192
+  },
+  "modo": {
+    "offline_primero": true,
+    "sync_opcional": true,
+    "preserva_memoria_local": true
+  }
+}
