@@ -33,7 +33,8 @@
     "hilos_cpu": 6,
     "temperatura_max_c": 42,
     "bateria_min_pct": 20,
-    "pausa_si_caliente": true
+    "pausa_si_caliente": true,
+    "memoria_disponible_min_mb": 512
   },
   "modo": {
     "offline_primero": true,

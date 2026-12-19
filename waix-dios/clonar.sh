@@ -117,6 +117,32 @@ else
   curl -fsSL --connect-timeout 10 --max-time 25 "${RAW_BASE}/manifest.json" -o "$MANIFEST_TMP"
 fi
 
+if [[ -z "$MANIFEST_LOCAL" ]] && python3 - "$MANIFEST_TMP" "$PERFIL" "$OS_DET" "$RAM_DET" <<'PY'
+import json, sys
+
+with open(sys.argv[1], encoding="utf-8") as source:
+    manifest = json.load(source)
+perfil = manifest.get("perfil_seleccionado") or sys.argv[2]
+if not perfil:
+    perfil = "telefono-6gb" if sys.argv[3] in ("android", "termux") or 0 < int(sys.argv[4]) <= 6 else "otro"
+archivos = manifest.get("archivos") or manifest.get("core") or []
+sys.exit(0 if perfil == "telefono-6gb" and not any(
+    item.get("ruta") == "core/memoria_guardarrail.py" for item in archivos) else 1)
+PY
+then
+  echo "[Waix Dios] El manifiesto de teléfono no incluye el guardarraíl; consultando el repositorio principal FitoGF/waix." >&2
+  if [[ -z "$PERFIL" ]]; then
+    PERFIL="$(python3 - "$MANIFEST_TMP" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as source:
+    print(json.load(source).get("perfil_seleccionado") or "")
+PY
+)"
+  fi
+  curl -fsSL --connect-timeout 10 --max-time 25 \
+    "${RAW_BASE}/manifest.json" -o "$MANIFEST_TMP"
+fi
+
 # Extraer perfil y lista de archivos (soporta tanto manifiesto filtrado del Worker como manifest.json completo)
 LISTA_ARCHIVOS="${STAGING}/archivos.tsv"
 PERFIL_FINAL="$(python3 - "$MANIFEST_TMP" "$PERFIL" "$OS_DET" "$RAM_DET" "$GPU_DET" "$RAW_BASE" "$LISTA_ARCHIVOS" <<'PY'
@@ -204,6 +230,14 @@ cp "$MANIFEST_TMP" "${STAGING}/manifest_instalado.json"
 curl -fsSL --connect-timeout 8 --max-time 15 "${RAW_BASE}/sync.sh" -o "${STAGING}/sync.sh" 2>/dev/null && chmod +x "${STAGING}/sync.sh" || true
 
 echo "[Waix Dios] Ejecutando prueba fija offline en staging..."
+if [[ "$PERFIL_FINAL" == "telefono-6gb" ]]; then
+  if [[ ! -f "${STAGING}/core/memoria_guardarrail.py" ]]; then
+    echo "[Waix Dios] Error: el manifiesto no incluye el guardarraíl de memoria; no se inicia la prueba del teléfono." >&2
+    exit 1
+  fi
+  python3 "${STAGING}/core/memoria_guardarrail.py" \
+    --perfil "${STAGING}/profiles/${PERFIL_FINAL}.json"
+fi
 WAIX_OFFLINE=1 python3 "${STAGING}/core/prueba_fija.py"
 
 # Respaldar instalación previa si existe (NUNCA tocar datos_locales/)

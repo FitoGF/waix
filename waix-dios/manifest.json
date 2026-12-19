@@ -48,6 +48,12 @@
       "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/core/memoria.py"
     },
     {
+      "ruta": "core/memoria_guardarrail.py",
+      "sha256": "6bd3c2fe541082ca34c41ca82e62709cf0fd89b2da7803e0c5c8786a61afc325",
+      "bytes": 1941,
+      "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/core/memoria_guardarrail.py"
+    },
+    {
       "ruta": "core/prueba_fija.py",
       "sha256": "aeee444f6d7511334bbfa217d1986cadd92c7138b8353a199aa20e7f9c2dcd50",
       "bytes": 9078,
@@ -81,8 +87,8 @@
     },
     "telefono-6gb": {
       "ruta": "profiles/telefono-6gb.json",
-      "sha256": "79bd0163be50f132bf81c68444df380a5b9d6d5eca91fc848ce9171420972c7d",
-      "bytes": 1031,
+      "sha256": "c1a4838fe2efd6d45a5b849cdeb41173f1c0845f38d27d7ebcb9876fc25ae735",
+      "bytes": 1069,
       "url": "https://raw.githubusercontent.com/FitoGF/waix/master/waix-dios/profiles/telefono-6gb.json"
     }
   }

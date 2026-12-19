@@ -101,8 +101,13 @@ tx() {
     echo "$ENVTX"
     echo "$command"
   } > "$f"
-  record_timeout 60 "adb push comando Termux ${NTX}" adb push "$f" \
-    "/data/local/tmp/tx_${NTX}.sh" > /dev/null || return $?
+  local push_output rc
+  push_output=$(record_timeout 60 "adb push comando Termux ${NTX}" adb push "$f" \
+    "/data/local/tmp/tx_${NTX}.sh" 2>&1) || {
+    rc=$?
+    printf '%s\n' "$push_output" >&2
+    return "$rc"
+  }
   record_timeout "$TX_TIMEOUT" "comando Termux ${NTX}" adb shell \
     "chmod 755 /data/local/tmp/tx_${NTX}.sh && su $APPUID /system/bin/sh /data/local/tmp/tx_${NTX}.sh"
 }
@@ -198,6 +203,64 @@ if not files or failed or verified != len(files):
     sys.exit(1)
 PY
 SHA_RC=${PIPESTATUS[0]}
+echo "== Preparar el checkout waixbos/waix para probar los cambios del fork ==" |
+  tee -a "$RES"
+if ! record_timeout 30 "limpiar checkout anterior en emulador" adb shell \
+  rm -rf /data/local/tmp/waix-dios ||
+   ! record_timeout 90 "subir checkout del fork" adb push \
+  "$GITHUB_WORKSPACE/waix-dios" /data/local/tmp/; then
+  echo "FALLO: no se pudo subir el checkout" | tee -a "$RES"
+  exit 1
+fi
+TX_TIMEOUT=60
+if ! tx "cp -R /data/local/tmp/waix-dios/core/. '$D/core/' && cp -R /data/local/tmp/waix-dios/profiles/. '$D/profiles/' && cp /data/local/tmp/waix-dios/profiles/telefono-6gb.json '$D/perfil_activo.json'"; then
+  echo "FALLO: no se pudo copiar el checkout a Termux" | tee -a "$RES"
+  exit 1
+fi
+TX_TIMEOUT=60
+CHECKOUT_PULL=$(mktemp -d)
+if ! record_timeout 90 "recuperar core probado" adb pull "$D/core" "$CHECKOUT_PULL/core" ||
+   ! record_timeout 30 "recuperar perfil probado" adb pull "$D/perfil_activo.json" "$CHECKOUT_PULL/perfil_activo.json" ||
+   ! record_timeout 30 "recuperar asignador probado" adb pull /data/local/tmp/waix-dios/scripts/presion_memoria_android.py "$CHECKOUT_PULL/presion_memoria_android.py"; then
+  echo "FALLO: no se pudo recuperar el checkout probado" | tee -a "$RES"
+  rm -rf "$CHECKOUT_PULL"
+  exit 1
+fi
+python3 - "$GITHUB_WORKSPACE/waix-dios" "$CHECKOUT_PULL" <<'PY' | tee "$A/checkout_sha256.txt" | tee -a "$RES"
+import hashlib
+import sys
+from pathlib import Path
+
+source, copied = map(Path, sys.argv[1:])
+expected = {p.name for p in (source / "core").iterdir() if p.is_file()}
+actual = {p.name for p in (copied / "core").iterdir() if p.is_file()}
+failed = expected != actual
+if failed:
+    print("FALLO: archivos core distintos:", sorted(expected ^ actual))
+for name in sorted(expected):
+    a, b = source / "core" / name, copied / "core" / name
+    expected_hash = hashlib.sha256(a.read_bytes()).hexdigest()
+    actual_hash = hashlib.sha256(b.read_bytes()).hexdigest() if b.is_file() else "FALTA"
+    print(f"{'OK' if expected_hash == actual_hash else 'FALLO'} core/{name}: checkout={expected_hash} probado={actual_hash}")
+    failed |= expected_hash != actual_hash
+a, b = source / "profiles/telefono-6gb.json", copied / "perfil_activo.json"
+for label, a, b in (
+    ("perfil_activo.json", a, b),
+    ("presion_memoria_android.py", source / "scripts/presion_memoria_android.py", copied / "presion_memoria_android.py"),
+):
+    expected_hash = hashlib.sha256(a.read_bytes()).hexdigest()
+    actual_hash = hashlib.sha256(b.read_bytes()).hexdigest()
+    print(f"{'OK' if expected_hash == actual_hash else 'FALLO'} {label}: checkout={expected_hash} probado={actual_hash}")
+    failed |= expected_hash != actual_hash
+print("checkout_sha256:", "FAIL" if failed else "PASS")
+sys.exit(1 if failed else 0)
+PY
+CHECKOUT_RC=${PIPESTATUS[0]}
+rm -rf "$CHECKOUT_PULL"
+if [ "$CHECKOUT_RC" -ne 0 ]; then
+  echo "FALLO: la instalación probada no coincide con el checkout" | tee -a "$RES"
+  exit 1
+fi
 record_timeout 60 "dumpsys meminfo Termux clonado" adb shell \
   dumpsys meminfo com.termux > "$A/meminfo_termux_clonado.txt" 2>&1 || true
 
@@ -218,17 +281,174 @@ termux_network=$(tx \
 TX_TIMEOUT=60
 echo "curl_desde_termux: $termux_network" | tee -a "$RES"
 
-echo "== prueba_fija.py dentro de Termux sin internet ==" | tee -a "$RES"
-T_PF=$(date +%s%3N)
-TX_TIMEOUT=300
-tx "cd $D && WAIX_OFFLINE=1 python3 core/prueba_fija.py" \
-  > "$A/prueba_fija.log" 2>&1
-PF_RC=$?
+PRESS_STATE="$D/presion_estado.json"
+PRESS_RELEASE="$D/presion_liberar"
+PRESS_LOG="$D/presion_memoria.log"
+echo "== Presión de memoria Android: objetivo ~663 MB disponibles ==" | tee -a "$RES"
+PRESS_PID=""
+presion_iniciada=1
+LIBERACION_RC=1
+liberar_presion() {
+  if [ "${presion_iniciada:-0}" -eq 1 ]; then
+    TX_TIMEOUT=30
+    tx "touch '$PRESS_RELEASE'" >/dev/null 2>&1 || true
+    for _ in $(seq 1 10); do
+      status=$(tx "python3 -c \"import json; print(json.load(open('$PRESS_STATE')).get('status', ''))\"" 2>/dev/null | tr -d '\r' | tail -1)
+      [ "$status" = "released" ] || [ "$status" = "failed" ] || { sleep 1; continue; }
+      if [[ "${PRESS_PID:-}" =~ ^[0-9]+$ ]]; then
+        activo=$(tx "if [ -r /proc/$PRESS_PID/cmdline ] && grep -q 'presion_memoria_android.py' /proc/$PRESS_PID/cmdline; then echo ACTIVO; else echo TERMINADO; fi" 2>/dev/null | tr -d '\r' | tail -1)
+        [ "$activo" = "TERMINADO" ] && break
+      fi
+      sleep 1
+    done
+    if [ "${activo:-}" != "TERMINADO" ] &&
+       [[ "${PRESS_PID:-}" =~ ^[0-9]+$ ]]; then
+      tx "if [ -r /proc/$PRESS_PID/cmdline ] && grep -q 'presion_memoria_android.py' /proc/$PRESS_PID/cmdline; then kill -TERM '$PRESS_PID'; fi" \
+        >/dev/null 2>&1 || true
+    fi
+    record_timeout 30 "estado de presión final" adb shell cat "$PRESS_STATE" |
+      tr -d '\r' > "$A/presion_memoria_estado_final.json"
+    record_timeout 30 "meminfo tras liberar presión" adb shell cat /proc/meminfo |
+      tr -d '\r' > "$A/proc_meminfo_liberado.txt"
+    if [ "${status:-}" = "released" ] && [ "${activo:-}" = "TERMINADO" ] &&
+       python3 - "$A/presion_memoria_estado_final.json" "$A/proc_meminfo_liberado.txt" <<'PY' | tee -a "$RES"
+import json
+import re
+import sys
+try:
+    with open(sys.argv[1], encoding="utf-8") as source:
+        state = json.load(source)
+    with open(sys.argv[2], encoding="utf-8") as source:
+        match = re.search(r"^MemAvailable:\s+(\d+)\s+kB", source.read(), re.MULTILINE)
+    assert state["status"] == "released" and isinstance(state["available_after_release_mb"], int)
+    assert match
+    print("memavailable_tras_liberar_mb:", int(match.group(1)) // 1024)
+    print("memavailable_informada_por_asignador_mb:", state["available_after_release_mb"])
+except (OSError, ValueError, KeyError, AssertionError) as exc:
+    print("FALLO: no se pudo comprobar la memoria liberada:", exc)
+    sys.exit(1)
+PY
+    then
+      LIBERACION_RC=0
+    fi
+    echo "liberacion_presion: $([ "$LIBERACION_RC" -eq 0 ] && echo PASS || echo FAIL) (estado=${status:-desconocido}, proceso=${activo:-desconocido})" |
+      tee -a "$RES"
+    presion_iniciada=0
+    TX_TIMEOUT=60
+  fi
+}
+trap liberar_presion EXIT
+
+TX_TIMEOUT=30
+tx "rm -f '$PRESS_STATE' '$PRESS_RELEASE' '$PRESS_LOG' && { nohup python3 /data/local/tmp/waix-dios/scripts/presion_memoria_android.py --target-mb 663 --floor-mb 576 --max-allocate-mb 4096 --max-hold-seconds 900 --state '$PRESS_STATE' --release-file '$PRESS_RELEASE' > '$PRESS_LOG' 2>&1 < /dev/null & printf 'WAIX_PRESS_PID=%s\n' \"\$!\"; }" \
+  > "$A/presion_inicio.log" 2>&1
+PRESS_START_RC=$?
+PRESS_PID=$(tr -d '\r' < "$A/presion_inicio.log" |
+  sed -n 's/^WAIX_PRESS_PID=\([0-9][0-9]*\)$/\1/p')
+printf '%s\n' "$PRESS_PID" > "$A/presion_pid.txt"
 TX_TIMEOUT=60
-T_PF2=$(date +%s%3N)
-tr -d '\r' < "$A/prueba_fija.log" | tee -a "$RES"
-echo "prueba_fija_exit: $PF_RC (duracion_total_incl_adb $(( T_PF2 - T_PF )) ms)" |
-  tee -a "$RES"
+if [ "$PRESS_START_RC" -ne 0 ] || ! [[ "$PRESS_PID" =~ ^[1-9][0-9]*$ ]]; then
+  echo "FALLO: no se pudo iniciar la presión o capturar su PID" | tee -a "$RES"
+  exit 1
+fi
+
+TX_TIMEOUT=180
+PRESION_ESTADO=$(tx "for i in \$(seq 1 170); do [ -s '$PRESS_STATE' ] && break; sleep 1; done; cat '$PRESS_STATE' 2>/dev/null || true")
+TX_TIMEOUT=60
+printf '%s\n' "$PRESION_ESTADO" | tr -d '\r' > "$A/presion_memoria_estado.json"
+PRESION_STATUS=$(printf '%s' "$PRESION_ESTADO" |
+  python3 -c 'import json,sys; print(json.load(sys.stdin).get("status", "missing"))' 2>/dev/null || echo missing)
+echo "presion_memoria_status: $PRESION_STATUS" | tee -a "$RES"
+echo "$PRESION_ESTADO" | python3 -c \
+  'import json,sys; d=json.load(sys.stdin); print("memavailable_inicial_mb:", d.get("available_before_mb")); print("memoria_reservada_mb:", d.get("allocated_mb")); print("memavailable_objetivo_mb:", d.get("available_at_target_mb"))' \
+  2>&1 | tee -a "$RES" || true
+
+PRESION_RC=1
+GUARD_RC=1
+PF_RC=1
+RSS_PICO_MB=""
+if [ "$PRESION_STATUS" = ready ]; then
+  DUMPSYS_RC=0
+  record_timeout 90 "dumpsys meminfo bajo presión" adb shell dumpsys meminfo \
+    > "$A/meminfo_bajo_presion.txt" 2>&1 || DUMPSYS_RC=1
+  record_timeout 90 "dumpsys meminfo Termux bajo presión" adb shell \
+    dumpsys meminfo com.termux > "$A/meminfo_termux_bajo_presion.txt" 2>&1 ||
+    DUMPSYS_RC=1
+  record_timeout 30 "meminfo bajo presión" adb shell cat /proc/meminfo |
+    grep -E 'MemTotal|MemAvailable' | tr -d '\r' |
+    tee "$A/proc_meminfo_bajo_presion.txt" | tee -a "$RES"
+  record_timeout 30 "procesos durante la presión" adb shell \
+    "ps -A -o PID,RSS,NAME | grep -Ei 'termux|python' " |
+    tr -d '\r' | tee "$A/procesos_bajo_presion.txt" | tee -a "$RES" || true
+
+  echo "== Guardarraíl del perfil bajo presión ==" | tee -a "$RES"
+  TX_TIMEOUT=60
+  tx "python3 $D/core/memoria_guardarrail.py --perfil $D/perfil_activo.json" \
+    > "$A/guardarrail_bajo_presion.log" 2>&1
+  GUARD_RC=$?
+  TX_TIMEOUT=60
+  tr -d '\r' < "$A/guardarrail_bajo_presion.log" | tee -a "$RES"
+
+  echo "== prueba_fija.py del fork, offline y bajo presión ==" | tee -a "$RES"
+  T_PF=$(date +%s%3N)
+  TX_TIMEOUT=300
+  tx "cd $D && WAIX_OFFLINE=1 python3 core/prueba_fija.py --json" \
+    > "$A/prueba_fija_presion.json" 2>&1
+  PF_RC=$?
+  TX_TIMEOUT=60
+  T_PF2=$(date +%s%3N)
+  tr -d '\r' < "$A/prueba_fija_presion.json" | tee -a "$RES"
+  echo "prueba_fija_bajo_presion_exit: $PF_RC (duracion_total_incl_adb $(( T_PF2 - T_PF )) ms)" |
+    tee -a "$RES"
+
+  PRESSURE_AVAILABLE=$(grep '^MemAvailable:' "$A/proc_meminfo_bajo_presion.txt" |
+    awk '{print int($2/1024)}' | tail -1)
+  REPORT_VALUES=$(python3 - "$A/prueba_fija_presion.json" <<'PY'
+import json
+import sys
+try:
+    report = json.load(open(sys.argv[1], encoding="utf-8"))
+    print(report.get("aprobadas", 0), report.get("total", 0),
+          report.get("ram_rss_pico_mb", ""))
+except (OSError, ValueError):
+    print("0 0 ")
+PY
+)
+  read -r PF_APPROVED PF_TOTAL RSS_PICO_MB <<< "$REPORT_VALUES"
+  if [ "$DUMPSYS_RC" -eq 0 ] && [ -s "$A/meminfo_bajo_presion.txt" ] &&
+     [ -s "$A/meminfo_termux_bajo_presion.txt" ] &&
+     [ "$PF_RC" -eq 0 ] && [ "$GUARD_RC" -eq 0 ] &&
+     [ "${PRESSURE_AVAILABLE:-0}" -ge 512 ] &&
+     [ "${PRESSURE_AVAILABLE:-999999}" -le 663 ] &&
+     [ "$PF_APPROVED" = "$PF_TOTAL" ] && [ "$PF_TOTAL" = 10 ] &&
+     [ -n "$RSS_PICO_MB" ] &&
+     awk -v rss="$RSS_PICO_MB" 'BEGIN {exit !(rss <= 663)}'; then
+    PRESION_RC=0
+  fi
+  echo "== Resultado contra el techo real del Pixel ==" | tee -a "$RES"
+  echo "pixel_ram_total_gb: 5.3" | tee -a "$RES"
+  echo "pixel_memavailable_objetivo_mb: 663" | tee -a "$RES"
+  echo "memavailable_medida_bajo_presion_mb: ${PRESSURE_AVAILABLE:-no_disponible}" |
+    tee -a "$RES"
+  echo "dumpsys_meminfo_bajo_presion: $([ "$DUMPSYS_RC" -eq 0 ] && echo capturado || echo fallo)" |
+    tee -a "$RES"
+  echo "prueba_fija_aprobadas_bajo_presion: ${PF_APPROVED:-0}/${PF_TOTAL:-0}" |
+    tee -a "$RES"
+  echo "rss_pico_prueba_fija_bajo_presion_mb: ${RSS_PICO_MB:-no_disponible}" |
+    tee -a "$RES"
+  echo "pixel_techo_resultado: $([ "$PRESION_RC" -eq 0 ] && echo PASS || echo FAIL)" |
+    tee -a "$RES"
+else
+  echo "pixel_techo_resultado: FAIL (no se pudo alcanzar de forma segura ~663 MB libres)" |
+    tee -a "$RES"
+fi
+
+liberar_presion
+TX_TIMEOUT=30
+tx "cat '$PRESS_LOG' 2>/dev/null || true" |
+  tr -d '\r' | tee "$A/presion_memoria.log" | tee -a "$RES"
+TX_TIMEOUT=60
+
 TX_TIMEOUT=120
 tx "cd $D && WAIX_OFFLINE=1 python3 core/waix_core.py estado" \
   > "$A/waix_estado.log" 2>&1
@@ -285,28 +505,28 @@ try:
 except OSError:
     pass
 
-print("== Comparación con el Pixel real ==")
+print("== Control de memoria después de la prueba (sin presión) ==")
 print("Pixel real de FitoGF: 5,3 GB totales; ~663 MB libres reales; 4,6 GB ocupados.")
 print(f"RAM asignada al emulador: {os.environ.get('EMU_RAM') or 'desconocida'}.")
 if pss_kb is None:
-    print("PSS de com.termux (dumpsys meminfo): no disponible; no se puede determinar si cabe.")
+    print("PSS de com.termux en reposo (dumpsys meminfo): no disponible.")
 else:
     pss_mb = pss_kb / 1024
-    print(f"PSS de com.termux: {pss_kb} kB ({pss_mb:.1f} MB) frente a ~663 MB libres: "
-          f"{'cabe' if pss_kb <= free_kb else 'no cabe'}.")
+    print(f"PSS de com.termux en reposo: {pss_kb} kB ({pss_mb:.1f} MB); "
+          f"referencia Pixel libre: {free_kb // 1024} MB.")
 if rss_processes:
     rss_mb = rss_kb / 1024
-    print(f"RSS agregado de procesos Termux/Python (ps): {rss_kb} kB ({rss_mb:.1f} MB) "
-          f"frente a ~663 MB libres: {'cabe' if rss_kb <= free_kb else 'no cabe'}.")
+    print(f"RSS agregado Termux/Python en reposo: {rss_kb} kB ({rss_mb:.1f} MB).")
 else:
-    print("RSS de procesos Termux/Python (ps): no disponible; no se puede determinar si cabe.")
-print("El emulador vacío con 6 GB totales no representa la memoria libre real del Pixel.")
+    print("RSS agregado Termux/Python en reposo: no disponible.")
+print("La medición de aceptación se hace en presion_memoria.log y meminfo_bajo_presion.txt.")
 PY
 
 echo "tiempo_total_job_hasta_fin_s: $(( $(date +%s) - $(cat "$RUNNER_TEMP/t_inicio" 2>/dev/null || date +%s) ))" |
   tee -a "$RES"
 if [ "$CLON_RC" -ne 0 ] || [ "$PULL_RC" -ne 0 ] || [ "$SHA_RC" -ne 0 ] ||
-   [ "$PF_RC" -ne 0 ] || [ "$APT_UPDATE_RC" -ne 0 ] ||
+   [ "$PF_RC" -ne 0 ] || [ "$PRESION_RC" -ne 0 ] || [ "$LIBERACION_RC" -ne 0 ] ||
+   [ "$GUARD_RC" -ne 0 ] || [ "$APT_UPDATE_RC" -ne 0 ] ||
    [ "$APT_INSTALL_RC" -ne 0 ]; then
   exit 1
 fi
