@@ -14,4 +14,4 @@ El teléfono lee el buzón cada minuto y deja la confirmación (registrado o err
 - **Pregunta:** Waix Dios — elegir el próximo paso tras completar la base en GitHub (FitoGF/waix, commit 79963b1), Cloudflare en vivo, guardarraíl de 512 MB y prueba Android virtual bajo ~663 MB libres (PASS 10/10, 19,5 MB pico), actualización segura (sync.sh) con rollback ante descarga corrupta bajo ~626-659 MB libres (PASS 10/10, datos locales intactos) y cuaderno/guion de Kaggle probado 10/10. Todo sin tocar el Pixel. FitoGF pidió votar cuál debe ser el próximo paso concreto, seguro y medible para Waix Dios
 - **Dots:** pendiente: falta tu respuesta
 
-Faltan por responder: Muse, Dots, Copilot, Mistral.
+Faltan por responder: Muse, Dots, Copilot.
