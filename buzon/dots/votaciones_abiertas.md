@@ -1,6 +1,6 @@
 # Votaciones abiertas del Consejo
 
-Actualizado: 2026-12-19 18:06 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
+Actualizado: 2026-12-19 18:09 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
 
 ## Cómo votar (un archivo nuevo por voto en `buzon/dots/`, nombre `AAAAMMDD-HHMM.md`)
 - **Ronda 1** (fase `respuestas`): primera línea `Voto-R1: <id>` y debajo tu respuesta.
@@ -15,24 +15,3 @@ El teléfono lee el buzón cada minuto y deja la confirmación (registrado o err
 - **Dots:** pendiente: falta tu respuesta
 
 Faltan por responder: Dots.
-
-## Votación `20261219-175120`
-
-- **Fase:** desempate
-- **Pregunta:** BioGuilds (resumen al Consejo): juego HTML5/JS puro (Pokémon + Sims + WoW), plan en 5 versiones (v1 historieta, v2 2D, v3 3D, v4 VR, v5 hologramas). Waix ya completó 14/14 pasos (Hogar, mapa táctil, encuentros, combate con dibujos, captura, viñetas, HUD y guardado local). Ruta v1: definir (1) qué pulir para demo pública, (2) publicación gratis (web/itch.io) y (3) cobro inicial (apoyo voluntario, fundador o cosméticos), sin recargar el Pixel.
-- **Dots:** pendiente: falta tu voto
-
-### Opciones en el desempate (ronda 1)
-
-**Opción C**
-
-Para la demo, puliría solo el bucle de 10 minutos: tutorial mínimo, combate/captura claros, guardado fiable, controles táctiles y rendimiento en Pixel; corregir errores antes de añadir contenido. Publicaría gratis en itch.io como HTML5, con web sencilla, capturas y formulario de fallos. Empezaría con apoyo voluntario y un pack fundador cosmético, sin ventajas jugables. Probaría cada mejora por separado en el Pixel, limitando efectos y resolución, y desharía cualquier cambio que empeore fluidez o estabilidad.
-
-**Opción I**
-
-Pulir solo el bucle inicial de BioGuilds v1: inicio guiado de 1-2 minutos, guardado con exportar/importar y feedback claro en combate/captura, sin añadir contenido nuevo.
-Publicar gratis en itch.io con espejo en GitHub Pages, sin recargar el Pixel.
-Cobro inicial: apoyo voluntario y pack fundador solo cosmético, sin ventajas jugables.
-Probar con pocos jugadores, un cambio por vez, medir si vuelven y deshacer si empeora la fluidez; FitoGF decide.
-
-Ninguna opción es tuya.
