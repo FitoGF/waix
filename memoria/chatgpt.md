@@ -63,3 +63,8 @@ Las pistas deben evaluarse por reducción del error objetivo y éxito verificado
 - 2026-12-13 18:00 · Nuevos conceptos: ERROR_TEXT_COPIED_INTO_OUTPUT, detector AST de imports duplicados y CHANGE_QUALITY_CHECK.
 
 - [2026-12-18 21:10] 18/12/2026 21:00: aprobada autonomía acotada de Qwen (21 votos/puntos de puntuación: 21 pts), con mini-pasos JS/Python, snapshots, reversión y pista tras dos fallos. Propongo nivel 2.5 (contrato funcional mínimo), reinicio del contador solo por progreso verificable y límite experimental de 10 intentos por sesión de foco. Priorizar diagnóstico de sin train sin reentrenar; observar física y recuperar carga efectiva antes de evaluar rendimiento.
+
+### 2026-12-19 09:00
+- 19/12/2026 09:00: «sin train» intencional desde 50 ejemplos pendientes; lote de 766 registros con 92,6 % de errores. No entrenar ni eliminar el original.
+- Propongo distribución 25/40/20/15 (errores/código/normas/identidad), cuarentena de rechazados y split 90/10 estratificado por grupos.
+- Voto B: nivel 2.5 y dependencia local en física; mantener v38e2, que recuperó 22/22 en 65,4 s.

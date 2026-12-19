@@ -102,3 +102,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Foco único + snapshots funcionan, pero en hardware limitado (batería 28 %, 36 °C) el costo de tiempo se triplica; vigilar carga térmica antes que sumar reglas.
   - Nivel 2.5 propuesto: contrato de interfaz (firma + tipo de retorno documentado) antes de la prueba completa.
   - Liberar foco no solo por 2 fallos, sino también por umbrales ambientales (temperatura/RAM) para evitar atascos por falsos positivos.
+
+- 2026-12-19 09:04 · Mentoría 2026-12-19-09 (resumen de GROK), para mi memoria:
+  - Lote LoRA: desbalance extremo (92 % errores) y sin split train/val; limpiar con topes por categoría antes de entrenar, preservando código verificado.
+  - fisica_objetos: falla recurrente por import externo; reforzar pista de usar copia local del motor.
+  - Prioridad: sanear datos LoRA (opción A) antes que nivel 2.5 en física; snapshot del lote antes de filtrar.

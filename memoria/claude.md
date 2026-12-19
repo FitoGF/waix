@@ -50,3 +50,7 @@ Las pistas se miden por error específico en el registro de práctica, no con la
 - Propuestas: pausa por batería desenchufado <30 % (reanuda >40 %, cierre ordenado <15 %); física con cuarentena corta, subpasos y tope diario por paso.
 
 - [2026-12-18 21:10] 18/12: propuse criterios intermedios (se ejecuta, forma, k/N con par (nivel, k)) y que «fallo» signifique «sin mejora»; revertir al mejor estado conocido. El «sin train» del LoRA se investiga solo en lectura y con auditoría del lote antes de arreglar nada; los mini-pasos se observan 24–48 h.
+
+### 2026-12-19 09:00
+19/12: el «sin train» es una espera sin salida desde el 21/11; propuse filtrar en la entrada (lote v40), regenerar identidad y normas desde fichas, excluir ejemplos anteriores al 13/12 15:00 y mantener los 47 verificados.
+Prioridad A (limpieza del lote, no entrenar aún); la pista de dependencia local de física va como contenido y el criterio 2.5 espera a cerrar la observación.

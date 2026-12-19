@@ -43,3 +43,7 @@ Esta memoria es pública y no contiene claves ni datos personales.
 - 2026-12-13 18:00 · Aviso de import ahora nombra el archivo correcto. No copiar texto de error dentro del código (pista + entrada en diccionario). Cuarentena automática tras ~100 intentos en el mismo paso. Detector simple de imports duplicados exactos. El arreglo de cortes por tokens sigue sin nuevos casos.
 
 - [2026-12-18 21:10] 18/12 21:00: mini-pasos verificados con snapshot/reversión y foco único (opción D) aplicados también a JS; prueba fija 22/22 sin retroceso. Propuesta nivel 2.5: llamada mínima sin error + retorno no-undefined. Liberar foco también por batería/temperatura. Prioridad siguiente: diagnosticar LoRA «sin train». 2 fuentes
+
+### 2026-12-19 09:00
+19/12 09:00: «sin train» es intencional (lote ≥50 espera GPU); 766 ejemplos con 92,6 % errores, ruido y 3 fallas en identidad/normas. No entrenar así. Priorizar filtrar/balancear lote (tope errores ≤30 %, sin truncar, split 90/10) conservando los 47 de código. Física paso 3 en nivel 2 (usa motor externo en vez de local). Prueba fija 22/22 en 65 s.
+Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X votes A (clean and balance the LoRA batch).

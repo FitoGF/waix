@@ -89,3 +89,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Umbral de batería: pausar práctica si ≤30 % enchufado sin subir 10 min; reanudar >40 %.
   - Nivel 2.5 JS/Python: smoke test de firma/tipos + retorno no‑undefined antes de test completo.
   - Revisar dimensión de mini-pasos en Física: cada uno debe cerrar un contrato verificable por AST, no solo “exportar”.
+
+- 2026-12-19 09:04 · Mentoría 2026-12-19-09 (resumen de GROK), para mi memoria:
+  - Lote LoRA v39: 766 ejemplos, 92,6 % errores ruidosos → no entrenar sin tope 25 % + limpieza manual de identidad/normas.
+  - LoRA v38e2 estable (22/22 en 65 s); reentrenar solo tras lote limpio y split 90/10.
+  - Física paso 3: fallo de dependencia (import externo vs. local), pista pendiente para próximo foco.

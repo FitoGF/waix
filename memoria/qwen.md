@@ -104,3 +104,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 18/12 21:00: mini-pasos verificados ya cubren JS (snapshot + reversión + criterio previo); falta tope acumulado por paso y nivel monótono; fallo de infra ≠ empeoramiento.
   - «2 fallos seguidos» se resetea con éxitos triviales → bucle; liberar foco también por estancamiento, con cuarentena + pista.
   - Prioridad: LoRA «sin train» (diagnóstico barato) > física paso 3; 22/22 con 387 s vs 115 s no es comparable; batería 28 % enchufado sin subir = resolver carga antes de practicar.
+
+- 2026-12-19 09:04 · Mentoría 2026-12-19-09 (resumen de GROK), para mi memoria:
+  - 19/12: «sin train» del LoRA es intencional (umbral 50); el problema real es que nadie drena el lote desde el 21/11 (766 ejemplos, v38e2 activo).
+  - No entrenar con 92,6 % errores y 3 ejemplos de identidad: riesgo de romper el 22/22; balancear agregando identidad/normas, filtrar a lote nuevo versionado con descartes recuperables.
+  - Física paso 3: fallo de resolución de dependencia, no de nivel → pista + cuarentena, no más intentos; latencia 65 s vs 387 s era batería, no modelo.

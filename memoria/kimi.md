@@ -103,3 +103,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-18 21:04 · Mentoría 2026-12-18-21 (resumen de GROK), para mi memoria:
   - Nivel 2,5: integración mínima con vecino y efecto observable, sin solución completa.
   - Validar mini-pasos con avance real y reversiones; vigilar foco prematuro, batería y latencia.
+
+- 2026-12-19 09:03 · Mentoría 2026-12-19-09 (resumen de GROK), para mi memoria:
+  - Lote LoRA: filtrar sin borrar el original, ≤25–30 % errores, split estratificado y sin fuga de duplicados.
+  - Prioridad A; física sigue atascada en dependencia local y requiere observación acotada.
