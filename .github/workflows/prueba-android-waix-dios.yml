@@ -1,0 +1,200 @@
+name: Prueba Android Waix Dios
+
+# Disparo solo manual (no corre en cada push de Dots).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prueba-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Registrar inicio y recursos del runner
+        run: |
+          date +%s > "$RUNNER_TEMP/t_inicio"
+          mkdir -p artefactos
+          {
+            echo "== Runner =="
+            echo "fecha_utc: $(date -u +%FT%TZ)"
+            nproc
+            free -m
+            grep -E 'MemTotal|MemAvailable' /proc/meminfo
+            ls -l /dev/kvm || true
+          } | tee artefactos/runner.txt
+
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Elegir RAM del emulador
+        id: ram
+        run: |
+          libre_mb=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
+          if [ "$libre_mb" -ge 12000 ]; then r=6144M; else r=4096M; fi
+          echo "ram=$r" >> "$GITHUB_OUTPUT"
+          echo "MemAvailable del runner: ${libre_mb} MB -> ram-size $r" | tee -a artefactos/runner.txt
+
+      - name: Marcar inicio del emulador
+        run: date +%s > "$RUNNER_TEMP/t_emu_inicio"
+
+      - name: Levantar emulador Android x86_64 y probar Waix Dios
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: default
+          arch: x86_64
+          profile: pixel_4
+          ram-size: ${{ steps.ram.outputs.ram }}
+          force-avd-creation: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            set -u
+            A="$GITHUB_WORKSPACE/artefactos"
+            mkdir -p "$A"
+            RES="$A/resumen.txt"
+            T_LISTO=$(date +%s)
+            ARRANQUE=$(( T_LISTO - $(cat "$RUNNER_TEMP/t_emu_inicio") ))
+            {
+              echo "== Arranque =="
+              echo "tiempo_arranque_emulador_y_preparacion_s: $ARRANQUE"
+              echo "ram_size_emulador: ${{ steps.ram.outputs.ram }}"
+            } | tee -a "$RES"
+
+            echo "== adb ==" | tee -a "$RES"
+            adb devices | tee -a "$RES"
+            adb root || true
+            sleep 3
+            adb wait-for-device
+            adb shell id | tee -a "$RES"
+            for p in ro.product.cpu.abi ro.build.version.sdk ro.build.type ro.product.model; do
+              echo "$p=$(adb shell getprop $p | tr -d '\r')" | tee -a "$RES"
+            done
+            adb shell cat /proc/meminfo | grep -E 'MemTotal|MemAvailable' | tee -a "$RES"
+            adb shell dumpsys meminfo > "$A/meminfo_antes.txt" 2>&1 || true
+            grep -E 'Total RAM|Free RAM|Used RAM|ZRAM' "$A/meminfo_antes.txt" | tee -a "$RES" || true
+
+            echo "== Termux x86_64 ==" | tee -a "$RES"
+            REL=$(curl -fsSL https://api.github.com/repos/termux/termux-app/releases/latest)
+            URL=$(echo "$REL" | python3 -c "import json,sys; d=json.load(sys.stdin); print(next((a['browser_download_url'] for a in d['assets'] if a['name'].endswith('x86_64.apk')), ''))")
+            TAG=$(echo "$REL" | python3 -c "import json,sys; print(json.load(sys.stdin).get('tag_name'))")
+            echo "termux_release: $TAG" | tee -a "$RES"
+            if [ -z "$URL" ]; then echo "FALLO: no hay APK x86_64 de Termux" | tee -a "$RES"; exit 1; fi
+            curl -fsSL -o /tmp/termux.apk "$URL"
+            ls -l /tmp/termux.apk | tee -a "$RES"
+            T_TX=$(date +%s)
+            adb install -r /tmp/termux.apk 2>&1 | tee -a "$RES"
+            adb shell am start -n com.termux/.app.TermuxActivity 2>&1 | tee -a "$RES"
+            P=/data/data/com.termux/files/usr
+            ok=0
+            for i in $(seq 1 60); do
+              if [ "$(adb shell "test -x $P/bin/bash && echo si" | tr -d '\r')" = "si" ]; then ok=1; break; fi
+              sleep 5
+            done
+            echo "bootstrap_termux_ok: $ok (espera $(( $(date +%s) - T_TX )) s)" | tee -a "$RES"
+            if [ "$ok" != 1 ]; then adb shell ls -la /data/data/com.termux/files 2>&1 | tee -a "$RES"; exit 1; fi
+            APPUID=$(adb shell "stat -c %u /data/data/com.termux" | tr -d '\r')
+            echo "uid_termux: $APPUID" | tee -a "$RES"
+            adb shell dumpsys meminfo com.termux > "$A/meminfo_termux_antes.txt" 2>&1 || true
+
+            ENVTX="export PREFIX=$P HOME=/data/data/com.termux/files/home TMPDIR=$P/tmp LD_LIBRARY_PATH=$P/lib PATH=$P/bin:/system/bin; export DEBIAN_FRONTEND=noninteractive;"
+            # Cada comando de Termux va en un script propio (evita problemas de comillas).
+            NTX=0
+            tx() {
+              NTX=$(( NTX + 1 ))
+              local f=/tmp/tx_$NTX.sh
+              { echo '#!/system/bin/sh'; echo "$ENVTX"; echo "$1"; } > "$f"
+              adb push "$f" /data/local/tmp/tx_$NTX.sh > /dev/null
+              adb shell "chmod 755 /data/local/tmp/tx_$NTX.sh && su $APPUID /system/bin/sh /data/local/tmp/tx_$NTX.sh"
+            }
+
+            echo "== Instalar python y curl en Termux ==" | tee -a "$RES"
+            tx "apt-get update -y" > "$A/termux_pkg.log" 2>&1 || true
+            tx "apt-get install -y python curl" >> "$A/termux_pkg.log" 2>&1 || true
+            tx "python3 --version; curl --version | head -1; bash --version | head -1" 2>&1 | tr -d '\r' | tee -a "$RES"
+
+            echo "== /health de la puerta ==" | tee -a "$RES"
+            curl -sS -m 20 -w '\nhealth_http=%{http_code} tiempo=%{time_total}s\n' https://waix-dios.waxfitogf.workers.dev/health | tee "$A/health.json" | tee -a "$RES"
+
+            echo "== Clonar telefono-6gb desde Cloudflare dentro de Termux ==" | tee -a "$RES"
+            tx "cd ~ && rm -rf waix-clonar.sh && curl -fsSL 'https://waix-dios.waxfitogf.workers.dev/clonar?perfil=telefono-6gb' -o waix-clonar.sh && bash waix-clonar.sh --perfil telefono-6gb --destino ~/waix-dios-prueba" > "$A/clonado.log" 2>&1
+            CLON_RC=$?
+            tr -d '\r' < "$A/clonado.log" | tee -a "$RES"
+            echo "clonado_exit: $CLON_RC" | tee -a "$RES"
+            D=/data/data/com.termux/files/home/waix-dios-prueba
+
+            echo "== Verificacion SHA-256 independiente ==" | tee -a "$RES"
+            curl -fsSL 'https://waix-dios.waxfitogf.workers.dev/api/manifiesto?perfil=telefono-6gb' -o /tmp/manifiesto.json
+            adb pull "$D" /tmp/clonado_pull > /dev/null 2>&1 || true
+            python3 - "$A" <<'PY' 2>&1 | tee -a "$RES"
+            import json, hashlib, sys, os
+            m = json.load(open('/tmp/manifiesto.json'))
+            base = '/tmp/clonado_pull'
+            if os.path.isdir(os.path.join(base, 'waix-dios-prueba')):
+                base = os.path.join(base, 'waix-dios-prueba')
+            print("perfil_seleccionado:", m.get("perfil_seleccionado"))
+            archivos = list(m.get("archivos") or [])
+            ok = 0
+            for it in archivos:
+                p = os.path.join(base, it["ruta"])
+                if not os.path.exists(p):
+                    print("FALTA", it["ruta"]); continue
+                h = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+                bien = h == it["sha256"]
+                ok += bien
+                print(("OK   " if bien else "MAL  "), it["ruta"], h[:16])
+            pa = os.path.join(base, 'perfil_activo.json')
+            if os.path.exists(pa):
+                print("perfil_activo.json id:", json.load(open(pa)).get("id"))
+            print(f"sha256_verificados: {ok}/{len(archivos)}")
+            PY
+
+            adb shell dumpsys meminfo com.termux > "$A/meminfo_termux_clonado.txt" 2>&1 || true
+
+            echo "== Cortar la red del emulador ==" | tee -a "$RES"
+            adb shell svc wifi disable || true
+            adb shell svc data disable || true
+            adb shell cmd connectivity airplane-mode enable || true
+            sleep 5
+            echo "ping_desde_emulador: $(adb shell 'ping -c 1 -W 3 8.8.8.8 >/dev/null 2>&1 && echo CON_RED || echo SIN_RED' | tr -d '\r')" | tee -a "$RES"
+            echo "curl_desde_termux: $(tx 'curl -sS -m 8 https://waix-dios.waxfitogf.workers.dev/health >/dev/null 2>&1 && echo CON_RED || echo SIN_RED' | tr -d '\r')" | tee -a "$RES"
+
+            echo "== prueba_fija.py dentro de Termux sin internet ==" | tee -a "$RES"
+            T_PF=$(date +%s%3N)
+            tx "cd $D && WAIX_OFFLINE=1 python3 core/prueba_fija.py" > "$A/prueba_fija.log" 2>&1
+            PF_RC=$?
+            T_PF2=$(date +%s%3N)
+            tr -d '\r' < "$A/prueba_fija.log" | tee -a "$RES"
+            echo "prueba_fija_exit: $PF_RC (duracion_total_incl_adb $(( T_PF2 - T_PF )) ms)" | tee -a "$RES"
+            tx "cd $D && WAIX_OFFLINE=1 python3 core/waix_core.py estado" > "$A/waix_estado.log" 2>&1 || true
+            echo "waix_core_estado: $(head -c 400 $A/waix_estado.log | tr -d '\r' | tr '\n' ' ')" | tee -a "$RES"
+
+            adb shell dumpsys meminfo > "$A/meminfo_despues.txt" 2>&1 || true
+            adb shell dumpsys meminfo com.termux > "$A/meminfo_termux_despues.txt" 2>&1 || true
+            echo "== Memoria despues ==" | tee -a "$RES"
+            grep -E 'Total RAM|Free RAM|Used RAM|ZRAM' "$A/meminfo_despues.txt" | tee -a "$RES" || true
+            for f in meminfo_termux_antes meminfo_termux_clonado meminfo_termux_despues; do
+              echo "$f: $(grep -E 'TOTAL PSS|TOTAL:' $A/$f.txt | head -2 | tr -s ' ' | tr '\n' ' ' | tr -d '\r')" | tee -a "$RES"
+            done
+            adb shell cat /proc/meminfo | grep -E 'MemTotal|MemAvailable' | tee -a "$RES"
+            adb shell "ps -A -o PID,RSS,NAME | grep -E 'termux|python' " | tr -d '\r' | tee -a "$RES" || true
+            echo "tiempo_total_job_hasta_fin_s: $(( $(date +%s) - $(cat $RUNNER_TEMP/t_inicio) ))" | tee -a "$RES"
+            if [ "$CLON_RC" != 0 ] || [ "$PF_RC" != 0 ]; then exit 1; fi
+
+      - name: Guardar artefactos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-android-waix-dios
+          path: artefactos/
+          if-no-files-found: warn
+
