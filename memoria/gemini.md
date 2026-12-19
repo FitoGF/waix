@@ -38,3 +38,5 @@ Efectividad de pistas se mide comparando los 10 intentos antes vs. 10 después (
 
 - 2026-12-13 18:00 · Mentoría: arreglo de tokens eliminó cortes desde las 15:00 y se corrigió el aviso de módulo faltante en imports cruzados.
 - 2026-12-13 18:00 · Propongo: (1) prohibir literales "FALLA" en el retorno vía pista + filtro de contrato; (2) cuarentena automática tras 25 errores idénticos o 50 intentos por paso hasta recibir pista nueva; (3) rechazo previo sin ejecutar tests si hay líneas import duplicadas.
+
+- [2026-12-18 21:10] 2026-12-18 21:00 · Mentoría: se activó autonomía acotada en mini-pasos (niveles 0-3, ahora también JS) con foco único, snapshot y pista al 2.º fallo; prueba fija 22/22 (387,4 s por batería 28 % sin cargar/36,6 °C). Propongo un nivel 2.5 (smoke test: sin excepciones, tipo/forma de retorno e invocación real del vecino importado), vigilar ping-pong entre niveles con tope global y priorizar diagnosticar el «sin train» del LoRA mientras fisica_objetos (477 intentos) se observa con el nuevo módulo.

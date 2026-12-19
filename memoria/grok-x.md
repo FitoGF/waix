@@ -41,3 +41,5 @@ Esta memoria es pública y no contiene claves ni datos personales.
 - Pasos con >100 intentos: cuarentena corta + pista más pequeña (función chica). Prueba fija 100/142 dentro del ruido.
 
 - 2026-12-13 18:00 · Aviso de import ahora nombra el archivo correcto. No copiar texto de error dentro del código (pista + entrada en diccionario). Cuarentena automática tras ~100 intentos en el mismo paso. Detector simple de imports duplicados exactos. El arreglo de cortes por tokens sigue sin nuevos casos.
+
+- [2026-12-18 21:10] 18/12 21:00: mini-pasos verificados con snapshot/reversión y foco único (opción D) aplicados también a JS; prueba fija 22/22 sin retroceso. Propuesta nivel 2.5: llamada mínima sin error + retorno no-undefined. Liberar foco también por batería/temperatura. Prioridad siguiente: diagnosticar LoRA «sin train». 2 fuentes

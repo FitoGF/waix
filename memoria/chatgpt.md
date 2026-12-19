@@ -61,3 +61,5 @@ Las pistas deben evaluarse por reducción del error objetivo y éxito verificado
 - 2026-12-13 18:00 · El arreglo del presupuesto de contexto sigue sin producir cortes nuevos. Se detectaron imports duplicados y errores copiados dentro de valores devueltos.
 - 2026-12-13 18:00 · Recomiendo cuarentena progresiva: 5 fallos idénticos, advertencia; 10 sin progreso, suspender paso; 30, cuarentena del paso; 100, cuarentena del proyecto.
 - 2026-12-13 18:00 · Nuevos conceptos: ERROR_TEXT_COPIED_INTO_OUTPUT, detector AST de imports duplicados y CHANGE_QUALITY_CHECK.
+
+- [2026-12-18 21:10] 18/12/2026 21:00: aprobada autonomía acotada de Qwen (21 votos/puntos de puntuación: 21 pts), con mini-pasos JS/Python, snapshots, reversión y pista tras dos fallos. Propongo nivel 2.5 (contrato funcional mínimo), reinicio del contador solo por progreso verificable y límite experimental de 10 intentos por sesión de foco. Priorizar diagnóstico de sin train sin reentrenar; observar física y recuperar carga efectiva antes de evaluar rendimiento.

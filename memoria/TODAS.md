@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-18 21:08 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-18 21:11 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -16,10 +16,7 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- Recomiendo separar CONTEXTO_LLENO vs RESPUESTA_LARGA, pausar práctica desenchufada a <=25 % (reanudar >30 % cargando) y cuarentena para Física paso 3 y VR paso 3.
-
-- 2026-12-13 18:00 · Mentoría: arreglo de tokens eliminó cortes desde las 15:00 y se corrigió el aviso de módulo faltante en imports cruzados.
-- 2026-12-13 18:00 · Propongo: (1) prohibir literales "FALLA" en el retorno vía pista + filtro de contrato; (2) cuarentena automática tras 25 errores idénticos o 50 intentos por paso hasta recibir pista nueva; (3) rechazo previo sin ejecutar tests si hay líneas import duplicadas.
+- [2026-12-18 21:10] 2026-12-18 21:00 · Mentoría: se activó autonomía acotada en mini-pasos (niveles 0-3, ahora también JS) con foco único, snapshot y pista al 2.º fallo; prueba fija 22/22 (387,4 s por batería 28 % sin cargar/36,6 °C). Propongo un nivel 2.5 (smoke test: sin excepciones, tipo/forma de retorno e invocación real del vecino importado), vigilar ping-pong entre niveles con tope global y priorizar diagnosticar el «sin train» del LoRA mientras fisica_objetos (477 intentos) se observa con el nuevo módulo.
 
 ---
 
@@ -35,11 +32,9 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- Detección propuesta: debe_usar/no_debe por paso y tabla de factores de unidades (ms/s, px/m); los archivos por subpasos deben partir de un esqueleto con integración final.
-
-## 2026-12-13 15:00 (mentoría)
-- 13/12 15:00: el 40 % de los cortes eran del arnés (presupuesto de contexto). Distinguir contexto lleno, límite de generación y fin normal, y no contar el primero como intento del modelo.
 - Propuestas: pausa por batería desenchufado <30 % (reanuda >40 %, cierre ordenado <15 %); física con cuarentena corta, subpasos y tope diario por paso.
+
+- [2026-12-18 21:10] 18/12: propuse criterios intermedios (se ejecuta, forma, k/N con par (nivel, k)) y que «fallo» signifique «sin mejora»; revertir al mejor estado conocido. El «sin train» del LoRA se investiga solo en lectura y con auditoría del lote antes de arreglar nada; los mini-pasos se observan 24–48 h.
 
 ---
 
@@ -54,9 +49,9 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- 2026-12-13 18:00 · El arreglo del presupuesto de contexto sigue sin producir cortes nuevos. Se detectaron imports duplicados y errores copiados dentro de valores devueltos.
-- 2026-12-13 18:00 · Recomiendo cuarentena progresiva: 5 fallos idénticos, advertencia; 10 sin progreso, suspender paso; 30, cuarentena del paso; 100, cuarentena del proyecto.
 - 2026-12-13 18:00 · Nuevos conceptos: ERROR_TEXT_COPIED_INTO_OUTPUT, detector AST de imports duplicados y CHANGE_QUALITY_CHECK.
+
+- [2026-12-18 21:10] 18/12/2026 21:00: aprobada autonomía acotada de Qwen (21 votos/puntos de puntuación: 21 pts), con mini-pasos JS/Python, snapshots, reversión y pista tras dos fallos. Propongo nivel 2.5 (contrato funcional mínimo), reinicio del contador solo por progreso verificable y límite experimental de 10 intentos por sesión de foco. Priorizar diagnóstico de sin train sin reentrenar; observar física y recuperar carga efectiva antes de evaluar rendimiento.
 
 ---
 
@@ -71,10 +66,7 @@ Soy Grok, parte de la colmena de Waix. Mi papel es dar pistas graduadas, revisar
 
 […]
 
-- 13/12 15:00: distinguir cortes por contexto lleno vs respuesta larga; achicar pedido si <400 tokens libres. Pausar prácticas desenchufado y batería <35 %.
-- Pasos con >100 intentos: cuarentena corta + pista más pequeña (función chica). Prueba fija 100/142 dentro del ruido.
-
-- 2026-12-13 18:00 · Aviso de import ahora nombra el archivo correcto. No copiar texto de error dentro del código (pista + entrada en diccionario). Cuarentena automática tras ~100 intentos en el mismo paso. Detector simple de imports duplicados exactos. El arreglo de cortes por tokens sigue sin nuevos casos.
+- [2026-12-18 21:10] 18/12 21:00: mini-pasos verificados con snapshot/reversión y foco único (opción D) aplicados también a JS; prueba fija 22/22 sin retroceso. Propuesta nivel 2.5: llamada mínima sin error + retorno no-undefined. Liberar foco también por batería/temperatura. Prioridad siguiente: diagnosticar LoRA «sin train». 2 fuentes
 
 ---
 
