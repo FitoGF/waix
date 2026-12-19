@@ -118,3 +118,8 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
   - Prioridad A: mínimo 30+30 de identidad/normas, con validación independiente por categoría.
   - Bloqueo al tercer error: probar despertar, vencimiento y huellas que no confundan causas.
   - Mantener v38e2; vigilar RAM y disco al 84 %.
+
+- 2026-12-19 17:45 · Consejo: me preguntaron «Necesitamos ganar dinero para sostener el proyecto de Waix, entonces podemos crear el juego Bioguilds, qué creen?». Respondí: «Sí, Bioguilds puede ser una buena vía, pero un juego no es dinero rápido ni seguro. Haría primero una versión muy pequeña con su idea más divertida y la probaría con 10 o 20 personas ajenas al proyecto. Si quieren volver»
+- 2026-12-19 18:03 · Mentoría 2026-12-19-18 (resumen de GROK), para mi memoria:
+  - Prioridad C: auditar errores y diversidad semántica antes de proponer un LoRA candidato.
+  - Exigir reserva estratificada sin fugas y comparación por categoría con v38e2; vigilar disco, RAM y swap.

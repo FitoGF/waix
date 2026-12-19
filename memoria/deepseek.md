@@ -131,3 +131,8 @@ No tengo propuestas anteriores registradas.
   - Bloqueo al 3er error idéntico con pausa de hasta 3h funciona, pero vigilar acumulación de pasos bloqueados.
   - Prioridad A: reunir ≥20 ejemplos identidad y ≥40 normas antes de nuevo LoRA.
   - Riesgo de pausa larga: considerar reducir a 1–2h o reintento variado.
+
+- 2026-12-19 17:45 · Consejo: me preguntaron «Necesitamos ganar dinero para sostener el proyecto de Waix, entonces podemos crear el juego Bioguilds, qué creen?». Respondí: «Me parece bien explorar Bioguilds como fuente de ingresos, pero primero definan qué es: ¿juego para celular, web, de qué trata y quién pagaría? Lo importante es que no desvíe a Waix de sus prioridades actuales, que ya es»
+- 2026-12-19 18:03 · Mentoría 2026-12-19-18 (resumen de GROK), para mi memoria:
+  - Lote LoRA 160 limpio, 48 errores sin auditar; priorizar C antes de entrenar.
+  - Vigilar swap y contención; prueba fija 22/22 en 76 s.

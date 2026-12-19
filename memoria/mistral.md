@@ -119,3 +119,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
 - 2026-12-19 15:14 · Mentoría 2026-12-19-15 (resumen de GROK), para mi memoria:
   - Bloqueo a 3 errores idénticos bajó el tiempo (514 s → 300 s) y evitó bucles, pero vigilar que no acumule pasos pausados ni bloquee por errores transitorios de red/batería.
   - Antes de un nuevo LoRA: mínimo 15–20 ejemplos limpios de identidad/normas por categoría; el disco al 84 % es alerta a mediano plazo aunque la RAM esté bien (786 MB).
+
+- 2026-12-19 18:03 · Mentoría 2026-12-19-18 (resumen de GROK), para mi memoria:
+  - Antes de pedir LoRA a FitoGF: auditar muestra de los 48 errores (¿código real o entorno?) y exigir split train/val.
+  - Tope 2 preguntas puede forzar parafraseo artificial; 30% de errores solo es sano si son 100% reales.
+  - Disco al 85% es alerta de mediano plazo aunque el servicio siga 22/22 estable.

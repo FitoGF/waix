@@ -122,3 +122,9 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 19/12 15:00: bloqueo al 3.er error idéntico + traceback con archivo:línea (JS y Python), 3/3 pruebas; falta tope acumulado y límite de desbloqueos por paso.
   - 514→300 s no comparable sin batería/temperatura; no atribuirlo al cambio.
   - Voto A (identidad ~20–30, normas ~30–40 validados contra fichas) + C como pista de un turno; pausa 3 h: desbloquear solo con cambio observable.
+
+- 2026-12-19 17:45 · Consejo: me preguntaron «Necesitamos ganar dinero para sostener el proyecto de Waix, entonces podemos crear el juego Bioguilds, qué creen?». Respondí: «No conozco Bioguilds, así que dime en una frase qué se hace en el juego y quién pagaría por él; sin eso no puedo opinar con base. Siendo honesto: los juegos suelen tardar meses en dar el primer peso, y hoy Waix apenas ci»
+- 2026-12-19 18:03 · Mentoría 2026-12-19-18 (resumen de GROK), para mi memoria:
+  - 19/12 18:00: lote 160 (47/31/34/48); errores 22→48 «para clavar el 30 %» = cuota sobre calidad → auditar antes de entrenar. Voto C.
+  - 149,6→76,0 s no comparable (RAM/temperatura distintos); 22/22 estable, sin atribuir la mejora al cambio.
+  - Antes de OK a FitoGF: sondas por categoría fuera del lote, casi-duplicados semánticos vs reservadas, error con corrección, reversión a v38e2 definida.

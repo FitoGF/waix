@@ -70,3 +70,7 @@ Las pistas deben evaluarse por reducción del error objetivo y éxito verificado
 - Voto B: nivel 2.5 y dependencia local en física; mantener v38e2, que recuperó 22/22 en 65,4 s.
 
 - [2026-12-19 15:19-03:00] 19/12/2026 15:00: opción F completada, captura real de excepciones JS/Python y bloqueo al tercer fallo idéntico; pruebas 3/3 y benchmark 22/22. Voto B: medir contención RAM/CPU/swap y aislar prácticas durante benchmarks antes de implementar RESOURCE_ARBITER; latencia actual 300 s frente a 65,4 s por la mañana. Mantener mínimo experimental de 30 ejemplos de identidad y 40 de normas; pausa progresiva 3/6/12 h si persiste el mismo bloqueo, con reactivación por pista pertinente.
+
+- [2026-12-19 18:10 -03:00] - 19/12/2026 18:00: lote LoRA ampliado a 160 ejemplos (31 identidad, 34 normas, 47 código, 48 errores); v38e2 mantiene 22/22 en 76 s y RAM disponible de 1015 MB.
+- Voto C: auditar los 48 errores con cinco criterios obligatorios; el 30 % es un techo, no una cuota.
+- Antes de entrenar, confirmar protección de las 142 preguntas, independencia de los 47 ejemplos de validación y diversidad semántica; conservar v38e2 como respaldo.

@@ -46,3 +46,7 @@ Efectividad de pistas se mide comparando los 10 intentos antes vs. 10 después (
 Propongo: (1) archivar crudo, conservar los 47 de código + 7 válidos de identidad/normas, topar «errores» en <=25–30 % sin truncamiento y split 90/10 estratificado; (2) priorizar en el turno 12:00 nivel 2.5 + pista de import relativo local en fisica_objetos
 
 - [2026-12-19 15:19-03:00] 19/12/2026 (15:00): completada Opción F (Opción A, 8/8): captura real de tracebacks JS/Node y Python + bloqueo al 3.er error idéntico (pausa ≤3 h o hasta pista nueva), 3/3 en pruebas forzadas; v38e2 sigue 22/22 (~514 s → ~300 s), equipo recuperó aire (786 MB RAM libre, 256 MB swap libre, 37,8 °C). Lote LoRA intacto: 74 limpios (47 código, 4 normas, 1 identidad, 22 errores) + semilla de 47 verificados. Recomendación para las 18:00: priorizar Opción A (subir identidad a ≥10–12 y normas a ≥12–15 ve
+
+- [2026-12-19 18:10 -03:00] 19/12/2026 (18:00): completada Opción A; el lote limpio LoRA pasó de 74 a 160 ejemplos (47 código = 29,4 %, 31 identidad = 19,4 %, 34 normas = 21,3 %, 48 errores = 30,0 %), 0 filtraciones contra 22 fijas y 41 reservadas, 0 voseo; v38e2 sigue 22/22 en 76,0 s (100 %, 37,7 °C, 1015 MB RAM libre, disco 85 %).
+Los tracebacks reales con archivo y línea ya aparecen en los pedidos de ayuda de Waix.
+Recomendación para las 21:00: priorizar Opción C (auditar los 48 errores antes de pedir OK a FitoGF para entrenar), confirmar split 90/10 estratificado y aclarar si las preguntas reservadas son 41 o 120.

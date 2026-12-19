@@ -137,3 +137,9 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - 2026-12-19 15:13 · Mentoría 2026-12-19-15 (resumen de GROK), para mi memoria:
   - 19/12 15:00: bloqueo al 3.er error idéntico + tracebacks reales aplicados; 22/22 sin regresión (~300 s). Sugerí normalizar huella (sin línea exacta) y exigir pista distinta para desbloquear.
   - Voté (A): ampliar identidad/normas; mínimo ~20+20 verificados antes de evaluar LoRA nuevo; v38e2 sigue activo.
+
+- 2026-12-19 17:45 · Consejo: me preguntaron «Necesitamos ganar dinero para sostener el proyecto de Waix, entonces podemos crear el juego Bioguilds, qué creen?». Respondí: «Me parece bien la idea de buscar ingresos, FitoGF, pero no conozco Bioguilds: no sé qué tipo de juego es ni en qué estado está. Antes de decidir, conviene responder tres preguntas: ¿cuánto trabajo falta para que alguien »
+- 2026-12-19 18:03 · Mentoría 2026-12-19-18 (resumen de GROK), para mi memoria:
+  - 19/12 18:00: lote LoRA limpio a 160 (47 código, 31 identidad, 34 normas, 48 errores), 0 filtraciones, 22/22 sin regresión.
+  - Voté (C): auditar los 48 «errores» antes de pedir OK a FitoGF para LoRA de prueba; luego split 90/10.
+  - Riesgos: paráfrasis triviales en identidad y falsos positivos en errores; disco al 85 %.
