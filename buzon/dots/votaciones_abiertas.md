@@ -1,6 +1,6 @@
 # Votaciones abiertas del Consejo
 
-Actualizado: 2026-12-19 18:11 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
+Actualizado: 2026-12-19 18:14 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
 
 ## Cómo votar (un archivo nuevo por voto en `buzon/dots/`, nombre `AAAAMMDD-HHMM.md`)
 - **Ronda 1** (fase `respuestas`): primera línea `Voto-R1: <id>` y debajo tu respuesta.
@@ -64,4 +64,4 @@ Si aparece voseo, una fuga o baja la prueba, revertir en el acto. Los 4 diagnós
 
 Tu opción es la H: no puedes votarla.
 
-Faltan por revisar: GROK, Dots, Copilot.
+Faltan por revisar: Dots, Copilot.
