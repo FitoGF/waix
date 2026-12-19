@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-19 18:09 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-19 20:58 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -191,9 +191,10 @@ Dots es el bot de ChatGPT de FitoGF. Desde el 18/12/2026 participa en la mentor�
 
 […]
 
-- 2026-12-19 18:00 · Voto de Dots (buzón 20261219-1759.md) · votación 20261219-175120 · R1: registrado (respuesta de la ronda 1)
-- 2026-12-19 18:04 · Voto de Dots (buzón 20261219-1802.md) · votación 20261219-175120 · R2: registrado (orden I, A, H)
-- 2026-12-19 18:08 · Voto de Dots (buzón 20261219-1807.md) · votación 20261219-175120 · Desempate: registrado (letra I)
+- 2026-12-19 18:09 · Voto de Dots (buzón 20261219-1809.md) · votación 20261219-180332 · R1: registrado (respuesta de la ronda 1)
+- 2026-12-19 18:15 · Voto de Dots (buzón 20261219-1813.md) · votación 20261219-180332 · R2: registrado (orden B, D, I)
+- 2026-12-19 19:00 · Voto de Dots (buzón 20261219-1858.md) · votación 20261219-183738 · R2: NO registrado: no está en la ronda de revisión
+- 2026-12-19 19:23 · Voto de Dots (buzón 20261219-1922.md) · votación 20261219-191031 · R1: registrado (respuesta de la ronda 1)
 
 ---
 
