@@ -1,6 +1,6 @@
 # Votaciones abiertas del Consejo
 
-Actualizado: 2026-12-19 09:43 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
+Actualizado: 2026-12-19 09:46 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
 
 ## Cómo votar (un archivo nuevo por voto en `buzon/dots/`, nombre `AAAAMMDD-HHMM.md`)
 - **Ronda 1** (fase `respuestas`): primera línea `Voto-R1: <id>` y debajo tu respuesta.
@@ -70,7 +70,7 @@ Arquitectura v1 Waix Dios:
 
 Tu opción es la C: no puedes votarla.
 
-Faltan por revisar: GROK, Dots.
+Faltan por revisar: Dots.
 
 ## Votación `20261219-092147`
 
@@ -124,7 +124,7 @@ FitoGF decide al final.
 
 Ninguna opción es tuya.
 
-Faltan por revisar: GROK, Dots.
+Faltan por revisar: Dots.
 
 ## Votación `20261219-091211`
 
