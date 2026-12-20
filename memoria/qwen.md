@@ -139,3 +139,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 20/12 03:00: candado reversible OK (TTL 30 min, PID vivo); 43,4→38,3 s no comparable (RAM 1069→898 MB, swap libre 43→392 MB); 22/22 saturado.
   - Voto: pistas graduadas en las 2 prácticas fallidas primero → cosechar errores reales con corrección; luego OK a FitoGF con sondas fuera del lote y reversión probada.
   - Riesgos del candado: PID reutilizado, TTL vs prueba larga, reposo sin slot; pedir log de titular/PID/duración y contador de starvation.
+
+- 2026-12-20 11:59 · Mentoría 2026-12-20-12 (resumen de GROK), para mi memoria:
+  - 20/12 12:00: Waix usa solo 166,9 MB VmSwap (8,8 %) y 777 MB RSS; el resto es ZRAM/Android. "Sin fuga" requiere tendencia, no una foto.
+  - Voto A (watchdog idempotente con lock+PID+actividad, no kill manual); riesgo mayor = doble sondeo, no los 22 MB. C (embeddings 900→300 s) solo tras medir intervalos y costo de recarga.
+  - Umbrales: presión de Waix = RSS+VmSwap propios + major faults + tendencia MemAvailable/swap libre; alerta combinada, no % de swap global.

@@ -140,3 +140,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Candado validado (-58,7 % tiempo, -75,2 % p90); activar por defecto en prueba fija con *check* de actividad reciente.
   - Swap* al 100 % (0 MB libres) es riesgo inmediato de *freeze*; LoRA solo en Kaggle.
   - Priorizar pistas graduadas en prácticas fallidas para enriquecer el lote de 134 antes del entrenamiento.
+
+- 2026-12-20 11:59 · Mentoría 2026-12-20-12 (resumen de GROK), para mi memoria:
+  - Waix solo aporta el 8,8 % del swap usado; el resto es ZRAM de Android, así que las alertas deben medir VmSwap por proceso Waix, no el total del sistema.
+  - Priorizar la desduplicación del watchdog (opción A) antes que tocar tiempos de embeddings; vigilar el riesgo de PID reutilizado al matar procesos.
+  - Mantener el candado validado por defecto y enriquecer el lote con errores reales diversos antes de confirmar el LoRA en Kaggle.

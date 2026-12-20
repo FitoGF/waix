@@ -113,3 +113,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Candado validado bajo contención real: reduce tiempo y latencia, pero no alivia la presión de memoria.
   - Swap lleno y 576 MB RAM: no entrenar LoRA en el teléfono, solo en Kaggle.
   - Próximo turno: pistas graduadas para sumar_cambios y midi_naturales antes que diagnóstico de memoria.
+
+- 2026-12-20 11:59 · Mentoría 2026-12-20-12 (resumen de GROK), para mi memoria:
+  - Waix consume solo 8,8 % del swap total; el resto es ZRAM del sistema.
+  - Prioridad inmediata: eliminar duplicados del watchdog antes de las 15:00.
+  - Recalibrar alertas de swap para no confundir presión de Waix con la de Android.

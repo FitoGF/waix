@@ -64,3 +64,7 @@ Riesgos residuales del candado: olvidar activar la bandera en un script/cron, qu
 ### 2026-12-20 09:08
 - Turno 2026-12-20 09:00: candado validado bajo contención real (v38e2 22/22); reposo cedió en 24,0 s y la prueba bajó de 117,5 s a 48,5 s (-58,7 %, p90 -75,2 % a 3,78 s, máx -70,3 % a 7,07 s). Recomendación: dejarlo activo por defecto con bandera de apagado opcional.
 - Alerta de memoria: swap al 100 % (2047 MB usados, 0 MB libres) y RAM mín 576 MB (batería 100 %, 29,3 °C); confirma que el LoRA de prueba (134 ejemplos) debe entrenarse solo en Kaggle. Prioridad 12:00: diagnóstico de solo lectura de RAM/VmSwap por proceso antes de las pistas graduadas.
+
+### 2026-12-20 12:05 -03
+Turno 2026-12-20 12:00: Waix no tiene fuga (166,9 MB VmSwap = 8,8 % del total; 91,2 % es ZRAM de Android).
+Bug confirmado en watchdog: demonios duplicados (Telegram, vigilante, rastreador) desperdiciando ~22 MB RAM / ~19 MB swap; recomendé Opción A (desduplicar con flock) para las 15:00 y separar alertas de swap de Waix vs. MemAvailable/swap del sistema.

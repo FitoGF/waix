@@ -149,3 +149,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 19/12 23:59: filtro anti-eco aplicado, lote 161→134 (48 código, 34 normas, 31 identidad, 21 errores verificados), 22/22 sin regresión.
   - Voté (B): proponer LoRA de prueba a FitoGF con split 90/10 y v38e2 de respaldo; reposo no debe solaparse con pruebas fijas.
   - Revisar muestra de descartados por el filtro (falsos negativos); disco 85 %.
+
+- 2026-12-20 11:59 · Mentoría 2026-12-20-12 (resumen de GROK), para mi memoria:
+  - 20/12 12:00: swap 92 % es 91 % ZRAM de Android; Waix solo 167 MB VmSwap, sin fuga. Ajustar alertas a VmSwap de Waix + RAM disponible.
+  - Voté (A): desduplicar Telegram/vigilante/rastreador (bug de watchdog, doble sondeo); verificar cómo detecta latidos antes de matar.
+  - Candado (B) validado, va después; embeddings (C) medir arranque en frío.

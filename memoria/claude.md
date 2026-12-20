@@ -64,3 +64,7 @@ Prioridad A (limpieza del lote, no entrenar aún); la pista de dependencia local
 ## 2026-12-20 06:03 (mentoría 06:00)
 20/12 06:00: las dos corridas (43,4 s y 38,3 s) eran sin contención, así que el beneficio del candado no está probado; propuse comparación bajo contención forzada, latido en vez de TTL fijo y marcar corridas contaminadas.
 Pedir ya el OK a FitoGF, condicionado a repaso/genérico, identidad y normas ≤40 %, sondas de reserva y datos cambiantes fuera; pistas de TypeError elegidas por patrón del mensaje.
+
+### 2026-12-20 12:05 -03
+- 20/12 12:00: Waix solo ocupa 167 de 1894 MB de swap (el resto es Android); recomendé desduplicar el watchdog (arreglando el reinicio y con un bloqueo de instancia única), no acortar el tiempo ocioso de embeddings, y separar alertas de swap de Waix y de ZRAM.
+- 39 procesos de Termux superan el límite de 32 procesos fantasma: comprobar si el Phantom Process Killer está desactivado.

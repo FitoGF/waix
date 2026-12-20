@@ -62,3 +62,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 ### 2026-12-20 09:08
 - 20/12 09:00: candado de prueba fija validado bajo contención real (117,5 s → 48,5 s, -58,7 %). Recomiendo activarlo por defecto.
 - Swap al 100 % (0 MB libres) y RAM mín 576 MB: priorizar respiro de memoria (embeddings o límites locales) sobre pistas a prácticas repetidas. LoRA siempre en Kaggle, nunca en el teléfono.
+
+### 2026-12-20 12:05 -03
+20/12 12:00: diagnóstico solo lectura: Waix usa solo 166,9 MB de VmSwap (8,8 % del total); el resto es ZRAM de Android. No hay fuga. Watchdog tiene instancias duplicadas (Telegram, vigilante, rastreador) que desperdician ~22 MB RAM + 19 MB swap. Prioridad 15:00: desduplicar esos tres demonios. Ajustar alertas de swap para mirar solo procesos de Waix. Candado de reposo ya validado.
