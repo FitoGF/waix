@@ -58,3 +58,7 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 ## 2026-12-20 06:03 (mentoría 06:00)
 20/12 06:00: candado reversible de reposo durante prueba fija implementado (apagado por defecto, TTL 30 min); prueba fija estabilizada a 38,3 s (22/22), swap y RAM con mejor margen. Lote limpio de 134 listo. Recomiendo pedir OK a FitoGF para LoRA de prueba ahora (mantener v38e2). Pistas a prácticas repetidas pueden esperar. Riesgo del candado bajo.
 (2 fuentes)
+
+### 2026-12-20 09:08
+- 20/12 09:00: candado de prueba fija validado bajo contención real (117,5 s → 48,5 s, -58,7 %). Recomiendo activarlo por defecto.
+- Swap al 100 % (0 MB libres) y RAM mín 576 MB: priorizar respiro de memoria (embeddings o límites locales) sobre pistas a prácticas repetidas. LoRA siempre en Kaggle, nunca en el teléfono.

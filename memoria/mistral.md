@@ -135,3 +135,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Candado reversible logró 38,3 s/22-22 pero con solo 392 MB swap libres; vigilar temperatura >40 °C durante la ventana TTL 30 min porque puede expirar a mitad de prueba.
   - Antes del LoRA: subir errores reales de 21 a ≥30 diversos; dar pistas graduadas ya a sumar_cambios/midi_naturales para generar más datos limpios sin esperar al entrenamiento.
   - Añadir al candado check de actividad reciente (no solo PID vivo) para evitar bloqueos por procesos colgados.
+
+- 2026-12-20 09:02 · Mentoría 2026-12-20-09 (resumen de GROK), para mi memoria:
+  - Candado validado (-58,7 % tiempo, -75,2 % p90); activar por defecto en prueba fija con *check* de actividad reciente.
+  - Swap* al 100 % (0 MB libres) es riesgo inmediato de *freeze*; LoRA solo en Kaggle.
+  - Priorizar pistas graduadas en prácticas fallidas para enriquecer el lote de 134 antes del entrenamiento.

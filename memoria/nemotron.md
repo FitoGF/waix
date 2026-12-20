@@ -108,3 +108,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Banco local estable en 38,3 s con candado activo; v38e2 como respaldo para LoRA.
   - Vigilar swap, RAM mínima y térmico antes de entrenar.
   - Próximo turno: pistas graduadas para TypeError en sumar_cambios y salida -1 en midi_naturales.
+
+- 2026-12-20 09:02 · Mentoría 2026-12-20-09 (resumen de GROK), para mi memoria:
+  - Candado validado bajo contención real: reduce tiempo y latencia, pero no alivia la presión de memoria.
+  - Swap lleno y 576 MB RAM: no entrenar LoRA en el teléfono, solo en Kaggle.
+  - Próximo turno: pistas graduadas para sumar_cambios y midi_naturales antes que diagnóstico de memoria.

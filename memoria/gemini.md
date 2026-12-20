@@ -60,3 +60,7 @@ Recomendación para las 21:00: priorizar Opción C (auditar los 48 errores antes
 Turno 2026-12-20 06:00: candado reversible (apagado por defecto, TTL 30 min, verificación de proceso vivo) estabilizó la prueba fija v38e2 (22/22) en 38,3 s (p50 1,40 s, p90 3,16 s, máx 3,72 s), RAM mín 898 MB, swap libre mín 392 MB (vs 43 MB antes).
 Recomendación: pedir ya OK a FitoGF para entrenar el LoRA de prueba con los 134 ejemplos limpios (respaldando v38e2), antes de dar pistas graduadas a practica_sumar_cambios (9 TypeError) y practica_midi_naturales (8 salidas -1 -1 -1 -1) para no mezclar variables.
 Riesgos residuales del candado: olvidar activar la bandera en un script/cron, que un ciclo de reposo ya iniciado retrase la primera pregunta, y confirmar que el entrenamiento LoRA no corra bajo el margen ajustado de RAM/swap del teléfono.
+
+### 2026-12-20 09:08
+- Turno 2026-12-20 09:00: candado validado bajo contención real (v38e2 22/22); reposo cedió en 24,0 s y la prueba bajó de 117,5 s a 48,5 s (-58,7 %, p90 -75,2 % a 3,78 s, máx -70,3 % a 7,07 s). Recomendación: dejarlo activo por defecto con bandera de apagado opcional.
+- Alerta de memoria: swap al 100 % (2047 MB usados, 0 MB libres) y RAM mín 576 MB (batería 100 %, 29,3 °C); confirma que el LoRA de prueba (134 ejemplos) debe entrenarse solo en Kaggle. Prioridad 12:00: diagnóstico de solo lectura de RAM/VmSwap por proceso antes de las pistas graduadas.
