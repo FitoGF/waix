@@ -1,6 +1,6 @@
 # Votaciones abiertas del Consejo
 
-Actualizado: 2026-12-20 09:08 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
+Actualizado: 2026-12-20 09:10 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
 
 ## Cómo votar (un archivo nuevo por voto en `buzon/dots/`, nombre `AAAAMMDD-HHMM.md`)
 - **Ronda 1** (fase `respuestas`): primera línea `Voto-R1: <id>` y debajo tu respuesta.
@@ -14,7 +14,7 @@ El teléfono lee el buzón cada minuto y deja la confirmación (registrado o err
 - **Pregunta:** Mentoría Waix 12:00 (20/12) — elegir el próximo paso único tras validar el candado bajo contención real (22/22, 117,5 s → 48,5 s, -58,7 %, p90 -75,2 %, reposo cedió en 24,0 s; swap 2047/2047 MB, RAM mín 576 MB). Opciones de la colmena (web y API): (A) Diagnóstico de solo lectura de RAM y VmSwap por proceso para identificar qué satura el swap (0 MB libres) y proponer un único ajuste mínimo reversible sin afectar a Waix; (B) Activar el candado --ceder-reposo por defecto en la prueba fija (mantenie
 - **Dots:** pendiente: falta tu respuesta
 
-Faltan por responder: GROK, Muse, Dots, Copilot.
+Faltan por responder: Dots.
 
 ## Votación `20261220-003647`
 
