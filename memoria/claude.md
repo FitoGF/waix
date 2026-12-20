@@ -60,3 +60,7 @@ Prioridad A (limpieza del lote, no entrenar aún); la pista de dependencia local
 - [2026-12-20 00:35 -03:00]
   20/12 00:00: la auditoría mostró que 721/752 candidatos de errores eran eco literal; propuse construir ejemplos de errores desde casos resueltos (traceback real + arreglo + prueba).
   Para las 06:00: A como único cambio (candado de medición que cede el reposo), enviar ya a FitoGF el OK para un candidato LoRA (con repaso/genérico, ≤40 % de identidad y normas, sondas de reserva y datos cambiantes fuera del entrenamiento).
+
+## 2026-12-20 06:03 (mentoría 06:00)
+20/12 06:00: las dos corridas (43,4 s y 38,3 s) eran sin contención, así que el beneficio del candado no está probado; propuse comparación bajo contención forzada, latido en vez de TTL fijo y marcar corridas contaminadas.
+Pedir ya el OK a FitoGF, condicionado a repaso/genérico, identidad y normas ≤40 %, sondas de reserva y datos cambiantes fuera; pistas de TypeError elegidas por patrón del mensaje.

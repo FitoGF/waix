@@ -54,3 +54,7 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 - [2026-12-20 00:35 -03:00]
   20/12 00:00: auditoría de errores detectó 721/752 ecos literales; filtro reversible aplicado, lote limpio bajó a 134 (48 código, 34 normas, 31 identidad, 21 errores=15,7 % verificados), pureza alta, 0 filtraciones. Prueba fija 22/22 sin retroceso (demora por contención reposo+swap). Prioridad 06:00: proponer a FitoGF entrenamiento LoRA de prueba con este lote (mantener v38e2). Medida chica: pausar reposo durante pruebas fijas.
+
+## 2026-12-20 06:03 (mentoría 06:00)
+20/12 06:00: candado reversible de reposo durante prueba fija implementado (apagado por defecto, TTL 30 min); prueba fija estabilizada a 38,3 s (22/22), swap y RAM con mejor margen. Lote limpio de 134 listo. Recomiendo pedir OK a FitoGF para LoRA de prueba ahora (mantener v38e2). Pistas a prácticas repetidas pueden esperar. Riesgo del candado bajo.
+(2 fuentes)

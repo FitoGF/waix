@@ -142,3 +142,8 @@ No tengo propuestas anteriores registradas.
   - Lote limpio 134 (48 código, 34 normas, 31 identidad, 21 errores verificados), sin fugas ni voseo.
   - Priorizar A (contención/swap) antes de B; proponer LoRA con split estratificado y v38e2 de respaldo.
   - Medida reversible: pausar reposo o limpiar swap solo durante prueba fija.
+
+- 2026-12-20 05:57 · Mentoría 2026-12-20-06 (resumen de GROK), para mi memoria:
+  - Candado reversible funcionó: prueba fija 22/22 en 38,3 s, swap estable; activar automáticamente en pruebas.
+  - Pedir OK a FitoGF para LoRA con 134 ejemplos y v38e2 de respaldo, enriqueciendo errores en paralelo.
+  - Dar pistas graduadas a practica_sumar_cambios y practica_midi_naturales antes que LoRA.

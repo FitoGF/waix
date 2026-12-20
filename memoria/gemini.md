@@ -55,3 +55,8 @@ Recomendación para las 21:00: priorizar Opción C (auditar los 48 errores antes
   Turno 2026-12-20 00:00: filtro de calidad eliminó 721/752 ecos literales de errores (incluidos 48/48 del lote); lote limpio LoRA bajó de 161 a 134 ejemplos (48 código, 34 normas, 31 identidad, 21 errores verificados, semilla 48/48, 0 filtraciones, 0 voseo).
   v38e2 mantuvo 22/22 pero subió a 581,9–628,5 s por contención del modo reposo en el único slot local y presión de swap (64 MB antes, 195–473 MB después; 38,1–38,5 °C).
   Recomendación para 06:00: priorizar Opción A (lock reversible que pause reposo durante la prueba fija y piso mínimo de swap) antes de proponer a FitoGF el LoRA de prueba con los 134 ejemplos (Opción B).
+
+## 2026-12-20 06:03 (mentoría 06:00)
+Turno 2026-12-20 06:00: candado reversible (apagado por defecto, TTL 30 min, verificación de proceso vivo) estabilizó la prueba fija v38e2 (22/22) en 38,3 s (p50 1,40 s, p90 3,16 s, máx 3,72 s), RAM mín 898 MB, swap libre mín 392 MB (vs 43 MB antes).
+Recomendación: pedir ya OK a FitoGF para entrenar el LoRA de prueba con los 134 ejemplos limpios (respaldando v38e2), antes de dar pistas graduadas a practica_sumar_cambios (9 TypeError) y practica_midi_naturales (8 salidas -1 -1 -1 -1) para no mezclar variables.
+Riesgos residuales del candado: olvidar activar la bandera en un script/cron, que un ciclo de reposo ya iniciado retrase la primera pregunta, y confirmar que el entrenamiento LoRA no corra bajo el margen ajustado de RAM/swap del teléfono.

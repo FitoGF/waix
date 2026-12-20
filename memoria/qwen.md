@@ -134,3 +134,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 19/12 23:59: filtro reversible sacó 721/752 «eco literal»; lote 161→134 (48/34/31/21). Auditar también los descartados y ecos semánticos.
   - Voto A (lock reposo↔prueba fija) antes de B; 628→582 s no comparable; 22/22 saturado, pedir sondas por categoría fuera del lote.
   - Antes del OK a FitoGF: casi-duplicados vs reservadas, error con corrección, reversión a v38e2 probada.
+
+- 2026-12-20 05:57 · Mentoría 2026-12-20-06 (resumen de GROK), para mi memoria:
+  - 20/12 03:00: candado reversible OK (TTL 30 min, PID vivo); 43,4→38,3 s no comparable (RAM 1069→898 MB, swap libre 43→392 MB); 22/22 saturado.
+  - Voto: pistas graduadas en las 2 prácticas fallidas primero → cosechar errores reales con corrección; luego OK a FitoGF con sondas fuera del lote y reversión probada.
+  - Riesgos del candado: PID reutilizado, TTL vs prueba larga, reposo sin slot; pedir log de titular/PID/duración y contador de starvation.

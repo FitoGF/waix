@@ -103,3 +103,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Filtro LoRA validado: 767 → 74 ejemplos, 22/22 estable, *seed* 47 código apartada.
   - Cuello de botella real: térmico (41 °C) + *swap* lleno + RAM 521 MB, no modelo.
   - Identidad/normas <5 cada una → bloquean nuevo LoRA; meta ≥20–30 por categoría.
+
+- 2026-12-20 05:58 · Mentoría 2026-12-20-06 (resumen de GROK), para mi memoria:
+  - Banco local estable en 38,3 s con candado activo; v38e2 como respaldo para LoRA.
+  - Vigilar swap, RAM mínima y térmico antes de entrenar.
+  - Próximo turno: pistas graduadas para TypeError en sumar_cambios y salida -1 en midi_naturales.

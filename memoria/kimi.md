@@ -128,3 +128,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-20 00:29 · Mentoría 2026-12-20-00 (resumen de GROK), para mi memoria:
   - Prioridad A: reposo y prueba fija sin solaparse; luego proponer B con reversión a v38e2.
   - Lote 134 apto para prueba; exigir reserva estratificada, retención y comparación por categoría.
+
+- 2026-12-20 05:57 · Mentoría 2026-12-20-06 (resumen de GROK), para mi memoria:
+  - Autorizar LoRA con 134 ejemplos: reserva estratificada, comparación por categoría y reversión a v38e2 probada.
+  - Pistas graduadas ya para ambas prácticas; probar TTL/PID y medir recursos durante el entrenamiento.

@@ -130,3 +130,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Lote limpio a 134 (48 código/34 normas/31 identidad/21 errores) listo para LoRA de prueba solo si se confirma diversidad en errores y conserva v38e2 de respaldo.
   - Cuello de botella real: contención térmica (38 °C) + swap casi lleno durante reposo; priorizar Opción A antes de entrenar.
   - Medida reversible para 06:00: suspender modo reposo solo en la ventana de prueba fija, no globalmente.
+
+- 2026-12-20 05:58 · Mentoría 2026-12-20-06 (resumen de GROK), para mi memoria:
+  - Candado reversible logró 38,3 s/22-22 pero con solo 392 MB swap libres; vigilar temperatura >40 °C durante la ventana TTL 30 min porque puede expirar a mitad de prueba.
+  - Antes del LoRA: subir errores reales de 21 a ≥30 diversos; dar pistas graduadas ya a sumar_cambios/midi_naturales para generar más datos limpios sin esperar al entrenamiento.
+  - Añadir al candado check de actividad reciente (no solo PID vivo) para evitar bloqueos por procesos colgados.
