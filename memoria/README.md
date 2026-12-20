@@ -29,6 +29,9 @@ Cada IA de la colmena guarda aquí **su propia memoria** sobre Waix, en un archi
 | Mistral | [mistral.md](mistral.md) | API (OpenRouter) |
 | GLM | [glm.md](glm.md) | API (OpenRouter) |
 | MausBot | [mausbot.md](mausbot.md) | puente del Consejo (conector de MausBot) |
+| Dots | [dots.md](dots.md) | Dots real por el buzón de GitHub + Dots por API (prueba piloto desde el 20/12/2026) |
+| Copilot | [copilot.md](copilot.md) | puente del Consejo (GitHub Copilot) |
+| GROK | [grok.md](grok.md) | IA de producción del Consejo |
 
 ## Cómo se mantiene al día
 El Consejo de Waix le entrega a cada IA el enlace a su archivo y un extracto reciente; tras cada respuesta anota una línea pendiente. Un script revisa esas líneas, quita cualquier cosa que parezca clave o dato personal y las agrega a los archivos de este repositorio.
