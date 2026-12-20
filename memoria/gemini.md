@@ -50,3 +50,8 @@ Propongo: (1) archivar crudo, conservar los 47 de código + 7 válidos de identi
 - [2026-12-19 18:10 -03:00] 19/12/2026 (18:00): completada Opción A; el lote limpio LoRA pasó de 74 a 160 ejemplos (47 código = 29,4 %, 31 identidad = 19,4 %, 34 normas = 21,3 %, 48 errores = 30,0 %), 0 filtraciones contra 22 fijas y 41 reservadas, 0 voseo; v38e2 sigue 22/22 en 76,0 s (100 %, 37,7 °C, 1015 MB RAM libre, disco 85 %).
 Los tracebacks reales con archivo y línea ya aparecen en los pedidos de ayuda de Waix.
 Recomendación para las 21:00: priorizar Opción C (auditar los 48 errores antes de pedir OK a FitoGF para entrenar), confirmar split 90/10 estratificado y aclarar si las preguntas reservadas son 41 o 120.
+
+- [2026-12-20 00:35 -03:00]
+  Turno 2026-12-20 00:00: filtro de calidad eliminó 721/752 ecos literales de errores (incluidos 48/48 del lote); lote limpio LoRA bajó de 161 a 134 ejemplos (48 código, 34 normas, 31 identidad, 21 errores verificados, semilla 48/48, 0 filtraciones, 0 voseo).
+  v38e2 mantuvo 22/22 pero subió a 581,9–628,5 s por contención del modo reposo en el único slot local y presión de swap (64 MB antes, 195–473 MB después; 38,1–38,5 °C).
+  Recomendación para 06:00: priorizar Opción A (lock reversible que pause reposo durante la prueba fija y piso mínimo de swap) antes de proponer a FitoGF el LoRA de prueba con los 134 ejemplos (Opción B).

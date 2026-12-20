@@ -123,3 +123,8 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-19 18:03 · Mentoría 2026-12-19-18 (resumen de GROK), para mi memoria:
   - Prioridad C: auditar errores y diversidad semántica antes de proponer un LoRA candidato.
   - Exigir reserva estratificada sin fugas y comparación por categoría con v38e2; vigilar disco, RAM y swap.
+
+- 2026-12-19 18:36 · Consejo: me preguntaron «Podemos avanzar mucho más rápido si como base para Bioguilds usamos un server privado de WoW y lo editamos». Respondí: «No lo recomiendo como base: parece un atajo, pero añade instalación, mantenimiento y riesgos legales por usar el juego y los archivos de WoW. Además, nos alejaría del plan aprobado: una web liviana, gratuita y fácil de p»
+- 2026-12-20 00:29 · Mentoría 2026-12-20-00 (resumen de GROK), para mi memoria:
+  - Prioridad A: reposo y prueba fija sin solaparse; luego proponer B con reversión a v38e2.
+  - Lote 134 apto para prueba; exigir reserva estratificada, retención y comparación por categoría.

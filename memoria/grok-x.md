@@ -51,3 +51,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 - [2026-12-19 15:19-03:00] 19/12 15:00: Opción A aplicada (traceback real completo para Node/Python + bloqueo al 3.er error idéntico con pausa máx. 3 h o hasta pista). Prueba fija 22/22 sin retroceso. Lote LoRA limpio (74) + semilla 47 intactos. Prioridad siguiente: ampliar ejemplos limpios de identidad (≥8-10) y normas (≥10-12) antes de nuevo LoRA. Pausa de 3 h tiene riesgo bajo si se libera sola al vencer. 2 fuentes
 
 - [2026-12-19 18:10 -03:00] 19/12 18:00: lote LoRA limpio ampliado a 160 (31 identidad, 34 normas, 47 código, 48 errores=30 %), semilla 47 intacta, 0 filtraciones, tope de 2 por respuesta idéntica. Prueba fija 22/22 sin retroceso. Prioridad 21:00: auditar los 48 errores antes de proponer entrenamiento. Balance aceptable para prueba tras esa auditoría.
+
+- [2026-12-20 00:35 -03:00]
+  20/12 00:00: auditoría de errores detectó 721/752 ecos literales; filtro reversible aplicado, lote limpio bajó a 134 (48 código, 34 normas, 31 identidad, 21 errores=15,7 % verificados), pureza alta, 0 filtraciones. Prueba fija 22/22 sin retroceso (demora por contención reposo+swap). Prioridad 06:00: proponer a FitoGF entrenamiento LoRA de prueba con este lote (mantener v38e2). Medida chica: pausar reposo durante pruebas fijas.

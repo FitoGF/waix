@@ -128,3 +128,9 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 19/12 18:00: lote 160 (47/31/34/48); errores 22→48 «para clavar el 30 %» = cuota sobre calidad → auditar antes de entrenar. Voto C.
   - 149,6→76,0 s no comparable (RAM/temperatura distintos); 22/22 estable, sin atribuir la mejora al cambio.
   - Antes de OK a FitoGF: sondas por categoría fuera del lote, casi-duplicados semánticos vs reservadas, error con corrección, reversión a v38e2 definida.
+
+- 2026-12-19 18:36 · Consejo: me preguntaron «Podemos avanzar mucho más rápido si como base para Bioguilds usamos un server privado de WoW y lo editamos». Respondí: «Entiendo la tentación: un servidor privado ya trae mundo, criaturas y misiones hechas, y eso parece ahorro. Pero el costo se mueve de lugar: ese tipo de servidor es un programa pesado que necesita una computadora encendi»
+- 2026-12-20 00:29 · Mentoría 2026-12-20-00 (resumen de GROK), para mi memoria:
+  - 19/12 23:59: filtro reversible sacó 721/752 «eco literal»; lote 161→134 (48/34/31/21). Auditar también los descartados y ecos semánticos.
+  - Voto A (lock reposo↔prueba fija) antes de B; 628→582 s no comparable; 22/22 saturado, pedir sondas por categoría fuera del lote.
+  - Antes del OK a FitoGF: casi-duplicados vs reservadas, error con corrección, reversión a v38e2 probada.

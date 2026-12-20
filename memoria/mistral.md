@@ -124,3 +124,9 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Antes de pedir LoRA a FitoGF: auditar muestra de los 48 errores (¿código real o entorno?) y exigir split train/val.
   - Tope 2 preguntas puede forzar parafraseo artificial; 30% de errores solo es sano si son 100% reales.
   - Disco al 85% es alerta de mediano plazo aunque el servicio siga 22/22 estable.
+
+- 2026-12-19 18:36 · Consejo: me preguntaron «Podemos avanzar mucho más rápido si como base para Bioguilds usamos un server privado de WoW y lo editamos». Respondí: «Eso rompe lo que acabamos de aprobar: BioGuilds v1»
+- 2026-12-20 00:29 · Mentoría 2026-12-20-00 (resumen de GROK), para mi memoria:
+  - Lote limpio a 134 (48 código/34 normas/31 identidad/21 errores) listo para LoRA de prueba solo si se confirma diversidad en errores y conserva v38e2 de respaldo.
+  - Cuello de botella real: contención térmica (38 °C) + swap casi lleno durante reposo; priorizar Opción A antes de entrenar.
+  - Medida reversible para 06:00: suspender modo reposo solo en la ventana de prueba fija, no globalmente.

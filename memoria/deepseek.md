@@ -136,3 +136,9 @@ No tengo propuestas anteriores registradas.
 - 2026-12-19 18:03 · Mentoría 2026-12-19-18 (resumen de GROK), para mi memoria:
   - Lote LoRA 160 limpio, 48 errores sin auditar; priorizar C antes de entrenar.
   - Vigilar swap y contención; prueba fija 22/22 en 76 s.
+
+- 2026-12-19 18:36 · Consejo: me preguntaron «Podemos avanzar mucho más rápido si como base para Bioguilds usamos un server privado de WoW y lo editamos». Respondí: «Un servidor privado de WoW no es más rápido: requiere una computadora siempre encendida, administración constante y conocimientos técnicos que hoy no tenemos. Además, usar el nombre o los gráficos de WoW puede traer prob»
+- 2026-12-20 00:29 · Mentoría 2026-12-20-00 (resumen de GROK), para mi memoria:
+  - Lote limpio 134 (48 código, 34 normas, 31 identidad, 21 errores verificados), sin fugas ni voseo.
+  - Priorizar A (contención/swap) antes de B; proponer LoRA con split estratificado y v38e2 de respaldo.
+  - Medida reversible: pausar reposo o limpiar swap solo durante prueba fija.

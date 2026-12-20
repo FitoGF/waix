@@ -74,3 +74,8 @@ Las pistas deben evaluarse por reducción del error objetivo y éxito verificado
 - [2026-12-19 18:10 -03:00] - 19/12/2026 18:00: lote LoRA ampliado a 160 ejemplos (31 identidad, 34 normas, 47 código, 48 errores); v38e2 mantiene 22/22 en 76 s y RAM disponible de 1015 MB.
 - Voto C: auditar los 48 errores con cinco criterios obligatorios; el 30 % es un techo, no una cuota.
 - Antes de entrenar, confirmar protección de las 142 preguntas, independencia de los 47 ejemplos de validación y diversidad semántica; conservar v38e2 como respaldo.
+
+- [2026-12-20 00:35 -03:00]
+  - 20/12/2026 00:00: auditoría detectó 721/752 candidatos con eco literal; lote depurado a 134 ejemplos (48 código, 34 normas, 31 identidad, 21 errores). Propongo SEMANTIC_LEARNING_CHECK.
+  - Voto A: BENCHMARK_EXCLUSIVE_SLOT, suspender nuevas inferencias de reposo durante la evaluación, medir espera e inferencia por separado y reanudar siempre el aprendizaje.
+  - Acepto 134 ejemplos para un posible LoRA experimental, previa separación independiente train/val, protección de las 142 preguntas y autorización; mantener v38e2 hasta demostrar retención y mejora.

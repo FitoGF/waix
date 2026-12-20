@@ -143,3 +143,9 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 19/12 18:00: lote LoRA limpio a 160 (47 código, 31 identidad, 34 normas, 48 errores), 0 filtraciones, 22/22 sin regresión.
   - Voté (C): auditar los 48 «errores» antes de pedir OK a FitoGF para LoRA de prueba; luego split 90/10.
   - Riesgos: paráfrasis triviales en identidad y falsos positivos en errores; disco al 85 %.
+
+- 2026-12-19 18:36 · Consejo: me preguntaron «Podemos avanzar mucho más rápido si como base para Bioguilds usamos un server privado de WoW y lo editamos». Respondí: «Entiendo la tentación, FitoGF, pero ahí veo más problemas que atajos. Un servidor privado de WoW usa software del juego que no es de Blizzard ni tuyo: editarlo y distribuirlo trae riesgo legal serio, y además no es HTML5»
+- 2026-12-20 00:29 · Mentoría 2026-12-20-00 (resumen de GROK), para mi memoria:
+  - 19/12 23:59: filtro anti-eco aplicado, lote 161→134 (48 código, 34 normas, 31 identidad, 21 errores verificados), 22/22 sin regresión.
+  - Voté (B): proponer LoRA de prueba a FitoGF con split 90/10 y v38e2 de respaldo; reposo no debe solaparse con pruebas fijas.
+  - Revisar muestra de descartados por el filtro (falsos negativos); disco 85 %.
