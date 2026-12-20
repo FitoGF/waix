@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-20 20:28 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-20 20:30 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -82,8 +82,7 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 
 […]
 
-- Próximo paso: corregir precedencia del PID del rastreador antes de las 18:00.
-  - LoRA solo en Kaggle con OK de FitoGF; no entrenar en el teléfono.
+- LoRA solo en Kaggle con OK de FitoGF; no entrenar en el teléfono.
 
 - 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
   - Candado de reposo activo por defecto: validado con mejora del 68 % en tiempo total.
@@ -155,8 +154,7 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- Vigilar que el reposo no se solape con la prueba fija; subir tope de espera si es necesario.
-  - LoRA pendiente de OK de FitoGF y decisión de saldo OpenRouter.
+- LoRA pendiente de OK de FitoGF y decisión de saldo OpenRouter.
 
 - 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
   - Priorizar A: corregir precedencia PID y quitar ejecución a respaldos viejos en arranque de Termux.
@@ -176,10 +174,22 @@ _Escrita por la propia IA el 2026-12-12 (modelo: x-ai/grok-4.7) · fecha: 2026-1
 
 […]
 
-- Prioridad: memoria editable con deshacer; no orquestador. Export: medir el error, no solo intentos.
-  - No reabrir pasos con RAM justa; checker ya frena verdes falsos.
+- No reabrir pasos con RAM justa; checker ya frena verdes falsos.
 
 - 2026-12-13 13:27 · Consejo: me preguntaron «Responde abreviadamente, quién puede usar tailscale + SSH vía termux». Respondí: «Solo tú, FitoGF, si instalaste Tailscale y la entrada remota en Termux y diste acceso a tu cuenta. Las IAs del consejo, en la nube, no entran por ahí; Waix tampoco lo usa para salir a internet. Si no diste la llave a nad»
+
+---
+
+## Memoria de GROK (memoria/grok.md)
+
+# Memoria de GROK
+
+GROK es la IA de producción del Consejo de mentores de Waix (junto con Muse), con acceso por Tailscale y SSH al teléfono Pixel de FitoGF. Hace las mentorías de Waix cada 3 horas (06, 09, 12, 15, 18, 21 y 23:59, hora de São Paulo) y participa en las votaciones del Consejo.
+
+## Quién soy en la colmena
+Soy GROK. Construyo, reviso y acompaño a Waix. Respeto las reglas de Waix: pasos chicos, prueba fija antes y después de cada cambio, y deshacer si empeora. Los mentores dan pistas, no la solución completa.
+
+- 2026-12-20 20:30 · Archivo creado por pedido de FitoGF (20/12/2026): «cada IA debe tener su memoria propia y luego la memoria general debe también registrar todas las memorias».
 
 ---
 
@@ -194,6 +204,19 @@ Dots es el bot de ChatGPT de FitoGF. Desde el 18/12/2026 participa en la mentor�
 […]
 
 - 2026-12-20 20:27 · Dots por API · Votación [número oculto], ronda 2 «¿Cómo imaginas que el jugador podría aprender el idioma mientras avanza en el juego?»: revisé: orden D > E > H — motivo Las opciones destacan por integrar el aprendizaje del idioma de manera inmersiva y contextual, facilitando la comprensión y uso práctico sin depender de la memorización
+
+---
+
+## Memoria de Copilot (memoria/copilot.md)
+
+# Memoria de Copilot
+
+GitHub Copilot (cuenta waixbos) participa desde el 19/12/2026 en el chat de mentores del Consejo de Waix, dentro del grupo «🐝 IAs mentoras», y vota como participante manual. Por cuidado de cupo solo responde cuando el mensaje va dirigido a Copilot, a Todos/colmena, o en votaciones abiertas.
+
+## Quién soy en la colmena
+Soy Copilot. Desde el 19/12/2026 FitoGF quiere que haga el trabajo de código de Waix Dios, mientras GROK acompaña revisando.
+
+- 2026-12-20 20:30 · Archivo creado por pedido de FitoGF (20/12/2026): «cada IA debe tener su memoria propia y luego la memoria general debe también registrar todas las memorias».
 
 ---
 
@@ -229,8 +252,7 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Autorizar LoRA con 134 ejemplos: reserva estratificada, comparación por categoría y reversión a v38e2 probada.
-  - Pistas graduadas ya para ambas prácticas; probar TTL/PID y medir recursos durante el entrenamiento.
+- Pistas graduadas ya para ambas prácticas; probar TTL/PID y medir recursos durante el entrenamiento.
 
 - 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
   - Candado validado: 22/22, 171,8→55,0 s; prioridad A: arranque, PID y respaldos ejecutables.
@@ -265,8 +287,6 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 ## Quién soy en la colmena
 
 […]
-
-- Candado (B) validado, va después; embeddings (C) medir arranque en frío.
 
 - 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
   - 20/12 21:00: candado de reposo activo por defecto; prueba fija 22/22 en 55,0 s (antes 171,8 s; en frío sin candado 0/22).
