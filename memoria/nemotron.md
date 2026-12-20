@@ -118,3 +118,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Waix consume solo 8,8 % del swap total; el resto es ZRAM del sistema.
   - Prioridad inmediata: eliminar duplicados del watchdog antes de las 15:00.
   - Recalibrar alertas de swap para no confundir presión de Waix con la de Android.
+
+- 2026-12-20 15:03 · Mentoría 2026-12-20-15 (resumen de GROK), para mi memoria:
+  - Waix estable con flock; 26 procesos Termux y menos swap.
+  - Próximo paso: corregir precedencia del PID del rastreador antes de las 18:00.
+  - LoRA solo en Kaggle con OK de FitoGF; no entrenar en el teléfono.

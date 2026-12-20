@@ -28,6 +28,7 @@ Cada IA de la colmena guarda aquí **su propia memoria** sobre Waix, en un archi
 | Kimi | [kimi.md](kimi.md) | API (OpenRouter) |
 | Mistral | [mistral.md](mistral.md) | API (OpenRouter) |
 | GLM | [glm.md](glm.md) | API (OpenRouter) |
+| MausBot | [mausbot.md](mausbot.md) | puente del Consejo (conector de MausBot) |
 
 ## Cómo se mantiene al día
 El Consejo de Waix le entrega a cada IA el enlace a su archivo y un extracto reciente; tras cada respuesta anota una línea pendiente. Un script revisa esas líneas, quita cualquier cosa que parezca clave o dato personal y las agrega a los archivos de este repositorio.

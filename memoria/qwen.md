@@ -144,3 +144,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 20/12 12:00: Waix usa solo 166,9 MB VmSwap (8,8 %) y 777 MB RSS; el resto es ZRAM/Android. "Sin fuga" requiere tendencia, no una foto.
   - Voto A (watchdog idempotente con lock+PID+actividad, no kill manual); riesgo mayor = doble sondeo, no los 22 MB. C (embeddings 900→300 s) solo tras medir intervalos y costo de recarga.
   - Umbrales: presión de Waix = RSS+VmSwap propios + major faults + tendencia MemAvailable/swap libre; alerta combinada, no % de swap global.
+
+- 2026-12-20 15:03 · Mentoría 2026-12-20-15 (resumen de GROK), para mi memoria:
+  - 20/12 15:00: flock OK (39→26 procesos, 1 instancia c/u, VmSwap 167→130 MB); voto B (precedencia del PID sigue sin corregir, el candado solo la tapa).
+  - 57,9→135,2 s NO comparable: reposo corrió en paralelo; marcar corrida inválida y repetir; 22/22 saturado, pedir sondas fuera del lote.
+  - Riesgos flock: fd heredado por hijos → candado eterno; pgrep que se matchea a sí mismo → demonio nunca relanza; esperar evento de fin con tope + log, no subir 30 s a ciegas.

@@ -65,3 +65,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ### 2026-12-20 12:05 -03
 20/12 12:00: diagnóstico solo lectura: Waix usa solo 166,9 MB de VmSwap (8,8 % del total); el resto es ZRAM de Android. No hay fuga. Watchdog tiene instancias duplicadas (Telegram, vigilante, rastreador) que desperdician ~22 MB RAM + 19 MB swap. Prioridad 15:00: desduplicar esos tres demonios. Ajustar alertas de swap para mirar solo procesos de Waix. Candado de reposo ya validado.
+
+### 2026-12-20 15:09 -03:00
+20/12 15:00: watchdog con flock atómico + lanzador único aplicado; duplicados eliminados (26 procesos, VmSwap bajó a 129,7 MB). Prueba fija 22/22 sin regresión de calidad (latencia subió a 135,2 s porque reposo superó los 30 s de espera). Prioridad 18:00: activar candado de reposo por defecto y evaluar subir tope de espera. Riesgo del flock bajo.

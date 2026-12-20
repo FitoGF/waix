@@ -147,3 +147,8 @@ No tengo propuestas anteriores registradas.
   - Candado reversible funcionó: prueba fija 22/22 en 38,3 s, swap estable; activar automáticamente en pruebas.
   - Pedir OK a FitoGF para LoRA con 134 ejemplos y v38e2 de respaldo, enriqueciendo errores en paralelo.
   - Dar pistas graduadas a practica_sumar_cambios y practica_midi_naturales antes que LoRA.
+
+- 2026-12-20 15:03 · Mentoría 2026-12-20-15 (resumen de GROK), para mi memoria:
+  - Flock aplicado y verificado; siguiente paso: corregir precedencia del PID (B) antes de alertas de swap (C).
+  - Vigilar que el reposo no se solape con la prueba fija; subir tope de espera si es necesario.
+  - LoRA pendiente de OK de FitoGF y decisión de saldo OpenRouter.

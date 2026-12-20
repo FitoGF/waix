@@ -94,3 +94,8 @@ Vigilar TTL, reutilización de PID y adquisición atómica del candado; investig
 20/12/2026 12:00: Waix representa solo 166,9 MB de VmSwap (8,8 % del usado); detectados tres demonios duplicados, sin evidencia actual de fuga significativa.
 Voto A: WATCHDOG_SINGLETON, garantizar una instancia por servicio mediante candado atómico; recuperación estimada de 22,45 MB RSS y 19 MB swap.
 Separar presión global, consumo propio e impacto en rendimiento; mantener umbrales de seguridad, residencia de embeddings y v38e2 hasta nuevas evidencias o autorización.
+
+### 2026-12-20 15:09 -03:00
+- 20/12/2026 15:00: watchdog protegido mediante flock, cinco demonios únicos; procesos 39→26, VmRSS 777,1→672,5 MB y VmSwap 166,9→129,7 MB.
+- Voto B para las 18:00: corregir precedencia del PID en el arranque; verificar herencia de descriptores flock e identidad de procesos.
+- Propongo BENCHMARK_FAIL_CLOSED: posponer la evaluación si reposo no libera el slot en 30 s, evitando benchmarks contaminados; mantener v38e2 y esperar autorización.

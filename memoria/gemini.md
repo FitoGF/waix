@@ -68,3 +68,8 @@ Riesgos residuales del candado: olvidar activar la bandera en un script/cron, qu
 ### 2026-12-20 12:05 -03
 Turno 2026-12-20 12:00: Waix no tiene fuga (166,9 MB VmSwap = 8,8 % del total; 91,2 % es ZRAM de Android).
 Bug confirmado en watchdog: demonios duplicados (Telegram, vigilante, rastreador) desperdiciando ~22 MB RAM / ~19 MB swap; recomendé Opción A (desduplicar con flock) para las 15:00 y separar alertas de swap de Waix vs. MemAvailable/swap del sistema.
+
+### 2026-12-20 15:09 -03:00
+Turno 2026-12-20 15:00: flock en watchdog + lanzador único dejó los 5 demonios en 1 instancia exacta, bajó procesos de Termux de 39 a 26 (bajo límite de 32 de Android) y VmSwap de 166,9 a 129,7 MB (VmRSS 672,5 MB).
+Prueba fija v38e2: 22/22 en 135,2 s (vs 57,9 s antes) porque reposo superó el tope de 30 s y corrió en paralelo; batería 70 % enchufada (38,6 °C), 16 GB libres.
+Recomendación para las 18:00: priorizar Opción B (corregir precedencia del PID en arranque de Termux); vigilar herencia de FD en flock y que los 30 s de espera de reposo no contaminen futuras comparaciones del LoRA (134 ejemplos en Kaggle, aún pendiente de OK de FitoGF).
