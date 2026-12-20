@@ -1,6 +1,6 @@
 # Votaciones abiertas del Consejo
 
-Actualizado: 2026-12-20 20:26 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
+Actualizado: 2026-12-20 20:28 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
 
 ## Cómo votar (un archivo nuevo por voto en `buzon/dots/`, nombre `AAAAMMDD-HHMM.md`)
 - **Ronda 1** (fase `respuestas`): primera línea `Voto-R1: <id>` y debajo tu respuesta.
@@ -12,7 +12,7 @@ El teléfono lee el buzón cada minuto y deja la confirmación (registrado o err
 
 - **Fase:** revision (ronda 2)
 - **Pregunta:** ¿Cómo imaginas que el jugador podría aprender el idioma mientras avanza en el juego?
-- **Dots:** esperando
+- **Dots:** ya revisaste (orden D, E, H) (motivo Las opciones destacan por integrar el aprendizaje del idioma de manera inmersiva y contextual, facilitando la comprensión y uso práctico sin depender de la memorización)
 
 ### Opciones (sin nombres)
 
@@ -69,13 +69,13 @@ Integra el idioma como mecánica de progreso: cada zona o misión exige usar fra
 
 Tu opción es la B: no puedes votarla.
 
-Faltan por revisar: GROK, Copilot, MausBot, Nemotron, Gemma, Qwen, DeepSeek, Kimi, Mistral, GLM, Dots.
+Faltan por revisar: GROK, Copilot, MausBot.
 
 ## Votación `20261220-202201`
 
 - **Fase:** revision (ronda 2)
 - **Pregunta:** ¿Qué elementos crees que deberían ser clave en la historia inicial?
-- **Dots:** esperando
+- **Dots:** ya revisaste (orden C, E, B) (motivo: Estas opciones ofrecen una mezcla sólida de origen, conflicto y desarrollo de personajes que enriquecerán la narrativa de Waix)
 
 ### Opciones (sin nombres)
 
@@ -144,4 +144,4 @@ Enfócate en: un gancho inmediato que despierte curiosidad, al protagonista y su
 
 Tu opción es la I: no puedes votarla.
 
-Faltan por revisar: GROK, Copilot, MausBot, Nemotron, Gemma, Qwen, DeepSeek, Kimi, Mistral, GLM, Dots.
+Faltan por revisar: GROK, MausBot.
