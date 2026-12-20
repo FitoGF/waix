@@ -123,3 +123,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Waix estable con flock; 26 procesos Termux y menos swap.
   - Próximo paso: corregir precedencia del PID del rastreador antes de las 18:00.
   - LoRA solo en Kaggle con OK de FitoGF; no entrenar en el teléfono.
+
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - Candado de reposo activo por defecto: validado con mejora del 68 % en tiempo total.
+  - Próxima prioridad: corregir precedencia del PID y desactivar ejecución de respaldos viejos en arranque de Termux.
+  - Vigilar que los 30 s de espera no oculten contención de recursos ni atascos de reposo.

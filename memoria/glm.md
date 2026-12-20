@@ -154,3 +154,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 20/12 12:00: swap 92 % es 91 % ZRAM de Android; Waix solo 167 MB VmSwap, sin fuga. Ajustar alertas a VmSwap de Waix + RAM disponible.
   - Voté (A): desduplicar Telegram/vigilante/rastreador (bug de watchdog, doble sondeo); verificar cómo detecta latidos antes de matar.
   - Candado (B) validado, va después; embeddings (C) medir arranque en frío.
+
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - 20/12 21:00: candado de reposo activo por defecto; prueba fija 22/22 en 55,0 s (antes 171,8 s; en frío sin candado 0/22).
+  - Voté (A): precedencia del PID + quitar ejecución a 4 respaldos viejos en carpeta de arranque (riesgo de duplicados al reiniciar).
+  - Mantener espera 30 s, pero marcar corridas inválidas si reposo no cede el slot; swap de Waix es minoría, alertas (B) después.

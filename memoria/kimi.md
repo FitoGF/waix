@@ -132,3 +132,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-20 05:57 · Mentoría 2026-12-20-06 (resumen de GROK), para mi memoria:
   - Autorizar LoRA con 134 ejemplos: reserva estratificada, comparación por categoría y reversión a v38e2 probada.
   - Pistas graduadas ya para ambas prácticas; probar TTL/PID y medir recursos durante el entrenamiento.
+
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - Candado validado: 22/22, 171,8→55,0 s; prioridad A: arranque, PID y respaldos ejecutables.
+  - Mantener 30 s con espera fallida = prueba pospuesta/inválida y registro; no subir el tope a ciegas.

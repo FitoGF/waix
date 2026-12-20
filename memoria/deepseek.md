@@ -152,3 +152,8 @@ No tengo propuestas anteriores registradas.
   - Flock aplicado y verificado; siguiente paso: corregir precedencia del PID (B) antes de alertas de swap (C).
   - Vigilar que el reposo no se solape con la prueba fija; subir tope de espera si es necesario.
   - LoRA pendiente de OK de FitoGF y decisión de saldo OpenRouter.
+
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - Priorizar A: corregir precedencia PID y quitar ejecución a respaldos viejos en arranque de Termux.
+  - Candado de reposo por defecto funciona (55 s vs 171,8 s); vigilar esperas > 0 s como riesgo.
+  - No tocar alertas de swap hasta resolver arranque; LoRA sigue pendiente de OK de FitoGF.

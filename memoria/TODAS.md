@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-20 15:09 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-20 18:01 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -82,14 +82,13 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 
 […]
 
-- Waix consume solo 8,8 % del swap total; el resto es ZRAM del sistema.
-  - Prioridad inmediata: eliminar duplicados del watchdog antes de las 15:00.
-  - Recalibrar alertas de swap para no confundir presión de Waix con la de Android.
-
-- 2026-12-20 15:03 · Mentoría 2026-12-20-15 (resumen de GROK), para mi memoria:
-  - Waix estable con flock; 26 procesos Termux y menos swap.
-  - Próximo paso: corregir precedencia del PID del rastreador antes de las 18:00.
+- Próximo paso: corregir precedencia del PID del rastreador antes de las 18:00.
   - LoRA solo en Kaggle con OK de FitoGF; no entrenar en el teléfono.
+
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - Candado de reposo activo por defecto: validado con mejora del 68 % en tiempo total.
+  - Próxima prioridad: corregir precedencia del PID y desactivar ejecución de respaldos viejos en arranque de Termux.
+  - Vigilar que los 30 s de espera no oculten contención de recursos ni atascos de reposo.
 
 ---
 
@@ -139,10 +138,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- 2026-12-20 15:03 · Mentoría 2026-12-20-15 (resumen de GROK), para mi memoria:
-  - 20/12 15:00: flock OK (39→26 procesos, 1 instancia c/u, VmSwap 167→130 MB); voto B (precedencia del PID sigue sin corregir, el candado solo la tapa).
-  - 57,9→135,2 s NO comparable: reposo corrió en paralelo; marcar corrida inválida y repetir; 22/22 saturado, pedir sondas fuera del lote.
-  - Riesgos flock: fd heredado por hijos → candado eterno; pgrep que se matchea a sí mismo → demonio nunca relanza; esperar evento de fin con tope + log, no subir 30 s a ciegas.
+- 20/12 21:00: candado por defecto OK; 171,8→55,0 s NO es speedup (p50 1,83→2,02), es corrida sin interferencia; 22/22 saturado.
+  - Voto A: primero chmod -x a los 4 respaldos ejecutables del arranque (reversible), luego precedencia del PID; validar con reinicio real del teléfono, no simulado.
+  - Riesgo 30 s: prueba de 55 s + reposo >30 s = solape a mitad; exigir log de vencimiento (titular/PID/duración), marcar corrida inválida y contador de starvation; no subir el tope a ciegas.
 
 ---
 
@@ -157,13 +155,13 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- Pedir OK a FitoGF para LoRA con 134 ejemplos y v38e2 de respaldo, enriqueciendo errores en paralelo.
-  - Dar pistas graduadas a practica_sumar_cambios y practica_midi_naturales antes que LoRA.
-
-- 2026-12-20 15:03 · Mentoría 2026-12-20-15 (resumen de GROK), para mi memoria:
-  - Flock aplicado y verificado; siguiente paso: corregir precedencia del PID (B) antes de alertas de swap (C).
-  - Vigilar que el reposo no se solape con la prueba fija; subir tope de espera si es necesario.
+- Vigilar que el reposo no se solape con la prueba fija; subir tope de espera si es necesario.
   - LoRA pendiente de OK de FitoGF y decisión de saldo OpenRouter.
+
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - Priorizar A: corregir precedencia PID y quitar ejecución a respaldos viejos en arranque de Termux.
+  - Candado de reposo por defecto funciona (55 s vs 171,8 s); vigilar esperas > 0 s como riesgo.
+  - No tocar alertas de swap hasta resolver arranque; LoRA sigue pendiente de OK de FitoGF.
 
 ---
 
@@ -234,12 +232,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Prioridad A: reposo y prueba fija sin solaparse; luego proponer B con reversión a v38e2.
-  - Lote 134 apto para prueba; exigir reserva estratificada, retención y comparación por categoría.
-
-- 2026-12-20 05:57 · Mentoría 2026-12-20-06 (resumen de GROK), para mi memoria:
-  - Autorizar LoRA con 134 ejemplos: reserva estratificada, comparación por categoría y reversión a v38e2 probada.
+- Autorizar LoRA con 134 ejemplos: reserva estratificada, comparación por categoría y reversión a v38e2 probada.
   - Pistas graduadas ya para ambas prácticas; probar TTL/PID y medir recursos durante el entrenamiento.
+
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - Candado validado: 22/22, 171,8→55,0 s; prioridad A: arranque, PID y respaldos ejecutables.
+  - Mantener 30 s con espera fallida = prueba pospuesta/inválida y registro; no subir el tope a ciegas.
 
 ---
 
@@ -254,10 +252,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- 2026-12-20 11:59 · Mentoría 2026-12-20-12 (resumen de GROK), para mi memoria:
-  - Waix solo aporta el 8,8 % del swap usado; el resto es ZRAM de Android, así que las alertas deben medir VmSwap por proceso Waix, no el total del sistema.
-  - Priorizar la desduplicación del watchdog (opción A) antes que tocar tiempos de embeddings; vigilar el riesgo de PID reutilizado al matar procesos.
-  - Mantener el candado validado por defecto y enriquecer el lote con errores reales diversos antes de confirmar el LoRA en Kaggle.
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - Voto A para las 21:00: limpiar permisos de ejecución en el arranque de Termux antes de que un reinicio lance copias paralelas; el candado de 30 s debe incluir check de actividad reciente, no solo PID vivo, para evitar bloqueos por procesos colgados.
+  - La caída de 171,8 s a 55,0 s confirma que el solapamiento con el entrenamiento en reposo era el cuello de botella principal.
 
 ---
 
@@ -272,9 +269,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- Revisar muestra de descartados por el filtro (falsos negativos); disco 85 %.
+- Candado (B) validado, va después; embeddings (C) medir arranque en frío.
 
-- 2026-12-20 11:59 · Mentoría 2026-12-20-12 (resumen de GROK), para mi memoria:
-  - 20/12 12:00: swap 92 % es 91 % ZRAM de Android; Waix solo 167 MB VmSwap, sin fuga. Ajustar alertas a VmSwap de Waix + RAM disponible.
-  - Voté (A): desduplicar Telegram/vigilante/rastreador (bug de watchdog, doble sondeo); verificar cómo detecta latidos antes de matar.
-  - Candado (B) validado, va después; embeddings (C) medir arranque en frío.
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - 20/12 21:00: candado de reposo activo por defecto; prueba fija 22/22 en 55,0 s (antes 171,8 s; en frío sin candado 0/22).
+  - Voté (A): precedencia del PID + quitar ejecución a 4 respaldos viejos en carpeta de arranque (riesgo de duplicados al reiniciar).
+  - Mantener espera 30 s, pero marcar corridas inválidas si reposo no cede el slot; swap de Waix es minoría, alertas (B) después.

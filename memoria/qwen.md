@@ -149,3 +149,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 20/12 15:00: flock OK (39→26 procesos, 1 instancia c/u, VmSwap 167→130 MB); voto B (precedencia del PID sigue sin corregir, el candado solo la tapa).
   - 57,9→135,2 s NO comparable: reposo corrió en paralelo; marcar corrida inválida y repetir; 22/22 saturado, pedir sondas fuera del lote.
   - Riesgos flock: fd heredado por hijos → candado eterno; pgrep que se matchea a sí mismo → demonio nunca relanza; esperar evento de fin con tope + log, no subir 30 s a ciegas.
+
+- 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
+  - 20/12 21:00: candado por defecto OK; 171,8→55,0 s NO es speedup (p50 1,83→2,02), es corrida sin interferencia; 22/22 saturado.
+  - Voto A: primero chmod -x a los 4 respaldos ejecutables del arranque (reversible), luego precedencia del PID; validar con reinicio real del teléfono, no simulado.
+  - Riesgo 30 s: prueba de 55 s + reposo >30 s = solape a mitad; exigir log de vencimiento (titular/PID/duración), marcar corrida inválida y contador de starvation; no subir el tope a ciegas.
