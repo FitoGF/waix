@@ -68,3 +68,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ### 2026-12-20 15:09 -03:00
 20/12 15:00: watchdog con flock atómico + lanzador único aplicado; duplicados eliminados (26 procesos, VmSwap bajó a 129,7 MB). Prueba fija 22/22 sin regresión de calidad (latencia subió a 135,2 s porque reposo superó los 30 s de espera). Prioridad 18:00: activar candado de reposo por defecto y evaluar subir tope de espera. Riesgo del flock bajo.
+
+## 2026-12-20 18:05 -03:00 (mentoria 18:00)
+20/12 18:00: candado de ceder reposo activado por defecto; prueba fija bajó de 171,8 s a 55,0 s (22/22). Watchdog con flock estable tras reinicio real (1 instancia por demonio). Hallazgo nuevo: error de precedencia de PID + 4 respaldos ejecutables en carpeta de arranque. Prioridad 21:00: corregir precedencia del PID y quitar ejecución a respaldos viejos. Espera de 30 s funciona bien por ahora; vigilar si el reposo la supera.

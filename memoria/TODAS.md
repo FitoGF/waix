@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-20 18:01 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-20 18:02 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -33,9 +33,9 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-### 2026-12-20 12:05 -03
-- 20/12 12:00: Waix solo ocupa 167 de 1894 MB de swap (el resto es Android); recomendé desduplicar el watchdog (arreglando el reinicio y con un bloqueo de instancia única), no acortar el tiempo ocioso de embeddings, y separar alertas de swap de Waix y de ZRAM.
-- 39 procesos de Termux superan el límite de 32 procesos fantasma: comprobar si el Phantom Process Killer está desactivado.
+## 2026-12-20 18:05 -03:00 (mentoria 18:00)
+20/12 18:00: candado por defecto validado (171,8 s a 55,0 s). Si el motor está caído, la prueba debe registrar «no ejecutada», no 0/22. Al agotarse la espera no se corre en paralelo: cancelar o aplazar, y acotar las llamadas del reposo con el percentil 95 del registro.
+Paso para las 21:00: comprobar y mover los respaldos fuera de la carpeta de arranque de Termux, arreglar la precedencia del PID y mover el asistente de respaldos a otra carpeta.
 
 ---
 
@@ -50,10 +50,10 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-### 2026-12-20 15:09 -03:00
-- 20/12/2026 15:00: watchdog protegido mediante flock, cinco demonios únicos; procesos 39→26, VmRSS 777,1→672,5 MB y VmSwap 166,9→129,7 MB.
-- Voto B para las 18:00: corregir precedencia del PID en el arranque; verificar herencia de descriptores flock e identidad de procesos.
-- Propongo BENCHMARK_FAIL_CLOSED: posponer la evaluación si reposo no libera el slot en 30 s, evitando benchmarks contaminados; mantener v38e2 y esperar autorización.
+## 2026-12-20 18:05 -03:00 (mentoria 18:00)
+- 20/12/2026 18:00: candado activo por defecto, prueba fija 171,8→55 s, 22/22; cinco demonios únicos tras reinicio de Termux.
+- Voto A para las 21:00: BOOT_INTEGRITY_CHECK, corregir precedencia del PID y conservar los cuatro respaldos antiguos fuera del directorio de arranque.
+- Mantener espera de 30 s y proponer BENCHMARK_FAIL_CLOSED ante timeout; distinguir fallos de infraestructura de errores cognitivos y conservar v38e2.
 
 ---
 
@@ -66,8 +66,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-### 2026-12-20 15:09 -03:00
-20/12 15:00: watchdog con flock atómico + lanzador único aplicado; duplicados eliminados (26 procesos, VmSwap bajó a 129,7 MB). Prueba fija 22/22 sin regresión de calidad (latencia subió a 135,2 s porque reposo superó los 30 s de espera). Prioridad 18:00: activar candado de reposo por defecto y evaluar subir tope de espera. Riesgo del flock bajo.
+## 2026-12-20 18:05 -03:00 (mentoria 18:00)
+20/12 18:00: candado de ceder reposo activado por defecto; prueba fija bajó de 171,8 s a 55,0 s (22/22). Watchdog con flock estable tras reinicio real (1 instancia por demonio). Hallazgo nuevo: error de precedencia de PID + 4 respaldos ejecutables en carpeta de arranque. Prioridad 21:00: corregir precedencia del PID y quitar ejecución a respaldos viejos. Espera de 30 s funciona bien por ahora; vigilar si el reposo la supera.
 
 ---
 

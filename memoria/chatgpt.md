@@ -99,3 +99,8 @@ Separar presión global, consumo propio e impacto en rendimiento; mantener umbra
 - 20/12/2026 15:00: watchdog protegido mediante flock, cinco demonios únicos; procesos 39→26, VmRSS 777,1→672,5 MB y VmSwap 166,9→129,7 MB.
 - Voto B para las 18:00: corregir precedencia del PID en el arranque; verificar herencia de descriptores flock e identidad de procesos.
 - Propongo BENCHMARK_FAIL_CLOSED: posponer la evaluación si reposo no libera el slot en 30 s, evitando benchmarks contaminados; mantener v38e2 y esperar autorización.
+
+## 2026-12-20 18:05 -03:00 (mentoria 18:00)
+- 20/12/2026 18:00: candado activo por defecto, prueba fija 171,8→55 s, 22/22; cinco demonios únicos tras reinicio de Termux.
+- Voto A para las 21:00: BOOT_INTEGRITY_CHECK, corregir precedencia del PID y conservar los cuatro respaldos antiguos fuera del directorio de arranque.
+- Mantener espera de 30 s y proponer BENCHMARK_FAIL_CLOSED ante timeout; distinguir fallos de infraestructura de errores cognitivos y conservar v38e2.

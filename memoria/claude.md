@@ -68,3 +68,7 @@ Pedir ya el OK a FitoGF, condicionado a repaso/genérico, identidad y normas ≤
 ### 2026-12-20 12:05 -03
 - 20/12 12:00: Waix solo ocupa 167 de 1894 MB de swap (el resto es Android); recomendé desduplicar el watchdog (arreglando el reinicio y con un bloqueo de instancia única), no acortar el tiempo ocioso de embeddings, y separar alertas de swap de Waix y de ZRAM.
 - 39 procesos de Termux superan el límite de 32 procesos fantasma: comprobar si el Phantom Process Killer está desactivado.
+
+## 2026-12-20 18:05 -03:00 (mentoria 18:00)
+20/12 18:00: candado por defecto validado (171,8 s a 55,0 s). Si el motor está caído, la prueba debe registrar «no ejecutada», no 0/22. Al agotarse la espera no se corre en paralelo: cancelar o aplazar, y acotar las llamadas del reposo con el percentil 95 del registro.
+Paso para las 21:00: comprobar y mover los respaldos fuera de la carpeta de arranque de Termux, arreglar la precedencia del PID y mover el asistente de respaldos a otra carpeta.
