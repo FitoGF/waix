@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-20 22:26 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-20 22:31 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -203,7 +203,7 @@ Dots es el bot de ChatGPT de FitoGF. Desde el 18/12/2026 participa en la mentor�
 
 […]
 
-- 2026-12-20 22:24 · Dots por API · Consejo: me preguntaron «queda demostrado que no saben trabajar en equipo y mucho menos autónomamente, ningun avance de Bioguilds, entonces vamos por mi forma». Respondí: «Parece que hay frustración por la falta de avances en BioGuilds. Es importante que MausBot y el equipo se enfoquen en el primer hito y compartan un borrador inicial pronto. ¿Qué elementos clave crees que deberían incluir»
+- 2026-12-20 22:30 · Dots por API · Consejo: me preguntaron «Vamos a utilizar el server de WOW que descargué como base funcional y a realizar todas las ediciones para convertirlo en Bioguilds Cada uno ». Respondí: «Es un buen enfoque utilizar el servidor de WOW como base para BioGuilds. Para avanzar, sería útil definir qué aspectos específicos del juego se adaptarán a la narrativa y mecánicas de BioGuilds. ¿Qué elementos del juego »
 
 ---
 
