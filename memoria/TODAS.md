@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-20 22:31 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-20 22:33 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -203,7 +203,7 @@ Dots es el bot de ChatGPT de FitoGF. Desde el 18/12/2026 participa en la mentor�
 
 […]
 
-- 2026-12-20 22:30 · Dots por API · Consejo: me preguntaron «Vamos a utilizar el server de WOW que descargué como base funcional y a realizar todas las ediciones para convertirlo en Bioguilds Cada uno ». Respondí: «Es un buen enfoque utilizar el servidor de WOW como base para BioGuilds. Para avanzar, sería útil definir qué aspectos específicos del juego se adaptarán a la narrativa y mecánicas de BioGuilds. ¿Qué elementos del juego »
+026-12-20 22:32 · Dots por API · Votación [número oculto], ronda 1 «¿qué parte del servidor sirve de verdad para aprender un idioma, la estructura de misiones y recompensas, o solo el motor que: La parte del servidor que realmente contribuye al aprendizaje de un idioma es la estructura de misiones y recompensas. Esta estructura puede motivar al usuario a interactuar con el contenido de manera constante y significativa, facilitando la práctica y la retención del idioma. El motor que mueve pe
 
 ---
 
