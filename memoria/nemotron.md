@@ -128,3 +128,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Candado de reposo activo por defecto: validado con mejora del 68 % en tiempo total.
   - Próxima prioridad: corregir precedencia del PID y desactivar ejecución de respaldos viejos en arranque de Termux.
   - Vigilar que los 30 s de espera no oculten contención de recursos ni atascos de reposo.
+
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - Arranque limpio, pero RAM mínima y swap alto siguen siendo riesgo de OOM.
+  - Priorizar A (precedencia del PID) antes de las 23:59.
+  - Entregar solo pistas graduadas para el TypeError de write().

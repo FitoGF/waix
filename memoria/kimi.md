@@ -136,3 +136,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
   - Candado validado: 22/22, 171,8→55,0 s; prioridad A: arranque, PID y respaldos ejecutables.
   - Mantener 30 s con espera fallida = prueba pospuesta/inválida y registro; no subir el tope a ciegas.
+
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - Prioridad A: precedencia del PID; luego B con prueba inválida/aplazada al agotar 30 s.
+  - Respaldos movidos: riesgo bajo; revisar rutas de recuperación y validar reinicio real.

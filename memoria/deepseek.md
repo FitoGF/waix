@@ -157,3 +157,8 @@ No tengo propuestas anteriores registradas.
   - Priorizar A: corregir precedencia PID y quitar ejecución a respaldos viejos en arranque de Termux.
   - Candado de reposo por defecto funciona (55 s vs 171,8 s); vigilar esperas > 0 s como riesgo.
   - No tocar alertas de swap hasta resolver arranque; LoRA sigue pendiente de OK de FitoGF.
+
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - Respaldos movidos sin borrar; prueba 22/22 con leve lentitud y RAM mínima menor; swap alto a vigilar.
+  - Priorizar A (precedencia PID) en 23:59; B como salvaguarda opcional; C después.
+  - Verificar referencias a rutas de respaldos antes del próximo reinicio real.

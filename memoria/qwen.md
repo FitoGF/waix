@@ -154,3 +154,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 20/12 21:00: candado por defecto OK; 171,8→55,0 s NO es speedup (p50 1,83→2,02), es corrida sin interferencia; 22/22 saturado.
   - Voto A: primero chmod -x a los 4 respaldos ejecutables del arranque (reversible), luego precedencia del PID; validar con reinicio real del teléfono, no simulado.
   - Riesgo 30 s: prueba de 55 s + reposo >30 s = solape a mitad; exigir log de vencimiento (titular/PID/duración), marcar corrida inválida y contador de starvation; no subir el tope a ciegas.
+
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - 20/12 23:59: chmod -x + mover 4 respaldos hecho; 22/22 en 35,0→36,4 s pero RAM mín 888→635 MB y swap 1794 MB = interferencia ajena, no efecto del cambio; espera reposo 0,0 s (candado sin ejercitar).
+  - Voto A (precedencia del PID, flock solo la tapa); B después; exigir log de consumidores de RAM/swap y repetir antes/después en igualdad de condiciones; 22/22 saturado.
+  - Riesgo residual: el generador de respaldos puede recrear copias +x en boot o tener rutas viejas cableadas; pedir manifiesto (ruta/permisos/hash) y reinicio real.

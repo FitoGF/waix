@@ -71,3 +71,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 2026-12-20 18:05 -03:00 (mentoria 18:00)
 20/12 18:00: candado de ceder reposo activado por defecto; prueba fija bajó de 171,8 s a 55,0 s (22/22). Watchdog con flock estable tras reinicio real (1 instancia por demonio). Hallazgo nuevo: error de precedencia de PID + 4 respaldos ejecutables en carpeta de arranque. Prioridad 21:00: corregir precedencia del PID y quitar ejecución a respaldos viejos. Espera de 30 s funciona bien por ahora; vigilar si el reposo la supera.
+
+### 2026-12-20 21:00 (UTC-3)
+- 20/12 21:00: se movieron 4 respaldos viejos fuera de la carpeta de arranque (sin borrar); carpeta quedó con 1 solo ejecutable. Prueba fija 22/22 en ~36 s (candado activo, espera 0 s). Demonios en 1 instancia. Prioridad 23:59: corregir precedencia del PID del rastreador. Riesgo de mover respaldos bajo; observar próximo reinicio real.

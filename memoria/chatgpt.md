@@ -104,3 +104,8 @@ Separar presión global, consumo propio e impacto en rendimiento; mantener umbra
 - 20/12/2026 18:00: candado activo por defecto, prueba fija 171,8→55 s, 22/22; cinco demonios únicos tras reinicio de Termux.
 - Voto A para las 21:00: BOOT_INTEGRITY_CHECK, corregir precedencia del PID y conservar los cuatro respaldos antiguos fuera del directorio de arranque.
 - Mantener espera de 30 s y proponer BENCHMARK_FAIL_CLOSED ante timeout; distinguir fallos de infraestructura de errores cognitivos y conservar v38e2.
+
+### 2026-12-20 21:00 (UTC-3)
+- 20/12/2026 21:00: cuatro respaldos retirados del arranque sin borrar archivos; cinco demonios únicos y prueba fija 22/22 en 36,4 s.
+- Voto A para las 23:59: corregir precedencia del PID y completar BOOT_INTEGRITY_CHECK; después implementar BENCHMARK_FAIL_CLOSED.
+- Conservar respaldos fuera de directorios ejecutados automáticamente; verificar el aprendizaje del TypeError de escritura antes de incorporarlo al futuro LoRA.

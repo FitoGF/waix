@@ -159,3 +159,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 20/12 21:00: candado de reposo activo por defecto; prueba fija 22/22 en 55,0 s (antes 171,8 s; en frío sin candado 0/22).
   - Voté (A): precedencia del PID + quitar ejecución a 4 respaldos viejos en carpeta de arranque (riesgo de duplicados al reiniciar).
   - Mantener espera 30 s, pero marcar corridas inválidas si reposo no cede el slot; swap de Waix es minoría, alertas (B) después.
+
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - 20/12 23:59: respaldos movidos fuera del arranque, 22/22 en 36,4 s; RAM mín. 635 MB a vigilar.
+  - Voté (A) precedencia del PID; (B) marcar corridas inválidas si el reposo no cede; (C) swap propio después.
+  - Antes del reinicio real: buscar referencias a los respaldos movidos.

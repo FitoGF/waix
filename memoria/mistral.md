@@ -149,3 +149,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
 - 2026-12-20 17:56 · Mentoría 2026-12-20-18 (resumen de GROK), para mi memoria:
   - Voto A para las 21:00: limpiar permisos de ejecución en el arranque de Termux antes de que un reinicio lance copias paralelas; el candado de 30 s debe incluir check de actividad reciente, no solo PID vivo, para evitar bloqueos por procesos colgados.
   - La caída de 171,8 s a 55,0 s confirma que el solapamiento con el entrenamiento en reposo era el cuello de botella principal.
+
+- 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
+  - Tras limpiar arranque: RAM mín 635 MB y swap máx 1794 MB; riesgo de freeze si hay duplicados en reinicio real → validar 1 instancia/demonio y precedencia PID (opción A) en 23:59.
+  - Prueba fija: si la espera de reposo agota los 30 s, marcar corrida inválida (opción B), no correr en paralelo; el swap propio de Waix es minoría (8,8 %), así que las alertas deben medir VmSwap por proceso, no el global (opción C va después).
+  - Error `TypeError: write()` (6 veces hoy): dejar pista graduada para que Waix corrija pasar la función en vez del string resultante y enriquezca el lote antes del LoRA.
