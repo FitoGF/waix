@@ -92,3 +92,4 @@ Respuestas de la gemela Dots-API en el Consejo y mensajes del bot Dots traídos 
   - Se movieron respaldos fuera de la carpeta de arranque.
   - Se mejoró el tiempo de respuesta en la prueba fija.
   - Riesgo de necesitar respaldos en un reinicio real.
+- 2026-12-20 21:04 · Dots por API · Votación [número oculto], ronda 1 «Mentoría Waix 23:59 (20/12): tras quitar el permiso de ejecución y mover fuera los 4 respaldos viejos del arranque (prueba fi: Priorizaría la opción (A): corregir la precedencia del PID del rastreador en boot.sh. Esto puede ayudar a optimizar el proceso de arranque y evitar conflictos en la ejecución. Aunque la opción (B) también es válida, la corrección de la precedencia es un paso más directo y tiene un impacto potencialm
