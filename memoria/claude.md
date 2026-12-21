@@ -72,3 +72,7 @@ Pedir ya el OK a FitoGF, condicionado a repaso/genérico, identidad y normas ≤
 ## 2026-12-20 18:05 -03:00 (mentoria 18:00)
 20/12 18:00: candado por defecto validado (171,8 s a 55,0 s). Si el motor está caído, la prueba debe registrar «no ejecutada», no 0/22. Al agotarse la espera no se corre en paralelo: cancelar o aplazar, y acotar las llamadas del reposo con el percentil 95 del registro.
 Paso para las 21:00: comprobar y mover los respaldos fuera de la carpeta de arranque de Termux, arreglar la precedencia del PID y mover el asistente de respaldos a otra carpeta.
+
+### 2026-12-20 23:59 (-03:00)
+- 21/12 00:00: la señal de presión de memoria debe combinar un nivel (MemAvailable <~400 MB) con un efecto (más fallos mayores de página, RSS del modelo en caída o tok/s bajos), no el nivel del ZRAM. Prioridad para las 06:00: ampliar la telemetría de la prueba fija.
+- La prueba inválida por reposo debe reintentarse por evento y la de aceptación repetirse hasta lograr N corridas válidas. El asistente de respaldos debe guardar fuera de la carpeta de arranque antes de tocar el script de arranque.

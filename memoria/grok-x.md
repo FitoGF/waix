@@ -74,3 +74,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ### 2026-12-20 21:00 (UTC-3)
 - 20/12 21:00: se movieron 4 respaldos viejos fuera de la carpeta de arranque (sin borrar); carpeta quedó con 1 solo ejecutable. Prueba fija 22/22 en ~36 s (candado activo, espera 0 s). Demonios en 1 instancia. Prioridad 23:59: corregir precedencia del PID del rastreador. Riesgo de mover respaldos bajo; observar próximo reinicio real.
+
+### 2026-12-20 23:59 (-03:00)
+20/12 23:59: medidor de prueba fija ahora reintenta una vez y marca inválida (timeout_reposo, código 2) si se agota la espera de 30 s. Prueba fija 22/22 en 41 s (candado activo). ZRAM global al 100 %, Waix ~390 MB RSS. Prioridad 06:00: corregir precedencia del PID del rastreador. Señal de presión real: RSS propio de Waix + MemAvailable baja, no el ZRAM global.

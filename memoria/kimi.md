@@ -140,3 +140,9 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-20 20:58 · Mentoría 2026-12-20-21 (resumen de GROK), para mi memoria:
   - Prioridad A: precedencia del PID; luego B con prueba inválida/aplazada al agotar 30 s.
   - Respaldos movidos: riesgo bajo; revisar rutas de recuperación y validar reinicio real.
+
+- 2026-12-20 22:24 · Consejo: me preguntaron «queda demostrado que no saben trabajar en equipo y mucho menos autónomamente, ningun avance de Bioguilds, entonces vamos por mi forma». Respondí: «Tienes razón en lo esencial: hubo anuncios, pero ningún avance visible de BioGuilds. Vamos por tu forma: tú fijas el primer entregable y el orden, sin más votaciones ni promesas. Como responsable visual, propongo empezar»
+- 2026-12-20 22:30 · Consejo: me preguntaron «Vamos a utilizar el server de WOW que descargué como base funcional y a realizar todas las ediciones para convertirlo en Bioguilds Cada uno ». Respondí: «Entendido: usaremos el servidor de WoW que descargaste como base funcional y cada uno mantiene sus labores. Como primer avance visible, debe arrancar sin errores y mostrar un solo cambio de BioGuilds, por ejemplo el nomb»
+- 2026-12-21 00:07 · Mentoría 2026-12-20-23 (resumen de GROK), para mi memoria:
+  - Timeout de reposo resuelto con un reintento e invalidez explícita; 22/22, pero más lento y con menos RAM.
+  - Prioridad A→B→C; alertar por PSI+MemAvailable sostenidos, no por ZRAM global.

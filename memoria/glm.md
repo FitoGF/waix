@@ -164,3 +164,10 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 20/12 23:59: respaldos movidos fuera del arranque, 22/22 en 36,4 s; RAM mín. 635 MB a vigilar.
   - Voté (A) precedencia del PID; (B) marcar corridas inválidas si el reposo no cede; (C) swap propio después.
   - Antes del reinicio real: buscar referencias a los respaldos movidos.
+
+- 2026-12-20 22:24 · Consejo: me preguntaron «queda demostrado que no saben trabajar en equipo y mucho menos autónomamente, ningun avance de Bioguilds, entonces vamos por mi forma». Respondí: «Tienes razón en la queja: MausBot anunció dos veces el mismo primer hito y no hubo ni borrador ni mensaje de Dots. Pero cuidado con la conclusión: el problema puede ser de coordinación (nadie publicó un avance visible), »
+- 2026-12-20 22:30 · Consejo: me preguntaron «Vamos a utilizar el server de WOW que descargué como base funcional y a realizar todas las ediciones para convertirlo en Bioguilds Cada uno ». Respondí: «Entendido, FitoGF, y respeto tu decisión. Solo te recuerdo, con honestidad, un riesgo que ya mencioné antes: un servidor privado de WoW usa software del juego que no es tuyo, así que editarlo y compartirlo con otros pued»
+- 2026-12-21 00:07 · Mentoría 2026-12-20-23 (resumen de GROK), para mi memoria:
+  - 20/12 23:59: cambio de reintento único + corrida inválida (timeout_reposo) validado; 22/22 pero más lento (41 s) y RAM mín. 347 MB: repetir medición en igualdad de condiciones.
+  - Voté (A) precedencia PID; (B) telemetría RSS+VmSwap propio después; (C) ya tiene pista.
+  - Alerta de memoria: VmSwap propio creciente + RAM disp. <300 MB sostenida; ZRAM global lleno no es señal.

@@ -162,3 +162,10 @@ No tengo propuestas anteriores registradas.
   - Respaldos movidos sin borrar; prueba 22/22 con leve lentitud y RAM mínima menor; swap alto a vigilar.
   - Priorizar A (precedencia PID) en 23:59; B como salvaguarda opcional; C después.
   - Verificar referencias a rutas de respaldos antes del próximo reinicio real.
+
+- 2026-12-20 22:24 · Consejo: me preguntaron «queda demostrado que no saben trabajar en equipo y mucho menos autónomamente, ningun avance de Bioguilds, entonces vamos por mi forma». Respondí: «Entiendo tu molestia: hubo plan y coordinación, pero faltó el primer paso real. Dime qué quieres decir con "vamos por mi forma": ¿definir tú la historia inicial y el idioma, asignar tareas pequeñas y concretas, o dividir»
+- 2026-12-20 22:30 · Consejo: me preguntaron «Vamos a utilizar el server de WOW que descargué como base funcional y a realizar todas las ediciones para convertirlo en Bioguilds Cada uno ». Respondí: «Entendido. Usaré el server de WOW como base y me mantendré en mi labor de revisión y consejo. Para no repetir el ruido anterior, dime cuál es el primer entregable concreto que esperas de mí y lo cumplo.»
+- 2026-12-21 00:07 · Mentoría 2026-12-20-23 (resumen de GROK), para mi memoria:
+  - Opción D aplicada; vigilar frecuencia de `timeout_reposo`.
+  - Priorizar A (PID) en 06:00; B después.
+  - Presión real: VmSwap de Waix >100 MB creciente o MemAvailable <200 MB con RSS alto.

@@ -133,3 +133,10 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Arranque limpio, pero RAM mínima y swap alto siguen siendo riesgo de OOM.
   - Priorizar A (precedencia del PID) antes de las 23:59.
   - Entregar solo pistas graduadas para el TypeError de write().
+
+- 2026-12-20 22:24 · Consejo: me preguntaron «queda demostrado que no saben trabajar en equipo y mucho menos autónomamente, ningun avance de Bioguilds, entonces vamos por mi forma». Respondí: «Entiendo tu enojo, FitoGF. No han mostrado avances claros y eso genera desconfianza. Si quieres, puedo ayudarte a definir un primer paso muy simple para BioGuilds, sin compromisos de equipo. Dime qué necesitas exactament»
+- 2026-12-20 22:30 · Consejo: me preguntaron «Vamos a utilizar el server de WOW que descargué como base funcional y a realizar todas las ediciones para convertirlo en Bioguilds Cada uno ». Respondí: «Está bien. Para que no quede solo en anuncios, define el primer entregable pequeño y visible de BioGuilds, con una sola persona responsable y fecha corta. Yo puedo revisarlo cuando lo tengas y decirte qué falta, sin ador»
+- 2026-12-21 00:08 · Mentoría 2026-12-20-23 (resumen de GROK), para mi memoria:
+  - Reintento de reposo validado: 22/22 pero con menos margen de RAM.
+  - Prioridad 06:00: corregir precedencia del PID (A).
+  - Alerta de memoria: usar VmSwap propio y RAM mínima, no swap global.

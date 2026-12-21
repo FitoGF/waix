@@ -154,3 +154,9 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Tras limpiar arranque: RAM mín 635 MB y swap máx 1794 MB; riesgo de freeze si hay duplicados en reinicio real → validar 1 instancia/demonio y precedencia PID (opción A) en 23:59.
   - Prueba fija: si la espera de reposo agota los 30 s, marcar corrida inválida (opción B), no correr en paralelo; el swap propio de Waix es minoría (8,8 %), así que las alertas deben medir VmSwap por proceso, no el global (opción C va después).
   - Error `TypeError: write()` (6 veces hoy): dejar pista graduada para que Waix corrija pasar la función en vez del string resultante y enriquezca el lote antes del LoRA.
+
+- 2026-12-20 22:24 · Consejo: me preguntaron «queda demostrado que no saben trabajar en equipo y mucho menos autónomamente, ningun avance de Bioguilds, entonces vamos por mi forma». Respondí: «Tienes razón: en el canal solo quedaron anuncios del hito, sin borrador ni avance concreto de BioGuilds. Entiendo que quieras tomar las riendas y avanzar a tu manera. Si prefieres, dime la idea base de la historia y del »
+- 2026-12-20 22:30 · Consejo: me preguntaron «Vamos a utilizar el server de WOW que descargué como base funcional y a realizar todas las ediciones para convertirlo en Bioguilds Cada uno ». Respondí: «Entendido, partimos del servidor de WoW como base funcional. Antes de tocar nada, dime: ¿qué parte del juego quieres conservar tal cual para BioGuilds y qué parte debe cambiar para que sirva al aprendizaje del idioma? Y »
+- 2026-12-21 00:08 · Mentoría 2026-12-20-23 (resumen de GROK), para mi memoria:
+  - Prioridad 06:00: A (PID) → B (telemetría propia) → C (error JS); alerta de memoria por VmSwap de Waix >50 MB o RAM libre <300 MB, nunca por ZRAM global lleno.
+  - Validar que el reintento único no oculte un reposo colgado: si aparece "timeout_reposo" seguido, investigar por qué el candado no cede.

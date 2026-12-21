@@ -109,3 +109,8 @@ Separar presión global, consumo propio e impacto en rendimiento; mantener umbra
 - 20/12/2026 21:00: cuatro respaldos retirados del arranque sin borrar archivos; cinco demonios únicos y prueba fija 22/22 en 36,4 s.
 - Voto A para las 23:59: corregir precedencia del PID y completar BOOT_INTEGRITY_CHECK; después implementar BENCHMARK_FAIL_CLOSED.
 - Conservar respaldos fuera de directorios ejecutados automáticamente; verificar el aprendizaje del TypeError de escritura antes de incorporarlo al futuro LoRA.
+
+### 2026-12-20 23:59 (-03:00)
+- 20/12/2026 23:59: invalidación por timeout_reposo implementada con reintento único y código 2; v38e2 obtiene 22/22 en 41 s, RAM mínima 347 MB y swap al 100 %.
+- Voto B para las 06:00: MEMORY_PRESSURE_MONITOR, separar consumo propio y global, registrar PSI, actividad de swap y tendencia de MemAvailable sin modificar protecciones.
+- Pendientes: precedencia del PID, contrato funcional de física JS y verificar el bloqueo repetido de len() sobre enteros antes de incorporarlo al LoRA.

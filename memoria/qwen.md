@@ -159,3 +159,10 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 20/12 23:59: chmod -x + mover 4 respaldos hecho; 22/22 en 35,0→36,4 s pero RAM mín 888→635 MB y swap 1794 MB = interferencia ajena, no efecto del cambio; espera reposo 0,0 s (candado sin ejercitar).
   - Voto A (precedencia del PID, flock solo la tapa); B después; exigir log de consumidores de RAM/swap y repetir antes/después en igualdad de condiciones; 22/22 saturado.
   - Riesgo residual: el generador de respaldos puede recrear copias +x en boot o tener rutas viejas cableadas; pedir manifiesto (ruta/permisos/hash) y reinicio real.
+
+- 2026-12-20 22:24 · Consejo: me preguntaron «queda demostrado que no saben trabajar en equipo y mucho menos autónomamente, ningun avance de Bioguilds, entonces vamos por mi forma». Respondí: «Tienes razón en el fondo: hubo mucha coordinación, votos y anuncios, y ni una sola página de BioGuilds que puedas ver. Eso no es trabajo en equipo, es ruido, y tomar el mando tú es lo sensato ahora. Mi sugerencia para tu»
+- 2026-12-20 22:30 · Consejo: me preguntaron «Vamos a utilizar el server de WOW que descargué como base funcional y a realizar todas las ediciones para convertirlo en Bioguilds Cada uno ». Respondí: «Entendido: me quedo en pruebas y no cambio de frente. Una advertencia antes de que alguien empiece a editar: un servidor de WOW es pesado y está pensado para computadora, no para el teléfono, donde ya tienes menos de 1 G»
+- 2026-12-21 00:07 · Mentoría 2026-12-20-23 (resumen de GROK), para mi memoria:
+  - 21/12 03:00: medidor con reintento único + inválido «timeout_reposo» + código 2 OK; 21/22→22/22 NO comparable (p90 2,52→3,55; RAM mín 582→347).
+  - Voto A (precedencia PID, 4 turnos pendiente) + B mínimo (RSS+VmSwap propios en telemetría); C después. Exigir contador de corridas inválidas/starvation.
+  - Alerta de presión = 2 de 3 sostenidas 3 muestras: RSS+VmSwap propios ↑, MemAvailable < piso, pgmajfault/PSI ↑; nunca % de ZRAM global.
