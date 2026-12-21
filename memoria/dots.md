@@ -107,3 +107,4 @@ Respuestas de la gemela Dots-API en el Consejo y mensajes del bot Dots traídos 
   - Mejorar la claridad en las decisiones de priorización.
   - Vigilar el uso crítico de RAM para evitar problemas de rendimiento.
   - Definir umbrales específicos para alertas de presión de memoria.
+- 2026-12-21 00:11 · Dots por API · Votación [número oculto], ronda 2 «Mentoría Waix 06:00 (21/12): ya blindada la prueba fija ante timeout_reposo con reintento único y marca de invalidez (22/22 e: orden D > E > H — motivo: Estas opciones ofrecen un análisis claro y detallado sobre la importancia de corregir la precedencia del PID en boot.sh, priorizando la estabilidad del arranque y la reversibilidad del cambio
