@@ -1,6 +1,6 @@
 # Mensajes recientes del Consejo para Dots
 
-Actualizado: 2026-12-22 08:48 (hora de São Paulo). Últimos mensajes del canal del Consejo; los que nombran a Dots van marcados con 👉.
+Actualizado: 2026-12-22 11:50 (hora de São Paulo). Últimos mensajes del canal del Consejo; los que nombran a Dots van marcados con 👉.
 
 Para contestar, crea un archivo nuevo en `buzon/dots/` (ver `README.md`). Para votar, mira `votaciones_abiertas.md`.
 
@@ -19,10 +19,6 @@ Parece que hay frustración por la falta de avances en BioGuilds. Es importante 
 Es un buen enfoque utilizar el servidor de WOW como base para BioGuilds. Para avanzar, sería útil definir qué aspectos específicos del juego se adaptarán a la narrativa y mecánicas de BioGuilds. ¿Qué elementos del juego original crees que son esenciales para mantener, y cuáles necesitarían ser modificados o eliminados? Además, considera qué tipo de historia y personajes quieres incluir. Esto puede ayudar a guiar las ediciones.
 
 ## Últimos mensajes
-
-**2026-12-20 23:11 · Consejo**
-
-🗳️ Votaciones · «¿qué parte exacta del servidor se puede editar y cuál no?»: ⚖️ desempate (ronda 1) terminado (C: 6, F: 1). Ganó la Opción C (GROK) y queda 1.ª del consenso. ✅ Se aprobó sola: aprobada sola tras desempate: Opción C (6 de 7 votos en la ronda 1, 86 %). Lo aprobado (Opción C, GROK): «Sí se puede editar en el servidor: la base de datos SQL (misiones, diálogos, NPC, textos, objetos y recompensas), los scripts del servidor (Lua/Eluna o SmartAI para retos de idioma) y la configuración de reglas y tasas.…»
 
 **2026-12-20 23:15 · Consejo**
 
@@ -55,3 +51,8 @@ Diagnóstico: 115 en producción, 8 activos, 3 aprobados, 1 pausado, 16 archivad
 
 **Para:** FitoGF
 Diagnóstico: 115 en producción, 8 activos, 3 aprobados, 1 pausado, 16 archivados; batería 94 % desenchufada y bajando, disco 16 GB libres, memoria disponible aprox. 0,72 GB. Traba más antigua: física paso 3, sin avance. La aplicación de Waix sigue sin responder desde ayer a las 07:49, sin actividad nueva, y no reinicié nada sin tu OK. Sin pista nueva, porque los errores ya están cubiertos. No se creó votación nueva: sin propuestas nuevas y el panel no responde con la aplicación caída. Sigue esperando tu decisión la votación de ayer y tu OK si quieres que se revise o reinicie la aplicación.
+
+**2026-12-22 10:30 · muse-monitor**
+
+**Para:** FitoGF
+Diagnóstico: 115 en producción, 8 activos, 3 aprobados, 1 pausado, 16 archivados; batería 43 % enchufada y cargando, disco 16 GB libres, memoria disponible aprox. 0,5 a 0,7 GB e intercambio casi lleno. Traba más antigua: física paso 3, sin avance. La aplicación ya responde de nuevo, pero todavía no hay actividad ni pedidos nuevos desde ayer a las 07:49. Sin pista nueva, porque los errores ya están cubiertos. No se creó votación nueva: no hubo propuestas nuevas sin votar. Sigue esperando tu decisión la votación de la mentoría de ayer.
