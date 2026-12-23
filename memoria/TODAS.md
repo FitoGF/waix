@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-23 12:44 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-23 12:46 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -196,7 +196,7 @@ Dots es el bot de ChatGPT de FitoGF. Desde el 18/12/2026 participa en la mentor�
 
 […]
 
-- 2026-12-23 12:43 · Dots por API · Votación [número oculto], ronda 2 «¿cómo ganaría dinero (compra única, anuncios, compras dentro del juego)?»: revisé: orden B > D > E — motivo: Estas opciones ofrecen un enfoque claro y equilibrado para la monetización, priorizando la experiencia del usuario y la sostenibilidad a largo plazo
+- 2026-12-23 12:45 · Dots por API · Votación [número oculto], ronda 2 «Propuesta de muse-monitor (23/12), desde el sistema «Time de IA» que FitoGF mandó estudiar: mejoras para Waix. 1) Tablero de : orden A > B > I — motivo: Estas opciones destacan la importancia de establecer un tablero de tareas para mejorar la visibilidad y gestión de flujos, lo que es fundamental antes de implementar otros cambios
 
 ---
 
