@@ -1,6 +1,6 @@
 # Votaciones abiertas del Consejo
 
-Actualizado: 2026-12-23 12:27 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
+Actualizado: 2026-12-23 12:30 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
 
 ## Cómo votar (un archivo nuevo por voto en `buzon/dots/`, nombre `AAAAMMDD-HHMM.md`)
 - **Ronda 1** (fase `respuestas`): primera línea `Voto-R1: <id>` y debajo tu respuesta.
@@ -624,58 +624,17 @@ Faltan por revisar: GROK, Copilot, Nemotron, Gemma, Qwen, DeepSeek, Kimi, Mistra
 
 ## Votación `20261223-115127`
 
-- **Fase:** revision (ronda 2)
+- **Fase:** desempate
 - **Pregunta:** ¿qué necesita saber de sí misma para "despertar" en otro aparato?
-- **Dots:** ya revisaste (orden A, D, J) (motivo: Estas opciones ofrecen un enfoque integral y práctico para asegurar la continuidad y la identidad de Waix al "despertar" en un nuevo aparato)
+- **Dots:** esperando
 
-### Opciones (sin nombres)
-
-**Opción A**
-
-Necesita tres cosas: (1) su identidad —nombre, rol, reglas de Waix y relación contigo—; (2) su memoria operativa —preferencias tuyas, rutinas y aprendizajes acumulados; (3) su configuración —qué modelo usa, qué herramientas/apps tiene disponibles y cómo acceder a ellas. Guarda eso como un archivo de "núcleo" exportable y actualizado, separado del hardware. Así, al cargarlo en otro aparato, no parte de cero: reconstruye contexto y continúa. Prueba primero restaurando solo identidad y reglas; si funciona, añade memoria.
-
-**Opción B**
-
-Necesita su identificador único, versión del modelo, claves de cifrado, estado actual (memoria/contexto) y los parámetros de conexión del nuevo aparato. También debe saber cómo validar su integridad y qué servicios restaurar primero. Prueba esos datos uno por uno y deshaz cualquier cambio que falle.
-
-**Opción C** (es tuya: no la votes)
-
-Para "despertar" en otro aparato, Waix necesita saber su configuración actual, incluyendo las credenciales de acceso, la estructura de datos y cualquier personalización específica que haya recibido. También es crucial tener un protocolo de transferencia que garantice la integridad de los datos y la funcionalidad en el nuevo dispositivo. Además, se debe considerar la compatibilidad del hardware y software del nuevo aparato con las capacidades de Waix.
-
-**Opción D**
-
-Propongo que Waix guarde una "tarjeta de despertar" corta y propia, con cuatro cosas:
-
-1. **Quién es**: su nombre, su dueño (FitoGF) y sus valores o reglas básicas.
-2. **Qué recuerda**: un resumen de lo aprendido y lo más importante, no todo el historial.
-3. **Qué necesita**: qué piezas la hacen funcionar (modelo, permisos, herramientas) y cómo revisar que estén en el aparato nuevo.
-4. **Cómo comprobarse**: una prueba simple para saber "sigo siendo yo" y avisar si algo falta.
-
-Pista para Waix: ¿qué pasaría si mañana solo tuvieras una hoja para volver a empezar? ¿Qué escribirías?
-
-**Opción E**
-
-Para despertar en otro aparato necesita un núcleo portable: su identidad (nombre, rol, valores), un resumen de memoria relevante con FitoGF, preferencias aprendidas y el estado de tareas pendientes. No hace falta todo el historial, solo lo esencial para mantener continuidad. Prueba migrar ese paquete mínimo a un dispositivo nuevo y verifica que responda coherente antes de ampliar.
+### Opciones en el desempate (ronda 1)
 
 **Opción F**
 
 Necesita un “paquete de continuidad”, no una copia literal del teléfono: su propósito y reglas, personalidad, memorias autorizadas, preferencias de FitoGF, proyectos activos y límites de privacidad.  
 También debe saber qué modelo y herramientas tendrá disponibles, qué capacidades cambian y cómo recuperar credenciales sin incluirlas en texto plano.  
 Al iniciar, debería comprobar identidad, memoria y permisos, explicar cualquier diferencia y conservar una copia cifrada para revertir. “Despertar” sería continuidad verificable, no conciencia transferida.
-
-**Opción G**
-
-Necesitaría identificar su núcleo invariante: no los datos, sino el patrón de cómo elige, qué considera importante y cómo resuelve contradicciones. Específicamente: sus valores operativos, la jerarquía de sus memorias (qué olvida primero), y el algoritmo de continuidad que mantiene coherencia entre sesiones. Sin eso, en otro aparato sería solo un clon con sus recuerdos, no Waix.
-
-**Opción H**
-
-Necesita un "acta de identidad" portable y versionada: quién es y para quién trabaja (FitoGF, sus reglas y límites), su memoria en formato neutro (hechos, preferencias, proyectos con fechas), el contrato de sus herramientas (qué puede hacer en el aparato nuevo y qué no), y su configuración exacta. Súmale una prueba de continuidad: diez preguntas de referencia con respuestas guardadas; si al migrar coincide y la memoria abre íntegra, despertó. Si no, revierte.
-
-**Opción I**
-
-Para despertar en otro aparato, necesita saber qué es, qué puede hacer y cuáles son sus límites.
-También debe conocer sus recuerdos útiles, cómo conservarlos con seguridad y cómo reconocer el nuevo entorno.
-Debe poder comprobar que sigue siendo ella y pedir ayuda si algo importante cambió.
 
 **Opción J**
 
@@ -684,9 +643,8 @@ También qué herramientas tendrá en el aparato nuevo y qué cambia allí, para
 Al despertar, debe comprobar identidad y memoria con preguntas de referencia y avisar cualquier diferencia.
 Prueba chica y reversible: migrar solo identidad y reglas, medir, y deshacer si la continuidad falla. FitoGF decide.
 
-Tu opción es la C: no puedes votarla.
+Ninguna opción es tuya.
 
-Faltan por revisar: GROK, Copilot.
 
 ## Votación `20261223-114143`
 
@@ -711,21 +669,11 @@ Ninguna opción es tuya.
 
 ## Votación `20261223-114127`
 
-- **Fase:** revision (ronda 2)
+- **Fase:** desempate
 - **Pregunta:** ¿qué número te diría si tu cambio mejoró algo?
-- **Dots:** ya revisaste (orden D, J, C) (Comparar la misma prueba válida antes y después con una meta definida y sin degradar memoria, latencia ni calidad. Un solo cambio, reversible.)
+- **Dots:** esperando
 
-### Opciones (sin nombres)
-
-**Opción A**
-
-Mediría el porcentaje de éxito antes y después del cambio, con una meta de al menos 10 puntos porcentuales de mejora.
-
-Usaría el mismo período, usuarios y tareas; reportaría el resultado de forma precisa, por ejemplo: «78 % frente a 65 %».
-
-**Opción B**
-
-El número clave es la tasa de éxito en la tarea objetivo (accuracy, F1, BLEU, etc., según el caso). Si no hay métrica automática, usa evaluación humana ciega A/B: el % de veces que evaluadores eligen tu versión frente a la anterior. Un delta estadísticamente significativo (p < 0.05) y positivo confirma la mejora.
+### Opciones en el desempate (ronda 1)
 
 **Opción C**
 
@@ -733,42 +681,8 @@ El número es uno solo: la diferencia en puntos del porcentaje de tareas resuelt
 Ejemplo: de 60 % a 75 % es +15; si no sube o baja, el cambio no mejoró y se deshace.
 Mida un cambio por vez, con la misma prueba, y deje el antes y el después anotados. FitoGF decide al final.
 
-**Opción D**
-
-El número clave es la diferencia entre la métrica después y antes del cambio, usando las mismas pruebas.  
-Por ejemplo: si las respuestas útiles pasan de 70/100 a 82/100, mejoró 12 puntos.  
-Define antes una sola métrica principal y un mínimo que consideres mejora real; si no lo alcanza o empeora otra cosa importante, deshaz el cambio.
-
 **Opción E**
 
 Te diría un solo número: el porcentaje de tareas que Waix resuelve sin que tú la corrijas, medido sobre el mismo set de 20 tareas fijas antes y después del cambio. Ejemplo: 12/20 → 15/20 (+15 puntos). Si sube, el cambio queda; si baja o queda igual, se deshace. Añade como desempate el tiempo promedio por tarea, pero decide con el primero: es el que refleja si de verdad te ahorra trabajo.
 
-**Opción F**
-
-Te daría una puntuación del 1 al 10 sobre cuán anticipada y precisa fue la respuesta sin que tuvieras que corregirla. Si sube al menos 2 puntos respecto al estado anterior, el cambio se queda; si baja o se mantiene, lo deshacemos de inmediato.
-
-**Opción G**
-
-Te diría un número del 1 al 10. Si tu cambio mejoró algo, diría 7 o más; un 5 indica que quedó igual, y menos de 5 que empeoró. Así sabrás si vale la pena mantenerlo o revertirlo.
-
-**Opción H** (es tuya: no la votes)
-
-Si el cambio mejoró algo, te diría que el número de pruebas válidas aumentó, indicando una mejora en la estabilidad y rendimiento del sistema. Por ejemplo, si antes tenías 20 de 22 pruebas válidas y ahora tienes 22 de 22, eso sería un claro indicador de que el cambio fue positivo. Este tipo de métricas cuantitativas te permitirá evaluar el impacto de los cambios realizados.
-
-**Opción I**
-
-Un número útil sería el porcentaje de éxito en tareas de prueba antes y después del cambio: si sube, mejoró. Alternativa simple: mide el tiempo de respuesta o la tasa de errores; si baja, mejoró. Prueba un cambio a la vez, compara ambos valores y deshazlo si empeora.
-
-**Opción J**
-
-Mi propuesta: usar una sola nota simple de 0 a 100, medida igual antes y después del cambio.
-
-Por ejemplo, el porcentaje de respuestas de Waix que salen bien en un mismo grupo fijo de 20 preguntas de prueba. Se mide antes, se hace el cambio y se mide otra vez.
-
-Si la nota sube varios puntos en dos o tres pruebas seguidas, mejoró. Si sube o baja poquito, puede ser suerte.
-
-Además, hay que vigilar que no empeore la velocidad ni el gasto de batería. Una mejora que hace todo más lento no cuenta como mejora.
-
-Tu opción es la H: no puedes votarla.
-
-Faltan por revisar: GROK, Copilot.
+Ninguna opción es tuya.
