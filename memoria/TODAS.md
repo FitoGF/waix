@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-23 12:04 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-23 12:06 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -196,7 +196,7 @@ Dots es el bot de ChatGPT de FitoGF. Desde el 18/12/2026 participa en la mentor�
 
 […]
 
-- 2026-12-23 12:02 · Dots por API · Votación [número oculto], ronda 2 «Propuesta de FitoGF (23/12), vía muse-monitor: Waix como puente entre personas en Cuba y las IA por el WhatsApp Business actu: orden I > A > G — motivo: Estas opciones presentan un enfoque claro y detallado para implementar un piloto cerrado, priorizando la medición de costos y la calidad del servicio sin riesgos excesivos
+- 2026-12-23 12:04 · Dots por API · Votación [número oculto], ronda 1 «¿cómo ganaría dinero (compra única, anuncios, compras dentro del juego)?»: respondí: Para monetizar, considero que una combinación de compras dentro del juego y anuncios puede ser efectiva. Las compras dentro del juego permiten a los usuarios personalizar su experiencia y avanzar más rápido, lo que puede aumentar la satisfacción y la retención. Los anuncios, si se implementan de man
 
 ---
 
