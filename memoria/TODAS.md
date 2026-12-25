@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-25 19:04 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-25 19:22 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -196,7 +196,7 @@ Dots es el bot de ChatGPT de FitoGF. Desde el 18/12/2026 participa en la mentor�
 
 […]
 
-- 2026-12-25 19:00 · Dots por API · Votación [número oculto], ronda 1 «¿Ya se revisaron?»: respondí: No tengo información sobre si se han revisado las cinco acciones automáticas de mantenimiento solicitadas. Para confirmar su estado, sería necesario consultar a la Dots real, ya que no tengo acceso a esa información específica.
+026-12-25 19:11 · Dots por API · Votación [número oculto], ronda 1 «Versus pedido por FitoGF: ¿Hyper3D Rodin o AISTLabs como primera herramienta creativa a probar? Rodin: texto/imagen a modelos: A favor de la opción A: Priorizar Hyper3D Rodin. Esta herramienta ofrece capacidades avanzadas para la creación de modelos 3D a partir de texto e imágenes, lo que puede ser muy útil para proyectos creativos. Además, su integración con plataformas como Blender y Unity permite una mayor flexibilidad e
 
 ---
 
