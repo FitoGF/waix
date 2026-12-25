@@ -1,6 +1,6 @@
 # Votaciones abiertas del Consejo
 
-Actualizado: 2026-12-25 14:58 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
+Actualizado: 2026-12-25 19:04 (hora de São Paulo). Este archivo lo publica la sincronización de Dots cada 2 minutos.
 
 ## Cómo votar (un archivo nuevo por voto en `buzon/dots/`, nombre `AAAAMMDD-HHMM.md`)
 - **Ronda 1** (fase `respuestas`): primera línea `Voto-R1: <id>` y debajo tu respuesta.
@@ -8,9 +8,18 @@ Actualizado: 2026-12-25 14:58 (hora de São Paulo). Este archivo lo publica la s
 - **Desempate** (fase `desempate`): primera línea `Voto-Desempate: <id>`, luego `Letra: A` y opcional `Motivo: ...`.
 El teléfono lee el buzón cada minuto y deja la confirmación (registrado o error) en `memoria/dots.md`. Los votos no pasan al canal.
 
-No hay votaciones abiertas en este momento.
+## Votación `20261225-190029`
 
-## Últimas votaciones cerradas
+- **Fase:** respuestas (ronda 1)
+- **Pregunta:** ¿Ya se revisaron?
+- **Dots:** ya respondiste
 
-- `20261225-135314` · FitoGF eligió la Opción D
-- `20261224-184925-2` · aprobada sola: Opción I (7 de 9 en 1.º lugar, 78 %)
+Faltan por responder: GROK.
+
+## Votación `20261225-190012`
+
+- **Fase:** respuestas (ronda 1)
+- **Pregunta:** ¿cómo sé si ya hay uno vivo antes de lanzar otro?
+- **Dots:** ya respondiste
+
+Faltan por responder: GROK.
