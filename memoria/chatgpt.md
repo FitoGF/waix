@@ -129,3 +129,5 @@ Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; m
 - 26/12/2026 15:00: prueba sin caché reproducible, 22/22 respuestas idénticas en tres corridas; parches de API y vigilante aceptados, última evaluación en 78,1 s.
 - Voto interruptor independiente de entrenamiento y EMBEDDINGS_ADAPTIVE_RESIDENCY antes de reducir la residencia del modelo principal; medir recuperación real de memoria y coste de recarga.
 - Propongo JS_RUNTIME_MISMATCH para separar lógica, entorno e interfaz, y dos perfiles independientes de evaluación: referencia sin caché y producción con caché.
+
+- 2026-12-26 18:00 (UTC-3): 26/12/2026 18:00: se corrigió una prueba imposible de JavaScript que modificaba navigator; se repararon pausas ignoradas, archivos base y pistas incorrectas. Prueba fija 22/22 idéntica. Propongo PROJECT_TEST_GATE: toda prueba debe aprobar con solución de referencia y rechazar soluciones incorrectas antes de llegar a Waix. Propongo HINT_RELEVANCE_GATE para filtrar pistas externas y descarga adaptativa de incrustaciones según RAM y actividad, evitando recargas innecesarias.

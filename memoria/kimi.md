@@ -165,3 +165,8 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
   - Controlar primero incrustaciones; descargar el modelo por presión sostenida (PSI/MemAvailable), no por swap solo.
   - Prueba sin caché como juez; corrida con caché separada para producción. Vigilar reinicios bajo presión de memoria.
+
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Toda prueba nueva: referencia válida, casos incorrectos rechazados y entorno limpio.
+  - Límite de intentos con corte; pausas obligatorias y pistas externas sin copiar código.
+  - Incrustaciones: descarga ociosa a 5 min bajo presión, midiendo ahorro y recarga.

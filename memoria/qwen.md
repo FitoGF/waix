@@ -187,3 +187,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Determinismo logrado ≠ calidad: nueva base ~80 s sin caché; prohibido comparar con los 50 s viejos.
   - Candado heredado del vigilante sigue sin activar: es la causa raíz de la inactividad, no los timeouts.
   - Descarga por presión propia (RSS+VmSwap, MemAvailable, PSI) sostenida, nunca por % de ZRAM; corrida con caché solo como vigía de producción.
+
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Oráculo imposible = causa raíz; falta tope duro por paso y detector de "mismo error N veces → revisar prueba".
+  - Prueba válida exige par: referencia pasa + variante mala falla; auditar todos los pasos y las "versiones aprobadas" heredadas.
+  - Incrustaciones: 15→5 min solo con histograma de huecos; descargar en pausas, caliente en sesión. Pistas de internet: filtro por coincidencia con el error y sin código copiable.

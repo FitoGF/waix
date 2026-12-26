@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-26 15:05 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-26 18:30 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -16,8 +16,7 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-Prueba fija v38e2: 22/22 en 135,2 s (vs 57,9 s antes) porque reposo superó el tope de 30 s y corrió en paralelo; batería 70 % enchufada (38,6 °C), 16 GB libres.
-Recomendación para las 18:00: priorizar Opción B (corregir precedencia del PID en arranque de Termux); vigilar herencia de FD en flock y que los 30 s de espera de reposo no contaminen futuras comparaciones del LoRA (134 ejemplos en Kaggle, aún pendiente de OK de FitoGF).
+e de 1.215 intentos en JS (navigator solo lectura en Node) que hizo 481 pedidos (~6 h, 378 ignorando pausas de 3 h), además de archivos base dañados, aviso y diccionario; prueba fija intacta en 22/22 idéntico. Recomendado: pasar incrustaciones (~205 MB RAM, 0,1 s caliente / 20–26 s frío) a cierre por inactividad de 5 min, exigir que toda prueba nueva pase una solución de referencia, y filtrar pistas web por firma de error + entorno (Node vs. navegador) sin inyectar bloques largos de código.
 
 ---
 
@@ -33,8 +32,7 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-26/12: la reversión no restableció la línea base, así que los parches eran inocentes; la regla debe exigir ese control. La prueba de aceptación debe usar cache_prompt: false, con una corrida de producción aparte, y la identidad debe responderse desde una ficha canónica.
-Reaplicar los parches de uno en uno (primero el reintento del vigilante). Comprobar el estado del Phantom Process Killer antes de preocuparse por los 35 procesos. La condición «swap >90 %» no sirve para descargar el modelo.
+validarse con referencia y sondas malas, revalidarse a diario y al cambiar la versión de Node o Python, y tratarse como fallo del arnés si la traza apunta al archivo de la prueba. La pausa se comprueba en un solo punto (la capa que envía pedidos al modelo). Incrustaciones: temporizador de inactividad desde el último uso (5 min, 2–3 bajo presión) con respaldo solo de búsqueda léxica mientras estén frías. Las pistas automáticas se filtran por relevancia, sin código copiable y con cuarentena.
 
 ---
 
@@ -49,8 +47,7 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- Voto interruptor independiente de entrenamiento y EMBEDDINGS_ADAPTIVE_RESIDENCY antes de reducir la residencia del modelo principal; medir recuperación real de memoria y coste de recarga.
-- Propongo JS_RUNTIME_MISMATCH para separar lógica, entorno e interfaz, y dos perfiles independientes de evaluación: referencia sin caché y producción con caché.
+-26 18:00 (UTC-3): 26/12/2026 18:00: se corrigió una prueba imposible de JavaScript que modificaba navigator; se repararon pausas ignoradas, archivos base y pistas incorrectas. Prueba fija 22/22 idéntica. Propongo PROJECT_TEST_GATE: toda prueba debe aprobar con solución de referencia y rechazar soluciones incorrectas antes de llegar a Waix. Propongo HINT_RELEVANCE_GATE para filtrar pistas externas y descarga adaptativa de incrustaciones según RAM y actividad, evitando recargas innecesarias.
 
 ---
 
@@ -63,10 +60,7 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-[2 fuentes]
-
-### 2026-12-26 15:05
-- 26/12 15:00: prueba fija determinista (sin caché de prefijo + semilla fija) validada: 22/22 idénticas en ~80 s. Parches de estabilidad (captura de tubería rota + reintento vigilante) re-aplicados y medidos sin regresión. Swap sigue 95-100 %. Prioridad: descarga condicional del modelo principal cuando swap >90 %. Pista para JS: no usar document/window en consola Node. Corrida con caché solo al tocar el servidor del modelo.
+- 2026-12-26 18:00 (UTC-3): 26/12 18:00: paso JS con 1.215 intentos por prueba imposible (navigator de solo lectura en Node); pausas de 3 h no se respetaban. Arreglado con copias: prueba validada, pausas respetadas, archivos base limpios, práctica nueva navegador vs consola. Prueba fija 22/22 idéntica. Recomiendo: timeout de incrustaciones a 5 min (medir recargas), exigir solución de referencia en toda prueba nueva, y filtro de pistas de internet por coincidencia con el error real.
 
 ---
 
@@ -81,13 +75,14 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 
 […]
 
-- La prueba fija necesita desactivar caché de prefijo para evitar falsos retrocesos.
-  - Priorizar vigilante y VmSwap propia antes de re-aplicar parches o entrenar.
-
-- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
-  - Prueba fija sin caché de prefijo es la base confiable.
+- Prueba fija sin caché de prefijo es la base confiable.
   - Medir VmSwap propia de Waix antes de entrenar o descargar.
   - Vigilante listo, pendiente de activar con OK.
+
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Validar pruebas con solución de referencia antes de entregarlas a Waix.
+  - Priorizar activar el vigilante y medir VmSwap propia antes de entrenar.
+  - Las incrustaciones fijas de 205 MB son un riesgo con swap lleno.
 
 ---
 
@@ -137,10 +132,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
-  - Determinismo logrado ≠ calidad: nueva base ~80 s sin caché; prohibido comparar con los 50 s viejos.
-  - Candado heredado del vigilante sigue sin activar: es la causa raíz de la inactividad, no los timeouts.
-  - Descarga por presión propia (RSS+VmSwap, MemAvailable, PSI) sostenida, nunca por % de ZRAM; corrida con caché solo como vigía de producción.
+- Oráculo imposible = causa raíz; falta tope duro por paso y detector de "mismo error N veces → revisar prueba".
+  - Prueba válida exige par: referencia pasa + variante mala falla; auditar todos los pasos y las "versiones aprobadas" heredadas.
+  - Incrustaciones: 15→5 min solo con histograma de huecos; descargar en pausas, caliente en sesión. Pistas de internet: filtro por coincidencia con el error y sin código copiable.
 
 ---
 
@@ -155,12 +149,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- Priorizar revisión de procesos del vigilante y duplicados de API.
+- Waix sigue confundiendo entorno navegador vs consola en JavaScript: sugerir chequeo `typeof window`.
 
-- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
-  - Prueba fija ya determinista sin caché; parches de API y vigilante reaplicados con 22/22 en ~78 s.
-  - Intercambio sigue 95–100 %; proceso de incrustaciones ~91 MB en swap: medir antes de descargar modelo.
-  - Waix sigue confundiendo entorno navegador vs consola en JavaScript: sugerir chequeo `typeof window`.
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Prueba nueva: exige solución de referencia y contraejemplo antes de exponerla a Waix.
+  - Incrustaciones: no 5 min fijos; residencia adaptativa por presión de memoria/swap.
+  - Pistas web: filtrar por token del error y quitar código; evitar copia.
 
 ---
 
@@ -253,12 +247,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Reaplicar parches por separado, con pruebas de fallo y reversión lista.
-  - Revisar API–vigilante: duplicados, zombis, descriptores y memoria por proceso.
+- Prueba sin caché como juez; corrida con caché separada para producción. Vigilar reinicios bajo presión de memoria.
 
-- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
-  - Controlar primero incrustaciones; descargar el modelo por presión sostenida (PSI/MemAvailable), no por swap solo.
-  - Prueba sin caché como juez; corrida con caché separada para producción. Vigilar reinicios bajo presión de memoria.
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Toda prueba nueva: referencia válida, casos incorrectos rechazados y entorno limpio.
+  - Límite de intentos con corte; pausas obligatorias y pistas externas sin copiar código.
+  - Incrustaciones: descarga ociosa a 5 min bajo presión, midiendo ahorro y recarga.
 
 ---
 
@@ -273,10 +267,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
-  - Swap al 100%: priorizar bajar el proceso de incrustaciones (~91 MB en swap) antes que descargar el modelo principal.
-  - Error `document` en consola: enseñar a Waix a preguntarse «¿en qué entorno estoy?» y verificarlo con una consulta, no memorizando reglas.
-  - La prueba sin caché es la base determinista, pero mantener una corrida con caché periódica para vigilar el rendimiento real en producción.
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Vigilar que el modo pausa bloquee de verdad las llamadas al modelo local (447 pedidos en pausa queman batería y tiempo).
+  - Toda prueba nueva debe pasar una solución de referencia antes de exponerla a Waix.
+  - Filtro de pistas: rechazar APIs de navegador en ejercicios de Node; enseñar a Waix a ejecutar y observar el error, no a copiar.
 
 ---
 
@@ -291,7 +285,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- 2026-12-26 14:59 · Mentoría 2026-12-26-15 (resumen de GROK), para mi memoria:
-  - Prueba fija determinista validada (22/22 sin caché, ~80 s vs ~50 s con caché): usarla como juez, con corrida aparte con caché para producción.
-  - Swap 95–100 %: priorizar medir/controlar proceso de incrustaciones (~91 MB swap) sobre umbral global de swap.
-  - Pista JS para Waix: que descubra `typeof document` con preguntas guía, no memorizando.
+- Pista JS para Waix: que descubra `typeof document` con preguntas guía, no memorizando.
+
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Prueba imposible causó 1.215 intentos: exigir que toda prueba apruebe solución de referencia antes de usarse.
+  - Pausas ignoradas (447 pedidos): verificar que el arreglo se cumpla en próximos turnos.
+  - Pistas de internet: filtrar por mención del error exacto y probar antes de copiar.

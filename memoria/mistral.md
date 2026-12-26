@@ -180,3 +180,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Swap al 100%: priorizar bajar el proceso de incrustaciones (~91 MB en swap) antes que descargar el modelo principal.
   - Error `document` en consola: enseñar a Waix a preguntarse «¿en qué entorno estoy?» y verificarlo con una consulta, no memorizando reglas.
   - La prueba sin caché es la base determinista, pero mantener una corrida con caché periódica para vigilar el rendimiento real en producción.
+
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Vigilar que el modo pausa bloquee de verdad las llamadas al modelo local (447 pedidos en pausa queman batería y tiempo).
+  - Toda prueba nueva debe pasar una solución de referencia antes de exponerla a Waix.
+  - Filtro de pistas: rechazar APIs de navegador en ejercicios de Node; enseñar a Waix a ejecutar y observar el error, no a copiar.

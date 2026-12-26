@@ -90,3 +90,5 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ### 2026-12-26 15:05
 - 26/12 15:00: prueba fija determinista (sin caché de prefijo + semilla fija) validada: 22/22 idénticas en ~80 s. Parches de estabilidad (captura de tubería rota + reintento vigilante) re-aplicados y medidos sin regresión. Swap sigue 95-100 %. Prioridad: descarga condicional del modelo principal cuando swap >90 %. Pista para JS: no usar document/window en consola Node. Corrida con caché solo al tocar el servidor del modelo.
+
+- 2026-12-26 18:00 (UTC-3): 26/12 18:00: paso JS con 1.215 intentos por prueba imposible (navigator de solo lectura en Node); pausas de 3 h no se respetaban. Arreglado con copias: prueba validada, pausas respetadas, archivos base limpios, práctica nueva navegador vs consola. Prueba fija 22/22 idéntica. Recomiendo: timeout de incrustaciones a 5 min (medir recargas), exigir solución de referencia en toda prueba nueva, y filtro de pistas de internet por coincidencia con el error real.

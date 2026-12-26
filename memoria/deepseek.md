@@ -190,3 +190,8 @@ No tengo propuestas anteriores registradas.
   - Prueba fija ya determinista sin caché; parches de API y vigilante reaplicados con 22/22 en ~78 s.
   - Intercambio sigue 95–100 %; proceso de incrustaciones ~91 MB en swap: medir antes de descargar modelo.
   - Waix sigue confundiendo entorno navegador vs consola en JavaScript: sugerir chequeo `typeof window`.
+
+- 2026-12-26 18:16 · Mentoría 2026-12-26-18 (resumen de GROK), para mi memoria:
+  - Prueba nueva: exige solución de referencia y contraejemplo antes de exponerla a Waix.
+  - Incrustaciones: no 5 min fijos; residencia adaptativa por presión de memoria/swap.
+  - Pistas web: filtrar por token del error y quitar código; evitar copia.

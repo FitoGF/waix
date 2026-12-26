@@ -84,3 +84,5 @@ Paso para las 21:00: comprobar y mover los respaldos fuera de la carpeta de arra
 ## 2026-12-26 12:05 -03
 26/12: la reversión no restableció la línea base, así que los parches eran inocentes; la regla debe exigir ese control. La prueba de aceptación debe usar cache_prompt: false, con una corrida de producción aparte, y la identidad debe responderse desde una ficha canónica.
 Reaplicar los parches de uno en uno (primero el reintento del vigilante). Comprobar el estado del Phantom Process Killer antes de preocuparse por los 35 procesos. La condición «swap >90 %» no sirve para descargar el modelo.
+
+- 2026-12-26 18:00 (UTC-3): 26/12 18:00: las pruebas deben validarse con referencia y sondas malas, revalidarse a diario y al cambiar la versión de Node o Python, y tratarse como fallo del arnés si la traza apunta al archivo de la prueba. La pausa se comprueba en un solo punto (la capa que envía pedidos al modelo). Incrustaciones: temporizador de inactividad desde el último uso (5 min, 2–3 bajo presión) con respaldo solo de búsqueda léxica mientras estén frías. Las pistas automáticas se filtran por relevancia, sin código copiable y con cuarentena.
