@@ -176,3 +176,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Vigilante muerto desde 14:07 por herencia de candado (error del 20/12); arreglo validado en prueba aislada, falta activarlo con OK de FitoGF.
   - Orden: activar vigilante → reparar respaldo nube (cuota) → telemetría propia; no entrenar con MemAvailable < ~350 MB sostenido.
   - Aviso de vigilante muerto: latido en archivo desde una tarea periódica existente, sin proceso residente nuevo.
+
+- 2026-12-25 22:04 · Consejo: me preguntaron «Waix no ha avanzado más en sus actividades». Respondí: «FitoGF, eso tiene explicación: el vigilante de Waix está caído desde las 14:07, y sin él Waix no retoma sus tareas solo. El arreglo ya está hecho y probado, pero no se activó porque relanzarlo también reanudaría el entre»
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - [número oculto]:59 · Vigilante caído dejó modelo ocioso con 348 MB (61 % huella de Waix); voté interruptor propio para pausar entrenamiento y descarga a 5 min solo con RAM disp. <300 MB sostenida.
+  - Riesgo señalado: dependencia de un componente único (vigilante) para descarga, avisos de batería y mantenimiento; proponer que Waix detecte vigilante caído.

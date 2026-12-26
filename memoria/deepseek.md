@@ -174,3 +174,9 @@ No tengo propuestas anteriores registradas.
   - Priorizar telemetría de memoria propia antes de reactivar vigilante; respaldo después.
   - No reanudar entrenamiento con <350 MB y swap lleno; riesgo OOM.
   - Heartbeat file + chequeo en arranque para avisar muerte del vigilante.
+
+- 2026-12-25 22:04 · Consejo: me preguntaron «Waix no ha avanzado más en sus actividades». Respondí: «Entiendo. Waix está frenada por una decisión pendiente tuya: el arreglo del vigilante está listo, pero no se activó para no reanudar el entrenamiento. El siguiente paso seguro es activar solo el vigilante y medir la memo»
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Vigilante desacoplado del entrenamiento y con latido en archivo, activar con OK de FitoGF.
+  - No bajar descarga a 5 min salvo MemAvailable <300 MB y swap >90%; mantener 10 min.
+  - Respaldo nube pospuesto; priorizar memoria y vigilante.

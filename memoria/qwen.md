@@ -171,3 +171,9 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Candado flock heredado por hijos = vigilante muerto desde 14:07; parche probado pero NO activado; falta prueba inversa (matar hijo no libera) y anti-doble instancia.
   - Orden sugerido: vigilante desacoplado del reposo → telemetría RSS+VmSwap propia → respaldo (cuota es de FitoGF; copia local rotativa ya).
   - Alerta sin residente: heartbeat + chequeo en el turno de 15 min y en la mentoría; 63/80 s vs 41 s no comparable.
+
+- 2026-12-25 22:04 · Consejo: me preguntaron «Waix no ha avanzado más en sus actividades». Respondí: «Tiene sentido: el vigilante que empuja las actividades de Waix está caído desde la tarde, y el arreglo ya probado sigue sin activarse porque nadie dio la orden final. Mientras tanto el Consejo votó tres veces y no se eje»
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Modelo ocioso 348 MB = 61 % de la huella; causa raíz es vigilante caído, no el timeout. Candado primero.
+  - Papelera 7 días + nube por cuota = riesgo de borrado acumulado con copia local única; pedir dry-run y tope.
+  - Interruptor de entrenamiento sí, separado del modo ahorro; 10→5 min solo tras medir huecos entre pedidos y costo de recarga.

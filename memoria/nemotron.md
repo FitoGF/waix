@@ -145,3 +145,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Vigilante caído desde 14:07 por herencia de candado; fix listo pero sin activar.
   - RAM crítica: 326-377 MB libres y swap lleno; medir antes de reanudar entrenamiento.
   - Respaldo en nube bloqueado por cuota; no prioritario.
+
+- 2026-12-25 22:04 · Consejo: me preguntaron «Waix no ha avanzado más en sus actividades». Respondí: «Entiendo tu frustración, FitoGF. Si Waix no avanza, lo más probable es que falte un primer paso pequeño y claro. ¿Qué actividad específica quisieras que hiciera Waix primero? Podemos definir un entregable sencillo, con u»
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Vigilante caído desde 14:07 por candado heredado; parche listo, pendiente de activar con OK de FitoGF.
+  - RAM crítica y swap lleno: no reanudar entrenamiento sin medir primero VmSwap propia.

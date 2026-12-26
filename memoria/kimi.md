@@ -151,3 +151,8 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
   - Activar vigilante sin reanudar entrenamiento; luego telemetría propia y respaldo.
   - RAM ~330 MB + swap lleno: riesgo de OOM, swapping y checkpoints dañados.
   - Alerta de muerte mediante latido vencido en el relanzador existente.
+
+- 2026-12-25 22:04 · Consejo: me preguntaron «Waix no ha avanzado más en sus actividades». Respondí: «Sí: hay acuerdos y pruebas, pero el arreglo sigue sin activarse, así que no hay un avance real. El siguiente paso único debería ser reactivar **solo la vigilancia**, manteniendo el entrenamiento en pausa, y comprobar que»
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Vigilante activo con entrenamiento pausado; interruptor independiente, no solo modo ahorro.
+  - Descarga ociosa a 5 min con poca RAM: medir ahorro y recargas; priorizar latido y respaldo local.

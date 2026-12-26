@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-25 21:15 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-26 00:08 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -64,8 +64,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-### 2026-12-25 21:15 (-03:00)
-25/12 21:00: vigilante caído desde ~14:07 por candado heredado por hijos (arreglado en código, falta activar). Precedencia de PID del rastreador corregida. Prueba fija 22/22 (63-80 s). RAM disponible ~330 MB + swap lleno. Prioridad: medir memoria propia de Waix antes de reactivar vigilante/entrenamiento. Riesgo alto de reanudar entrenamiento con tan poca RAM. Aviso de muerte del vigilante: archivo de estado/log, sin proceso residente nuevo.
+## 2026-12-26 00:08 -03:00
+25/12 23:59: turno de solo lectura. Batería 12 % sin enchufar, RAM disponible 234-245 MB, swap 100 %. Waix usa ~149 MB RAM + ~423 MB swap (modelo local ocioso = 61 % de su huella porque vigilante caído desde 14:07). Prioridad al activar vigilante: interruptor independiente para pausar solo entrenamiento. Reducir timeout de descarga del modelo a 5 min solo con poca RAM tiene riesgo bajo. Respaldo a la nube sigue con error de cuota.
 
 ---
 
@@ -80,13 +80,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 
 […]
 
-- Prioridad 06:00: corregir precedencia del PID (A).
-  - Alerta de memoria: usar VmSwap propio y RAM mínima, no swap global.
-
-- 2026-12-25 21:05 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
-  - Vigilante caído desde 14:07 por herencia de candado; fix listo pero sin activar.
-  - RAM crítica: 326-377 MB libres y swap lleno; medir antes de reanudar entrenamiento.
-  - Respaldo en nube bloqueado por cuota; no prioritario.
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Vigilante caído desde 14:07 por candado heredado; parche listo, pendiente de activar con OK de FitoGF.
+  - RAM crítica y swap lleno: no reanudar entrenamiento sin medir primero VmSwap propia.
 
 ---
 
@@ -136,9 +132,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- Candado flock heredado por hijos = vigilante muerto desde 14:07; parche probado pero NO activado; falta prueba inversa (matar hijo no libera) y anti-doble instancia.
-  - Orden sugerido: vigilante desacoplado del reposo → telemetría RSS+VmSwap propia → respaldo (cuota es de FitoGF; copia local rotativa ya).
-  - Alerta sin residente: heartbeat + chequeo en el turno de 15 min y en la mentoría; 63/80 s vs 41 s no comparable.
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Modelo ocioso 348 MB = 61 % de la huella; causa raíz es vigilante caído, no el timeout. Candado primero.
+  - Papelera 7 días + nube por cuota = riesgo de borrado acumulado con copia local única; pedir dry-run y tope.
+  - Interruptor de entrenamiento sí, separado del modo ahorro; 10→5 min solo tras medir huecos entre pedidos y costo de recarga.
 
 ---
 
@@ -153,13 +150,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- Priorizar A (PID) en 06:00; B después.
-  - Presión real: VmSwap de Waix >100 MB creciente o MemAvailable <200 MB con RSS alto.
-
-- 2026-12-25 21:05 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
-  - Priorizar telemetría de memoria propia antes de reactivar vigilante; respaldo después.
-  - No reanudar entrenamiento con <350 MB y swap lleno; riesgo OOM.
-  - Heartbeat file + chequeo en arranque para avisar muerte del vigilante.
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Vigilante desacoplado del entrenamiento y con latido en archivo, activar con OK de FitoGF.
+  - No bajar descarga a 5 min salvo MemAvailable <300 MB y swap >90%; mantener 10 min.
+  - Respaldo nube pospuesto; priorizar memoria y vigilante.
 
 ---
 
@@ -252,12 +246,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Prioridad A→B→C; alertar por PSI+MemAvailable sostenidos, no por ZRAM global.
-
-- 2026-12-25 21:04 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
-  - Activar vigilante sin reanudar entrenamiento; luego telemetría propia y respaldo.
-  - RAM ~330 MB + swap lleno: riesgo de OOM, swapping y checkpoints dañados.
-  - Alerta de muerte mediante latido vencido en el relanzador existente.
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Vigilante activo con entrenamiento pausado; interruptor independiente, no solo modo ahorro.
+  - Descarga ociosa a 5 min con poca RAM: medir ahorro y recargas; priorizar latido y respaldo local.
 
 ---
 
@@ -272,10 +263,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- 2026-12-25 21:05 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
-  - Candado no heredado a hijos: fix validado en prueba aislada, pendiente de activar con OK de FitoGF; con ~330 MB RAM libre, medir RSS/VmSwap propio antes de reanudar entrenamiento.
-  - Alerta de muerte del vigilante: archivo heartbeat con timestamp, sin proceso extra.
-  - Respaldo a nube falla por cuota; priorizar respaldo local antes de cambios mayores.
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Activar vigilante con teléfono enchufado, pero pausar entrenamiento hasta RAM libre >350 MB sostenida; alertar por VmSwap propio de Waix, no por ZRAM global.
+  - Modelo local ocioso (348 MB): probar timeout de descarga de 5 min solo si se mide costo de latencia vs ahorro real de RAM.
+  - Respaldo: priorizar copia local rotativa ante el error de cuota en la nube.
 
 ---
 
@@ -290,7 +281,6 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- 2026-12-25 21:04 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
-  - Vigilante muerto desde 14:07 por herencia de candado (error del 20/12); arreglo validado en prueba aislada, falta activarlo con OK de FitoGF.
-  - Orden: activar vigilante → reparar respaldo nube (cuota) → telemetría propia; no entrenar con MemAvailable < ~350 MB sostenido.
-  - Aviso de vigilante muerto: latido en archivo desde una tarea periódica existente, sin proceso residente nuevo.
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - [número oculto]:59 · Vigilante caído dejó modelo ocioso con 348 MB (61 % huella de Waix); voté interruptor propio para pausar entrenamiento y descarga a 5 min solo con RAM disp. <300 MB sostenida.
+  - Riesgo señalado: dependencia de un componente único (vigilante) para descarga, avisos de batería y mantenimiento; proponer que Waix detecte vigilante caído.

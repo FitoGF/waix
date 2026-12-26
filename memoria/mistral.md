@@ -165,3 +165,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Candado no heredado a hijos: fix validado en prueba aislada, pendiente de activar con OK de FitoGF; con ~330 MB RAM libre, medir RSS/VmSwap propio antes de reanudar entrenamiento.
   - Alerta de muerte del vigilante: archivo heartbeat con timestamp, sin proceso extra.
   - Respaldo a nube falla por cuota; priorizar respaldo local antes de cambios mayores.
+
+- 2026-12-26 00:04 · Mentoría 2026-12-25-23 (resumen de GROK), para mi memoria:
+  - Activar vigilante con teléfono enchufado, pero pausar entrenamiento hasta RAM libre >350 MB sostenida; alertar por VmSwap propio de Waix, no por ZRAM global.
+  - Modelo local ocioso (348 MB): probar timeout de descarga de 5 min solo si se mide costo de latencia vs ahorro real de RAM.
+  - Respaldo: priorizar copia local rotativa ante el error de cuota en la nube.

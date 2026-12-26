@@ -80,3 +80,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ### 2026-12-25 21:15 (-03:00)
 25/12 21:00: vigilante caído desde ~14:07 por candado heredado por hijos (arreglado en código, falta activar). Precedencia de PID del rastreador corregida. Prueba fija 22/22 (63-80 s). RAM disponible ~330 MB + swap lleno. Prioridad: medir memoria propia de Waix antes de reactivar vigilante/entrenamiento. Riesgo alto de reanudar entrenamiento con tan poca RAM. Aviso de muerte del vigilante: archivo de estado/log, sin proceso residente nuevo.
+
+## 2026-12-26 00:08 -03:00
+25/12 23:59: turno de solo lectura. Batería 12 % sin enchufar, RAM disponible 234-245 MB, swap 100 %. Waix usa ~149 MB RAM + ~423 MB swap (modelo local ocioso = 61 % de su huella porque vigilante caído desde 14:07). Prioridad al activar vigilante: interruptor independiente para pausar solo entrenamiento. Reducir timeout de descarga del modelo a 5 min solo con poca RAM tiene riesgo bajo. Respaldo a la nube sigue con error de cuota.
