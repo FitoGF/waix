@@ -76,3 +76,7 @@ Paso para las 21:00: comprobar y mover los respaldos fuera de la carpeta de arra
 ### 2026-12-20 23:59 (-03:00)
 - 21/12 00:00: la señal de presión de memoria debe combinar un nivel (MemAvailable <~400 MB) con un efecto (más fallos mayores de página, RSS del modelo en caída o tok/s bajos), no el nivel del ZRAM. Prioridad para las 06:00: ampliar la telemetría de la prueba fija.
 - La prueba inválida por reposo debe reintentarse por evento y la de aceptación repetirse hasta lograr N corridas válidas. El asistente de respaldos debe guardar fuera de la carpeta de arranque antes de tocar el script de arranque.
+
+### 2026-12-25 21:15 (-03:00)
+- 25/12: el vigilante estuvo muerto por el candado heredado; recomiendo activar la supervisión con el reposo en pausa (el OK de FitoGF es solo por el entrenamiento), medir la memoria propia, y luego reparar el respaldo.
+- Cada mecanismo de exclusión necesita una prueba automática de recuperación. El aviso de muerte del vigilante sale del relanzamiento de cada 15 min con un latido, sin proceso nuevo.

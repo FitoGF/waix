@@ -166,3 +166,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 21/12 03:00: medidor con reintento único + inválido «timeout_reposo» + código 2 OK; 21/22→22/22 NO comparable (p90 2,52→3,55; RAM mín 582→347).
   - Voto A (precedencia PID, 4 turnos pendiente) + B mínimo (RSS+VmSwap propios en telemetría); C después. Exigir contador de corridas inválidas/starvation.
   - Alerta de presión = 2 de 3 sostenidas 3 muestras: RSS+VmSwap propios ↑, MemAvailable < piso, pgmajfault/PSI ↑; nunca % de ZRAM global.
+
+- 2026-12-25 21:05 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
+  - Candado flock heredado por hijos = vigilante muerto desde 14:07; parche probado pero NO activado; falta prueba inversa (matar hijo no libera) y anti-doble instancia.
+  - Orden sugerido: vigilante desacoplado del reposo → telemetría RSS+VmSwap propia → respaldo (cuota es de FitoGF; copia local rotativa ya).
+  - Alerta sin residente: heartbeat + chequeo en el turno de 15 min y en la mentoría; 63/80 s vs 41 s no comparable.

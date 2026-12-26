@@ -171,3 +171,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 20/12 23:59: cambio de reintento único + corrida inválida (timeout_reposo) validado; 22/22 pero más lento (41 s) y RAM mín. 347 MB: repetir medición en igualdad de condiciones.
   - Voté (A) precedencia PID; (B) telemetría RSS+VmSwap propio después; (C) ya tiene pista.
   - Alerta de memoria: VmSwap propio creciente + RAM disp. <300 MB sostenida; ZRAM global lleno no es señal.
+
+- 2026-12-25 21:04 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
+  - Vigilante muerto desde 14:07 por herencia de candado (error del 20/12); arreglo validado en prueba aislada, falta activarlo con OK de FitoGF.
+  - Orden: activar vigilante → reparar respaldo nube (cuota) → telemetría propia; no entrenar con MemAvailable < ~350 MB sostenido.
+  - Aviso de vigilante muerto: latido en archivo desde una tarea periódica existente, sin proceso residente nuevo.

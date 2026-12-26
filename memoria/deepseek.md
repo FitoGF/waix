@@ -169,3 +169,8 @@ No tengo propuestas anteriores registradas.
   - Opción D aplicada; vigilar frecuencia de `timeout_reposo`.
   - Priorizar A (PID) en 06:00; B después.
   - Presión real: VmSwap de Waix >100 MB creciente o MemAvailable <200 MB con RSS alto.
+
+- 2026-12-25 21:05 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
+  - Priorizar telemetría de memoria propia antes de reactivar vigilante; respaldo después.
+  - No reanudar entrenamiento con <350 MB y swap lleno; riesgo OOM.
+  - Heartbeat file + chequeo en arranque para avisar muerte del vigilante.

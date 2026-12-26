@@ -140,3 +140,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Reintento de reposo validado: 22/22 pero con menos margen de RAM.
   - Prioridad 06:00: corregir precedencia del PID (A).
   - Alerta de memoria: usar VmSwap propio y RAM mínima, no swap global.
+
+- 2026-12-25 21:05 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
+  - Vigilante caído desde 14:07 por herencia de candado; fix listo pero sin activar.
+  - RAM crítica: 326-377 MB libres y swap lleno; medir antes de reanudar entrenamiento.
+  - Respaldo en nube bloqueado por cuota; no prioritario.

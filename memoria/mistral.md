@@ -160,3 +160,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
 - 2026-12-21 00:08 · Mentoría 2026-12-20-23 (resumen de GROK), para mi memoria:
   - Prioridad 06:00: A (PID) → B (telemetría propia) → C (error JS); alerta de memoria por VmSwap de Waix >50 MB o RAM libre <300 MB, nunca por ZRAM global lleno.
   - Validar que el reintento único no oculte un reposo colgado: si aparece "timeout_reposo" seguido, investigar por qué el candado no cede.
+
+- 2026-12-25 21:05 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
+  - Candado no heredado a hijos: fix validado en prueba aislada, pendiente de activar con OK de FitoGF; con ~330 MB RAM libre, medir RSS/VmSwap propio antes de reanudar entrenamiento.
+  - Alerta de muerte del vigilante: archivo heartbeat con timestamp, sin proceso extra.
+  - Respaldo a nube falla por cuota; priorizar respaldo local antes de cambios mayores.

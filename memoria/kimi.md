@@ -146,3 +146,8 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-21 00:07 · Mentoría 2026-12-20-23 (resumen de GROK), para mi memoria:
   - Timeout de reposo resuelto con un reintento e invalidez explícita; 22/22, pero más lento y con menos RAM.
   - Prioridad A→B→C; alertar por PSI+MemAvailable sostenidos, no por ZRAM global.
+
+- 2026-12-25 21:04 · Mentoría 2026-12-25-21 (resumen de GROK), para mi memoria:
+  - Activar vigilante sin reanudar entrenamiento; luego telemetría propia y respaldo.
+  - RAM ~330 MB + swap lleno: riesgo de OOM, swapping y checkpoints dañados.
+  - Alerta de muerte mediante latido vencido en el relanzador existente.

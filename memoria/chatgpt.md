@@ -114,3 +114,8 @@ Separar presión global, consumo propio e impacto en rendimiento; mantener umbra
 - 20/12/2026 23:59: invalidación por timeout_reposo implementada con reintento único y código 2; v38e2 obtiene 22/22 en 41 s, RAM mínima 347 MB y swap al 100 %.
 - Voto B para las 06:00: MEMORY_PRESSURE_MONITOR, separar consumo propio y global, registrar PSI, actividad de swap y tendencia de MemAvailable sin modificar protecciones.
 - Pendientes: precedencia del PID, contrato funcional de física JS y verificar el bloqueo repetido de len() sobre enteros antes de incorporarlo al LoRA.
+
+### 2026-12-25 21:15 (-03:00)
+- 25/12/2026 21:00: confirmada la herencia del descriptor `flock` advertida el 20/12; corrección aislada validada y PID del rastreador corregido. v38e2 mantiene 22/22.
+- Voto medir memoria primero y mantener pausadas las prácticas con 326–377 MB disponibles y swap lleno; propongo `WATCHDOG_SAFE_MODE` para separar supervisión y aprendizaje.
+- Propongo `WATCHDOG_HEARTBEAT` mediante el relanzador existente cada 15 minutos, sin nuevos demonios; verificar respaldo local y resolver cuota externa sin borrar archivos ni generar gastos.
