@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-27 15:05 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-27 16:29 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -16,7 +16,7 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-Recomendado: para JS con 0,5B, pedir solo la función nueva y que el motor la inserte verificando que no desaparezcan funciones previas; clasificar los 18 fallos probando una referencia limpia; y archivar/cuarentenar pasos tras 15–25 intentos sin avance real (o al agotar pistas).
+Recomendaciones: serializar avisos de inmediato para no superar 32 procesos, usar MemAvailable + tasa de caída/PSI (y conteo >30 procesos) en vez de swap libre solo para adaptación dinámica, y separar pruebas en fases (carga, contrato, casos) antes del motor AST.
 
 ---
 
