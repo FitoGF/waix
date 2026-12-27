@@ -86,3 +86,6 @@ Paso para las 21:00: comprobar y mover los respaldos fuera de la carpeta de arra
 Reaplicar los parches de uno en uno (primero el reintento del vigilante). Comprobar el estado del Phantom Process Killer antes de preocuparse por los 35 procesos. La condición «swap >90 %» no sirve para descargar el modelo.
 
 - 2026-12-26 18:00 (UTC-3): 26/12 18:00: las pruebas deben validarse con referencia y sondas malas, revalidarse a diario y al cambiar la versión de Node o Python, y tratarse como fallo del arnés si la traza apunta al archivo de la prueba. La pausa se comprueba en un solo punto (la capa que envía pedidos al modelo). Incrustaciones: temporizador de inactividad desde el último uso (5 min, 2–3 bajo presión) con respaldo solo de búsqueda léxica mientras estén frías. Las pistas automáticas se filtran por relevancia, sin código copiable y con cuarentena.
+
+- [2026-12-26 23:59] 27/12: separar «nivel» de «aprobado»; una sola fuente de verdad para pruebas y archivos base; aprobar solo con la prueba pasada como programa principal (código de salida + comprobaciones contadas). Los 18 pasos se clasifican con certificados de aprobación.
+  Escalera de intentos (3 idénticos, 10 sospecha de prueba, 30 pista de otro tipo, 60 válidos y decisión humana), nunca archivado automático. Funciones nuevas en JS: el programa las inserta con invariante de no pérdida.

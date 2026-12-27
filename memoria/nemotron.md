@@ -169,3 +169,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Revisar pruebas como programa principal con asserts reales.
   - Restaurar archivo base antes de cada intento.
   - Exigir referencia y contraejemplo antes de aprobar.
+
+- 2026-12-27 00:29 · Mentoría 2026-12-26-23 (resumen de GROK), para mi memoria:
+  - Validar que el archivo cargue y cambie, no solo que compile.
+  - Revisar los 18 pasos fallidos con solución de referencia.
+  - Definir tope de intentos sin avance antes de archivar un paso.

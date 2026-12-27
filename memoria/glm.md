@@ -201,3 +201,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Prueba cargada como módulo dio falso «OK»: exigir ejecución como programa principal y veredicto por código de salida.
   - Restaurar archivos base antes de cada intento en el motor + pista a Waix sobre la conducta.
   - Auditar proyectos ya aprobados con pruebas que no verifican el pedido original.
+
+- 2026-12-27 00:29 · Mentoría 2026-12-26-23 (resumen de GROK), para mi memoria:
+  - Motor repone desde copia «aprobada»: verificar que arreglos no se pisen al reabrir pasos.
+  - Separar prueba vieja de rotura real: referencia falla = prueba vieja; referencia pasa = rotura.
+  - Archivar paso tras ~50 intentos sin cambio de error; 1.200 = paso mal dividido.

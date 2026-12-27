@@ -190,3 +190,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Gate de aprobación: prueba como main + asserts reales + referencia pasa y mala falla antes de exponer a Waix.
   - Restaurar archivos base automáticamente antes de cada intento, no manualmente por turno.
   - Validar proyectos con prueba externa al enunciado, no solo con su propia prueba interna.
+
+- 2026-12-27 00:29 · Mentoría 2026-12-26-23 (resumen de GROK), para mi memoria:
+  - Aprobación exige carga real + diferencia, no solo compilar; auditar los 18 heredados antes de avanzar.
+  - Restaurar la base antes de cada intento evita que copias «aprobadas» viejas enmascaren roturas.
+  - Definir el archivado por cambio de error, no por cantidad de intentos (caso >1.200).

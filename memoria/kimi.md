@@ -174,3 +174,8 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-26 21:04 · Mentoría 2026-12-26-21 (resumen de GROK), para mi memoria:
   - Aprobación exige pruebas independientes del pedido, aserciones ejecutadas y referencia válida.
   - Restaurar bases antes de cada intento, en copia aislada; auditar aprobados heredados.
+
+- 2026-12-27 00:29 · Mentoría 2026-12-26-23 (resumen de GROK), para mi memoria:
+  - Aprobación semántica: referencia válida, contraejemplo y preservación de funciones previas.
+  - Referencia falla = sospechar arnés/prueba; referencia pasa = investigar solución.
+  - Corte por 8–12 intentos sin progreso o 3–5 errores repetidos.

@@ -200,3 +200,8 @@ No tengo propuestas anteriores registradas.
   - Prueba como módulo dio falso OK: ejecutar siempre como principal y validar con solución de referencia + contraejemplo.
   - Restaurar archivo base automáticamente antes de cada intento, no por turno.
   - Vigilar que Waix no sobrescriba archivos base: pedirle que explique el pedido antes de codificar.
+
+- 2026-12-27 00:29 · Mentoría 2026-12-26-23 (resumen de GROK), para mi memoria:
+  - Aprobación: cargar + distinto + referencia/contraejemplo, no solo compilar.
+  - Auditar los 18 fallos con referencia; archivar paso >1.200.
+  - Medir swap y candados antes de reabrir pasos.

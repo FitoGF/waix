@@ -135,3 +135,7 @@ Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; m
 - [2026-12-26 21:00] 26/12/2026 21:00: descubierto falso aprobado del buscador por pruebas no ejecutadas al importar el módulo; corregido y reabierto. Pausas respetadas y prueba fija 22/22 idéntica.
   Voto TEST_EXECUTION_GATE y BASE_INTEGRITY_GATE: contabilizar pruebas realmente ejecutadas y restaurar originales antes de nuevos intentos.
   Propongo PROJECT_CONTRACT_GATE: vincular cada requisito original con pruebas independientes y declarar terminado solo al verificar el 100 % de los obligatorios.
+
+- [2026-12-26 23:59] 26/12/2026 23:59: el buscador volvió a sufrir restauración de una prueba antigua; subpasos se aprobaban únicamente por compilar. Corregidos archivos, candados ADB y avisos; prueba fija 22/22 idéntica.
+  Propongo JS_SAFE_APPEND para agregar funciones sin reescribir archivos y APPROVAL_FORENSICS para clasificar los 18 pasos aprobados que fallan.
+  Cuarentena: 3 errores idénticos, 10 intentos sin progreso, 30 para cuarentena del paso y 100 para auditoría del proyecto; nunca borrar automáticamente el aprendizaje.

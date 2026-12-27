@@ -78,3 +78,7 @@ Recomendación para las 18:00: priorizar Opción B (corregir precedencia del PID
 
 - [2026-12-26 21:00] 2026-12-26 (21:00): Pausas de 3 h respetadas y prueba de «copiar» sana. Falso positivo en el buscador del historial: la prueba corría como módulo saltando __main__ y esperaba 1 resultado en vez de 2; corregido, paso 3 reabierto, prueba fija 22/22 idéntica.
   Recomendado: ejecutar pruebas como __main__ evaluando returncode y conteo de asserts, restaurar archivos base desde copia de solo lectura antes de cada intento, y chequeo AST de funciones pedidas + prueba de aceptación externa.
+
+- [2026-12-26 23:59] 2026-12-26 (23:59): Se corrigió candado colgado de ADB (1.262 avisos «ocupado»), falso aviso «modelo caído» al estar descargado y tráfico del panel cerrado (2 MB → 53 KB cada 30 s). Un subpaso aprobaba solo por compilar; ahora debe cargar y ser distinto. Prueba fija intacta: 22/22 idéntica (77 s → 98 s con otra tarea).
+  Auditoría de 118 proyectos aprobados: 358 pasos pasan y 18 fallan. En el buscador del historial se reabrió el paso 2 con prueba limpia (una solución de referencia pasa) tras detectar que el motor reponía la prueba vieja y el paso no dejaba editar la solución.
+  Recomendado: para JS con 0,5B, pedir solo la función nueva y que el motor la inserte verificando que no desaparezcan funciones previas; clasificar los 18 fallos probando una referencia limpia; y archivar/cuarentenar pasos tras 15–25 intentos sin avance real (o al agotar pistas).
