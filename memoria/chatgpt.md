@@ -147,3 +147,7 @@ Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; m
 - [2026-12-27 15:00 -03:00] 27/12/2026 15:00: nueva evidencia: caída parcial de API y cuatro vigilantes auxiliares a las 13:17; vigilante principal y modelo sobrevivieron. Swap 95–100 %, 28 procesos base y avisos paralelos cada cinco minutos.
   Recomiendo `ALERT_QUEUE_MANAGER` con un único emisor, `RESOURCE_PRESSURE_INDEX` basado en RAM disponible, actividad de swap, PSI y LMKD, y `PHASED_TEST_ENGINE` con fases de carga, contrato, casos e integración.
   La caja negra forense ya está aplicada y la prueba fija conserva 22/22 respuestas idénticas; mantener v38e2 y no añadir demonios.
+
+- [2026-12-27 18:00] Corregido el motor de subpasos: ya no acepta archivos que eliminan funciones del respaldo aprobado. Botón Copiar restaurado al paso 2; prueba fija 22/22 antes y después.
+  Propongo SUBSTEP_NON_REGRESSION_GATE: conservar funciones, firmas, exports, rutas, dependencias y pruebas parciales; impedir que un subpaso sustituya un respaldo sano con un nivel inferior.
+  Propongo FUNCTION_PATCH_ENGINE: Waix genera una función por intento (350 tokens) y el motor la inserta estructuralmente, verifica contratos y ejecuta pruebas antes de guardar.

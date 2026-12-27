@@ -182,3 +182,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
 - 2026-12-27 15:00 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
   - Serializar avisos del vigilante y medir VmSwap propia antes de entrenar.
   - Validar pruebas por fases antes de usar inserción con AST.
+
+- 2026-12-27 17:58 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - Un substep no debe borrar funciones del respaldo aprobado antes de guardarse.
+  - Priorizar serializar avisos del vigilante y medir VmSwap propia antes de entrenar.
+  - Desactivar caché de prefijo en la prueba fija de 22 preguntas.

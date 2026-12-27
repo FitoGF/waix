@@ -92,3 +92,6 @@ Reaplicar los parches de uno en uno (primero el reintento del vigilante). Compro
 
 - [2026-12-27 12:05 -03:00] 27/12 12:00: los cortes abruptos con ~58 min de diferencia sugieren algo periódico. Sospechar primero de la adaptación dinámica, y comprobar los eventos am_kill de logcat y el Phantom Process Killer. Caja negra tras la muerte abrupta (marcador de cierre limpio + registro forense) y envoltorio único para matar procesos.
   Que el modelo entregue solo funciones (gramática + filtro con ast) y que la prueba separe fases de carga, contrato y casos.
+
+- [2026-12-27 18:00] Nunca pisar un estado de mayor (nivel, k) con uno menor. Congelar las funciones aprobadas (por hash), dos ranuras de respaldo, esqueleto primero y regresión de pasos anteriores antes de promover un respaldo.
+  Que Waix escriba solo la función nueva y el motor la inserte, pasándole solo las firmas, con comprobación de nombres no definidos antes de ejecutar. El corte parcial de las 13:17 apunta a una muerte selectiva, no a la de un proceso padre.

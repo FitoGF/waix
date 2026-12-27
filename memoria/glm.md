@@ -216,3 +216,7 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Serializar avisos del vigilante: 28 procesos base + picos de 5–6 roza el límite de 32 de Android.
   - Señal de adaptación dinámica: tendencia de RAM libre y conteo de procesos, no swap global lleno pero estable.
   - Orden sugerido: fases de prueba (carga/contrato/casos) antes del motor de inserción AST.
+
+- 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - Regla anti-regresión por funciones perdidas: vigilar falsos positivos por renombres y cubrir variables globales, no solo funciones.
+  - Con tope de 350 tokens: preferir inserción de función única por el motor antes que dividir archivos.

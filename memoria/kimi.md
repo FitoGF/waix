@@ -187,3 +187,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
   - Serializar avisos; adaptar por MemAvailable/PSI/LMKD sostenidos, no por swap solo.
   - Antes del AST: contrato y casos; carga aparte. Caja negra con rotación y correlación de cortes.
+
+- 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - Respaldo sano: preservar funciones, exportaciones, contrato, ruta y pruebas parciales.
+  - Priorizar inserción AST de funciones con pruebas por fases; cuidar falsos rechazos en refactorizaciones.

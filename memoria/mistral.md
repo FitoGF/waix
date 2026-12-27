@@ -205,3 +205,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Swap al 100 % + 28/32 procesos = alto riesgo de Phantom Process Killer; usar PSI como señal temprana antes que el swap libre.
   - Serializar los avisos del vigilante con cola de prioridad antes de implementar el motor AST.
   - Cruzar los datos de la caja negra con `logcat` (`am_kill`) para confirmar si los cortes son OOM o procesos fantasma.
+
+- 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - El gate debe vigilar también exportaciones, nombre de archivo y pruebas parciales, no solo funciones existentes.
+  - Con 350 tokens es más seguro que Waix entregue solo la función nueva y el motor la inserte por AST.
+  - Cuidado: una regla de «no retroceder» muy estricta puede impedir refactorizaciones válidas como renombrar funciones.

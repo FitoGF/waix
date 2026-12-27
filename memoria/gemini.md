@@ -86,3 +86,7 @@ Recomendación para las 18:00: priorizar Opción B (corregir precedencia del PID
 - [2026-12-27 15:00] 27/12/2026 15:00 UTC-3: Corte parcial a las 13:17 (API y 4 vigilantes caídos; vigilante principal y modelo local vivos). Descartadas la adaptación dinámica (cortes ya ocurrían el 25–26/12) y la periodicidad de ~58 min (proviene del guardián cada 15 min).
   Estado y medición: swap al ~100 % (0–38 MB libres de 2 GB), 28 procesos base (rozando el límite de 32 de Android con avisos paralelos cada 5 min), v38e2 activo. Caja negra forense añadida sin procesos nuevos; prueba fija 22/22 en 87,0 s → 88,5 s (RAM mín. 576 → 560 MB).
   Recomendaciones: serializar avisos de inmediato para no superar 32 procesos, usar MemAvailable + tasa de caída/PSI (y conteo >30 procesos) en vez de swap libre solo para adaptación dinámica, y separar pruebas en fases (carga, contrato, casos) antes del motor AST.
+
+- [2026-12-27 18:00] Hallado bug del mentor en «Botón Copiar» paso 3 (>1.300 intentos): los subpasos se aprobaban solo por compilar/cargar y a las 17:29 uno pisó el respaldo bueno del paso 2 dejando solo una función rota.
+  Arreglo y medición: subpaso rechazado si borra funciones del respaldo aprobado o paso anterior; respaldo restaurado al paso 2. Sin cortes desde las 15:00. Prueba fija 22/22 en 87,2 s → 83,3 s.
+  Recomendaciones: sumar invariantes de exportaciones, nombre exacto de archivo y no regresión de pruebas previas; con tope de 350 tokens, inserción de una sola función; vigilar falsos positivos en refactorizaciones.

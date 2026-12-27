@@ -212,3 +212,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 27/12 15:00: corte parcial (API+auxiliares, principal vivo) → sospechar Phantom Process Killer, no OOM global; caja negra exige prueba con muerte provocada.
   - Serializar avisos (28 base, límite 32) y escalonar relanzamientos; señal de adaptación = pendiente de RAM/RSS + PSI, no swap al 100 %.
   - Orden: fases de prueba primero, motor AST después; 87→88,5 s es ruido, no mejora.
+
+- 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - Respaldo pisado por subpaso incompleto = bug del mentor; promoción solo tras validar (temporal → prueba → promover) y N respaldos versionados.
+  - "No borrar funciones" es insuficiente: exigir archivo/ruta+hash base, exportaciones y firmas, imports, cuerpo no vacío y asserts que no retroceden.
+  - 350 tokens → solo función nueva + AST, pero fases de prueba primero; 87→83 s es ruido; prever vía de refactor legítimo y tope por firma de error.

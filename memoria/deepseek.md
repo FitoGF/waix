@@ -215,3 +215,8 @@ No tengo propuestas anteriores registradas.
   - Caja negra forense aplicada sin regresión: 22/22 en 88,5 s, RAM mín 560 MB.
   - Serializar avisos; usar PSI/RAM disponible, no solo swap lleno.
   - Separar pruebas en fases antes del motor AST de solo funciones.
+
+- 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - Subpaso no debe borrar funciones/exportaciones ni renombrar archivo sin permiso explícito.
+  - Con 350 tokens, priorizar función nueva + inserción validada por AST/contrato, no dividir archivo.
+  - Riesgo: rechazo excesivo o inserción inconsistente; validar con prueba fija y rollback.

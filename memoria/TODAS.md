@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-27 16:29 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-27 18:00 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -16,7 +16,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-Recomendaciones: serializar avisos de inmediato para no superar 32 procesos, usar MemAvailable + tasa de caída/PSI (y conteo >30 procesos) en vez de swap libre solo para adaptación dinámica, y separar pruebas en fases (carga, contrato, casos) antes del motor AST.
+Arreglo y medición: subpaso rechazado si borra funciones del respaldo aprobado o paso anterior; respaldo restaurado al paso 2. Sin cortes desde las 15:00. Prueba fija 22/22 en 87,2 s → 83,3 s.
+  Recomendaciones: sumar invariantes de exportaciones, nombre exacto de archivo y no regresión de pruebas previas; con tope de 350 tokens, inserción de una sola función; vigilar falsos positivos en refactorizaciones.
 
 ---
 
@@ -32,8 +33,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- [2026-12-27 12:05 -03:00] 27/12 12:00: los cortes abruptos con ~58 min de diferencia sugieren algo periódico. Sospechar primero de la adaptación dinámica, y comprobar los eventos am_kill de logcat y el Phantom Process Killer. Caja negra tras la muerte abrupta (marcador de cierre limpio + registro forense) y envoltorio único para matar procesos.
-  Que el modelo entregue solo funciones (gramática + filtro con ast) y que la prueba separe fases de carga, contrato y casos.
+- [2026-12-27 18:00] Nunca pisar un estado de mayor (nivel, k) con uno menor. Congelar las funciones aprobadas (por hash), dos ranuras de respaldo, esqueleto primero y regresión de pasos anteriores antes de promover un respaldo.
+  Que Waix escriba solo la función nueva y el motor la inserte, pasándole solo las firmas, con comprobación de nombres no definidos antes de ejecutar. El corte parcial de las 13:17 apunta a una muerte selectiva, no a la de un proceso padre.
 
 ---
 
@@ -48,8 +49,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-Recomiendo `ALERT_QUEUE_MANAGER` con un único emisor, `RESOURCE_PRESSURE_INDEX` basado en RAM disponible, actividad de swap, PSI y LMKD, y `PHASED_TEST_ENGINE` con fases de carga, contrato, casos e integración.
-  La caja negra forense ya está aplicada y la prueba fija conserva 22/22 respuestas idénticas; mantener v38e2 y no añadir demonios.
+Propongo SUBSTEP_NON_REGRESSION_GATE: conservar funciones, firmas, exports, rutas, dependencias y pruebas parciales; impedir que un subpaso sustituya un respaldo sano con un nivel inferior.
+  Propongo FUNCTION_PATCH_ENGINE: Waix genera una función por intento (350 tokens) y el motor la inserta estructuralmente, verifica contratos y ejecuta pruebas antes de guardar.
 
 ---
 
@@ -62,7 +63,7 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- [2026-12-27 15:00 -03:00] 27/12 15:00: otro corte parcial (API + vigilantes auxiliares); caja negra forense agregada al vigilante. Prueba fija 22/22 (~88 s). Swap casi lleno pero RAM disponible 550-700 MB. Recomiendo: serializar avisos para no rozar límite de 32 procesos; adaptación dinámica por MemAvailable + conteo de procesos, no por swap global; priorizar motor de inserción solo de funciones antes que separar pruebas en fases.
+- [2026-12-27 18:00] Bug en subpasos (se aprobaba solo por compilar/cargar y pisaba respaldo bueno). Arreglado: no se aprueba si borra funciones previas. Prueba fija 22/22 (~83 s). Recomiendo: reglas adicionales de no retroceder (exportaciones, nombre de archivo, carga sin error); Waix escribe solo la función nueva y el motor la inserta; vigilar falsos rechazos.
 
 ---
 
@@ -77,13 +78,13 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 
 […]
 
-- 2026-12-27 12:03 · Mentoría 2026-12-27-12 (resumen de GROK), para mi memoria:
-  - Apagados simultáneos: revisar logcat, batería y VmSwap antes de entrenar.
-  - Enseñar a Waix módulos sin código suelto y prueba que avisa si falla la carga.
-
-- 2026-12-27 15:00 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
-  - Serializar avisos del vigilante y medir VmSwap propia antes de entrenar.
+- Serializar avisos del vigilante y medir VmSwap propia antes de entrenar.
   - Validar pruebas por fases antes de usar inserción con AST.
+
+- 2026-12-27 17:58 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - Un substep no debe borrar funciones del respaldo aprobado antes de guardarse.
+  - Priorizar serializar avisos del vigilante y medir VmSwap propia antes de entrenar.
+  - Desactivar caché de prefijo en la prueba fija de 22 preguntas.
 
 ---
 
@@ -133,10 +134,9 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
-  - 27/12 15:00: corte parcial (API+auxiliares, principal vivo) → sospechar Phantom Process Killer, no OOM global; caja negra exige prueba con muerte provocada.
-  - Serializar avisos (28 base, límite 32) y escalonar relanzamientos; señal de adaptación = pendiente de RAM/RSS + PSI, no swap al 100 %.
-  - Orden: fases de prueba primero, motor AST después; 87→88,5 s es ruido, no mejora.
+- Respaldo pisado por subpaso incompleto = bug del mentor; promoción solo tras validar (temporal → prueba → promover) y N respaldos versionados.
+  - "No borrar funciones" es insuficiente: exigir archivo/ruta+hash base, exportaciones y firmas, imports, cuerpo no vacío y asserts que no retroceden.
+  - 350 tokens → solo función nueva + AST, pero fases de prueba primero; 87→83 s es ruido; prever vía de refactor legítimo y tope por firma de error.
 
 ---
 
@@ -151,13 +151,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- Exigir solo funciones y guard `if __name__ == "__main__"` en solucion.py; validar con AST.
-  - Prueba debe diferenciar «no carga» de «falla función».
+- Separar pruebas en fases antes del motor AST de solo funciones.
 
-- 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
-  - Caja negra forense aplicada sin regresión: 22/22 en 88,5 s, RAM mín 560 MB.
-  - Serializar avisos; usar PSI/RAM disponible, no solo swap lleno.
-  - Separar pruebas en fases antes del motor AST de solo funciones.
+- 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - Subpaso no debe borrar funciones/exportaciones ni renombrar archivo sin permiso explícito.
+  - Con 350 tokens, priorizar función nueva + inserción validada por AST/contrato, no dividir archivo.
+  - Riesgo: rechazo excesivo o inserción inconsistente; validar con prueba fija y rollback.
 
 ---
 
@@ -250,12 +249,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Cortes simultáneos: priorizar LMKD/OOM; conservar logs, señales, PSI y RSS.
-  - Generación: validación AST e inserción controlada; separar carga de pruebas funcionales.
-
-- 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
-  - Serializar avisos; adaptar por MemAvailable/PSI/LMKD sostenidos, no por swap solo.
+- Serializar avisos; adaptar por MemAvailable/PSI/LMKD sostenidos, no por swap solo.
   - Antes del AST: contrato y casos; carga aparte. Caja negra con rotación y correlación de cortes.
+
+- 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - Respaldo sano: preservar funciones, exportaciones, contrato, ruta y pruebas parciales.
+  - Priorizar inserción AST de funciones con pruebas por fases; cuidar falsos rechazos en refactorizaciones.
 
 ---
 
@@ -270,10 +269,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
-  - Swap al 100 % + 28/32 procesos = alto riesgo de Phantom Process Killer; usar PSI como señal temprana antes que el swap libre.
-  - Serializar los avisos del vigilante con cola de prioridad antes de implementar el motor AST.
-  - Cruzar los datos de la caja negra con `logcat` (`am_kill`) para confirmar si los cortes son OOM o procesos fantasma.
+- 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - El gate debe vigilar también exportaciones, nombre de archivo y pruebas parciales, no solo funciones existentes.
+  - Con 350 tokens es más seguro que Waix entregue solo la función nueva y el motor la inserte por AST.
+  - Cuidado: una regla de «no retroceder» muy estricta puede impedir refactorizaciones válidas como renombrar funciones.
 
 ---
 
@@ -288,7 +287,8 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
-  - Serializar avisos del vigilante: 28 procesos base + picos de 5–6 roza el límite de 32 de Android.
-  - Señal de adaptación dinámica: tendencia de RAM libre y conteo de procesos, no swap global lleno pero estable.
-  - Orden sugerido: fases de prueba (carga/contrato/casos) antes del motor de inserción AST.
+- Orden sugerido: fases de prueba (carga/contrato/casos) antes del motor de inserción AST.
+
+- 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
+  - Regla anti-regresión por funciones perdidas: vigilar falsos positivos por renombres y cubrir variables globales, no solo funciones.
+  - Con tope de 350 tokens: preferir inserción de función única por el motor antes que dividir archivos.
