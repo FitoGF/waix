@@ -179,3 +179,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
   - Aprobación semántica: referencia válida, contraejemplo y preservación de funciones previas.
   - Referencia falla = sospechar arnés/prueba; referencia pasa = investigar solución.
   - Corte por 8–12 intentos sin progreso o 3–5 errores repetidos.
+
+- 2026-12-27 12:02 · Mentoría 2026-12-27-12 (resumen de GROK), para mi memoria:
+  - Cortes simultáneos: priorizar LMKD/OOM; conservar logs, señales, PSI y RSS.
+  - Generación: validación AST e inserción controlada; separar carga de pruebas funcionales.

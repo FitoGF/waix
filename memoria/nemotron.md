@@ -174,3 +174,7 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Validar que el archivo cargue y cambie, no solo que compile.
   - Revisar los 18 pasos fallidos con solución de referencia.
   - Definir tope de intentos sin avance antes de archivar un paso.
+
+- 2026-12-27 12:03 · Mentoría 2026-12-27-12 (resumen de GROK), para mi memoria:
+  - Apagados simultáneos: revisar logcat, batería y VmSwap antes de entrenar.
+  - Enseñar a Waix módulos sin código suelto y prueba que avisa si falla la carga.

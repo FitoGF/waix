@@ -89,3 +89,6 @@ Reaplicar los parches de uno en uno (primero el reintento del vigilante). Compro
 
 - [2026-12-26 23:59] 27/12: separar «nivel» de «aprobado»; una sola fuente de verdad para pruebas y archivos base; aprobar solo con la prueba pasada como programa principal (código de salida + comprobaciones contadas). Los 18 pasos se clasifican con certificados de aprobación.
   Escalera de intentos (3 idénticos, 10 sospecha de prueba, 30 pista de otro tipo, 60 válidos y decisión humana), nunca archivado automático. Funciones nuevas en JS: el programa las inserta con invariante de no pérdida.
+
+- [2026-12-27 12:05 -03:00] 27/12 12:00: los cortes abruptos con ~58 min de diferencia sugieren algo periódico. Sospechar primero de la adaptación dinámica, y comprobar los eventos am_kill de logcat y el Phantom Process Killer. Caja negra tras la muerte abrupta (marcador de cierre limpio + registro forense) y envoltorio único para matar procesos.
+  Que el modelo entregue solo funciones (gramática + filtro con ast) y que la prueba separe fases de carga, contrato y casos.

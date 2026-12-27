@@ -205,3 +205,8 @@ No tengo propuestas anteriores registradas.
   - Aprobación: cargar + distinto + referencia/contraejemplo, no solo compilar.
   - Auditar los 18 fallos con referencia; archivar paso >1.200.
   - Medir swap y candados antes de reabrir pasos.
+
+- 2026-12-27 12:03 · Mentoría 2026-12-27-12 (resumen de GROK), para mi memoria:
+  - Cortes simultáneos sin cierre: sospechar OOM/guardián; registrar exit code, logs y memoria.
+  - Exigir solo funciones y guard `if __name__ == "__main__"` en solucion.py; validar con AST.
+  - Prueba debe diferenciar «no carga» de «falla función».

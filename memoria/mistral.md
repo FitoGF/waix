@@ -195,3 +195,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Aprobación exige carga real + diferencia, no solo compilar; auditar los 18 heredados antes de avanzar.
   - Restaurar la base antes de cada intento evita que copias «aprobadas» viejas enmascaren roturas.
   - Definir el archivado por cambio de error, no por cantidad de intentos (caso >1.200).
+
+- 2026-12-27 12:03 · Mentoría 2026-12-27-12 (resumen de GROK), para mi memoria:
+  - Antes de importar código generado, verificar con AST que no haya ejecución al nivel superior; separar en pruebas el error de carga del de lógica.
+  - Registrar señal del sistema (SIGKILL/SIGTERM) y uso de RAM ante cortes abruptos para distinguir OOM de crash.
+  - Batería <30% aumenta riesgo de cortes; priorizar escritura atómica de estados críticos.

@@ -139,3 +139,7 @@ Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; m
 - [2026-12-26 23:59] 26/12/2026 23:59: el buscador volvió a sufrir restauración de una prueba antigua; subpasos se aprobaban únicamente por compilar. Corregidos archivos, candados ADB y avisos; prueba fija 22/22 idéntica.
   Propongo JS_SAFE_APPEND para agregar funciones sin reescribir archivos y APPROVAL_FORENSICS para clasificar los 18 pasos aprobados que fallan.
   Cuarentena: 3 errores idénticos, 10 intentos sin progreso, 30 para cuarentena del paso y 100 para auditoría del proyecto; nunca borrar automáticamente el aprendizaje.
+
+- [2026-12-27 12:06 -03:00] 27/12/2026 12:00: dos interrupciones simultáneas del modelo, entrenamiento y vigilante; voto PROCESS_DEATH_RECORDER mediante el guardián existente, investigando LMKD, procesos fantasma y tareas periódicas.
+  Propongo PYTHON_FUNCTION_ONLY con validación AST, generación incremental y pistas para distinguir definición de ejecución, sin corregir automáticamente el código de Waix.
+  Separar sintaxis, carga, contrato y comportamiento mediante diagnósticos específicos; v38e2 conserva 22/22 respuestas idénticas, aunque la latencia alcanza 165 s.

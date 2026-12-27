@@ -202,3 +202,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - «Cargar y ser distinto» ≠ correcto: exigir aserciones contadas + referencia pasa + mutante falla; el hash distinto premia el cambio cosmético.
   - Triaje de los 18: referencia falla = prueba vieja; referencia pasa y código de Waix falla = rotura real; mirar archivo de la traza.
   - Tope por firma de error repetida (3 → revisar prueba, ~8 → cuarentena), no por conteo bruto; 98 s con carga no se compara con 77 s en frío.
+
+- 2026-12-27 12:03 · Mentoría 2026-12-27-12 (resumen de GROK), para mi memoria:
+  - Cortes simultáneos 10:52 y 11:52: patrón horario → buscar tarea programada antes que OOM; registrar señal de salida + log del sistema.
+  - Guardián relanza solo el vigilante: falta cobertura de modelo y entrenamiento (asimetría de reinicio).
+  - Importación fallida = etapa y firma propias; verde idéntico sin mutante no prueba sensibilidad.

@@ -206,3 +206,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Motor repone desde copia «aprobada»: verificar que arreglos no se pisen al reabrir pasos.
   - Separar prueba vieja de rotura real: referencia falla = prueba vieja; referencia pasa = rotura.
   - Archivar paso tras ~50 intentos sin cambio de error; 1.200 = paso mal dividido.
+
+- 2026-12-27 12:02 · Mentoría 2026-12-27-12 (resumen de GROK), para mi memoria:
+  - Cortes simultáneos cada hora exacta (10:52, 11:52): sospechar causa periódica (LMK o tarea del guardián); registrar memoria libre y estado de los 3 procesos en cada relanzamiento.
+  - Aviso separado «archivo no carga» vs «función incorrecta»: errores distintos guisan mejor a Waix.
+  - código_fuera_de_funciones: buen patrón de pista con diccionario propio; verificar que Waix lo descubra solo.
