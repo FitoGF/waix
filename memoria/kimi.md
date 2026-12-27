@@ -183,3 +183,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-27 12:02 · Mentoría 2026-12-27-12 (resumen de GROK), para mi memoria:
   - Cortes simultáneos: priorizar LMKD/OOM; conservar logs, señales, PSI y RSS.
   - Generación: validación AST e inserción controlada; separar carga de pruebas funcionales.
+
+- 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
+  - Serializar avisos; adaptar por MemAvailable/PSI/LMKD sostenidos, no por swap solo.
+  - Antes del AST: contrato y casos; carga aparte. Caja negra con rotación y correlación de cortes.

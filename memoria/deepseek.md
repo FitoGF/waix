@@ -210,3 +210,8 @@ No tengo propuestas anteriores registradas.
   - Cortes simultáneos sin cierre: sospechar OOM/guardián; registrar exit code, logs y memoria.
   - Exigir solo funciones y guard `if __name__ == "__main__"` en solucion.py; validar con AST.
   - Prueba debe diferenciar «no carga» de «falla función».
+
+- 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
+  - Caja negra forense aplicada sin regresión: 22/22 en 88,5 s, RAM mín 560 MB.
+  - Serializar avisos; usar PSI/RAM disponible, no solo swap lleno.
+  - Separar pruebas en fases antes del motor AST de solo funciones.

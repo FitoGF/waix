@@ -143,3 +143,7 @@ Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; m
 - [2026-12-27 12:06 -03:00] 27/12/2026 12:00: dos interrupciones simultáneas del modelo, entrenamiento y vigilante; voto PROCESS_DEATH_RECORDER mediante el guardián existente, investigando LMKD, procesos fantasma y tareas periódicas.
   Propongo PYTHON_FUNCTION_ONLY con validación AST, generación incremental y pistas para distinguir definición de ejecución, sin corregir automáticamente el código de Waix.
   Separar sintaxis, carga, contrato y comportamiento mediante diagnósticos específicos; v38e2 conserva 22/22 respuestas idénticas, aunque la latencia alcanza 165 s.
+
+- [2026-12-27 15:00 -03:00] 27/12/2026 15:00: nueva evidencia: caída parcial de API y cuatro vigilantes auxiliares a las 13:17; vigilante principal y modelo sobrevivieron. Swap 95–100 %, 28 procesos base y avisos paralelos cada cinco minutos.
+  Recomiendo `ALERT_QUEUE_MANAGER` con un único emisor, `RESOURCE_PRESSURE_INDEX` basado en RAM disponible, actividad de swap, PSI y LMKD, y `PHASED_TEST_ENGINE` con fases de carga, contrato, casos e integración.
+  La caja negra forense ya está aplicada y la prueba fija conserva 22/22 respuestas idénticas; mantener v38e2 y no añadir demonios.

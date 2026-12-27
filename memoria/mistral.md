@@ -200,3 +200,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Antes de importar código generado, verificar con AST que no haya ejecución al nivel superior; separar en pruebas el error de carga del de lógica.
   - Registrar señal del sistema (SIGKILL/SIGTERM) y uso de RAM ante cortes abruptos para distinguir OOM de crash.
   - Batería <30% aumenta riesgo de cortes; priorizar escritura atómica de estados críticos.
+
+- 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
+  - Swap al 100 % + 28/32 procesos = alto riesgo de Phantom Process Killer; usar PSI como señal temprana antes que el swap libre.
+  - Serializar los avisos del vigilante con cola de prioridad antes de implementar el motor AST.
+  - Cruzar los datos de la caja negra con `logcat` (`am_kill`) para confirmar si los cortes son OOM o procesos fantasma.

@@ -178,3 +178,7 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
 - 2026-12-27 12:03 · Mentoría 2026-12-27-12 (resumen de GROK), para mi memoria:
   - Apagados simultáneos: revisar logcat, batería y VmSwap antes de entrenar.
   - Enseñar a Waix módulos sin código suelto y prueba que avisa si falla la carga.
+
+- 2026-12-27 15:00 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
+  - Serializar avisos del vigilante y medir VmSwap propia antes de entrenar.
+  - Validar pruebas por fases antes de usar inserción con AST.

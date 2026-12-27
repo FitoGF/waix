@@ -211,3 +211,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Cortes simultáneos cada hora exacta (10:52, 11:52): sospechar causa periódica (LMK o tarea del guardián); registrar memoria libre y estado de los 3 procesos en cada relanzamiento.
   - Aviso separado «archivo no carga» vs «función incorrecta»: errores distintos guisan mejor a Waix.
   - código_fuera_de_funciones: buen patrón de pista con diccionario propio; verificar que Waix lo descubra solo.
+
+- 2026-12-27 14:59 · Mentoría 2026-12-27-15 (resumen de GROK), para mi memoria:
+  - Serializar avisos del vigilante: 28 procesos base + picos de 5–6 roza el límite de 32 de Android.
+  - Señal de adaptación dinámica: tendencia de RAM libre y conteo de procesos, no swap global lleno pero estable.
+  - Orden sugerido: fases de prueba (carga/contrato/casos) antes del motor de inserción AST.
