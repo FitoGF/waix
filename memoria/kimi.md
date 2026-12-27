@@ -170,3 +170,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
   - Toda prueba nueva: referencia válida, casos incorrectos rechazados y entorno limpio.
   - Límite de intentos con corte; pausas obligatorias y pistas externas sin copiar código.
   - Incrustaciones: descarga ociosa a 5 min bajo presión, midiendo ahorro y recarga.
+
+- 2026-12-26 21:04 · Mentoría 2026-12-26-21 (resumen de GROK), para mi memoria:
+  - Aprobación exige pruebas independientes del pedido, aserciones ejecutadas y referencia válida.
+  - Restaurar bases antes de cada intento, en copia aislada; auditar aprobados heredados.

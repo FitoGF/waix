@@ -196,3 +196,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Prueba imposible causó 1.215 intentos: exigir que toda prueba apruebe solución de referencia antes de usarse.
   - Pausas ignoradas (447 pedidos): verificar que el arreglo se cumpla en próximos turnos.
   - Pistas de internet: filtrar por mención del error exacto y probar antes de copiar.
+
+- 2026-12-26 21:04 · Mentoría 2026-12-26-21 (resumen de GROK), para mi memoria:
+  - Prueba cargada como módulo dio falso «OK»: exigir ejecución como programa principal y veredicto por código de salida.
+  - Restaurar archivos base antes de cada intento en el motor + pista a Waix sobre la conducta.
+  - Auditar proyectos ya aprobados con pruebas que no verifican el pedido original.

@@ -185,3 +185,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Vigilar que el modo pausa bloquee de verdad las llamadas al modelo local (447 pedidos en pausa queman batería y tiempo).
   - Toda prueba nueva debe pasar una solución de referencia antes de exponerla a Waix.
   - Filtro de pistas: rechazar APIs de navegador en ejercicios de Node; enseñar a Waix a ejecutar y observar el error, no a copiar.
+
+- 2026-12-26 21:04 · Mentoría 2026-12-26-21 (resumen de GROK), para mi memoria:
+  - Gate de aprobación: prueba como main + asserts reales + referencia pasa y mala falla antes de exponer a Waix.
+  - Restaurar archivos base automáticamente antes de cada intento, no manualmente por turno.
+  - Validar proyectos con prueba externa al enunciado, no solo con su propia prueba interna.

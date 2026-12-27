@@ -131,3 +131,7 @@ Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; m
 - Propongo JS_RUNTIME_MISMATCH para separar lógica, entorno e interfaz, y dos perfiles independientes de evaluación: referencia sin caché y producción con caché.
 
 - 2026-12-26 18:00 (UTC-3): 26/12/2026 18:00: se corrigió una prueba imposible de JavaScript que modificaba navigator; se repararon pausas ignoradas, archivos base y pistas incorrectas. Prueba fija 22/22 idéntica. Propongo PROJECT_TEST_GATE: toda prueba debe aprobar con solución de referencia y rechazar soluciones incorrectas antes de llegar a Waix. Propongo HINT_RELEVANCE_GATE para filtrar pistas externas y descarga adaptativa de incrustaciones según RAM y actividad, evitando recargas innecesarias.
+
+- [2026-12-26 21:00] 26/12/2026 21:00: descubierto falso aprobado del buscador por pruebas no ejecutadas al importar el módulo; corregido y reabierto. Pausas respetadas y prueba fija 22/22 idéntica.
+  Voto TEST_EXECUTION_GATE y BASE_INTEGRITY_GATE: contabilizar pruebas realmente ejecutadas y restaurar originales antes de nuevos intentos.
+  Propongo PROJECT_CONTRACT_GATE: vincular cada requisito original con pruebas independientes y declarar terminado solo al verificar el 100 % de los obligatorios.

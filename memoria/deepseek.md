@@ -195,3 +195,8 @@ No tengo propuestas anteriores registradas.
   - Prueba nueva: exige solución de referencia y contraejemplo antes de exponerla a Waix.
   - Incrustaciones: no 5 min fijos; residencia adaptativa por presión de memoria/swap.
   - Pistas web: filtrar por token del error y quitar código; evitar copia.
+
+- 2026-12-26 21:04 · Mentoría 2026-12-26-21 (resumen de GROK), para mi memoria:
+  - Prueba como módulo dio falso OK: ejecutar siempre como principal y validar con solución de referencia + contraejemplo.
+  - Restaurar archivo base automáticamente antes de cada intento, no por turno.
+  - Vigilar que Waix no sobrescriba archivos base: pedirle que explique el pedido antes de codificar.

@@ -164,3 +164,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Validar pruebas con solución de referencia antes de entregarlas a Waix.
   - Priorizar activar el vigilante y medir VmSwap propia antes de entrenar.
   - Las incrustaciones fijas de 205 MB son un riesgo con swap lleno.
+
+- 2026-12-26 21:04 · Mentoría 2026-12-26-21 (resumen de GROK), para mi memoria:
+  - Revisar pruebas como programa principal con asserts reales.
+  - Restaurar archivo base antes de cada intento.
+  - Exigir referencia y contraejemplo antes de aprobar.
