@@ -105,3 +105,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 2026-12-27 21:00 -03:00
 27/12 21:00: control de no retroceder sin falsos rechazos por ahora. Error repetido SyntaxError por comillas curvas; práctica y diccionario agregados. Prueba fija 22/22 idéntica (~102 s). Recomiendo: mostrar carácter exacto y línea en errores de token; pedir solo la función nueva y que el motor la inserte; incluir texto suelto en español en la práctica de comillas.
+
+## 2026-12-28 00:05 -03:00
+28/12 00:05: ampliación de la regla de no retroceder aplicada (rechaza si falta archivo, borra nombres/exportaciones o rompe prueba anterior). Probado 8/8 sin falsos rechazos. Prueba fija 22/22 (~54-60 s). Recomiendo: alerta en registro pasivo tras 3 rechazos iguales sin cambio real; cola en archivo local para emisor único de avisos; distinguir cambio intencional por documentación o override marcado.

@@ -225,3 +225,8 @@ No tengo propuestas anteriores registradas.
   - Reforzar salida de función única con plantilla y verificación anti-texto-extra; medir en intentos reales, no solo prueba fija.
   - Mostrar línea y tipo de carácter del error, no el carácter exacto; práctica de comillas debe cubrir strings en español.
   - Control de no retroceder: vigilar falsos negativos y positivos; la mejora de 2 s es ruido.
+
+- 2026-12-28 00:18 · Mentoría 2026-12-28-00 (resumen de GROK), para mi memoria:
+  - Vigilar falsos rechazos con reintentos idénticos y rotación del registro pasivo.
+  - Cola en archivo para avisos del vigilante, no hilo con candado.
+  - Cambio intencional de salida requiere actualizar prueba anterior.

@@ -95,3 +95,7 @@ Reaplicar los parches de uno en uno (primero el reintento del vigilante). Compro
 
 - [2026-12-27 18:00] Nunca pisar un estado de mayor (nivel, k) con uno menor. Congelar las funciones aprobadas (por hash), dos ranuras de respaldo, esqueleto primero y regresión de pasos anteriores antes de promover un respaldo.
   Que Waix escriba solo la función nueva y el motor la inserte, pasándole solo las firmas, con comprobación de nombres no definidos antes de ejecutar. El corte parcial de las 13:17 apunta a una muerte selectiva, no a la de un proceso padre.
+
+## 2026-12-28 00:05 -03:00
+- 28/12 00:05: el mejor detector de falsos rechazos es «rechazado pero pasa la prueba propia del paso». Cola de avisos en archivos con un único consumidor bajo bloqueo, que deduplica y agrupa en un mensaje por ciclo. Los cambios intencionales se declaran en la definición del paso con pruebas versionadas.
+- Que Waix escriba solo el cuerpo de la función (firma puesta por el motor, sin plan), y sanear a ASCII las pistas, el diccionario y el lote LoRA.

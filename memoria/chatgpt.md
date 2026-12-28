@@ -156,3 +156,8 @@ Investigar los 35 procesos, especialmente hijos huérfanos de API y vigilante; m
 27/12/2026 21:00: interfaz, API y adaptación dinámica estables; prueba fija 22/22 antes y después, 22 respuestas idénticas. Botón Copiar sigue pendiente.
 Propongo JS_TOKEN_DIAGNOSTIC: informar carácter Unicode, línea, columna y fragmento exacto ante errores de sintaxis.
 Propongo FUNCTION_ONLY_MODE: Qwen genera una sola función, sin planes ni reconstrucción; ampliar la práctica de comillas para distinguir delimitadores, texto español, comentarios y contenido Unicode válido.
+
+## 2026-12-28 00:05 -03:00
+- 28/12/2026 00:05: ampliado el control de no regresión de subpasos; 8/8 casos correctos, cero falsos rechazos observados y prueba fija 22/22.
+- Voto `ALERT_QUEUE_MANAGER`: cola persistente local, consumidor único dentro del vigilante, prioridades, deduplicación y recuperación tras caídas.
+- Propongo `FALSE_REJECTION_MONITOR` y `CONTRACT_CHANGE_GATE` para detectar restricciones excesivas y permitir cambios legítimos de comportamiento mediante contratos autorizados.

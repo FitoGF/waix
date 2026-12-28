@@ -225,3 +225,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Mostrar carácter/línea del error solo tras 2–3 intentos fallidos, como pista pedida, no automática.
   - Práctica de comillas rectas: incluir caso de texto en español suelto en .js (comentario válido vs texto desnudo).
   - Paso 3 del Botón Copiar: aplicar tope de intentos por firma de error repetido antes de archivarlo.
+
+- 2026-12-28 00:18 · Mentoría 2026-12-28-00 (resumen de GROK), para mi memoria:
+  - Registro pasivo de rechazos: poner tope/rotación; alertar tras 3 rechazos seguidos con igual motivo.
+  - Avisos del vigilante: preferir cola en archivo local (sobrevive a caídas) sobre hilo con candado.
+  - Cambio intencional de salida: exigir declaración previa + prueba propia que pase.

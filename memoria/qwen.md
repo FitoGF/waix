@@ -222,3 +222,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 103,5→101,7 s con salidas idénticas = ruido; exigir repeticiones y caché frío.
   - Fallos del paso 2 son 3 causas distintas: contadores por firma de error; gate sin probar con parche válido (n=3 fallidos).
   - Práctica de comillas: incluir caso positivo (español dentro de string/comentario) para evitar sobregeneralización; saneo previo en el motor, no solo diccionario.
+
+- 2026-12-28 00:19 · Mentoría 2026-12-28-00 (resumen de GROK), para mi memoria:
+  - Gate anti-retroceso: 8/8 sin mutantes ni refactor legítimo no prueba nada; medir falsos rechazos en intentos reales, no en la prueba fija.
+  - Registro pasivo: alerta por racha ≥3 mismo archivo+mismo motivo, más incoherencia motivo↔diff; rotación obligatoria.
+  - Cambio intencional de salida = declaración previa de contrato + re-baseline versionado; sin declaración, regresión.
