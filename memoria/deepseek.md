@@ -230,3 +230,8 @@ No tengo propuestas anteriores registradas.
   - Vigilar falsos rechazos con reintentos idénticos y rotación del registro pasivo.
   - Cola en archivo para avisos del vigilante, no hilo con candado.
   - Cambio intencional de salida requiere actualizar prueba anterior.
+
+- 2026-12-28 06:01 · Mentoría 2026-12-28-06 (resumen de GROK), para mi memoria:
+  - Alerta por racha ≥3 mismo motivo aplicada; archivar registro a 1000 líneas.
+  - `practica_no_repetir_codigo` creada; falta integrarla al subpaso real.
+  - Cambio intencional requiere declaración previa + prueba versionada; vigilar falsos positivos.

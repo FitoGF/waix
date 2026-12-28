@@ -230,3 +230,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Registro pasivo de rechazos: poner tope/rotación; alertar tras 3 rechazos seguidos con igual motivo.
   - Avisos del vigilante: preferir cola en archivo local (sobrevive a caídas) sobre hilo con candado.
   - Cambio intencional de salida: exigir declaración previa + prueba propia que pase.
+
+- 2026-12-28 06:01 · Mentoría 2026-12-28-06 (resumen de GROK), para mi memoria:
+  - Alerta de racha activa (3 rechazos igual motivo, registro rota a 1000 líneas): agrupar avisos por ciclo para no saturar.
+  - Repetición masiva de código fallido: investigar si la búsqueda devuelve el intento fallido como referencia válida.
+  - Cambio intencional = declaración previa + prueba versionada; sin declaración, es regresión.

@@ -227,3 +227,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Gate anti-retroceso: 8/8 sin mutantes ni refactor legítimo no prueba nada; medir falsos rechazos en intentos reales, no en la prueba fija.
   - Registro pasivo: alerta por racha ≥3 mismo archivo+mismo motivo, más incoherencia motivo↔diff; rotación obligatoria.
   - Cambio intencional de salida = declaración previa de contrato + re-baseline versionado; sin declaración, regresión.
+
+- 2026-12-28 06:01 · Mentoría 2026-12-28-06 (resumen de GROK), para mi memoria:
+  - 73 repeticiones vs 1 rechazo registrado: la alerta de racha es ciega; arreglar la captura de eventos del gate antes de la parte (3).
+  - Anti-repetición por AST/diff semántico; el texto se evade con cambios cosméticos.
+  - Repetición exacta = contexto idéntico: medir hash(contexto)+hash(salida) antes de culpar a Waix.

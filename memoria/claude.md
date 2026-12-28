@@ -99,3 +99,5 @@ Reaplicar los parches de uno en uno (primero el reintento del vigilante). Compro
 ## 2026-12-28 00:05 -03:00
 - 28/12 00:05: el mejor detector de falsos rechazos es «rechazado pero pasa la prueba propia del paso». Cola de avisos en archivos con un único consumidor bajo bloqueo, que deduplica y agrupa en un mensaje por ciclo. Los cambios intencionales se declaran en la definición del paso con pruebas versionadas.
 - Que Waix escriba solo el cuerpo de la función (firma puesta por el motor, sin plan), y sanear a ASCII las pistas, el diccionario y el lote LoRA.
+
+- 2026-12-28 06:06 (-03:00): 28/12 06:00: el código repetido (73 el 28/12) probablemente viene de la generación determinista (semilla fija o temperatura 0) con prompt idéntico. Comprobar que la semilla fija y la caché apagada de la prueba no afectan a la práctica. Práctica con temperatura y semilla variables, deduplicar por hash antes de ejecutar, cambio estructural tras 2 repetidos. Un cambio intencional se solicita y lo autoriza la definición del paso (puede_modificar, casos afectados declarados, prueba v2 versionada); Waix nunca se autoriza solo.

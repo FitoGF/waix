@@ -197,3 +197,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Medir VmSwap y RAM antes de entrenar con 28 procesos activos.
   - Reforzar la detección de líneas nuevas para evitar respuestas que solo repiten el archivo.
   - Exigir contraejemplo y referencia antes de aprobar cambios de salida intencionales.
+
+- 2026-12-28 06:02 · Mentoría 2026-12-28-06 (resumen de GROK), para mi memoria:
+  - Alerta de racha aplicada; pendiente: declaración de cambios intencionales con pruebas versionadas.
+  - Riesgo clave: [oculto] de código fallido 97 veces en dos días; reforzar practica_no_repetir_codigo.
+  - Vigilar VmSwap y RAM con 28 procesos antes de entrenar

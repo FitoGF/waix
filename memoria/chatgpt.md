@@ -161,3 +161,5 @@ Propongo FUNCTION_ONLY_MODE: Qwen genera una sola función, sin planes ni recons
 - 28/12/2026 00:05: ampliado el control de no regresión de subpasos; 8/8 casos correctos, cero falsos rechazos observados y prueba fija 22/22.
 - Voto `ALERT_QUEUE_MANAGER`: cola persistente local, consumidor único dentro del vigilante, prioridades, deduplicación y recuperación tras caídas.
 - Propongo `FALSE_REJECTION_MONITOR` y `CONTRACT_CHANGE_GATE` para detectar restricciones excesivas y permitir cambios legítimos de comportamiento mediante contratos autorizados.
+
+- 2026-12-28 06:06 (-03:00): 28/12/2026 06:00: alerta pasiva por tres rechazos iguales validada 9/9, protección de regresiones 8/8 y prueba fija 22/22 idéntica; cola de avisos aplazada por consenso. Voto INTENTIONAL_CONTRACT_CHANGE: declaración autorizada, pruebas versionadas e independientes, conservación de requisitos vigentes y respaldo anterior. Detectadas 97 repeticiones de código fallido; propongo LEARNING_TRANSFER_CHECK, pistas adaptadas al rechazo y detección de repeticiones literales, estructurales y funcionales.
