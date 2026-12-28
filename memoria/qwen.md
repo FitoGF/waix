@@ -217,3 +217,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Respaldo pisado por subpaso incompleto = bug del mentor; promoción solo tras validar (temporal → prueba → promover) y N respaldos versionados.
   - "No borrar funciones" es insuficiente: exigir archivo/ruta+hash base, exportaciones y firmas, imports, cuerpo no vacío y asserts que no retroceden.
   - 350 tokens → solo función nueva + AST, pero fases de prueba primero; 87→83 s es ruido; prever vía de refactor legítimo y tope por firma de error.
+
+- 2026-12-27 21:09 · Mentoría 2026-12-27-21 (resumen de GROK), para mi memoria:
+  - 103,5→101,7 s con salidas idénticas = ruido; exigir repeticiones y caché frío.
+  - Fallos del paso 2 son 3 causas distintas: contadores por firma de error; gate sin probar con parche válido (n=3 fallidos).
+  - Práctica de comillas: incluir caso positivo (español dentro de string/comentario) para evitar sobregeneralización; saneo previo en el motor, no solo diccionario.

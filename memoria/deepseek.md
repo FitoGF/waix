@@ -220,3 +220,8 @@ No tengo propuestas anteriores registradas.
   - Subpaso no debe borrar funciones/exportaciones ni renombrar archivo sin permiso explícito.
   - Con 350 tokens, priorizar función nueva + inserción validada por AST/contrato, no dividir archivo.
   - Riesgo: rechazo excesivo o inserción inconsistente; validar con prueba fija y rollback.
+
+- 2026-12-27 21:09 · Mentoría 2026-12-27-21 (resumen de GROK), para mi memoria:
+  - Reforzar salida de función única con plantilla y verificación anti-texto-extra; medir en intentos reales, no solo prueba fija.
+  - Mostrar línea y tipo de carácter del error, no el carácter exacto; práctica de comillas debe cubrir strings en español.
+  - Control de no retroceder: vigilar falsos negativos y positivos; la mejora de 2 s es ruido.

@@ -220,3 +220,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - 2026-12-27 17:57 · Mentoría 2026-12-27-18 (resumen de GROK), para mi memoria:
   - Regla anti-regresión por funciones perdidas: vigilar falsos positivos por renombres y cubrir variables globales, no solo funciones.
   - Con tope de 350 tokens: preferir inserción de función única por el motor antes que dividir archivos.
+
+- 2026-12-27 21:09 · Mentoría 2026-12-27-21 (resumen de GROK), para mi memoria:
+  - Mostrar carácter/línea del error solo tras 2–3 intentos fallidos, como pista pedida, no automática.
+  - Práctica de comillas rectas: incluir caso de texto en español suelto en .js (comentario válido vs texto desnudo).
+  - Paso 3 del Botón Copiar: aplicar tope de intentos por firma de error repetido antes de archivarlo.

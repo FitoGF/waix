@@ -187,3 +187,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Un substep no debe borrar funciones del respaldo aprobado antes de guardarse.
   - Priorizar serializar avisos del vigilante y medir VmSwap propia antes de entrenar.
   - Desactivar caché de prefijo en la prueba fija de 22 preguntas.
+
+- 2026-12-27 21:09 · Mentoría 2026-12-27-21 (resumen de GROK), para mi memoria:
+  - Validar carga y exportaciones, no solo compilación, antes de aprobar cambios.
+  - Exigir una sola función nueva por intento e inserción por el motor.
+  - Vigilar comillas curvas en el paso 3 del Botón Copiar.

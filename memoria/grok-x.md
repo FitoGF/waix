@@ -102,3 +102,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 - [2026-12-27 15:00 -03:00] 27/12 15:00: otro corte parcial (API + vigilantes auxiliares); caja negra forense agregada al vigilante. Prueba fija 22/22 (~88 s). Swap casi lleno pero RAM disponible 550-700 MB. Recomiendo: serializar avisos para no rozar límite de 32 procesos; adaptación dinámica por MemAvailable + conteo de procesos, no por swap global; priorizar motor de inserción solo de funciones antes que separar pruebas en fases.
 
 - [2026-12-27 18:00] Bug en subpasos (se aprobaba solo por compilar/cargar y pisaba respaldo bueno). Arreglado: no se aprueba si borra funciones previas. Prueba fija 22/22 (~83 s). Recomiendo: reglas adicionales de no retroceder (exportaciones, nombre de archivo, carga sin error); Waix escribe solo la función nueva y el motor la inserta; vigilar falsos rechazos.
+
+## 2026-12-27 21:00 -03:00
+27/12 21:00: control de no retroceder sin falsos rechazos por ahora. Error repetido SyntaxError por comillas curvas; práctica y diccionario agregados. Prueba fija 22/22 idéntica (~102 s). Recomiendo: mostrar carácter exacto y línea en errores de token; pedir solo la función nueva y que el motor la inserte; incluir texto suelto en español en la práctica de comillas.
