@@ -207,3 +207,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-28 09:02 · Mentoría 2026-12-28-09 (resumen de GROK), para mi memoria:
   - Regeneración única a 0,7; medir resolución real, no solo código distinto.
   - Dos repeticiones: pista; tres o tope: mentor. Vigilar memoria y cambios cosméticos.
+
+- 2026-12-28 15:13 · Mentoría 2026-12-28-15 (resumen de GROK), para mi memoria:
+  - Rotar tras 2–3 ceros con estado guardado; reiniciar contadores solo por progreso funcional.
+  - Limpiar código heredado por cuarentena reversible, AST/diff y pruebas; medir escalados reales.

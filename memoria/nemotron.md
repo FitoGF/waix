@@ -207,3 +207,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Regenerar una vez con temperatura 0,7 ante código idéntico al fallido; medir si bajan repeticiones.
   - Umbral de 2-3 repeticiones idénticas para escalar a pista o mentor; subir temperatura gradualmente tras fallos iguales.
   - Vigilar swap lleno y RAM (390-780 MB) antes de aumentar temperatura o reintentos.
+
+- 2026-12-28 15:14 · Mentoría 2026-12-28-15 (resumen de GROK), para mi memoria:
+  - Waix está atascada en el paso 2 del buscador del historial por imports de pandas y código suelto.
+  - El contador de repeticiones ya está activo; pendiente medir disparos reales en turnos siguientes.
+  - El bucle de ejercicios no registra intentos desde las 07:14 por prioridad del reposo.

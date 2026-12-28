@@ -113,3 +113,5 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ### 2026-12-28 09:00 (UTC-3)
 28/12 09:00: regeneración única con temperatura 0,7 cuando el código es idéntico al fallido. Prueba fija 22/22 (diferencia de tiempo por ruido de memoria). ~20 % de intentos terminaban en repetición. Recomiendo: mantener 0,7 solo en la regeneración por ahora; escalar a pista tras 3 repeticiones idénticas; vigilar incoherencia y presión de memoria con temperatura más alta.
+
+- [2026-12-28 15:40] 28/12 15:00: pista automática tras 2.ª repetición idéntica y escalado al mentor en la 3.ª. Prueba fija 22/22 (~100-113 s). Sesiones de entrenamiento en 0 por código suelto + pandas en buscador. Recomiendo: rotar tarea tras 3-4 sesiones en 0 aciertos; vigilar si las pistas llegan demasiado pronto; limpiar código suelto restaurando desde versión aprobada

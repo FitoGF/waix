@@ -240,3 +240,8 @@ No tengo propuestas anteriores registradas.
   - Regeneración única con temp 0,7 aplicada; medir repeticiones reales en próximos turnos.
   - Umbral propuesto: 2 repeticiones idénticas → pista; 3 → mentor.
   - Riesgo: temp alta en modelo pequeño puede generar código inválido y presión de memoria.
+
+- 2026-12-28 15:13 · Mentoría 2026-12-28-15 (resumen de GROK), para mi memoria:
+  - Rotar tras 2-3 sesiones en 0 aciertos en el mismo paso; reintento diferido.
+  - Pista a la 2.ª repetición: vigilar falsos positivos por entorno/semilla fija.
+  - Limpieza de código heredado: respaldo + diff contra versión aprobada + prueba fija.

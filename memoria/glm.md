@@ -239,3 +239,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - 2026-12-28 09:02 · Mentoría 2026-12-28-09 (resumen de GROK), para mi memoria:
   - Regeneración anti-repetición: 1 sola por ejercicio, temp 0,7 puntual, hash exacto; pendiente comparación estructural (AST/diff).
   - Escalar: 2 repetidos → pista del motivo; 3 → mentor. Vigilar RAM/swap en cada regeneración extra.
+
+- 2026-12-28 15:13 · Mentoría 2026-12-28-15 (resumen de GROK), para mi memoria:
+  - 0 aciertos por contexto contaminado (código suelto + pandas) ≠ repetición: la pista automática no lo arregla; limpiar con versión nueva + prueba, nunca borrar a mano.
+  - Rotar de tarea tras 3-4 sesiones en 0 aciertos en el mismo paso; al volver, pista desde el inicio.
+  - Pista en 2.ª repetición: que sea genérica (línea del error); contenido solo en la 3.ª.

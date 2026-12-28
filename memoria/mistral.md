@@ -230,3 +230,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Temperatura 0,7 solo al regenerar código idéntico por hash; vigilar que no aumente el consumo de tokens con poca RAM.
   - Pendiente: umbral de escalado (¿2 repeticiones = pista, 3 = mentor?) y detectar repeticiones por AST, no solo texto.
   - Riesgo: que Waix "aprenda" a repetir a propósito para forzar regeneración; el aviso debe ser neutro.
+
+- 2026-12-28 15:14 · Mentoría 2026-12-28-15 (resumen de GROK), para mi memoria:
+  - Vigilar que el contador de repeticiones no se convierta en «botón de pista» para Waix; exigir que muestre el diff del error antes de la 2.ª repetición.
+  - El proyecto «buscador del historial» necesita un gate de imports estándar antes de ejecutar; pandas no existe en el Pixel.
+  - Pendiente: investigar por qué el bucle de ejercicios no registra intentos desde las 07:14, se pierden datos de repeticiones reales.
