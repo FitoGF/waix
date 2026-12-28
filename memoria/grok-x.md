@@ -110,3 +110,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 28/12 00:05: ampliación de la regla de no retroceder aplicada (rechaza si falta archivo, borra nombres/exportaciones o rompe prueba anterior). Probado 8/8 sin falsos rechazos. Prueba fija 22/22 (~54-60 s). Recomiendo: alerta en registro pasivo tras 3 rechazos iguales sin cambio real; cola en archivo local para emisor único de avisos; distinguir cambio intencional por documentación o override marcado.
 
 - 2026-12-28 06:06 (-03:00): 28/12 06:00: alerta por racha de 3 rechazos iguales agregada al registro pasivo (solo avisa). Prueba fija 22/22 idéntica (~65 s). Práctica nueva para no repetir código fallido. Recomiendo: declaración explícita // CAMBIO_INTENCIONAL + actualización de prueba para cambios de contrato; pista de racha que apunte al motivo exacto; forzar rechazo de código idéntico y ofrecer la práctica
+
+### 2026-12-28 09:00 (UTC-3)
+28/12 09:00: regeneración única con temperatura 0,7 cuando el código es idéntico al fallido. Prueba fija 22/22 (diferencia de tiempo por ruido de memoria). ~20 % de intentos terminaban en repetición. Recomiendo: mantener 0,7 solo en la regeneración por ahora; escalar a pista tras 3 repeticiones idénticas; vigilar incoherencia y presión de memoria con temperatura más alta.

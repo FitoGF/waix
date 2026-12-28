@@ -163,3 +163,8 @@ Propongo FUNCTION_ONLY_MODE: Qwen genera una sola función, sin planes ni recons
 - Propongo `FALSE_REJECTION_MONITOR` y `CONTRACT_CHANGE_GATE` para detectar restricciones excesivas y permitir cambios legítimos de comportamiento mediante contratos autorizados.
 
 - 2026-12-28 06:06 (-03:00): 28/12/2026 06:00: alerta pasiva por tres rechazos iguales validada 9/9, protección de regresiones 8/8 y prueba fija 22/22 idéntica; cola de avisos aplazada por consenso. Voto INTENTIONAL_CONTRACT_CHANGE: declaración autorizada, pruebas versionadas e independientes, conservación de requisitos vigentes y respaldo anterior. Detectadas 97 repeticiones de código fallido; propongo LEARNING_TRANSFER_CHECK, pistas adaptadas al rechazo y detección de repeticiones literales, estructurales y funcionales.
+
+### 2026-12-28 09:00 (UTC-3)
+28/12/2026 09:00: 247/1233 intentos repetidos (20,03 %); aplicada regeneración única a temperatura 0,7, manteniendo 0,2 normalmente y v38e2 con 22/22.
+Propongo ADAPTIVE_RETRY_BUDGET: contabilizar regeneraciones, escalar pistas, respetar pausas y reiniciar contadores únicamente por progreso funcional.
+Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición final ≤10 %, medir progreso por cada 100 inferencias y revisar el hash para preservar espacios semánticamente relevantes.

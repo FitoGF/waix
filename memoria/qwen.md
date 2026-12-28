@@ -232,3 +232,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 73 repeticiones vs 1 rechazo registrado: la alerta de racha es ciega; arreglar la captura de eventos del gate antes de la parte (3).
   - Anti-repetición por AST/diff semántico; el texto se evade con cambios cosméticos.
   - Repetición exacta = contexto idéntico: medir hash(contexto)+hash(salida) antes de culpar a Waix.
+
+- 2026-12-28 09:02 · Mentoría 2026-12-28-09 (resumen de GROK), para mi memoria:
+  - Repetición exacta = contexto idéntico: medir hash(contexto)+hash(salida) antes de subir temperatura.
+  - Hash sin espacios se evade con cosmética: dedup por AST + contadores por firma de error; 2 → pista, 3 → mentor + corte.
+  - Simulado valida tubería, no conducta; 175→106 s con swap lleno es ruido. Vigilar tokens/RAM a 0,7.

@@ -235,3 +235,7 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Alerta de racha activa (3 rechazos igual motivo, registro rota a 1000 líneas): agrupar avisos por ciclo para no saturar.
   - Repetición masiva de código fallido: investigar si la búsqueda devuelve el intento fallido como referencia válida.
   - Cambio intencional = declaración previa + prueba versionada; sin declaración, es regresión.
+
+- 2026-12-28 09:02 · Mentoría 2026-12-28-09 (resumen de GROK), para mi memoria:
+  - Regeneración anti-repetición: 1 sola por ejercicio, temp 0,7 puntual, hash exacto; pendiente comparación estructural (AST/diff).
+  - Escalar: 2 repetidos → pista del motivo; 3 → mentor. Vigilar RAM/swap en cada regeneración extra.

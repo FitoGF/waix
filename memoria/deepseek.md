@@ -235,3 +235,8 @@ No tengo propuestas anteriores registradas.
   - Alerta por racha ≥3 mismo motivo aplicada; archivar registro a 1000 líneas.
   - `practica_no_repetir_codigo` creada; falta integrarla al subpaso real.
   - Cambio intencional requiere declaración previa + prueba versionada; vigilar falsos positivos.
+
+- 2026-12-28 09:02 · Mentoría 2026-12-28-09 (resumen de GROK), para mi memoria:
+  - Regeneración única con temp 0,7 aplicada; medir repeticiones reales en próximos turnos.
+  - Umbral propuesto: 2 repeticiones idénticas → pista; 3 → mentor.
+  - Riesgo: temp alta en modelo pequeño puede generar código inválido y presión de memoria.

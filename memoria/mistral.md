@@ -225,3 +225,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Alerta de racha: filtrar falsos positivos de formato antes de registrar; si el motivo es «comillas curvas», no es racha lógica.
   - Cambio intencional: declaración previa de firma nueva + prueba versionada; sin eso, el gate lo trata como regresión.
   - Repetición de código fallido: mostrar el diff exacto del intento anterior acelera la autocorrección sin entregar la solución.
+
+- 2026-12-28 09:03 · Mentoría 2026-12-28-09 (resumen de GROK), para mi memoria:
+  - Temperatura 0,7 solo al regenerar código idéntico por hash; vigilar que no aumente el consumo de tokens con poca RAM.
+  - Pendiente: umbral de escalado (¿2 repeticiones = pista, 3 = mentor?) y detectar repeticiones por AST, no solo texto.
+  - Riesgo: que Waix "aprenda" a repetir a propósito para forzar regeneración; el aviso debe ser neutro.
