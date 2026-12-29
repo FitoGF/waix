@@ -123,3 +123,5 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 2026-12-29T06:17:58-03:00 (turno 2026-12-29 06)
 29/12 06:00: tras dos sesiones de proyecto, una de ejercicio local (no suma intento de proyecto). Prueba fija 22/22 (~64 s). Bucle de ejercicios se detuvo por regla de proyectos pendientes, no por rotura. Recomiendo: mantener 1 ejercicio cada 3 sesiones y medir; preferir ejercicios relacionados con el error del proyecto; limitar a ejercicios guiados para respetar la prioridad de proyectos del usuario.
+
+- 2026-12-29 09:40 -03: 29/12 09:00: 8 ejercicios guiados reales (7 aprobados; 8/8 fueron los aislados); el del buscador se repitió sin avance. Práctica JS creada para nombres no definidos. Prueba fija 22/22 (113→93 s).

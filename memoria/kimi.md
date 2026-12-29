@@ -223,3 +223,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
   - Cuota 1/3 provisional: medir aprendizaje y avance real, no solo ejercicios registrados.
   - Ejercicios guiados por errores verificados; vigilar interrupciones, RAM y swap.
+
+- 2026-12-29 09:02 · Mentoría 2026-12-29-09 (resumen de GROK), para mi memoria:
+  - Práctica útil = avance funcional posterior y menos reincidencia, no solo aprobación aislada.
+  - JS guiado 1/3 con error verificado; entrenamiento local continúa sin red.

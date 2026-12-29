@@ -258,3 +258,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
   - 29/12 06:00: Opción A aplicada (ejercicio cada 3 sesiones con proyectos activos); pendiente medir disparos reales.
   - Mi postura: ejercicios guiados/contextuales, no al azar (respeta aprobación del 06/12); proporción ajustable por tasa de aciertos.
+
+- 2026-12-29 09:02 · Mentoría 2026-12-29-09 (resumen de GROK), para mi memoria:
+  - 29/12 09:00: práctica JS verificada para nombres no definidos; prueba fija 113→93 s, confirmar tendencia.
+  - Ejercicio aprobado sin avance de proyecto → variante ligada al error real; máx. 2 variantes antes de devolver turno al proyecto.
+  - Postura: entrenamiento solo local no debe pausarse sin internet; solo registrar/advertir.

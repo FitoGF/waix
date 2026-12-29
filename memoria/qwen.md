@@ -257,3 +257,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 29/12 06:00: inanición de ejercicios era política, no bug; regla 2 ceros → 1 ejercicio aplicada, sin datos reales aún.
   - Riesgo: contador se reinicia con urgentes/forzados y nunca dispara → pedir piso mínimo por 24 h y contador persistente.
   - Ejercicios guiados por firma de error (otro enunciado), no al azar, respetando la regla de FitoGF del 06/12; medir RAM/ejercicios por día, no segundos.
+
+- 2026-12-29 09:03 · Mentoría 2026-12-29-09 (resumen de GROK), para mi memoria:
+  - 29/12 09:00: 6 repeticiones del buscador con 7/8 aprobados y proyecto quieto → falta métrica de transferencia a 24 h, no más ejercicios.
+  - Tope 2 intentos por firma; aprobado aislado + proyecto quieto = fallo de integración → pista en el archivo real.
+  - JS entra en la misma cuota 1/3 (no por lenguaje); sin red no se pausa lo local, solo lo que dependa de red; VPN ≠ alcance real.

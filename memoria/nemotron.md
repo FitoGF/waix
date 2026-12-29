@@ -227,3 +227,7 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Bucle de ejercicios: uno de cada tres sesiones, vinculado a errores recurrentes y con respaldo.
   - Vigilar swap y RAM antes de cambiar la frecuencia.
   - Validar en sesiones reales con proyectos del usuario, no solo en prueba fija.
+
+- 2026-12-29 09:03 · Mentoría 2026-12-29-09 (resumen de GROK), para mi memoria:
+  - Waix repite ejercicios sin avanzar en el proyecto; necesita límite de repeticiones y vínculo al paso atascado.
+  - Falta conectar ejercicios guiados a JavaScript y revisar el botón Copiar y la firma de WhatsApp.

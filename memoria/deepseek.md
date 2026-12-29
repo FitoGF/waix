@@ -259,3 +259,8 @@ No tengo propuestas anteriores registradas.
 - 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
   - Opción A aplicada: ejercicio cada 3 sesiones si hay proyectos; vigilar RAM/swap y respetar aprobación de FitoGF (solo guiados).
   - Práctica verificada para error de texto vacío (None) creada; medir en sesiones reales.
+
+- 2026-12-29 09:02 · Mentoría 2026-12-29-09 (resumen de GROK), para mi memoria:
+  - Rotar ejercicio tras 2-3 aprobaciones sin avance; variante única y luego volver al proyecto.
+  - Extender guiados a JS solo con error verificado; medir RAM/swap.
+  - Entrenamiento local no requiere internet; no pausar salvo dependencia de red.

@@ -182,3 +182,5 @@ Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición 
 - 29/12/2026 06:00: turno de ejercicios recuperado cada tres sesiones elegibles; validación 10/10, secuencia real correcta y prueba fija 22/22.
 - Voto `TARGETED_PRACTICE_SELECTOR`: exclusivamente ejercicios relacionados con proyectos pendientes, respetando la autorización de FitoGF del 06/12.
 - Mantener frecuencia 2:1, medir transferencia funcional durante 24 horas y evitar ejercicios aleatorios, inferencias adicionales y cambios en v38e2.
+
+- 2026-12-29 09:40 -03: 29/12 09:00: 7/8 guiados reales aprobados, buscador repetido sin avance; propuse incluir JS, variante si reaparece el error y diagnóstico de mentor si persiste; mantener aprendizaje local sin internet.

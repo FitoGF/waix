@@ -121,3 +121,5 @@ Recomendaciones: mantener 0,7 solo en la regeneración única antes de rampas gr
 * 29/12/2026 06:00 UTC-3: Aplicada opción A del Consejo (5–4): tras 2 sesiones seguidas de proyectos sin ejercicios, la 3.ª dedica un turno a 1 ejercicio local (sin sumar intento de proyecto) y luego vuelve a proyectos. Aclarado que el bucle no estaba roto sino en cero por cola (42/84 sesiones hoy sin ejercicios). Creada práctica verificada para texto vacío (`None`) al separar palabras.
 * Pruebas y estado: conducta aislada 10/10 y secuencia real proyecto→proyecto→ejercicio→proyecto; prueba fija 22/22 en 64,3 s → 64,9 s. Batería 100 % enchufada, 20 GB libres, RAM justa e intercambio lleno.
 * Recomendaciones: mantener cadencia 1/3 hasta medir 24–48 h; priorizar ejercicios vinculados al error del proyecto atascado; limitar el turno a ejercicios guiados (sin azar) para respetar la regla del 06/12 de FitoGF.
+
+- 2026-12-29 09:40 -03: Recomendé máx. 2 aprobaciones del mismo ejercicio guiado sin avance del proyecto y luego devolver el turno; extender guiados a JS con cadencia 1/3; no pausar entrenamiento local sin internet (solo encolar sync/avisos).

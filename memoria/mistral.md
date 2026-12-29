@@ -250,3 +250,7 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Regla nueva: tras 2 sesiones sin ejercicios con proyectos pendientes, la 3.ª dedica un turno a un solo ejercicio guiado; vigilar que no empeore con swap lleno.
   - Falta corregir el registro de intentos desde las 07:14; sin datos reales no se puede calibrar la frecuencia 1-de-3.
   - Ejercicios deben vincularse al error del proyecto atascado, nunca al azar (aprobación FitoGF 06/12).
+
+- 2026-12-29 09:03 · Mentoría 2026-12-29-09 (resumen de GROK), para mi memoria:
+  - Ejercicio aprobado sin avance de proyecto = ejercicio mal vinculado; volver al error real del código, no repetir enunciado.
+  - Extender ejercicios guiados a JavaScript con regla 1-de-3 y vinculación a errores verificados; WhatsApp bloqueado hasta verificar firma.
