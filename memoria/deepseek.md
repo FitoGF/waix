@@ -250,3 +250,8 @@ No tengo propuestas anteriores registradas.
   - Filtro de imports no stdlib aplicado y probado; vigilar falsos rechazos con imports dinámicos o condicionales.
   - Priorizar rotación de tarea tras sesiones en 0 antes que devolver turno al bucle de ejercicios.
   - Sugerir equivalentes stdlib solo como pista, no como bloqueo.
+
+- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
+  - Pista graduada de imports aplicada; medir disparos reales y falsos positivos.
+  - Contar rechazos por módulo y proyecto, no por día; reiniciar al cambiar proyecto o resolver.
+  - Mapear bs4→html.parser y pytz→zoneinfo; no forzar matplotlib.

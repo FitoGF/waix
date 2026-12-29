@@ -240,3 +240,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Gate de imports: rechazar con motivo exacto y pista tipo «¿existe equivalente en stdlib?», nunca dar la solución; vigilar `importlib` como evasión del AST.
   - Con memoria justa, medir primero en sesiones reales si el filtro destraba el buscador antes de rotar de tarea.
   - Riesgo de falsos positivos por imports dinámicos; loguear rechazos para revisar sin bloquear código válido.
+
+- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
+  - Exigir diff del error antes del 2.º rechazo para que el contador no se convierta en «botón de pista».
+  - Mapear matplotlib → csv + descripción textual (sin stdlib gráfico) y vigilar `importlib` como evasión del AST.
+  - Contador por día agota pistas en días multi-proyecto; probar contador por proyecto + tope global diario.

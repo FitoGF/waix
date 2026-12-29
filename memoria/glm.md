@@ -249,3 +249,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Filtro AST de imports aplicado (28/12 21:00): rechaza no-stdlib/no-instalados con motivo; vigilar imports dinámicos y que el rechazo no dispare el contador de repeticiones.
   - Sugerencia de equivalente stdlib: como pregunta guía, no como respuesta directa.
   - Prioridad: rotar tras sesiones en 0 antes que reactivar el bucle de ejercicios, pero el bucle sin registrar desde 07:14 urge.
+
+- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
+  - Pista graduada de imports aplicada (28/12 23:59): 1.º motivo, 2.º pregunta guía, 3.º equivalente stdlib; contador por módulo/día.
+  - Pendiente: medir disparos reales; riesgo de reinicio diario sin aprendizaje → contador acumulado por módulo con tope.
+  - RAM/swap críticos: no sumar cambios hasta medir el efecto de esta pista.

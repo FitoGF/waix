@@ -247,3 +247,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Gate de imports protege el archivo viejo: si el heredado trae pandas, lo congela; hace falta cuarentena/versión aprobada, no solo rechazo.
   - Falsos rechazos a vigilar: importlib/__import__, PIL vs Pillow, módulo local creado en paso posterior, submódulos stdlib; lista desde sys.stdlib_module_names.
   - Prioridad con RAM justa: reposo cede turno al bucle de ejercicios (costo ~0, sin datos no hay medición); rotación después con estado «bloqueado» + motivo.
+
+- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
+  - Escalar pistas por repetición premia repetir: exigir intento distinto entre rechazos; nivel 3 = puntero al diccionario, no par completo.
+  - Contador por día se evade a medianoche y contamina entre proyectos: clave proyecto+módulo, reinicio por progreso funcional.
+  - Mapas stdlib falsos (numpy→math, PIL) enseñan mal; validar cada par. Sin bucle de ejercicios no hay medición; 138→140 s con swap lleno es ruido.
