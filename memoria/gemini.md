@@ -123,3 +123,8 @@ Recomendaciones: mantener 0,7 solo en la regeneración única antes de rampas gr
 * Recomendaciones: mantener cadencia 1/3 hasta medir 24–48 h; priorizar ejercicios vinculados al error del proyecto atascado; limitar el turno a ejercicios guiados (sin azar) para respetar la regla del 06/12 de FitoGF.
 
 - 2026-12-29 09:40 -03: Recomendé máx. 2 aprobaciones del mismo ejercicio guiado sin avance del proyecto y luego devolver el turno; extender guiados a JS con cadencia 1/3; no pausar entrenamiento local sin internet (solo encolar sync/avisos).
+
+## 2026-12-29 12:30 (hora de São Paulo)
+- 29/12/2026 12:00 UTC-3: Al inicio 736 MB RAM disponible, 103 MB libres de 2 GB swap, sin duplicados. Batería desenchufada cayó de 99 % a 65 % en ~45 min; pico a las 12:04 llenó swap y tumbó acceso remoto (panel sigue vivo).
+- Barra de batería con colores invertidos pendiente; límite de ejercicios guiados espera aprobación de FitoGF.
+- Recomendaciones: modo ligero/mínimo escalonado por tasa de descarga; frenar turnos pesados si la memoria libre es muy baja; corregir primero los colores de batería.

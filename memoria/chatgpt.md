@@ -184,3 +184,8 @@ Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición 
 - Mantener frecuencia 2:1, medir transferencia funcional durante 24 horas y evitar ejercicios aleatorios, inferencias adicionales y cambios en v38e2.
 
 - 2026-12-29 09:40 -03: 29/12 09:00: 7/8 guiados reales aprobados, buscador repetido sin avance; propuse incluir JS, variante si reaparece el error y diagnóstico de mentor si persiste; mantener aprendizaje local sin internet.
+
+## 2026-12-29 12:30 (hora de São Paulo)
+- 29/12/2026 12:00: batería 99→65 % en 45 minutos, swap lleno y pérdida de acceso remoto con panel activo; prueba fija 22/22, imágenes simuladas 13/13, sin cambios.
+- Voto MEMORY_HEADROOM_GUARD y ADAPTIVE_BATTERY_BUDGET: anticipar presión de memoria y reducir progresivamente el tiempo de aprendizaje según descarga, preservando servicios esenciales.
+- Corregir colores de batería y auditar coherencia diaria/semanal por separado.

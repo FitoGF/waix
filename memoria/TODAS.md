@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-29 12:14 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-29 12:18 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -16,9 +16,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-* Recomendaciones: mantener cadencia 1/3 hasta medir 24–48 h; priorizar ejercicios vinculados al error del proyecto atascado; limitar el turno a ejercicios guiados (sin azar) para respetar la regla del 06/12 de FitoGF.
-
-- 2026-12-29 09:40 -03: Recomendé máx. 2 aprobaciones del mismo ejercicio guiado sin avance del proyecto y luego devolver el turno; extender guiados a JS con cadencia 1/3; no pausar entrenamiento local sin internet (solo encolar sync/avisos).
+- Barra de batería con colores invertidos pendiente; límite de ejercicios guiados espera aprobación de FitoGF.
+- Recomendaciones: modo ligero/mínimo escalonado por tasa de descarga; frenar turnos pesados si la memoria libre es muy baja; corregir primero los colores de batería.
 
 ---
 
@@ -50,9 +49,10 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- Mantener frecuencia 2:1, medir transferencia funcional durante 24 horas y evitar ejercicios aleatorios, inferencias adicionales y cambios en v38e2.
-
-- 2026-12-29 09:40 -03: 29/12 09:00: 7/8 guiados reales aprobados, buscador repetido sin avance; propuse incluir JS, variante si reaparece el error y diagnóstico de mentor si persiste; mantener aprendizaje local sin internet.
+## 2026-12-29 12:30 (hora de São Paulo)
+- 29/12/2026 12:00: batería 99→65 % en 45 minutos, swap lleno y pérdida de acceso remoto con panel activo; prueba fija 22/22, imágenes simuladas 13/13, sin cambios.
+- Voto MEMORY_HEADROOM_GUARD y ADAPTIVE_BATTERY_BUDGET: anticipar presión de memoria y reducir progresivamente el tiempo de aprendizaje según descarga, preservando servicios esenciales.
+- Corregir colores de batería y auditar coherencia diaria/semanal por separado.
 
 ---
 
@@ -65,7 +65,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- 2026-12-29 09:40 -03: 29/12 09:00: 8 ejercicios guiados reales (7 aprobados; 8/8 fueron los aislados); el del buscador se repitió sin avance. Práctica JS creada para nombres no definidos. Prueba fija 22/22 (113→93 s).
+## 2026-12-29 12:30 (hora de São Paulo)
+- 29/12 12:00: batería desenchufada bajó de 99 % a 65 % en ~45 min; pico de carga llenó el swap y cortó acceso remoto. Prueba fija 22/22 en 98 s. Recomiendo reducir intensidad cuando la batería baje rápido sin cargador, forzar modo mínimo temprano ante picos de memoria y corregir primero los colores invertidos de la barra de batería.
 
 ---
 
