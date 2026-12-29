@@ -212,3 +212,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Waix está atascada en el paso 2 del buscador del historial por imports de pandas y código suelto.
   - El contador de repeticiones ya está activo; pendiente medir disparos reales en turnos siguientes.
   - El bucle de ejercicios no registra intentos desde las 07:14 por prioridad del reposo.
+
+- 2026-12-28 21:12 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
+  - Filtro de imports por AST aplicado; pendiente validar en sesiones reales.
+  - Reactivar bucle de ejercicios antes de rotar tareas.
+  - RAM y swap críticos; evitar cambios que aumenten el consumo de memoria.

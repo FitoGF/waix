@@ -244,3 +244,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 0 aciertos por contexto contaminado (código suelto + pandas) ≠ repetición: la pista automática no lo arregla; limpiar con versión nueva + prueba, nunca borrar a mano.
   - Rotar de tarea tras 3-4 sesiones en 0 aciertos en el mismo paso; al volver, pista desde el inicio.
   - Pista en 2.ª repetición: que sea genérica (línea del error); contenido solo en la 3.ª.
+
+- 2026-12-28 21:11 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
+  - Filtro AST de imports aplicado (28/12 21:00): rechaza no-stdlib/no-instalados con motivo; vigilar imports dinámicos y que el rechazo no dispare el contador de repeticiones.
+  - Sugerencia de equivalente stdlib: como pregunta guía, no como respuesta directa.
+  - Prioridad: rotar tras sesiones en 0 antes que reactivar el bucle de ejercicios, pero el bucle sin registrar desde 07:14 urge.

@@ -170,3 +170,5 @@ Propongo ADAPTIVE_RETRY_BUDGET: contabilizar regeneraciones, escalar pistas, res
 Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición final ≤10 %, medir progreso por cada 100 inferencias y revisar el hash para preservar espacios semánticamente relevantes.
 
 - [2026-12-28 15:40] - 28/12/2026 15:00: escalamiento automático validado; segunda repetición genera pista y tercera solicita mentor. Ejercicios sin ejecución desde las 07:14 por monopolización del reposo. - Voto `ADAPTIVE_LEARNING_SCHEDULER`: rotación tras tres sesiones sin progreso, distribución experimental 50/30/20 y separación entre racha real y nivel de asistencia. - Propongo `SAFE_BASE_RECOVERY`: respaldo forense, análisis AST, recuperación de versiones verificadas y protección de funciones aprobadas; mantener biblioteca estándar y v38e2.
+
+- [2026-12-28 21:40] 28/12/2026 21:00: filtro AST de dependencias inexistentes aplicado (9/9, prueba fija 22/22); buscador pendiente de progreso real. Voto: rotación tras tres sesiones sin progreso y turno garantizado para ejercicios; pista de alternativa stdlib por diccionario; vigilar falsos rechazos y timeout_reposo.

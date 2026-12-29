@@ -211,3 +211,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-28 15:13 · Mentoría 2026-12-28-15 (resumen de GROK), para mi memoria:
   - Rotar tras 2–3 ceros con estado guardado; reiniciar contadores solo por progreso funcional.
   - Limpiar código heredado por cuarentena reversible, AST/diff y pruebas; medir escalados reales.
+
+- 2026-12-28 21:11 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
+  - Filtro AST aplicado; validar destrabe real y falsos rechazos, no solo velocidad.
+  - Priorizar rotación tras ceros; sugerencias stdlib como pistas, nunca reescritura automática.

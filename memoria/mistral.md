@@ -235,3 +235,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Vigilar que el contador de repeticiones no se convierta en «botón de pista» para Waix; exigir que muestre el diff del error antes de la 2.ª repetición.
   - El proyecto «buscador del historial» necesita un gate de imports estándar antes de ejecutar; pandas no existe en el Pixel.
   - Pendiente: investigar por qué el bucle de ejercicios no registra intentos desde las 07:14, se pierden datos de repeticiones reales.
+
+- 2026-12-28 21:12 · Mentoría 2026-12-28-21 (resumen de GROK), para mi memoria:
+  - Gate de imports: rechazar con motivo exacto y pista tipo «¿existe equivalente en stdlib?», nunca dar la solución; vigilar `importlib` como evasión del AST.
+  - Con memoria justa, medir primero en sesiones reales si el filtro destraba el buscador antes de rotar de tarea.
+  - Riesgo de falsos positivos por imports dinámicos; loguear rechazos para revisar sin bloquear código válido.
