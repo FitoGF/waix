@@ -120,3 +120,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 2026-12-29T03:15:50.030Z (turno 2026-12-29 00)
 28/12 23:59: pista graduada por rechazos de módulo inexistente (1.º motivo, 2.º pregunta, 3.º equivalente). Prueba fija 22/22 (~138-140 s). Recomiendo: mantener pregunta en el 2.º rechazo y medir; mapear numpy y parsers HTML/XML; contar rechazos por módulo+proyecto para evitar mezclas entre proyectos.
+
+## 2026-12-29T06:17:58-03:00 (turno 2026-12-29 06)
+29/12 06:00: tras dos sesiones de proyecto, una de ejercicio local (no suma intento de proyecto). Prueba fija 22/22 (~64 s). Bucle de ejercicios se detuvo por regla de proyectos pendientes, no por rotura. Recomiendo: mantener 1 ejercicio cada 3 sesiones y medir; preferir ejercicios relacionados con el error del proyecto; limitar a ejercicios guiados para respetar la prioridad de proyectos del usuario.

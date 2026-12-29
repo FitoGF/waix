@@ -254,3 +254,7 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - Pista graduada de imports aplicada (28/12 23:59): 1.º motivo, 2.º pregunta guía, 3.º equivalente stdlib; contador por módulo/día.
   - Pendiente: medir disparos reales; riesgo de reinicio diario sin aprendizaje → contador acumulado por módulo con tope.
   - RAM/swap críticos: no sumar cambios hasta medir el efecto de esta pista.
+
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - 29/12 06:00: Opción A aplicada (ejercicio cada 3 sesiones con proyectos activos); pendiente medir disparos reales.
+  - Mi postura: ejercicios guiados/contextuales, no al azar (respeta aprobación del 06/12); proporción ajustable por tasa de aciertos.

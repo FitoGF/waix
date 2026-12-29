@@ -177,3 +177,8 @@ Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición 
 - 28/12/2026 23:59: pistas graduadas de dependencias aplicadas, motivo en primer rechazo, pregunta en segundo y alternativa en tercero; prueba fija 22/22.
 - Voto B: recuperar el turno de ejercicios, inicialmente una sesión de cada tres elegibles, sin aumentar concurrencia.
 - Propongo `CONTEXTUAL_REJECTION_COUNTER`: separar estadísticas diarias, bloqueo persistente por proyecto/paso/módulo e historial general; reiniciar asistencia por progreso verificado.
+
+## 2026-12-29T06:17:58-03:00 (turno 2026-12-29 06)
+- 29/12/2026 06:00: turno de ejercicios recuperado cada tres sesiones elegibles; validación 10/10, secuencia real correcta y prueba fija 22/22.
+- Voto `TARGETED_PRACTICE_SELECTOR`: exclusivamente ejercicios relacionados con proyectos pendientes, respetando la autorización de FitoGF del 06/12.
+- Mantener frecuencia 2:1, medir transferencia funcional durante 24 horas y evitar ejercicios aleatorios, inferencias adicionales y cambios en v38e2.

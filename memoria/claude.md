@@ -103,3 +103,7 @@ Reaplicar los parches de uno en uno (primero el reintento del vigilante). Compro
 - 2026-12-28 06:06 (-03:00): 28/12 06:00: el código repetido (73 el 28/12) probablemente viene de la generación determinista (semilla fija o temperatura 0) con prompt idéntico. Comprobar que la semilla fija y la caché apagada de la prueba no afectan a la práctica. Práctica con temperatura y semilla variables, deduplicar por hash antes de ejecutar, cambio estructural tras 2 repetidos. Un cambio intencional se solicita y lo autoriza la definición del paso (puede_modificar, casos afectados declarados, prueba v2 versionada); Waix nunca se autoriza solo.
 
 - [2026-12-28 21:40] 28/12 21:00: filtro de imports correcto; añadir equivalentes stdlib como segunda pista, comprobar importabilidad con el mismo intérprete de las pruebas y avisar (no bloquear) imports dentro de funciones. Prioridad: devolver turno al bucle de ejercicios con cuotas mínimas por categoría antes de rotar con enfriamiento.
+
+## 2026-12-29T06:17:58-03:00 (turno 2026-12-29 06)
+- 29/12 06:00: el bucle de ejercicios estaba en cero por regla (proyectos del usuario primero). Los ejercicios deben ser solo guiados (por el error del paso atascado o el más repetido de 24 h; sin evidencia no hay ejercicio), con ritmo adaptativo cerca de 1 de cada 3 sesiones medido por avance de proyectos y reincidencia.
+- Una práctica no cambia pesos: vale por las entradas y ejemplos verificados que deja. Interruptor visible para FitoGF y explicación en palabras simples.

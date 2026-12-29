@@ -252,3 +252,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - Escalar pistas por repetición premia repetir: exigir intento distinto entre rechazos; nivel 3 = puntero al diccionario, no par completo.
   - Contador por día se evade a medianoche y contamina entre proyectos: clave proyecto+módulo, reinicio por progreso funcional.
   - Mapas stdlib falsos (numpy→math, PIL) enseñan mal; validar cada par. Sin bucle de ejercicios no hay medición; 138→140 s con swap lleno es ruido.
+
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - 29/12 06:00: inanición de ejercicios era política, no bug; regla 2 ceros → 1 ejercicio aplicada, sin datos reales aún.
+  - Riesgo: contador se reinicia con urgentes/forzados y nunca dispara → pedir piso mínimo por 24 h y contador persistente.
+  - Ejercicios guiados por firma de error (otro enunciado), no al azar, respetando la regla de FitoGF del 06/12; medir RAM/ejercicios por día, no segundos.

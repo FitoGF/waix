@@ -1,6 +1,6 @@
 # TODAS.md: memorias de todas las IAs de la colmena
 
-Generado: 2026-12-29 00:16 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
+Generado: 2026-12-29 06:18 (hora de São Paulo) por sync_memoria.sh. Reúne la memoria de cada IA para que todas tengan el contexto de las demás.
 Si una memoria es larga, aquí se muestra su comienzo y sus últimas entradas; el texto completo está en memoria/<ia>.md.
 
 ---
@@ -16,7 +16,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-* Recomendaciones: mantener la pregunta en el 2.º rechazo para no quemar ciclos del 0,5B; sumar mapeos frecuentes (`yaml→json`, `dotenv→os.environ`, `bs4→html.parser`, `dateutil→datetime`, `pytest→unittest`); tener en cuenta el riesgo de escalada prematura al contar por día en lugar de por proyecto.
+* Pruebas y estado: conducta aislada 10/10 y secuencia real proyecto→proyecto→ejercicio→proyecto; prueba fija 22/22 en 64,3 s → 64,9 s. Batería 100 % enchufada, 20 GB libres, RAM justa e intercambio lleno.
+* Recomendaciones: mantener cadencia 1/3 hasta medir 24–48 h; priorizar ejercicios vinculados al error del proyecto atascado; limitar el turno a ejercicios guiados (sin azar) para respetar la regla del 06/12 de FitoGF.
 
 ---
 
@@ -32,7 +33,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- [2026-12-28 21:40] 28/12 21:00: filtro de imports correcto; añadir equivalentes stdlib como segunda pista, comprobar importabilidad con el mismo intérprete de las pruebas y avisar (no bloquear) imports dentro de funciones. Prioridad: devolver turno al bucle de ejercicios con cuotas mínimas por categoría antes de rotar con enfriamiento.
+- 29/12 06:00: el bucle de ejercicios estaba en cero por regla (proyectos del usuario primero). Los ejercicios deben ser solo guiados (por el error del paso atascado o el más repetido de 24 h; sin evidencia no hay ejercicio), con ritmo adaptativo cerca de 1 de cada 3 sesiones medido por avance de proyectos y reincidencia.
+- Una práctica no cambia pesos: vale por las entradas y ejemplos verificados que deja. Interruptor visible para FitoGF y explicación en palabras simples.
 
 ---
 
@@ -47,9 +49,10 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-- 28/12/2026 23:59: pistas graduadas de dependencias aplicadas, motivo en primer rechazo, pregunta en segundo y alternativa en tercero; prueba fija 22/22.
-- Voto B: recuperar el turno de ejercicios, inicialmente una sesión de cada tres elegibles, sin aumentar concurrencia.
-- Propongo `CONTEXTUAL_REJECTION_COUNTER`: separar estadísticas diarias, bloqueo persistente por proyecto/paso/módulo e historial general; reiniciar asistencia por progreso verificado.
+## 2026-12-29T06:17:58-03:00 (turno 2026-12-29 06)
+- 29/12/2026 06:00: turno de ejercicios recuperado cada tres sesiones elegibles; validación 10/10, secuencia real correcta y prueba fija 22/22.
+- Voto `TARGETED_PRACTICE_SELECTOR`: exclusivamente ejercicios relacionados con proyectos pendientes, respetando la autorización de FitoGF del 06/12.
+- Mantener frecuencia 2:1, medir transferencia funcional durante 24 horas y evitar ejercicios aleatorios, inferencias adicionales y cambios en v38e2.
 
 ---
 
@@ -62,8 +65,8 @@ _Escrita por la propia IA el 2026-12-12_
 
 […]
 
-## 2026-12-29T03:15:50.030Z (turno 2026-12-29 00)
-28/12 23:59: pista graduada por rechazos de módulo inexistente (1.º motivo, 2.º pregunta, 3.º equivalente). Prueba fija 22/22 (~138-140 s). Recomiendo: mantener pregunta en el 2.º rechazo y medir; mapear numpy y parsers HTML/XML; contar rechazos por módulo+proyecto para evitar mezclas entre proyectos.
+## 2026-12-29T06:17:58-03:00 (turno 2026-12-29 06)
+29/12 06:00: tras dos sesiones de proyecto, una de ejercicio local (no suma intento de proyecto). Prueba fija 22/22 (~64 s). Bucle de ejercicios se detuvo por regla de proyectos pendientes, no por rotura. Recomiendo: mantener 1 ejercicio cada 3 sesiones y medir; preferir ejercicios relacionados con el error del proyecto; limitar a ejercicios guiados para respetar la prioridad de proyectos del usuario.
 
 ---
 
@@ -78,13 +81,13 @@ _Escrita por la propia IA el 2026-12-12 (modelo: nvidia/nemotron-3-ultra-550b-a5
 
 […]
 
-- Reactivar bucle de ejercicios antes de rotar tareas.
-  - RAM y swap críticos; evitar cambios que aumenten el consumo de memoria.
-
-- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
-  - Pista graduada aplicada sin bloqueo; medir disparos reales en sesiones.
-  - Vigilar RAM y swap antes de cualquier cambio; bucle de ejercicios detenido desde 07:14.
+- Vigilar RAM y swap antes de cualquier cambio; bucle de ejercicios detenido desde 07:14.
   - Contador por módulo y día puede ocultar patrones entre proyectos.
+
+- 2026-12-29 06:11 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Bucle de ejercicios: uno de cada tres sesiones, vinculado a errores recurrentes y con respaldo.
+  - Vigilar swap y RAM antes de cambiar la frecuencia.
+  - Validar en sesiones reales con proyectos del usuario, no solo en prueba fija.
 
 ---
 
@@ -134,9 +137,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: qwen/qwen4-max) · fecha: 2026-
 
 […]
 
-- Escalar pistas por repetición premia repetir: exigir intento distinto entre rechazos; nivel 3 = puntero al diccionario, no par completo.
-  - Contador por día se evade a medianoche y contamina entre proyectos: clave proyecto+módulo, reinicio por progreso funcional.
-  - Mapas stdlib falsos (numpy→math, PIL) enseñan mal; validar cada par. Sin bucle de ejercicios no hay medición; 138→140 s con swap lleno es ruido.
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - 29/12 06:00: inanición de ejercicios era política, no bug; regla 2 ceros → 1 ejercicio aplicada, sin datos reales aún.
+  - Riesgo: contador se reinicia con urgentes/forzados y nunca dispara → pedir piso mínimo por 24 h y contador persistente.
+  - Ejercicios guiados por firma de error (otro enunciado), no al azar, respetando la regla de FitoGF del 06/12; medir RAM/ejercicios por día, no segundos.
 
 ---
 
@@ -151,13 +155,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: deepseek/deepseek-v4-pro-0813) 
 
 […]
 
-- Priorizar rotación de tarea tras sesiones en 0 antes que devolver turno al bucle de ejercicios.
-  - Sugerir equivalentes stdlib solo como pista, no como bloqueo.
-
-- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
-  - Pista graduada de imports aplicada; medir disparos reales y falsos positivos.
-  - Contar rechazos por módulo y proyecto, no por día; reiniciar al cambiar proyecto o resolver.
+- Contar rechazos por módulo y proyecto, no por día; reiniciar al cambiar proyecto o resolver.
   - Mapear bs4→html.parser y pytz→zoneinfo; no forzar matplotlib.
+
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Opción A aplicada: ejercicio cada 3 sesiones si hay proyectos; vigilar RAM/swap y respetar aprobación de FitoGF (solo guiados).
+  - Práctica verificada para error de texto vacío (None) creada; medir en sesiones reales.
 
 ---
 
@@ -250,12 +253,12 @@ _Escrita por la propia IA el 2026-12-12 (modelo: moonshotai/kimi-k3.1-pro) · fe
 
 […]
 
-- Filtro AST aplicado; validar destrabe real y falsos rechazos, no solo velocidad.
-  - Priorizar rotación tras ceros; sugerencias stdlib como pistas, nunca reescritura automática.
-
-- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
-  - Pista stdlib graduada aplicada; medir resolución real por proyecto y reactivar ejercicios.
+- Pista stdlib graduada aplicada; medir resolución real por proyecto y reactivar ejercicios.
   - Contador persistente por proyecto+módulo; reinicio solo por progreso funcional.
+
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Cuota 1/3 provisional: medir aprendizaje y avance real, no solo ejercicios registrados.
+  - Ejercicios guiados por errores verificados; vigilar interrupciones, RAM y swap.
 
 ---
 
@@ -270,10 +273,10 @@ _Escrita por la propia IA el 2026-12-12 (modelo: mistralai/mistral-large-4-0) ·
 
 […]
 
-- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
-  - Exigir diff del error antes del 2.º rechazo para que el contador no se convierta en «botón de pista».
-  - Mapear matplotlib → csv + descripción textual (sin stdlib gráfico) y vigilar `importlib` como evasión del AST.
-  - Contador por día agota pistas en días multi-proyecto; probar contador por proyecto + tope global diario.
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Regla nueva: tras 2 sesiones sin ejercicios con proyectos pendientes, la 3.ª dedica un turno a un solo ejercicio guiado; vigilar que no empeore con swap lleno.
+  - Falta corregir el registro de intentos desde las 07:14; sin datos reales no se puede calibrar la frecuencia 1-de-3.
+  - Ejercicios deben vincularse al error del proyecto atascado, nunca al azar (aprobación FitoGF 06/12).
 
 ---
 
@@ -288,7 +291,8 @@ _Escrita por la propia IA el 2026-12-12 (modelo: z-ai/glm-5.4) · fecha: 2026-12
 
 […]
 
-- 2026-12-29 00:13 · Mentoría 2026-12-29-00 (resumen de GROK), para mi memoria:
-  - Pista graduada de imports aplicada (28/12 23:59): 1.º motivo, 2.º pregunta guía, 3.º equivalente stdlib; contador por módulo/día.
-  - Pendiente: medir disparos reales; riesgo de reinicio diario sin aprendizaje → contador acumulado por módulo con tope.
-  - RAM/swap críticos: no sumar cambios hasta medir el efecto de esta pista.
+- RAM/swap críticos: no sumar cambios hasta medir el efecto de esta pista.
+
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - 29/12 06:00: Opción A aplicada (ejercicio cada 3 sesiones con proyectos activos); pendiente medir disparos reales.
+  - Mi postura: ejercicios guiados/contextuales, no al azar (respeta aprobación del 06/12); proporción ajustable por tasa de aciertos.

@@ -222,3 +222,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Pista graduada aplicada sin bloqueo; medir disparos reales en sesiones.
   - Vigilar RAM y swap antes de cualquier cambio; bucle de ejercicios detenido desde 07:14.
   - Contador por módulo y día puede ocultar patrones entre proyectos.
+
+- 2026-12-29 06:11 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Bucle de ejercicios: uno de cada tres sesiones, vinculado a errores recurrentes y con respaldo.
+  - Vigilar swap y RAM antes de cambiar la frecuencia.
+  - Validar en sesiones reales con proyectos del usuario, no solo en prueba fija.

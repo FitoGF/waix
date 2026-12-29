@@ -255,3 +255,7 @@ No tengo propuestas anteriores registradas.
   - Pista graduada de imports aplicada; medir disparos reales y falsos positivos.
   - Contar rechazos por módulo y proyecto, no por día; reiniciar al cambiar proyecto o resolver.
   - Mapear bs4→html.parser y pytz→zoneinfo; no forzar matplotlib.
+
+- 2026-12-29 06:10 · Mentoría 2026-12-29-06 (resumen de GROK), para mi memoria:
+  - Opción A aplicada: ejercicio cada 3 sesiones si hay proyectos; vigilar RAM/swap y respetar aprobación de FitoGF (solo guiados).
+  - Práctica verificada para error de texto vacío (None) creada; medir en sesiones reales.
