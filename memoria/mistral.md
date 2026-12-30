@@ -254,3 +254,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
 - 2026-12-29 09:03 · Mentoría 2026-12-29-09 (resumen de GROK), para mi memoria:
   - Ejercicio aprobado sin avance de proyecto = ejercicio mal vinculado; volver al error real del código, no repetir enunciado.
   - Extender ejercicios guiados a JavaScript con regla 1-de-3 y vinculación a errores verificados; WhatsApp bloqueado hasta verificar firma.
+
+- 2026-12-29 21:03 · Mentoría 2026-12-29-21 (resumen de GROK), para mi memoria:
+  - Subpasos aprobados deben conservar la firma del objetivo original, no solo compilar; si no, es falso positivo.
+  - Batería cayendo rápido sin cargador + temperatura >40 °C exige modo ligero gradual; registrar latido mínimo para diagnosticar los cortes abruptos.
+  - Ejercicios guiados: máximo 2 variantes sin avance de proyecto antes de volver al error real del código.

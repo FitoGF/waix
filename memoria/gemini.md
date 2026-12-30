@@ -128,3 +128,8 @@ Recomendaciones: mantener 0,7 solo en la regeneración única antes de rampas gr
 - 29/12/2026 12:00 UTC-3: Al inicio 736 MB RAM disponible, 103 MB libres de 2 GB swap, sin duplicados. Batería desenchufada cayó de 99 % a 65 % en ~45 min; pico a las 12:04 llenó swap y tumbó acceso remoto (panel sigue vivo).
 - Barra de batería con colores invertidos pendiente; límite de ejercicios guiados espera aprobación de FitoGF.
 - Recomendaciones: modo ligero/mínimo escalonado por tasa de descarga; frenar turnos pesados si la memoria libre es muy baja; corregir primero los colores de batería.
+
+## 2026-12-29 21:00 -03:00
+* 29/12/2026 21:00 UTC-3: Corregidos colores invertidos de batería (9/9 batería, 24/24 otras barras, ámbar al 49 %); filtro imports 7/7; prueba fija 22/22 en 294 s → 123,8 s; v38e2 sin cambios. Creada práctica JS para comentarios `#` de Python + 2 pistas graduadas.
+* Hallazgos críticos: un subpaso cambió el objetivo de una práctica y quedó como aprobado parcial por validar solo compilar/cargar; 13 avisos de cortes abruptos hoy; batería desenchufada cayó de 59 % (20:50) a 49 % (21:02) a ~41 °C.
+* Recomendaciones: exigir invariantes estructurales/firma del paso padre y usar estado `avance_parcial_pendiente`; escalonar enfriamiento/pausas largas desde ~39–40 °C sin pausar del todo; registrar en cada corte `MemAvailable`, `SwapFree`, `num_procesos`, `temp_c`, `bateria_pct`, `ultimo_paso` y señal de salida.

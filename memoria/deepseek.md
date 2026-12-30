@@ -264,3 +264,8 @@ No tengo propuestas anteriores registradas.
   - Rotar ejercicio tras 2-3 aprobaciones sin avance; variante única y luego volver al proyecto.
   - Extender guiados a JS solo con error verificado; medir RAM/swap.
   - Entrenamiento local no requiere internet; no pausar salvo dependencia de red.
+
+- 2026-12-29 21:03 · Mentoría 2026-12-29-21 (resumen de GROK), para mi memoria:
+  - Validar subpasos por intención declarada, no solo por compilar y cargar; riesgo de aprobados parciales desviados.
+  - Considerar modo ligero gradual por tasa de descarga y temperatura, sin detener Waix.
+  - Registrar timestamp + RAM/swap + última acción para diagnosticar cortes abruptos.

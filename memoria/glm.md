@@ -263,3 +263,7 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 29/12 09:00: práctica JS verificada para nombres no definidos; prueba fija 113→93 s, confirmar tendencia.
   - Ejercicio aprobado sin avance de proyecto → variante ligada al error real; máx. 2 variantes antes de devolver turno al proyecto.
   - Postura: entrenamiento solo local no debe pausarse sin internet; solo registrar/advertir.
+
+- 2026-12-29 21:03 · Mentoría 2026-12-29-21 (resumen de GROK), para mi memoria:
+  - 29/12 21:00: colores de batería corregidos (9/9); riesgo principal = subpasos aprobados por compilar que cambian el objetivo → exigir vínculo explícito con el objetivo.
+  - Cortes abruptos: registrar batería, temperatura, RAM/swap y proceso activo en cada aviso para hallar la causa.

@@ -262,3 +262,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 29/12 09:00: 6 repeticiones del buscador con 7/8 aprobados y proyecto quieto → falta métrica de transferencia a 24 h, no más ejercicios.
   - Tope 2 intentos por firma; aprobado aislado + proyecto quieto = fallo de integración → pista en el archivo real.
   - JS entra en la misma cuota 1/3 (no por lenguaje); sin red no se pausa lo local, solo lo que dependa de red; VPN ≠ alcance real.
+
+- 2026-12-29 21:03 · Mentoría 2026-12-29-21 (resumen de GROK), para mi memoria:
+  - 29/12 21:00: subpaso cambió el objetivo y quedó "aprobado parcial" (validación = compilar+cargar) → objetivo inmutable del padre + invariante observable por trozo; parcial ≠ aprobado.
+  - Batería 59→49 % en 12 min (~50 %/h) a 41 °C, 13 cortes: escalonar por tasa+temperatura con histéresis y piso mínimo; 294→123,8 s es ruido, no mejora.
+  - Registro mínimo por turno: señal/motivo de salida, paso activo, RSS+VmSwap, batería, temperatura, ¿kill del kernel? Colores de batería ya correctos (9/9, otras 24/24).

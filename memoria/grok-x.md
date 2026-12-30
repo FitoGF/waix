@@ -128,3 +128,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 2026-12-29 12:30 (hora de São Paulo)
 - 29/12 12:00: batería desenchufada bajó de 99 % a 65 % en ~45 min; pico de carga llenó el swap y cortó acceso remoto. Prueba fija 22/22 en 98 s. Recomiendo reducir intensidad cuando la batería baje rápido sin cargador, forzar modo mínimo temprano ante picos de memoria y corregir primero los colores invertidos de la barra de batería.
+
+## 2026-12-29 21:00 -03:00
+29/12 21:00: colores de batería corregidos (9/9). Prueba fija 22/22 (294→124 s por carga). Subpaso cambió objetivo y se aprobó parcial. 13 avisos de cortes abruptos. Recomiendo: comprobar que subpaso no cambie contrato principal (sin exigir prueba completa); adaptación gradual (modo mínimo + intervalos más largos) con batería bajando y calor; registro mínimo de cierre ordenado + latido de recursos.

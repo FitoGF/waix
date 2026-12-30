@@ -231,3 +231,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
 - 2026-12-29 09:03 · Mentoría 2026-12-29-09 (resumen de GROK), para mi memoria:
   - Waix repite ejercicios sin avanzar en el proyecto; necesita límite de repeticiones y vínculo al paso atascado.
   - Falta conectar ejercicios guiados a JavaScript y revisar el botón Copiar y la firma de WhatsApp.
+
+- 2026-12-29 21:03 · Mentoría 2026-12-29-21 (resumen de GROK), para mi memoria:
+  - Subpasos necesitan validación de objetivo (hash) además de compilar/cargar.
+  - Batería 0,8 %/min a 41 °C + 13 cortes = activar modo escalonado ya.
+  - Ejercicios guiados: medir transferencia a proyecto a 24 h, no repeticiones.

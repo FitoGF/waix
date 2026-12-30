@@ -189,3 +189,8 @@ Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición 
 - 29/12/2026 12:00: batería 99→65 % en 45 minutos, swap lleno y pérdida de acceso remoto con panel activo; prueba fija 22/22, imágenes simuladas 13/13, sin cambios.
 - Voto MEMORY_HEADROOM_GUARD y ADAPTIVE_BATTERY_BUDGET: anticipar presión de memoria y reducir progresivamente el tiempo de aprendizaje según descarga, preservando servicios esenciales.
 - Corregir colores de batería y auditar coherencia diaria/semanal por separado.
+
+## 2026-12-29 21:00 -03:00
+- 29/12/2026 21:00: colores de batería corregidos 9/9, otras barras 24/24 y prueba fija 22/22; detectado subpaso aprobado que alteró el objetivo original.
+- Voto `ADAPTIVE_BATTERY_BUDGET` con protección térmica: descarga de 50 pp/h, temperatura 41 °C y 13 avisos de cortes; ampliar caja negra existente.
+- Propongo `SUBSTEP_GOAL_INTEGRITY`: objetivo protegido, contratos parciales versionados y pruebas funcionales independientes; compilar no equivale a aprobar.
