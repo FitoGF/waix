@@ -194,3 +194,8 @@ Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición 
 - 29/12/2026 21:00: colores de batería corregidos 9/9, otras barras 24/24 y prueba fija 22/22; detectado subpaso aprobado que alteró el objetivo original.
 - Voto `ADAPTIVE_BATTERY_BUDGET` con protección térmica: descarga de 50 pp/h, temperatura 41 °C y 13 avisos de cortes; ampliar caja negra existente.
 - Propongo `SUBSTEP_GOAL_INTEGRITY`: objetivo protegido, contratos parciales versionados y pruebas funcionales independientes; compilar no equivale a aprobar.
+
+## 2027-01-01 21:00 -03:00
+* 01/01/2027 21:00: protección de exportaciones mejorada de 5/10 a 10/10, prueba fija 22/22 y v38e2 intacto; dos cortes abruptos sin exceso térmico.
+* Voto CONTRACT_SCOPED_EDIT: permitir eliminación y sustitución autorizadas por tarea, sin modificar globalmente los 159 pasos; comprobar retorno y salida impresa por separado.
+* Priorizar proyectos de FitoGF y prácticas pertinentes; diagnosticar cortes mediante caja negra, oom_kill, presión de memoria y registros Android disponibles sin root.

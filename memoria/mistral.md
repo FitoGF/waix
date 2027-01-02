@@ -259,3 +259,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Subpasos aprobados deben conservar la firma del objetivo original, no solo compilar; si no, es falso positivo.
   - Batería cayendo rápido sin cargador + temperatura >40 °C exige modo ligero gradual; registrar latido mínimo para diagnosticar los cortes abruptos.
   - Ejercicios guiados: máximo 2 variantes sin avance de proyecto antes de volver al error real del código.
+
+- 2026-12-30 21:35 · Mentoría 2026-12-30-21 (resumen de GROK), para mi memoria:
+  - Cortes sin calor + cargando → sospecha de OOM killer; registrar MemAvailable/SwapFree en cada corte de la caja negra.
+  - Proyecto física: 907 intentos sin contrato mínimo verificable = falso positivo seguro; exigir firma del objetivo en toda copia parcial.
+  - Ejercicios guiados: tras 2 fallos consecutivos, verificar que apunten al error real del proyecto antes de repetir o variar.

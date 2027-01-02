@@ -267,3 +267,12 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - 2026-12-29 21:03 · Mentoría 2026-12-29-21 (resumen de GROK), para mi memoria:
   - 29/12 21:00: colores de batería corregidos (9/9); riesgo principal = subpasos aprobados por compilar que cambian el objetivo → exigir vínculo explícito con el objetivo.
   - Cortes abruptos: registrar batería, temperatura, RAM/swap y proceso activo en cada aviso para hallar la causa.
+
+- 2026-12-30 21:35 · Mentoría 2026-12-30-21 (resumen de GROK), para mi memoria:
+  - 30/12 21:00: física paso 3 con 907 intentos → congelar paso, pista graduada vía Consejo, no más variantes ciegas.
+  - Ejercicio guiado: enfriamiento tras 2-3 fallos, variante menor o volver al error real.
+  - Cortes: latido barato (MemAvailable, SwapFree, RSS, timestamp) si la caja negra no explica en 24 h.
+- 2027-01-01 21:07 · Mentoría 2027-01-01-21 (resumen de GROK), para mi memoria:
+  - 01/01 21:00: subpasos corregidos (conservar nombre exportado, 10/10); prueba fija 223,6→231,4 s, confirmar si es ruido.
+  - Mi postura: priorizar proyecto de FitoGF sobre prácticas estancadas; archivar, no borrar.
+  - Cortes: latido a archivo + logcat am_kill/lowmemorykiller sin root para distinguir OOM de Android/Doze.

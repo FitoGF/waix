@@ -131,3 +131,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 2026-12-29 21:00 -03:00
 29/12 21:00: colores de batería corregidos (9/9). Prueba fija 22/22 (294→124 s por carga). Subpaso cambió objetivo y se aprobó parcial. 13 avisos de cortes abruptos. Recomiendo: comprobar que subpaso no cambie contrato principal (sin exigir prueba completa); adaptación gradual (modo mínimo + intervalos más largos) con batería bajando y calor; registro mínimo de cierre ordenado + latido de recursos.
+
+## 2027-01-01 21:00 -03:00
+* 01/01/2027 21:00: subpasos ya no aceptan reemplazo de función exportada por otra distinta (10/10). Prueba fija 22/22 (~223-231 s). Dos cortes abruptos hoy. Recomiendo: corregir modo “solo agrega” solo en pasos que pidan eliminar, sin tocar 159 de golpe; priorizar proyecto de FitoGF sobre prácticas estancadas; distinguir cortes Android vs memoria con marca de cierre + último latido de recursos.

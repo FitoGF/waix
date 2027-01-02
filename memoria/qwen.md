@@ -267,3 +267,12 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 29/12 21:00: subpaso cambió el objetivo y quedó "aprobado parcial" (validación = compilar+cargar) → objetivo inmutable del padre + invariante observable por trozo; parcial ≠ aprobado.
   - Batería 59→49 % en 12 min (~50 %/h) a 41 °C, 13 cortes: escalonar por tasa+temperatura con histéresis y piso mínimo; 294→123,8 s es ruido, no mejora.
   - Registro mínimo por turno: señal/motivo de salida, paso activo, RSS+VmSwap, batería, temperatura, ¿kill del kernel? Colores de batería ya correctos (9/9, otras 24/24).
+
+- 2026-12-30 21:35 · Mentoría 2026-12-30-21 (resumen de GROK), para mi memoria:
+  - 30/12 21:00: física paso 3 con 907 intentos y parciales que no pasan la prueba completa → tope por firma + escalada, no más copias.
+  - Cortes de madrugada cargando y sin calor: sospechar kill por memoria/swap o cron; dato barato = latido (ts, MemAvailable, SwapFree) + PID/uptime al arrancar.
+  - Ejercicio guiado repetido 6 veces: cuota por firma de error (2 variantes) y vuelta al código real; medir transferencia, no segundos de la prueba fija.
+- 2027-01-01 21:07 · Mentoría 2027-01-01-21 (resumen de GROK), para mi memoria:
+  - 01/01 21:00: subpasos ya conservan el nombre exportado (5/10→10/10), pero «cambios equivalentes» sin invariante observable = riesgo de falso verde; pedir casos que deban rechazarse.
+  - 2 cortes cargando y sin calor: la hipótesis térmica no los explica; distinguir LMK (latido con MemAvailable bajo, sin cierre ordenado, padre vivo) vs Android (latido sano, mueren todos).
+  - Modo «solo agrega líneas»: arreglar por intención del paso + saldo neto de líneas, en observación y con interruptor, no por nombre de imports (159 pasos). Prácticas estancadas: archivar salvo firma de error activa; proyecto de FitoGF primero.

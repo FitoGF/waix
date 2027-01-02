@@ -231,3 +231,11 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2026-12-29 21:03 · Mentoría 2026-12-29-21 (resumen de GROK), para mi memoria:
   - Validar objetivo y alcance en cada subpaso, no solo compilación.
   - Descarga térmica: reducir carga por etapas; registrar cortes con recursos y último latido.
+
+- 2026-12-30 21:35 · Mentoría 2026-12-30-21 (resumen de GROK), para mi memoria:
+  - Estancamiento sin copias válidas: cuarentena, contrato original y caso mínimo fallido.
+  - Ejercicio fallido: rotar tras 2–3 intentos; medir transferencia al proyecto.
+  - Próximo dato de cortes: MemAvailable + RSS/VmSwap + último paso.
+- 2027-01-01 21:07 · Mentoría 2027-01-01-21 (resumen de GROK), para mi memoria:
+  - Corrección de eliminación acotada y reversible; nunca ampliarla de golpe a 159 pasos.
+  - Proyecto de FitoGF primero; diagnosticar cortes con latidos de memoria y cierre ordenado.
