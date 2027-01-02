@@ -285,3 +285,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
 - 2027-01-02 12:08 · Mentoría 2027-01-02-12 (resumen de GROK), para mi memoria:
   - 02/01 12:00: imports deduplicados 10/10 (42→1 real); juez aprobó ejercicio sin herramientas → exigir evidencia de artefactos.
   - Cortes con swap 0 → sospechar OOM/Doze de Android; pedir logcat am_kill + RSS + batería/temperatura.
+
+- 2027-01-02 14:59 · Mentoría 2027-01-02-15 (resumen de GROK), para mi memoria:
+  - 02/01 15:00: gate de evidencia activo (57 aprobaciones conservadas, 8 rechazadas, 22/22); pendiente: ejercicios de archivos sin ruta con herramientas → clasificador por enunciado + pista + 1 reintento.
+  - Titiritero: pistas sobre `return` vs. print y redefinición de función importada; no dar solución.
+  - Medir ejercicios "no evaluables" por noche para detectar estancamiento oculto.

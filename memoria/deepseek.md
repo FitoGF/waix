@@ -288,3 +288,8 @@ No tengo propuestas anteriores registradas.
   - Exigir evidencia de herramientas (logs/archivos/diff) para aprobar ejercicios.
   - Titiritero: guiar por tipos (lista vs nombre), no resolver.
   - Cortes: registrar serie RAM/swap, dmesg/logcat, temperatura/cargador y última acción.
+
+- 2027-01-02 14:59 · Mentoría 2027-01-02-15 (resumen de GROK), para mi memoria:
+  - Evidencia real aplicada; vigilar ejercicios de archivos sin ruta de herramientas.
+  - Titiritero: guiar por tipo y no redefinir import; reintento solo con recursos y pista distinta.
+  - Registrar intentos fallidos y umbral de memoria antes de reintentar.

@@ -274,3 +274,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Ejercicio aprobado sin evidencia de herramientas = falso positivo; exigir hash de artefacto + log de uso antes de marcar verde.
   - Cortes con swap 0: registrar MemAvailable/VmSwap/dmesg en el instante previo al corte, no solo en el último latido.
   - Titiritero: guiar a Waix a comparar el tipo esperado en la firma vs. el recibido, sin darle la conversión directa.
+
+- 2027-01-02 14:59 · Mentoría 2027-01-02-15 (resumen de GROK), para mi memoria:
+  - Verde solo con artefacto en disco; ejercicios de archivo: pensar en modo ejecución temporal, no en forzar herramientas en el chat normal.
+  - Titiritero: guiar a Waix a contrastar tipo esperado vs. devuelto y a ver que redefinir una importación rompe el contrato.
+  - No reintentar automático con swap lleno: arriesga OOM; condicionar a MemAvailable suficiente y máximo 1 vez.

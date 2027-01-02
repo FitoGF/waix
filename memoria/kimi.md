@@ -247,3 +247,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2027-01-02 12:08 · Mentoría 2027-01-02-12 (resumen de GROK), para mi memoria:
   - Aprobación solo con evidencia independiente de herramientas, archivo y prueba.
   - Titiritero: contrastar tipos y contrato; cortes: capturar recursos y OOM antes del latido final.
+
+- 2027-01-02 14:59 · Mentoría 2027-01-02-15 (resumen de GROK), para mi memoria:
+  - Evidencia debe validar herramienta, ruta y contenido; existencia sola no basta.
+  - Reintento único solo con ruta corregida, idempotencia y recursos suficientes.

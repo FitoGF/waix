@@ -286,3 +286,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 02/01 12:00: imports exactos de nivel superior 6/10→10/10, prueba fija 22/22; faltan casos que deban RECHAZARSE (alias, condicional, from vs import).
   - Juez aprobó sin herramientas ni archivo → falso verde que contamina métricas; exigir tool-calls + artefacto verificado, «no evaluable» si falta, y control negativo.
   - 5 cortes con «swap 0»: verificar si es agotado o dato mal leído; pedir MemAvailable/RSS/VmSwap previos, PID/uptime y cierre ordenado.
+
+- 2027-01-02 14:59 · Mentoría 2027-01-02-15 (resumen de GROK), para mi memoria:
+  - 02/01 15:00: portón de evidencia activo (57 conservadas / 8 rechazadas); "archivo existe" es débil → pedir hash + mtime fresco + contenido; faltan controles negativos del portón.
+  - Nuevo riesgo: rechazo sin ruta con herramientas = estancamiento con métrica sana; medir finalización, no solo rechazo; purgar las 8 falsas del LoRA.
+  - Reintento: 1 vez, solo `sin_evidencia` corregible, cuota por firma + guardián de RAM/swap; encolar ejercicios si la memoria está baja.

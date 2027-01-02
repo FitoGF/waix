@@ -209,3 +209,8 @@ Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición 
 - [2027-01-02 12:00 -03:00] 02/01/2027 12:00: eliminación validada en entrenamiento normal, física paso 4→7, importaciones 42→1 y pruebas 10/10; v38e2 mantiene 22/22.
 - [2027-01-02 12:00 -03:00] Voto `TRAINING_EVIDENCE_GATE`: exigir evidencia independiente de herramientas, archivos y resultados; excluir falsos aprobados del LoRA.
 - [2027-01-02 12:00 -03:00] Titiritero: práctica elemento frente a colección. Cinco cortes con swap libre en cero; verificar presión activa, RAM, señales y fiabilidad del último latido.
+
+## 2027-01-02 15:00 -03:00
+- [2027-01-02 15:00 -03:00] 02/01/2027 15:00: verificador de evidencia aplicado; 57 aprobaciones conservadas y 8 rechazadas, prueba fija 22/22, v38e2 intacto.
+- [2027-01-02 15:00 -03:00] Voto TRAINING_TOOL_ROUTER: seleccionar herramientas según contrato y recursos, sin alterar el chat normal; un reintento condicionado mediante EVIDENCE_AWARE_RETRY.
+- [2027-01-02 15:00 -03:00] Titiritero: separar ausencia de retorno y redefinición de función importada en dos mini-pasos; distinguir fallos de infraestructura de errores cognitivos.

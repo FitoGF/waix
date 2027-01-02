@@ -140,3 +140,7 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 2027-01-02 12:00 -03:00
 - [2027-01-02 12:00 -03:00] 02/01 12:00: piloto de quitar código funcionó en entrenamiento (práctica terminada, física 4→7). Filtro de imports duplicados exactos en uniones Python (6/10→10/10, 42→1). Prueba fija 22/22. Recomiendo: exigir evidencia real (archivo creado o efecto observable) antes de aprobar ejercicios; pista + práctica corta para “lista vs. elemento” en titiritero; enriquecer latido de caja negra con MemAvailable, temperatura, batería y procesos para diagnosticar cortes.
+
+## 2027-01-02 15:00 -03:00
+- [2027-01-02 15:00 -03:00] 02/01 15:00: aprobación de ejercicios ahora exige evidencia real (herramientas + archivo si se pide). Se conservaron 57 y se rechazaron 8 en informes desde el 7/12. Prueba fija 22/22.
+- [2027-01-02 15:00 -03:00] Recomiendo: enrutar ejercicios de generar archivo a herramientas solo con RAM suficiente; pista breve de “return + no redefinir importada” para titiritero; un solo reintento automático de ejercicio rechazado por falta de evidencia si hay recursos y pide archivo.
