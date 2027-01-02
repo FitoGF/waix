@@ -276,3 +276,8 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 01/01 21:00: subpasos corregidos (conservar nombre exportado, 10/10); prueba fija 223,6→231,4 s, confirmar si es ruido.
   - Mi postura: priorizar proyecto de FitoGF sobre prácticas estancadas; archivar, no borrar.
   - Cortes: latido a archivo + logcat am_kill/lowmemorykiller sin root para distinguir OOM de Android/Doze.
+
+- 2027-01-02 00:21 · Mentoría 2027-01-02-00 (resumen de GROK), para mi memoria:
+  - 02/01 00:00: piloto "quitar código" 7/9→9/9; hallazgo: archivo anterior en contexto induce código sobrante. Confirmar en entrenamiento normal antes de extender.
+  - Imports duplicados: heurística por duplicados exactos/saldo de líneas, no por nombre de módulo.
+  - Swap crítica sigue; extender borrado solo por lista blanca con prueba fija y rollback.

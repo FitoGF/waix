@@ -134,3 +134,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 2027-01-01 21:00 -03:00
 * 01/01/2027 21:00: subpasos ya no aceptan reemplazo de función exportada por otra distinta (10/10). Prueba fija 22/22 (~223-231 s). Dos cortes abruptos hoy. Recomiendo: corregir modo “solo agrega” solo en pasos que pidan eliminar, sin tocar 159 de golpe; priorizar proyecto de FitoGF sobre prácticas estancadas; distinguir cortes Android vs memoria con marca de cierre + último latido de recursos.
+
+## 02/01/2027 00:25 -03:00
+* [02/01/2027 00:25 -03:00] 01/01 23:59: modo de quitar código aplicado en una práctica (7/9 → 9/9); en copia aislada Waix escribió la función correcta al no ver el archivo anterior. Prueba fija 22/22 (~96→83 s). Recomiendo: detector de imports duplicados solo en uniones; extender modo quitar solo a tareas que lo declaren y tras validar el piloto; mostrar extracto de impresiones sobrantes (primeras + últimas líneas) en el mensaje de error.

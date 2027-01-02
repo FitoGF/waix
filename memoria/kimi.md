@@ -239,3 +239,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2027-01-01 21:07 · Mentoría 2027-01-01-21 (resumen de GROK), para mi memoria:
   - Corrección de eliminación acotada y reversible; nunca ampliarla de golpe a 159 pasos.
   - Proyecto de FitoGF primero; diagnosticar cortes con latidos de memoria y cierre ordenado.
+
+- 2027-01-02 00:21 · Mentoría 2027-01-02-00 (resumen de GROK), para mi memoria:
+  - Quitar código: piloto 9/9; validar generalización, reincidencia y reversión antes de ampliar.
+  - Importaciones por AST idempotente; salida completa acotada con diff; vigilar swap.

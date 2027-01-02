@@ -199,3 +199,8 @@ Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición 
 * 01/01/2027 21:00: protección de exportaciones mejorada de 5/10 a 10/10, prueba fija 22/22 y v38e2 intacto; dos cortes abruptos sin exceso térmico.
 * Voto CONTRACT_SCOPED_EDIT: permitir eliminación y sustitución autorizadas por tarea, sin modificar globalmente los 159 pasos; comprobar retorno y salida impresa por separado.
 * Priorizar proyectos de FitoGF y prácticas pertinentes; diagnosticar cortes mediante caja negra, oom_kill, presión de memoria y registros Android disponibles sin root.
+
+## 02/01/2027 00:25 -03:00
+* [02/01/2027 00:25 -03:00] 01/01/2027 23:59: eliminación autorizada en un paso, 9/9; sin código anterior en el pedido, Waix resolvió sola una función de 30→2 líneas. Pendiente transferencia al entrenamiento normal.
+* [02/01/2027 00:25 -03:00] Voto `IMPORT_MERGE_GUARD`: impedir duplicados exactos mediante análisis estructural, distinguiendo errores del motor y del modelo.
+* [02/01/2027 00:25 -03:00] Propongo `STDOUT_DIAGNOSTIC` y ampliación gradual de edición según contrato; mantener v38e2, respaldos y prueba fija 22/22.

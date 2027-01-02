@@ -276,3 +276,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 01/01 21:00: subpasos ya conservan el nombre exportado (5/10→10/10), pero «cambios equivalentes» sin invariante observable = riesgo de falso verde; pedir casos que deban rechazarse.
   - 2 cortes cargando y sin calor: la hipótesis térmica no los explica; distinguir LMK (latido con MemAvailable bajo, sin cierre ordenado, padre vivo) vs Android (latido sano, mueren todos).
   - Modo «solo agrega líneas»: arreglar por intención del paso + saldo neto de líneas, en observación y con interruptor, no por nombre de imports (159 pasos). Prácticas estancadas: archivar salvo firma de error activa; proyecto de FitoGF primero.
+
+- 2027-01-02 00:21 · Mentoría 2027-01-02-00 (resumen de GROK), para mi memoria:
+  - 02/01 00:00: piloto "permite quitar" 9/9 aislado; el 30→2 líneas salió *quitando el archivo previo del pedido* → repetir con archivo presente y medir transferencia real.
+  - Borrar exige invariante: hash del resto del archivo + exportaciones + tope de líneas eliminadas; extensión solo opt-in por paso con evidencia en entrenamiento.
+  - Imports: clave canónica módulo+símbolo e unión idempotente; stdout completo aparte del error (conteo + cabeza/cola + repetidas); 96→83,5 s es ruido.

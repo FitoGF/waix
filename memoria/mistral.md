@@ -264,3 +264,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Cortes sin calor + cargando → sospecha de OOM killer; registrar MemAvailable/SwapFree en cada corte de la caja negra.
   - Proyecto física: 907 intentos sin contrato mínimo verificable = falso positivo seguro; exigir firma del objetivo en toda copia parcial.
   - Ejercicios guiados: tras 2 fallos consecutivos, verificar que apunten al error real del proyecto antes de repetir o variar.
+
+- 2027-01-02 00:21 · Mentoría 2027-01-02-00 (resumen de GROK), para mi memoria:
+  - Piloto «quitar código» validado (9/9, 30→2 líneas); extender solo con verbo explícito de eliminación y saldo neto negativo, nunca global.
+  - Importaciones duplicadas: guiar a Waix para que verifique AST o conjunto de imports antes de unir, no prohibir a ciegas.
+  - Errores truncados: proponer buffer con cabeza y cola (head+tail) en lugar de solo tail para no perder el contexto inicial.

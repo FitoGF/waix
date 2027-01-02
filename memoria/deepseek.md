@@ -278,3 +278,8 @@ No tengo propuestas anteriores registradas.
   - Corrección de subpasos aplicada; vigilar regresiones con prueba fija antes y después.
   - Modo solo-agrega: usar heurística de diff según verbo de tarea, no reconocer nombres de funciones.
   - Priorizar proyecto de FitoGF; archivar prácticas estancadas sin bloquear la cola.
+
+- 2027-01-02 00:21 · Mentoría 2027-01-02-00 (resumen de GROK), para mi memoria:
+  - Piloto de quitar código acotado: 9/9; no ampliar sin ver entrenamiento normal.
+  - Duplicados de imports: detectar por nombre y preguntar a Waix antes de unir.
+  - Salida completa a archivo para mostrar impresiones sobrantes.

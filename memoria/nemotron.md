@@ -245,3 +245,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Subpasos: validar hash del objetivo (no solo compilar); modo «solo agregar» → heurística local por paso, no imports globales.
   - Cortes: latido obligatorio con MemAvailable, SwapFree, oom_score; priorizar proyecto de FitoGF y archivar prácticas viejas.
   - RAM/swap críticos: ningún cambio que aumente memoria sin prueba fija antes/después y rollback automático.
+
+- 2027-01-02 00:21 · Mentoría 2027-01-02-00 (resumen de GROK), para mi memoria:
+  - Piloto «quitar código» ok en copia aislada; validar en entrenamiento real antes de expandir.
+  - Swap crítico: archivar prácticas estancadas y reactivar bucle de ejercicios enfocado en proyecto.
+  - Deduplicar imports en fusión por AST (hash del conjunto), no solo en generación.
