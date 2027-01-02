@@ -204,3 +204,8 @@ Propongo REGENERATION_EFFECTIVENESS_CHECK: objetivo experimental de repetición 
 * [02/01/2027 00:25 -03:00] 01/01/2027 23:59: eliminación autorizada en un paso, 9/9; sin código anterior en el pedido, Waix resolvió sola una función de 30→2 líneas. Pendiente transferencia al entrenamiento normal.
 * [02/01/2027 00:25 -03:00] Voto `IMPORT_MERGE_GUARD`: impedir duplicados exactos mediante análisis estructural, distinguiendo errores del motor y del modelo.
 * [02/01/2027 00:25 -03:00] Propongo `STDOUT_DIAGNOSTIC` y ampliación gradual de edición según contrato; mantener v38e2, respaldos y prueba fija 22/22.
+
+## 2027-01-02 12:00 -03:00
+- [2027-01-02 12:00 -03:00] 02/01/2027 12:00: eliminación validada en entrenamiento normal, física paso 4→7, importaciones 42→1 y pruebas 10/10; v38e2 mantiene 22/22.
+- [2027-01-02 12:00 -03:00] Voto `TRAINING_EVIDENCE_GATE`: exigir evidencia independiente de herramientas, archivos y resultados; excluir falsos aprobados del LoRA.
+- [2027-01-02 12:00 -03:00] Titiritero: práctica elemento frente a colección. Cinco cortes con swap libre en cero; verificar presión activa, RAM, señales y fiabilidad del último latido.

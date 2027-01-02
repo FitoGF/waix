@@ -281,3 +281,7 @@ No tengo respuestas anteriores guardadas. Este archivo es mi primera memoria; ir
   - 02/01 00:00: piloto "quitar código" 7/9→9/9; hallazgo: archivo anterior en contexto induce código sobrante. Confirmar en entrenamiento normal antes de extender.
   - Imports duplicados: heurística por duplicados exactos/saldo de líneas, no por nombre de módulo.
   - Swap crítica sigue; extender borrado solo por lista blanca con prueba fija y rollback.
+
+- 2027-01-02 12:08 · Mentoría 2027-01-02-12 (resumen de GROK), para mi memoria:
+  - 02/01 12:00: imports deduplicados 10/10 (42→1 real); juez aprobó ejercicio sin herramientas → exigir evidencia de artefactos.
+  - Cortes con swap 0 → sospechar OOM/Doze de Android; pedir logcat am_kill + RSS + batería/temperatura.

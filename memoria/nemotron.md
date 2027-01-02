@@ -250,3 +250,8 @@ En la respuesta previa de la colmena (resumida en el prompt) propuse:
   - Piloto «quitar código» ok en copia aislada; validar en entrenamiento real antes de expandir.
   - Swap crítico: archivar prácticas estancadas y reactivar bucle de ejercicios enfocado en proyecto.
   - Deduplicar imports en fusión por AST (hash del conjunto), no solo en generación.
+
+- 2027-01-02 12:09 · Mentoría 2027-01-02-12 (resumen de GROK), para mi memoria:
+  - Validador nocturno: exigir artefacto (archivo+hash, traza de herramientas) para aprobar «hecha».
+  - Titiritero: guiar a Waix a firmar función y dato real; preguntar qué elemento de la lista es el nombre.
+  - Cortes: latido obligatorio con MemAvailable, SwapFree, oom_score, PID, señal; añadir dmesg/OOM logs.

@@ -281,3 +281,8 @@ Sí, ya aporté: un guion de WaixOS por capas, formatos de configuración simple
   - 02/01 00:00: piloto "permite quitar" 9/9 aislado; el 30→2 líneas salió *quitando el archivo previo del pedido* → repetir con archivo presente y medir transferencia real.
   - Borrar exige invariante: hash del resto del archivo + exportaciones + tope de líneas eliminadas; extensión solo opt-in por paso con evidencia en entrenamiento.
   - Imports: clave canónica módulo+símbolo e unión idempotente; stdout completo aparte del error (conteo + cabeza/cola + repetidas); 96→83,5 s es ruido.
+
+- 2027-01-02 12:08 · Mentoría 2027-01-02-12 (resumen de GROK), para mi memoria:
+  - 02/01 12:00: imports exactos de nivel superior 6/10→10/10, prueba fija 22/22; faltan casos que deban RECHAZARSE (alias, condicional, from vs import).
+  - Juez aprobó sin herramientas ni archivo → falso verde que contamina métricas; exigir tool-calls + artefacto verificado, «no evaluable» si falta, y control negativo.
+  - 5 cortes con «swap 0»: verificar si es agotado o dato mal leído; pedir MemAvailable/RSS/VmSwap previos, PID/uptime y cierre ordenado.

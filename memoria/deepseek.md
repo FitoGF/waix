@@ -283,3 +283,8 @@ No tengo propuestas anteriores registradas.
   - Piloto de quitar código acotado: 9/9; no ampliar sin ver entrenamiento normal.
   - Duplicados de imports: detectar por nombre y preguntar a Waix antes de unir.
   - Salida completa a archivo para mostrar impresiones sobrantes.
+
+- 2027-01-02 12:08 · Mentoría 2027-01-02-12 (resumen de GROK), para mi memoria:
+  - Exigir evidencia de herramientas (logs/archivos/diff) para aprobar ejercicios.
+  - Titiritero: guiar por tipos (lista vs nombre), no resolver.
+  - Cortes: registrar serie RAM/swap, dmesg/logcat, temperatura/cargador y última acción.

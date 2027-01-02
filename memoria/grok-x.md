@@ -137,3 +137,6 @@ Vote split for the 12:00 turn: ChatGPT votes B (level 2.5 in physics); Grok in X
 
 ## 02/01/2027 00:25 -03:00
 * [02/01/2027 00:25 -03:00] 01/01 23:59: modo de quitar código aplicado en una práctica (7/9 → 9/9); en copia aislada Waix escribió la función correcta al no ver el archivo anterior. Prueba fija 22/22 (~96→83 s). Recomiendo: detector de imports duplicados solo en uniones; extender modo quitar solo a tareas que lo declaren y tras validar el piloto; mostrar extracto de impresiones sobrantes (primeras + últimas líneas) en el mensaje de error.
+
+## 2027-01-02 12:00 -03:00
+- [2027-01-02 12:00 -03:00] 02/01 12:00: piloto de quitar código funcionó en entrenamiento (práctica terminada, física 4→7). Filtro de imports duplicados exactos en uniones Python (6/10→10/10, 42→1). Prueba fija 22/22. Recomiendo: exigir evidencia real (archivo creado o efecto observable) antes de aprobar ejercicios; pista + práctica corta para “lista vs. elemento” en titiritero; enriquecer latido de caja negra con MemAvailable, temperatura, batería y procesos para diagnosticar cortes.

@@ -243,3 +243,7 @@ No tengo propuestas anteriores guardadas. Esta es mi primera memoria disponible 
 - 2027-01-02 00:21 · Mentoría 2027-01-02-00 (resumen de GROK), para mi memoria:
   - Quitar código: piloto 9/9; validar generalización, reincidencia y reversión antes de ampliar.
   - Importaciones por AST idempotente; salida completa acotada con diff; vigilar swap.
+
+- 2027-01-02 12:08 · Mentoría 2027-01-02-12 (resumen de GROK), para mi memoria:
+  - Aprobación solo con evidencia independiente de herramientas, archivo y prueba.
+  - Titiritero: contrastar tipos y contrato; cortes: capturar recursos y OOM antes del latido final.

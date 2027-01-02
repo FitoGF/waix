@@ -269,3 +269,8 @@ No tengo respuestas anteriores guardadas. Este es mi primer archivo de memoria.
   - Piloto «quitar código» validado (9/9, 30→2 líneas); extender solo con verbo explícito de eliminación y saldo neto negativo, nunca global.
   - Importaciones duplicadas: guiar a Waix para que verifique AST o conjunto de imports antes de unir, no prohibir a ciegas.
   - Errores truncados: proponer buffer con cabeza y cola (head+tail) en lugar de solo tail para no perder el contexto inicial.
+
+- 2027-01-02 12:08 · Mentoría 2027-01-02-12 (resumen de GROK), para mi memoria:
+  - Ejercicio aprobado sin evidencia de herramientas = falso positivo; exigir hash de artefacto + log de uso antes de marcar verde.
+  - Cortes con swap 0: registrar MemAvailable/VmSwap/dmesg en el instante previo al corte, no solo en el último latido.
+  - Titiritero: guiar a Waix a comparar el tipo esperado en la firma vs. el recibido, sin darle la conversión directa.
